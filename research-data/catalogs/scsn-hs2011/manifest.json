@@ -1,0 +1,36 @@
+{
+ "schema": "packed-external-catalogue/1",
+ "source": "scsn-hs2011",
+ "title": "Waveform relocated earthquake catalog for southern California, 1981 to June 2011 (v01)",
+ "provider": "Southern California Earthquake Data Center (SCEDC), Caltech",
+ "terms": "No formal licence stated. Citation of the reference and of SCEDC/SCSN requested.",
+ "terms_url": "https://scedc.caltech.edu/about/citation.html",
+ "cite": [
+  "10.1785/0120120010",
+  "10.7909/C3WD3xH1",
+  "10.7914/SN/CI"
+ ],
+ "format_note": "https://service.scedc.caltech.edu/ftp/catalogs/hauksson/Socal_DD/hs_1981_2011_catalog_v01.format",
+ "query": null,
+ "changes": "none; every file is the provider's file, compressed without loss",
+ "original_bytes": 78462072,
+ "packed_bytes": 12371692,
+ "files": [
+  {
+   "url": "https://service.scedc.caltech.edu/ftp/catalogs/hauksson/Socal_DD/hs_1981_2011_06_comb_K2_A.cat_so_SCSN_v01",
+   "final_url": "https://service.scedc.caltech.edu/ftp/catalogs/hauksson/Socal_DD/hs_1981_2011_06_comb_K2_A.cat_so_SCSN_v01",
+   "retrieved_utc": "2026-12-22T02:40:04Z",
+   "status": 200,
+   "bytes": 78462072,
+   "sha256": "45bfe4fc71ddd8b82918eb1bc3377c268acefffa2cd5c31818362ba04c4c0b24",
+   "last_modified": "Fri, 08 Jul 2016 16:20:12 GMT",
+   "content_type": null,
+   "file": "hs_1981_2011_06_comb_K2_A.cat_so_SCSN_v01",
+   "packed": {
+    "file": "hs_1981_2011_06_comb_K2_A.cat_so_SCSN_v01.xz",
+    "bytes": 12371692,
+    "sha256": "c55648be0f06c237f9c362f35cb111ae04b6341fa87efb5849fba3cdd3ca3a2c"
+   }
+  }
+ ]
+}

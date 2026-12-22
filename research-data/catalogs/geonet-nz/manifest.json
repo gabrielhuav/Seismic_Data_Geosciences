@@ -1,0 +1,1385 @@
+{
+ "schema": "packed-external-catalogue/1",
+ "source": "geonet-nz",
+ "title": "GeoNet Aotearoa New Zealand Earthquake Catalogue, default search box, 1987-2025",
+ "provider": "GeoNet, Earth Sciences New Zealand (formerly GNS Science)",
+ "terms": "Creative Commons Attribution 3.0 New Zealand; acknowledgement of GeoNet and its sponsors requested.",
+ "terms_url": "https://www.geonet.org.nz/policy",
+ "cite": [
+  "10.21420/0S8P-TZ38"
+ ],
+ "format_note": null,
+ "query": {
+  "bbox": "163.60840,-49.18170,182.98828,-32.28713"
+ },
+ "changes": "none; every file is the provider's file, compressed without loss",
+ "original_bytes": 185779556,
+ "packed_bytes": 33557808,
+ "files": [
+  {
+   "url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=1987-01-01T00:00:00&enddate=1988-01-01T00:00:00",
+   "final_url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=1987-01-01T00:00:00&enddate=1988-01-01T00:00:00",
+   "retrieved_utc": "2026-12-22T02:44:59Z",
+   "status": 200,
+   "bytes": 1361671,
+   "sha256": "8d02c8ae364a6e55432c1dd5910d8ecf6a3832aa9a1fd4139eb8f12f58a5cea1",
+   "last_modified": null,
+   "content_type": "text/csv",
+   "file": "geonet-nz_19870101T000000_19880101T000000.csv",
+   "service_count": 4891,
+   "window": [
+    "19870101T000000",
+    "19880101T000000"
+   ],
+   "packed": {
+    "file": "geonet-nz_19870101T000000_19880101T000000.csv.xz",
+    "bytes": 193644,
+    "sha256": "e9cd2ad33e3668e83ffc714b786498c8ee527c301617591ff67e33806f5db9fd"
+   }
+  },
+  {
+   "url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=1988-01-01T00:00:00&enddate=1989-01-01T00:00:00",
+   "final_url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=1988-01-01T00:00:00&enddate=1989-01-01T00:00:00",
+   "retrieved_utc": "2026-12-22T02:45:04Z",
+   "status": 200,
+   "bytes": 1948406,
+   "sha256": "e13a77440966318f87b1f8f70f38b43d635ba19bef94c645499f5f666fb1a2bc",
+   "last_modified": null,
+   "content_type": "text/csv",
+   "file": "geonet-nz_19880101T000000_19890101T000000.csv",
+   "service_count": 7020,
+   "window": [
+    "19880101T000000",
+    "19890101T000000"
+   ],
+   "packed": {
+    "file": "geonet-nz_19880101T000000_19890101T000000.csv.xz",
+    "bytes": 281484,
+    "sha256": "55bb77c5c50bee52aa660de8b805f61c3917f03edf8a25f66a97ab62625a701a"
+   }
+  },
+  {
+   "url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=1989-01-01T00:00:00&enddate=1990-01-01T00:00:00",
+   "final_url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=1989-01-01T00:00:00&enddate=1990-01-01T00:00:00",
+   "retrieved_utc": "2026-12-22T02:45:10Z",
+   "status": 200,
+   "bytes": 1921491,
+   "sha256": "39b0092329d234eac84da5da62bb2b879ef3ac7b7cd2ef0aabd769a7a69a7b64",
+   "last_modified": null,
+   "content_type": "text/csv",
+   "file": "geonet-nz_19890101T000000_19900101T000000.csv",
+   "service_count": 6934,
+   "window": [
+    "19890101T000000",
+    "19900101T000000"
+   ],
+   "packed": {
+    "file": "geonet-nz_19890101T000000_19900101T000000.csv.xz",
+    "bytes": 283460,
+    "sha256": "dbb1a9b143a874fc2876a3e4547f156a651f7809a5a5ace8a2d18ba24d483f26"
+   }
+  },
+  {
+   "url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=1990-01-01T00:00:00&enddate=1991-01-01T00:00:00",
+   "final_url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=1990-01-01T00:00:00&enddate=1991-01-01T00:00:00",
+   "retrieved_utc": "2026-12-22T02:45:16Z",
+   "status": 200,
+   "bytes": 3715057,
+   "sha256": "3436961004dd1bb1970879d8122f069029a5216c726e8612505ebaf5d508f2c3",
+   "last_modified": null,
+   "content_type": "text/csv",
+   "file": "geonet-nz_19900101T000000_19910101T000000.csv",
+   "service_count": 13436,
+   "window": [
+    "19900101T000000",
+    "19910101T000000"
+   ],
+   "packed": {
+    "file": "geonet-nz_19900101T000000_19910101T000000.csv.xz",
+    "bytes": 525492,
+    "sha256": "3621fab8beedcfe144d99e7a97e6069431857e9ca94ad1d8608adb876bd782ae"
+   }
+  },
+  {
+   "url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=1991-01-01T00:00:00&enddate=1992-01-01T00:00:00",
+   "final_url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=1991-01-01T00:00:00&enddate=1992-01-01T00:00:00",
+   "retrieved_utc": "2026-12-22T02:45:21Z",
+   "status": 200,
+   "bytes": 3518045,
+   "sha256": "816a8e4e010c6a64b80804ed777c96f6cbb845ad3596c31f4277603b266f7732",
+   "last_modified": null,
+   "content_type": "text/csv",
+   "file": "geonet-nz_19910101T000000_19920101T000000.csv",
+   "service_count": 12580,
+   "window": [
+    "19910101T000000",
+    "19920101T000000"
+   ],
+   "packed": {
+    "file": "geonet-nz_19910101T000000_19920101T000000.csv.xz",
+    "bytes": 456092,
+    "sha256": "4f5ade620e6c51a699d30f878bcaf3c9cb0f2d032f1e27e479fe91c628014a82"
+   }
+  },
+  {
+   "url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=1992-01-01T00:00:00&enddate=1993-01-01T00:00:00",
+   "final_url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=1992-01-01T00:00:00&enddate=1993-01-01T00:00:00",
+   "retrieved_utc": "2026-12-22T02:45:28Z",
+   "status": 200,
+   "bytes": 3554304,
+   "sha256": "150cc43ee23fa15fd89e4680d1153486abe8fd4a91ef09d81971c2ffd86bc490",
+   "last_modified": null,
+   "content_type": "text/csv",
+   "file": "geonet-nz_19920101T000000_19930101T000000.csv",
+   "service_count": 12677,
+   "window": [
+    "19920101T000000",
+    "19930101T000000"
+   ],
+   "packed": {
+    "file": "geonet-nz_19920101T000000_19930101T000000.csv.xz",
+    "bytes": 492508,
+    "sha256": "72ac20d25d2286326fa1938bb62559606d410288551646b2e3c3d607edbb81a9"
+   }
+  },
+  {
+   "url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=1993-01-01T00:00:00&enddate=1993-07-02T12:00:00",
+   "final_url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=1993-01-01T00:00:00&enddate=1993-07-02T12:00:00",
+   "retrieved_utc": "2026-12-22T02:45:35Z",
+   "status": 200,
+   "bytes": 1794473,
+   "sha256": "e811a06d6491e69fdeca00767b6d6edac498ba0c5ff22c480bfddbf07d16ccc0",
+   "last_modified": null,
+   "content_type": "text/csv",
+   "file": "geonet-nz_19930101T000000_19930702T120000.csv",
+   "service_count": 6448,
+   "window": [
+    "19930101T000000",
+    "19930702T120000"
+   ],
+   "packed": {
+    "file": "geonet-nz_19930101T000000_19930702T120000.csv.xz",
+    "bytes": 265704,
+    "sha256": "677d01746e2bfee0a9e7f6a9cad0d1300e683f93451536785113da0a942e11aa"
+   }
+  },
+  {
+   "url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=1993-07-02T12:00:00&enddate=1994-01-01T00:00:00",
+   "final_url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=1993-07-02T12:00:00&enddate=1994-01-01T00:00:00",
+   "retrieved_utc": "2026-12-22T02:45:41Z",
+   "status": 200,
+   "bytes": 3315885,
+   "sha256": "8afe1fd24221d08446efc456d60b1cd259de1c2ef1d84578fd588cbdeedf78a2",
+   "last_modified": null,
+   "content_type": "text/csv",
+   "file": "geonet-nz_19930702T120000_19940101T000000.csv",
+   "service_count": 11806,
+   "window": [
+    "19930702T120000",
+    "19940101T000000"
+   ],
+   "packed": {
+    "file": "geonet-nz_19930702T120000_19940101T000000.csv.xz",
+    "bytes": 459312,
+    "sha256": "a41344de6650a29fb4a7c93dd5f3cbb43dd801b30fab7e3908e6fce63607b7f4"
+   }
+  },
+  {
+   "url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=1994-01-01T00:00:00&enddate=1994-07-02T12:00:00",
+   "final_url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=1994-01-01T00:00:00&enddate=1994-07-02T12:00:00",
+   "retrieved_utc": "2026-12-22T02:45:48Z",
+   "status": 200,
+   "bytes": 4580687,
+   "sha256": "6ba907d40273bdbab990141d3cbaaf2033616276214d819d73dedf0699602fb2",
+   "last_modified": null,
+   "content_type": "text/csv",
+   "file": "geonet-nz_19940101T000000_19940702T120000.csv",
+   "service_count": 16373,
+   "window": [
+    "19940101T000000",
+    "19940702T120000"
+   ],
+   "packed": {
+    "file": "geonet-nz_19940101T000000_19940702T120000.csv.xz",
+    "bytes": 606412,
+    "sha256": "ff74b53397ac51204968830ec0acae2b0f13f6f27d70ee2c61de59037e7f91d7"
+   }
+  },
+  {
+   "url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=1994-07-02T12:00:00&enddate=1995-01-01T00:00:00",
+   "final_url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=1994-07-02T12:00:00&enddate=1995-01-01T00:00:00",
+   "retrieved_utc": "2026-12-22T02:45:54Z",
+   "status": 200,
+   "bytes": 2986693,
+   "sha256": "594917054d89cc29be75690f3a310c5af3f3ab59a7c646a7bb4dd13a4642759e",
+   "last_modified": null,
+   "content_type": "text/csv",
+   "file": "geonet-nz_19940702T120000_19950101T000000.csv",
+   "service_count": 10623,
+   "window": [
+    "19940702T120000",
+    "19950101T000000"
+   ],
+   "packed": {
+    "file": "geonet-nz_19940702T120000_19950101T000000.csv.xz",
+    "bytes": 418880,
+    "sha256": "ebf14731332bfedc5f554cc1cf2ce0ce0252ac553ef30220fa5b6ab1a76ab34b"
+   }
+  },
+  {
+   "url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=1995-01-01T00:00:00&enddate=1996-01-01T00:00:00",
+   "final_url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=1995-01-01T00:00:00&enddate=1996-01-01T00:00:00",
+   "retrieved_utc": "2026-12-22T02:46:00Z",
+   "status": 200,
+   "bytes": 4985733,
+   "sha256": "827126445effac10cb4afc954a0d131725b5373cb37ec73a059ee41da869566a",
+   "last_modified": null,
+   "content_type": "text/csv",
+   "file": "geonet-nz_19950101T000000_19960101T000000.csv",
+   "service_count": 17531,
+   "window": [
+    "19950101T000000",
+    "19960101T000000"
+   ],
+   "packed": {
+    "file": "geonet-nz_19950101T000000_19960101T000000.csv.xz",
+    "bytes": 659176,
+    "sha256": "efb20669c963ca1ece7d4dc86761bbf43dca03cdea839f13d3effd6cb246351c"
+   }
+  },
+  {
+   "url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=1996-01-01T00:00:00&enddate=1997-01-01T00:00:00",
+   "final_url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=1996-01-01T00:00:00&enddate=1997-01-01T00:00:00",
+   "retrieved_utc": "2026-12-22T02:46:07Z",
+   "status": 200,
+   "bytes": 3762215,
+   "sha256": "6e4b3fb02a0a83d88c8adae29515f12ef52d50bd2c073df03b7b8d4e2749c2e5",
+   "last_modified": null,
+   "content_type": "text/csv",
+   "file": "geonet-nz_19960101T000000_19970101T000000.csv",
+   "service_count": 13281,
+   "window": [
+    "19960101T000000",
+    "19970101T000000"
+   ],
+   "packed": {
+    "file": "geonet-nz_19960101T000000_19970101T000000.csv.xz",
+    "bytes": 484764,
+    "sha256": "db470ac07ba590b90ef40b9e09b673c02421032a73b14c301aff8a63b7b3aeb9"
+   }
+  },
+  {
+   "url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=1997-01-01T00:00:00&enddate=1998-01-01T00:00:00",
+   "final_url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=1997-01-01T00:00:00&enddate=1998-01-01T00:00:00",
+   "retrieved_utc": "2026-12-22T02:46:15Z",
+   "status": 200,
+   "bytes": 4512180,
+   "sha256": "0e176f16c4790cb10c8c6a2dd0435b3f89a5657c1f68a3bb6b863bf2511d0727",
+   "last_modified": null,
+   "content_type": "text/csv",
+   "file": "geonet-nz_19970101T000000_19980101T000000.csv",
+   "service_count": 15821,
+   "window": [
+    "19970101T000000",
+    "19980101T000000"
+   ],
+   "packed": {
+    "file": "geonet-nz_19970101T000000_19980101T000000.csv.xz",
+    "bytes": 515224,
+    "sha256": "1c714ae670074f780d6da66e6b67f0fb880b061e721160426df000a18e492624"
+   }
+  },
+  {
+   "url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=1998-01-01T00:00:00&enddate=1999-01-01T00:00:00",
+   "final_url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=1998-01-01T00:00:00&enddate=1999-01-01T00:00:00",
+   "retrieved_utc": "2026-12-22T02:46:21Z",
+   "status": 200,
+   "bytes": 3881703,
+   "sha256": "60404f9db69e9bfc9bc5283875186b78261c5ad8196d454da7f5f345620ccd10",
+   "last_modified": null,
+   "content_type": "text/csv",
+   "file": "geonet-nz_19980101T000000_19990101T000000.csv",
+   "service_count": 13725,
+   "window": [
+    "19980101T000000",
+    "19990101T000000"
+   ],
+   "packed": {
+    "file": "geonet-nz_19980101T000000_19990101T000000.csv.xz",
+    "bytes": 528580,
+    "sha256": "5df5e8b3b732a4425fb61e9711d4fb04668e2ed16023764d993ab677290e24e9"
+   }
+  },
+  {
+   "url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=1999-01-01T00:00:00&enddate=2000-01-01T00:00:00",
+   "final_url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=1999-01-01T00:00:00&enddate=2000-01-01T00:00:00",
+   "retrieved_utc": "2026-12-22T02:46:29Z",
+   "status": 200,
+   "bytes": 2682150,
+   "sha256": "f2faf5329ab3e76970e430e799b3c7e202d8e929f12891e623e2f484a7dd711e",
+   "last_modified": null,
+   "content_type": "text/csv",
+   "file": "geonet-nz_19990101T000000_20000101T000000.csv",
+   "service_count": 9529,
+   "window": [
+    "19990101T000000",
+    "20000101T000000"
+   ],
+   "packed": {
+    "file": "geonet-nz_19990101T000000_20000101T000000.csv.xz",
+    "bytes": 383044,
+    "sha256": "82a23960417192d976fea8df38cffd54002fa9166706e96c7f5da032c7b4fc7f"
+   }
+  },
+  {
+   "url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2000-01-01T00:00:00&enddate=2001-01-01T00:00:00",
+   "final_url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2000-01-01T00:00:00&enddate=2001-01-01T00:00:00",
+   "retrieved_utc": "2026-12-22T02:46:35Z",
+   "status": 200,
+   "bytes": 3670532,
+   "sha256": "dcd00094ebbcd05c0de39dbdf4e4ebcc1a04e304ced36bba14e6e50f5fdf3add",
+   "last_modified": null,
+   "content_type": "text/csv",
+   "file": "geonet-nz_20000101T000000_20010101T000000.csv",
+   "service_count": 13055,
+   "window": [
+    "20000101T000000",
+    "20010101T000000"
+   ],
+   "packed": {
+    "file": "geonet-nz_20000101T000000_20010101T000000.csv.xz",
+    "bytes": 512192,
+    "sha256": "9b06ec7892eb8a7cb651023ec1783cba0e6edd98be0f2aa3824e5465344eb680"
+   }
+  },
+  {
+   "url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2001-01-01T00:00:00&enddate=2001-07-02T12:00:00",
+   "final_url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2001-01-01T00:00:00&enddate=2001-07-02T12:00:00",
+   "retrieved_utc": "2026-12-22T02:46:43Z",
+   "status": 200,
+   "bytes": 2750120,
+   "sha256": "536641de2b41629bec998c12b8e7ef196aab163d2a149896eb27218c52c93446",
+   "last_modified": null,
+   "content_type": "text/csv",
+   "file": "geonet-nz_20010101T000000_20010702T120000.csv",
+   "service_count": 9771,
+   "window": [
+    "20010101T000000",
+    "20010702T120000"
+   ],
+   "packed": {
+    "file": "geonet-nz_20010101T000000_20010702T120000.csv.xz",
+    "bytes": 387040,
+    "sha256": "31e882da524709dfc5509dace2b2f9ac4c3f933f94a9f2cd3aeee29542954cb2"
+   }
+  },
+  {
+   "url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2001-07-02T12:00:00&enddate=2002-01-01T00:00:00",
+   "final_url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2001-07-02T12:00:00&enddate=2002-01-01T00:00:00",
+   "retrieved_utc": "2026-12-22T02:46:53Z",
+   "status": 200,
+   "bytes": 2432092,
+   "sha256": "37cadf1718ce7db86c1658abf75f09a3063a0cced251766d4726e809b98e46e9",
+   "last_modified": null,
+   "content_type": "text/csv",
+   "file": "geonet-nz_20010702T120000_20020101T000000.csv",
+   "service_count": 8595,
+   "window": [
+    "20010702T120000",
+    "20020101T000000"
+   ],
+   "packed": {
+    "file": "geonet-nz_20010702T120000_20020101T000000.csv.xz",
+    "bytes": 337376,
+    "sha256": "5b0b75cf99e32b966d078fddf149cb6f93148696ee0ecabe20a2531921d28505"
+   }
+  },
+  {
+   "url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2002-01-01T00:00:00&enddate=2003-01-01T00:00:00",
+   "final_url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2002-01-01T00:00:00&enddate=2003-01-01T00:00:00",
+   "retrieved_utc": "2026-12-22T02:47:00Z",
+   "status": 200,
+   "bytes": 3287806,
+   "sha256": "45b2523cffdc00383436c993d22a9a9c3a1dca198426c0fbc67cc07c966a1be0",
+   "last_modified": null,
+   "content_type": "text/csv",
+   "file": "geonet-nz_20020101T000000_20030101T000000.csv",
+   "service_count": 11657,
+   "window": [
+    "20020101T000000",
+    "20030101T000000"
+   ],
+   "packed": {
+    "file": "geonet-nz_20020101T000000_20030101T000000.csv.xz",
+    "bytes": 461620,
+    "sha256": "752d1e0db9a97092b368c8319409671814de5c85ee011580b60bb482c811d590"
+   }
+  },
+  {
+   "url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2003-01-01T00:00:00&enddate=2003-07-02T12:00:00",
+   "final_url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2003-01-01T00:00:00&enddate=2003-07-02T12:00:00",
+   "retrieved_utc": "2026-12-22T02:47:07Z",
+   "status": 200,
+   "bytes": 1594854,
+   "sha256": "09555db3ab407011ac1914f6e0038dd5d7e7a1ca0d5d95ef978f846cffd050ed",
+   "last_modified": null,
+   "content_type": "text/csv",
+   "file": "geonet-nz_20030101T000000_20030702T120000.csv",
+   "service_count": 5648,
+   "window": [
+    "20030101T000000",
+    "20030702T120000"
+   ],
+   "packed": {
+    "file": "geonet-nz_20030101T000000_20030702T120000.csv.xz",
+    "bytes": 225752,
+    "sha256": "7ebc0b7f6a0245fb0b62af06233e9a83c86905c52a0c7ce9a595b887900f784a"
+   }
+  },
+  {
+   "url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2003-07-02T12:00:00&enddate=2004-01-01T00:00:00",
+   "final_url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2003-07-02T12:00:00&enddate=2004-01-01T00:00:00",
+   "retrieved_utc": "2026-12-22T02:47:13Z",
+   "status": 200,
+   "bytes": 3872412,
+   "sha256": "fdd43d6ad2c14615434811dae59f4ca05bda16bdb2cd2bbcdde4ceabf21bc77a",
+   "last_modified": null,
+   "content_type": "text/csv",
+   "file": "geonet-nz_20030702T120000_20040101T000000.csv",
+   "service_count": 13765,
+   "window": [
+    "20030702T120000",
+    "20040101T000000"
+   ],
+   "packed": {
+    "file": "geonet-nz_20030702T120000_20040101T000000.csv.xz",
+    "bytes": 508852,
+    "sha256": "d3882a17134c31785f78beea4125cc06ff679c87af5690bcf75907b996f2b177"
+   }
+  },
+  {
+   "url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2004-01-01T00:00:00&enddate=2004-07-02T00:00:00",
+   "final_url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2004-01-01T00:00:00&enddate=2004-07-02T00:00:00",
+   "retrieved_utc": "2026-12-22T02:47:20Z",
+   "status": 200,
+   "bytes": 2355113,
+   "sha256": "d430676c8e0242ddc90b20e6c60f886b6f470544bc55d095fdf76ee3e2456076",
+   "last_modified": null,
+   "content_type": "text/csv",
+   "file": "geonet-nz_20040101T000000_20040702T000000.csv",
+   "service_count": 8390,
+   "window": [
+    "20040101T000000",
+    "20040702T000000"
+   ],
+   "packed": {
+    "file": "geonet-nz_20040101T000000_20040702T000000.csv.xz",
+    "bytes": 338016,
+    "sha256": "a833a48b10346fc282fbc43064704a6f31c28f7cd37b1e20ab68827272f257a3"
+   }
+  },
+  {
+   "url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2004-07-02T00:00:00&enddate=2005-01-01T00:00:00",
+   "final_url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2004-07-02T00:00:00&enddate=2005-01-01T00:00:00",
+   "retrieved_utc": "2026-12-22T02:47:26Z",
+   "status": 200,
+   "bytes": 3019119,
+   "sha256": "a9c8873224f1dfc892e1b0ce870836bf575bf71561f56cb126c4eac91ee86bff",
+   "last_modified": null,
+   "content_type": "text/csv",
+   "file": "geonet-nz_20040702T000000_20050101T000000.csv",
+   "service_count": 10697,
+   "window": [
+    "20040702T000000",
+    "20050101T000000"
+   ],
+   "packed": {
+    "file": "geonet-nz_20040702T000000_20050101T000000.csv.xz",
+    "bytes": 415468,
+    "sha256": "a3561d747bd24ab13df2e348f58215e7d764ec984667e3c97f92165900db3ae5"
+   }
+  },
+  {
+   "url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2005-01-01T00:00:00&enddate=2005-07-02T12:00:00",
+   "final_url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2005-01-01T00:00:00&enddate=2005-07-02T12:00:00",
+   "retrieved_utc": "2026-12-22T02:47:34Z",
+   "status": 200,
+   "bytes": 3233562,
+   "sha256": "2cfcde79c9d62db518093ee5c027dd70eacd4dc9bf614b69e41b20de77b8b149",
+   "last_modified": null,
+   "content_type": "text/csv",
+   "file": "geonet-nz_20050101T000000_20050702T120000.csv",
+   "service_count": 11523,
+   "window": [
+    "20050101T000000",
+    "20050702T120000"
+   ],
+   "packed": {
+    "file": "geonet-nz_20050101T000000_20050702T120000.csv.xz",
+    "bytes": 454816,
+    "sha256": "06c229cf6d9c260bf0226bea622d8ac33faececf80b7364db4e2e17023de9d3e"
+   }
+  },
+  {
+   "url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2005-07-02T12:00:00&enddate=2006-01-01T00:00:00",
+   "final_url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2005-07-02T12:00:00&enddate=2006-01-01T00:00:00",
+   "retrieved_utc": "2026-12-22T02:47:39Z",
+   "status": 200,
+   "bytes": 2438616,
+   "sha256": "50b61f282487663d149c044d9db715d773e3822d4bf86e2d61da67822fde1c03",
+   "last_modified": null,
+   "content_type": "text/csv",
+   "file": "geonet-nz_20050702T120000_20060101T000000.csv",
+   "service_count": 8692,
+   "window": [
+    "20050702T120000",
+    "20060101T000000"
+   ],
+   "packed": {
+    "file": "geonet-nz_20050702T120000_20060101T000000.csv.xz",
+    "bytes": 351060,
+    "sha256": "258c793ab71b8bd2ff2905ac95df53cec76a051668714609b77021571ff7a110"
+   }
+  },
+  {
+   "url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2006-01-01T00:00:00&enddate=2007-01-01T00:00:00",
+   "final_url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2006-01-01T00:00:00&enddate=2007-01-01T00:00:00",
+   "retrieved_utc": "2026-12-22T02:47:44Z",
+   "status": 200,
+   "bytes": 4477565,
+   "sha256": "dcbeca2d37d1a156c3ecc9098d646b1af2028f15dae6e9051a24c95642b5341f",
+   "last_modified": null,
+   "content_type": "text/csv",
+   "file": "geonet-nz_20060101T000000_20070101T000000.csv",
+   "service_count": 15968,
+   "window": [
+    "20060101T000000",
+    "20070101T000000"
+   ],
+   "packed": {
+    "file": "geonet-nz_20060101T000000_20070101T000000.csv.xz",
+    "bytes": 634536,
+    "sha256": "24e4fec26985578fcaca52c4b772382a7aa5b2aeccf4000a5b1ba56874e11536"
+   }
+  },
+  {
+   "url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2007-01-01T00:00:00&enddate=2007-07-02T12:00:00",
+   "final_url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2007-01-01T00:00:00&enddate=2007-07-02T12:00:00",
+   "retrieved_utc": "2026-12-22T02:47:51Z",
+   "status": 200,
+   "bytes": 3183626,
+   "sha256": "98f5b467527af7a82933ca538b4b003c812fb2f04442350a3b8a153f0cb04501",
+   "last_modified": null,
+   "content_type": "text/csv",
+   "file": "geonet-nz_20070101T000000_20070702T120000.csv",
+   "service_count": 11279,
+   "window": [
+    "20070101T000000",
+    "20070702T120000"
+   ],
+   "packed": {
+    "file": "geonet-nz_20070101T000000_20070702T120000.csv.xz",
+    "bytes": 439472,
+    "sha256": "905de847512ec0e547723984fbbd47feb0ab767ebdaadc6d3e83371f6f839745"
+   }
+  },
+  {
+   "url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2007-07-02T12:00:00&enddate=2008-01-01T00:00:00",
+   "final_url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2007-07-02T12:00:00&enddate=2008-01-01T00:00:00",
+   "retrieved_utc": "2026-12-22T02:47:56Z",
+   "status": 200,
+   "bytes": 2723796,
+   "sha256": "8bbc7535d7082e8a08e158cad8b6657be792a1200b2b5884dfb5df0e70eca0c4",
+   "last_modified": null,
+   "content_type": "text/csv",
+   "file": "geonet-nz_20070702T120000_20080101T000000.csv",
+   "service_count": 9687,
+   "window": [
+    "20070702T120000",
+    "20080101T000000"
+   ],
+   "packed": {
+    "file": "geonet-nz_20070702T120000_20080101T000000.csv.xz",
+    "bytes": 388988,
+    "sha256": "d74c8ba5cca2368a1e8f9156347245c5fd4698bc3d273c126fd77583c0844297"
+   }
+  },
+  {
+   "url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2008-01-01T00:00:00&enddate=2008-07-02T00:00:00",
+   "final_url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2008-01-01T00:00:00&enddate=2008-07-02T00:00:00",
+   "retrieved_utc": "2026-12-22T02:48:03Z",
+   "status": 200,
+   "bytes": 2725821,
+   "sha256": "46c3a3da84b21d3b2e537122583e289c03e58615faa9606bea0766142cc9e2bf",
+   "last_modified": null,
+   "content_type": "text/csv",
+   "file": "geonet-nz_20080101T000000_20080702T000000.csv",
+   "service_count": 10152,
+   "window": [
+    "20080101T000000",
+    "20080702T000000"
+   ],
+   "packed": {
+    "file": "geonet-nz_20080101T000000_20080702T000000.csv.xz",
+    "bytes": 405988,
+    "sha256": "3314b413a811f9068bf1ad090e3046de968148d9832ac1a8f35cc783251e8ca1"
+   }
+  },
+  {
+   "url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2008-07-02T00:00:00&enddate=2009-01-01T00:00:00",
+   "final_url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2008-07-02T00:00:00&enddate=2009-01-01T00:00:00",
+   "retrieved_utc": "2026-12-22T02:48:08Z",
+   "status": 200,
+   "bytes": 3128733,
+   "sha256": "988a3198088c203537dd94ef4afac56a07e4af077e77771b687c90bcdddd91dd",
+   "last_modified": null,
+   "content_type": "text/csv",
+   "file": "geonet-nz_20080702T000000_20090101T000000.csv",
+   "service_count": 11118,
+   "window": [
+    "20080702T000000",
+    "20090101T000000"
+   ],
+   "packed": {
+    "file": "geonet-nz_20080702T000000_20090101T000000.csv.xz",
+    "bytes": 445096,
+    "sha256": "688ab15b06914c9bf2f1952f46eab81413c044ffda30c93f61d3112d0c18229b"
+   }
+  },
+  {
+   "url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2009-01-01T00:00:00&enddate=2009-07-02T12:00:00",
+   "final_url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2009-01-01T00:00:00&enddate=2009-07-02T12:00:00",
+   "retrieved_utc": "2026-12-22T02:48:15Z",
+   "status": 200,
+   "bytes": 3265653,
+   "sha256": "226410117ef93b7646d802a5ff728f78ef053942e816e04dc9840113506ab2bd",
+   "last_modified": null,
+   "content_type": "text/csv",
+   "file": "geonet-nz_20090101T000000_20090702T120000.csv",
+   "service_count": 11614,
+   "window": [
+    "20090101T000000",
+    "20090702T120000"
+   ],
+   "packed": {
+    "file": "geonet-nz_20090101T000000_20090702T120000.csv.xz",
+    "bytes": 464224,
+    "sha256": "a7988843d897b1699cf745c2e6eb2aec1009f45ae74db0ca28e883981493f906"
+   }
+  },
+  {
+   "url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2009-07-02T12:00:00&enddate=2010-01-01T00:00:00",
+   "final_url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2009-07-02T12:00:00&enddate=2010-01-01T00:00:00",
+   "retrieved_utc": "2026-12-22T02:48:20Z",
+   "status": 200,
+   "bytes": 3179899,
+   "sha256": "1a74620b2856a6e3709a909829fc6dc038c75d48d53ef927f8b93a43cd0e9718",
+   "last_modified": null,
+   "content_type": "text/csv",
+   "file": "geonet-nz_20090702T120000_20100101T000000.csv",
+   "service_count": 11422,
+   "window": [
+    "20090702T120000",
+    "20100101T000000"
+   ],
+   "packed": {
+    "file": "geonet-nz_20090702T120000_20100101T000000.csv.xz",
+    "bytes": 457572,
+    "sha256": "52179fcc0dfefbd8309cdf5941c9eeb38e31c652d0be22076c817ff3c3eda373"
+   }
+  },
+  {
+   "url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2010-01-01T00:00:00&enddate=2010-07-02T12:00:00",
+   "final_url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2010-01-01T00:00:00&enddate=2010-07-02T12:00:00",
+   "retrieved_utc": "2026-12-22T02:48:27Z",
+   "status": 200,
+   "bytes": 3120346,
+   "sha256": "b90115d69e95198c7a10f499903fec21740381dc7754b13e6fdc701e7ae813b6",
+   "last_modified": null,
+   "content_type": "text/csv",
+   "file": "geonet-nz_20100101T000000_20100702T120000.csv",
+   "service_count": 11087,
+   "window": [
+    "20100101T000000",
+    "20100702T120000"
+   ],
+   "packed": {
+    "file": "geonet-nz_20100101T000000_20100702T120000.csv.xz",
+    "bytes": 448796,
+    "sha256": "ebbec9beb2ba1218900c374c24b5a4c0b4944e9048e6790c35dbee173363a918"
+   }
+  },
+  {
+   "url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2010-07-02T12:00:00&enddate=2011-01-01T00:00:00",
+   "final_url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2010-07-02T12:00:00&enddate=2011-01-01T00:00:00",
+   "retrieved_utc": "2026-12-22T02:48:34Z",
+   "status": 200,
+   "bytes": 3919594,
+   "sha256": "700b02aeb59c28f59dc7a2f406bfa811920a6228d83a6b204cb09b9f075d875c",
+   "last_modified": null,
+   "content_type": "text/csv",
+   "file": "geonet-nz_20100702T120000_20110101T000000.csv",
+   "service_count": 13892,
+   "window": [
+    "20100702T120000",
+    "20110101T000000"
+   ],
+   "packed": {
+    "file": "geonet-nz_20100702T120000_20110101T000000.csv.xz",
+    "bytes": 543260,
+    "sha256": "fbae4c00c00c76fe124e041502f4a4a9baf70eb7d147c230a4dbd3dbc337e128"
+   }
+  },
+  {
+   "url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2011-01-01T00:00:00&enddate=2011-07-02T12:00:00",
+   "final_url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2011-01-01T00:00:00&enddate=2011-07-02T12:00:00",
+   "retrieved_utc": "2026-12-22T02:48:41Z",
+   "status": 200,
+   "bytes": 3976948,
+   "sha256": "a1e5f65ca06f7113b1c5b69cc93743d5cdf3bc49d544e4daecfcc370efd0fb27",
+   "last_modified": null,
+   "content_type": "text/csv",
+   "file": "geonet-nz_20110101T000000_20110702T120000.csv",
+   "service_count": 14149,
+   "window": [
+    "20110101T000000",
+    "20110702T120000"
+   ],
+   "packed": {
+    "file": "geonet-nz_20110101T000000_20110702T120000.csv.xz",
+    "bytes": 556564,
+    "sha256": "3f2252f2576ec05470adcf03ee74331b42d437f46b725cc2be750335cf25a4bf"
+   }
+  },
+  {
+   "url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2011-07-02T12:00:00&enddate=2012-01-01T00:00:00",
+   "final_url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2011-07-02T12:00:00&enddate=2012-01-01T00:00:00",
+   "retrieved_utc": "2026-12-22T02:48:45Z",
+   "status": 200,
+   "bytes": 2833769,
+   "sha256": "906468651db9403e075a8a344ff8da931bbf9a1a50c5376b24c884f648a88557",
+   "last_modified": null,
+   "content_type": "text/csv",
+   "file": "geonet-nz_20110702T120000_20120101T000000.csv",
+   "service_count": 10086,
+   "window": [
+    "20110702T120000",
+    "20120101T000000"
+   ],
+   "packed": {
+    "file": "geonet-nz_20110702T120000_20120101T000000.csv.xz",
+    "bytes": 410288,
+    "sha256": "3a74c0325578264d6e7649abe79f53ed3b7dbf1f24504047ac7be90a7b2d5eb4"
+   }
+  },
+  {
+   "url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2012-01-01T00:00:00&enddate=2012-07-02T00:00:00",
+   "final_url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2012-01-01T00:00:00&enddate=2012-07-02T00:00:00",
+   "retrieved_utc": "2026-12-22T02:48:52Z",
+   "status": 200,
+   "bytes": 2615145,
+   "sha256": "79d4f7bcbf405ea233aea6752bb0d12c25ff47f0210e562deaca1fc139b63432",
+   "last_modified": null,
+   "content_type": "text/csv",
+   "file": "geonet-nz_20120101T000000_20120702T000000.csv",
+   "service_count": 9500,
+   "window": [
+    "20120101T000000",
+    "20120702T000000"
+   ],
+   "packed": {
+    "file": "geonet-nz_20120101T000000_20120702T000000.csv.xz",
+    "bytes": 592724,
+    "sha256": "1f6995fc7c4fdbbf15cd6f4a50c65809a819f8ad1d4a33ab379571119957a205"
+   }
+  },
+  {
+   "url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2012-07-02T00:00:00&enddate=2013-01-01T00:00:00",
+   "final_url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2012-07-02T00:00:00&enddate=2013-01-01T00:00:00",
+   "retrieved_utc": "2026-12-22T02:48:57Z",
+   "status": 200,
+   "bytes": 2530943,
+   "sha256": "efde0aa9b01d3393eaeec1dfb1159e73869cf3e4ca4d32737f47dd5f52511d9a",
+   "last_modified": null,
+   "content_type": "text/csv",
+   "file": "geonet-nz_20120702T000000_20130101T000000.csv",
+   "service_count": 9117,
+   "window": [
+    "20120702T000000",
+    "20130101T000000"
+   ],
+   "packed": {
+    "file": "geonet-nz_20120702T000000_20130101T000000.csv.xz",
+    "bytes": 574712,
+    "sha256": "9fe5d791c6fb4e45c2ae3be3b8b5c4d741bde2cc670f12f9ca162af881238d20"
+   }
+  },
+  {
+   "url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2013-01-01T00:00:00&enddate=2013-07-02T12:00:00",
+   "final_url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2013-01-01T00:00:00&enddate=2013-07-02T12:00:00",
+   "retrieved_utc": "2026-12-22T02:49:06Z",
+   "status": 200,
+   "bytes": 2298649,
+   "sha256": "e6f1053fc5b0ef1a2637119f2b06dbb1ea3d9b1f4481a7796d53fb9372923217",
+   "last_modified": null,
+   "content_type": "text/csv",
+   "file": "geonet-nz_20130101T000000_20130702T120000.csv",
+   "service_count": 8322,
+   "window": [
+    "20130101T000000",
+    "20130702T120000"
+   ],
+   "packed": {
+    "file": "geonet-nz_20130101T000000_20130702T120000.csv.xz",
+    "bytes": 521244,
+    "sha256": "d190cfb48e5f0a2f3fd127ec15d3454fe47f247b0019663a7ed68c3ca5bef922"
+   }
+  },
+  {
+   "url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2013-07-02T12:00:00&enddate=2014-01-01T00:00:00",
+   "final_url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2013-07-02T12:00:00&enddate=2014-01-01T00:00:00",
+   "retrieved_utc": "2026-12-22T02:49:13Z",
+   "status": 200,
+   "bytes": 3822465,
+   "sha256": "8c38d95ed10e4b2fffde136fc3eb42ceb778c788d36ee44410068f8336768fde",
+   "last_modified": null,
+   "content_type": "text/csv",
+   "file": "geonet-nz_20130702T120000_20140101T000000.csv",
+   "service_count": 13889,
+   "window": [
+    "20130702T120000",
+    "20140101T000000"
+   ],
+   "packed": {
+    "file": "geonet-nz_20130702T120000_20140101T000000.csv.xz",
+    "bytes": 783388,
+    "sha256": "f77e4b37284d106c7c6279db2714364236ceb515faca6c86a32089cc35bdb0e5"
+   }
+  },
+  {
+   "url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2014-01-01T00:00:00&enddate=2014-07-02T12:00:00",
+   "final_url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2014-01-01T00:00:00&enddate=2014-07-02T12:00:00",
+   "retrieved_utc": "2026-12-22T02:49:21Z",
+   "status": 200,
+   "bytes": 3389674,
+   "sha256": "77e85b7976d0ef48e8057df6588cefc9358f6bcb3aa0a42c601de61c05d0e239",
+   "last_modified": null,
+   "content_type": "text/csv",
+   "file": "geonet-nz_20140101T000000_20140702T120000.csv",
+   "service_count": 12429,
+   "window": [
+    "20140101T000000",
+    "20140702T120000"
+   ],
+   "packed": {
+    "file": "geonet-nz_20140101T000000_20140702T120000.csv.xz",
+    "bytes": 665648,
+    "sha256": "8e71fe1b8046b426b68ec694596f5431997ab695e76caff672708ddfd77d3c47"
+   }
+  },
+  {
+   "url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2014-07-02T12:00:00&enddate=2015-01-01T00:00:00",
+   "final_url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2014-07-02T12:00:00&enddate=2015-01-01T00:00:00",
+   "retrieved_utc": "2026-12-22T02:49:27Z",
+   "status": 200,
+   "bytes": 2442976,
+   "sha256": "0f62e1e546ba7252ac3b7c734ba27eb8259478f94e0053e7a7137fbf7b8e7f48",
+   "last_modified": null,
+   "content_type": "text/csv",
+   "file": "geonet-nz_20140702T120000_20150101T000000.csv",
+   "service_count": 8866,
+   "window": [
+    "20140702T120000",
+    "20150101T000000"
+   ],
+   "packed": {
+    "file": "geonet-nz_20140702T120000_20150101T000000.csv.xz",
+    "bytes": 545696,
+    "sha256": "5537b47e94f4984991788ab9649ad82c4e3b88bd95ff7002c74c4d2db3e91eb9"
+   }
+  },
+  {
+   "url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2015-01-01T00:00:00&enddate=2015-07-02T12:00:00",
+   "final_url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2015-01-01T00:00:00&enddate=2015-07-02T12:00:00",
+   "retrieved_utc": "2026-12-22T02:49:38Z",
+   "status": 200,
+   "bytes": 2892928,
+   "sha256": "64aa6ac13fdc9e7bbfc7f00e057016bcec5f6c7ee6c4fdc57d06f1b10718623d",
+   "last_modified": null,
+   "content_type": "text/csv",
+   "file": "geonet-nz_20150101T000000_20150702T120000.csv",
+   "service_count": 10516,
+   "window": [
+    "20150101T000000",
+    "20150702T120000"
+   ],
+   "packed": {
+    "file": "geonet-nz_20150101T000000_20150702T120000.csv.xz",
+    "bytes": 650832,
+    "sha256": "20554cbf9a96c8278270812221b70c9c1c9bb91a5909a9fb5314417ec469c5ed"
+   }
+  },
+  {
+   "url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2015-07-02T12:00:00&enddate=2016-01-01T00:00:00",
+   "final_url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2015-07-02T12:00:00&enddate=2016-01-01T00:00:00",
+   "retrieved_utc": "2026-12-22T02:49:46Z",
+   "status": 200,
+   "bytes": 2554190,
+   "sha256": "7faf608225150622e515c61747366686401a0bba1a916c1a98b01bd7d36c328d",
+   "last_modified": null,
+   "content_type": "text/csv",
+   "file": "geonet-nz_20150702T120000_20160101T000000.csv",
+   "service_count": 9257,
+   "window": [
+    "20150702T120000",
+    "20160101T000000"
+   ],
+   "packed": {
+    "file": "geonet-nz_20150702T120000_20160101T000000.csv.xz",
+    "bytes": 577720,
+    "sha256": "7fcad4dc719fada2817c791a0240587557e2638a2c53cd6f87e9e0abeeab4a58"
+   }
+  },
+  {
+   "url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2016-01-01T00:00:00&enddate=2016-07-02T00:00:00",
+   "final_url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2016-01-01T00:00:00&enddate=2016-07-02T00:00:00",
+   "retrieved_utc": "2026-12-22T02:49:55Z",
+   "status": 200,
+   "bytes": 2835473,
+   "sha256": "705429b26d6d42e8ee4b8b8237ab9235cc2215426dd226d975b9d7ccce9ffcf9",
+   "last_modified": null,
+   "content_type": "text/csv",
+   "file": "geonet-nz_20160101T000000_20160702T000000.csv",
+   "service_count": 10349,
+   "window": [
+    "20160101T000000",
+    "20160702T000000"
+   ],
+   "packed": {
+    "file": "geonet-nz_20160101T000000_20160702T000000.csv.xz",
+    "bytes": 640656,
+    "sha256": "40ef23da89168231f2a0387d7f2ae338b1fd35cd94fa3242d064c0b0662305bc"
+   }
+  },
+  {
+   "url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2016-07-02T00:00:00&enddate=2016-10-01T12:00:00",
+   "final_url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2016-07-02T00:00:00&enddate=2016-10-01T12:00:00",
+   "retrieved_utc": "2026-12-22T02:50:02Z",
+   "status": 200,
+   "bytes": 1501926,
+   "sha256": "fc6627fb737c8275b725d72ad8c8114925f90db369eeed19c58e513adc24865a",
+   "last_modified": null,
+   "content_type": "text/csv",
+   "file": "geonet-nz_20160702T000000_20161001T120000.csv",
+   "service_count": 5872,
+   "window": [
+    "20160702T000000",
+    "20161001T120000"
+   ],
+   "packed": {
+    "file": "geonet-nz_20160702T000000_20161001T120000.csv.xz",
+    "bytes": 352360,
+    "sha256": "791c397aef4ec523030bcda99358331d3d9d43480041c9ff0e89d32acba75067"
+   }
+  },
+  {
+   "url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2016-10-01T12:00:00&enddate=2017-01-01T00:00:00",
+   "final_url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2016-10-01T12:00:00&enddate=2017-01-01T00:00:00",
+   "retrieved_utc": "2026-12-22T02:50:07Z",
+   "status": 200,
+   "bytes": 3178950,
+   "sha256": "779bb5f34d66b2fdb68fe87ae2dae437aade9d9e070985f0091dc6ee86c346fa",
+   "last_modified": null,
+   "content_type": "text/csv",
+   "file": "geonet-nz_20161001T120000_20170101T000000.csv",
+   "service_count": 16353,
+   "window": [
+    "20161001T120000",
+    "20170101T000000"
+   ],
+   "packed": {
+    "file": "geonet-nz_20161001T120000_20170101T000000.csv.xz",
+    "bytes": 781732,
+    "sha256": "85bc7f5a30328c6563059a76e8d10d4066ead725e47c87cca398a79c077e8af4"
+   }
+  },
+  {
+   "url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2017-01-01T00:00:00&enddate=2017-07-02T12:00:00",
+   "final_url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2017-01-01T00:00:00&enddate=2017-07-02T12:00:00",
+   "retrieved_utc": "2026-12-22T02:50:15Z",
+   "status": 200,
+   "bytes": 3459210,
+   "sha256": "4997bc9bcdced1e93a86738f619a8012d9de60868fa90996490e85464a271d37",
+   "last_modified": null,
+   "content_type": "text/csv",
+   "file": "geonet-nz_20170101T000000_20170702T120000.csv",
+   "service_count": 17724,
+   "window": [
+    "20170101T000000",
+    "20170702T120000"
+   ],
+   "packed": {
+    "file": "geonet-nz_20170101T000000_20170702T120000.csv.xz",
+    "bytes": 869524,
+    "sha256": "46ee8b69a8e3b0d8d508c1f60e1575193f78453106980cddc839d934e29d4640"
+   }
+  },
+  {
+   "url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2017-07-02T12:00:00&enddate=2018-01-01T00:00:00",
+   "final_url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2017-07-02T12:00:00&enddate=2018-01-01T00:00:00",
+   "retrieved_utc": "2026-12-22T02:50:21Z",
+   "status": 200,
+   "bytes": 2126762,
+   "sha256": "d365b3b40c165597c209736e82515dc9acf2ed78aeaf80e3dc094438f96f80b6",
+   "last_modified": null,
+   "content_type": "text/csv",
+   "file": "geonet-nz_20170702T120000_20180101T000000.csv",
+   "service_count": 10893,
+   "window": [
+    "20170702T120000",
+    "20180101T000000"
+   ],
+   "packed": {
+    "file": "geonet-nz_20170702T120000_20180101T000000.csv.xz",
+    "bytes": 557464,
+    "sha256": "1d718ea3218887f3ab79089d96eff0fb42d828e5a12bf935840d859b4af73d44"
+   }
+  },
+  {
+   "url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2018-01-01T00:00:00&enddate=2018-07-02T12:00:00",
+   "final_url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2018-01-01T00:00:00&enddate=2018-07-02T12:00:00",
+   "retrieved_utc": "2026-12-22T02:50:28Z",
+   "status": 200,
+   "bytes": 1958084,
+   "sha256": "207d375df28e7541f702e67094f41c465d824219283dd48b72c63f6ca5f0c602",
+   "last_modified": null,
+   "content_type": "text/csv",
+   "file": "geonet-nz_20180101T000000_20180702T120000.csv",
+   "service_count": 10153,
+   "window": [
+    "20180101T000000",
+    "20180702T120000"
+   ],
+   "packed": {
+    "file": "geonet-nz_20180101T000000_20180702T120000.csv.xz",
+    "bytes": 515072,
+    "sha256": "09daee4a8ddaa6e4462ceec2b8dbefb3f45e34e43966ea786852480894d7f7f8"
+   }
+  },
+  {
+   "url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2018-07-02T12:00:00&enddate=2019-01-01T00:00:00",
+   "final_url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2018-07-02T12:00:00&enddate=2019-01-01T00:00:00",
+   "retrieved_utc": "2026-12-22T02:50:33Z",
+   "status": 200,
+   "bytes": 1829523,
+   "sha256": "d708177a958bddb016ece36b563c82601563c4e50670df1a2f078390ebbe5ccc",
+   "last_modified": null,
+   "content_type": "text/csv",
+   "file": "geonet-nz_20180702T120000_20190101T000000.csv",
+   "service_count": 9371,
+   "window": [
+    "20180702T120000",
+    "20190101T000000"
+   ],
+   "packed": {
+    "file": "geonet-nz_20180702T120000_20190101T000000.csv.xz",
+    "bytes": 484400,
+    "sha256": "1b48f45aabd713ea0bb85e61ee002f38aa9e2d86d38e0e2a6e14f982179660eb"
+   }
+  },
+  {
+   "url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2019-01-01T00:00:00&enddate=2019-07-02T12:00:00",
+   "final_url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2019-01-01T00:00:00&enddate=2019-07-02T12:00:00",
+   "retrieved_utc": "2026-12-22T02:50:40Z",
+   "status": 200,
+   "bytes": 2475469,
+   "sha256": "e5783514b25e25092d6a2909b2426cd383b9c4fe5c9a68251a6303fed2e2be2c",
+   "last_modified": null,
+   "content_type": "text/csv",
+   "file": "geonet-nz_20190101T000000_20190702T120000.csv",
+   "service_count": 12029,
+   "window": [
+    "20190101T000000",
+    "20190702T120000"
+   ],
+   "packed": {
+    "file": "geonet-nz_20190101T000000_20190702T120000.csv.xz",
+    "bytes": 628980,
+    "sha256": "34e588b616d2ec75c575c925202eff57db6967eb2d2dbe68c558fda183a385a9"
+   }
+  },
+  {
+   "url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2019-07-02T12:00:00&enddate=2020-01-01T00:00:00",
+   "final_url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2019-07-02T12:00:00&enddate=2020-01-01T00:00:00",
+   "retrieved_utc": "2026-12-22T02:50:44Z",
+   "status": 200,
+   "bytes": 1955758,
+   "sha256": "fb75123dc7d03c30e7b5fd1fe7b1ba9a118417717ca2810ebd63947431261bd5",
+   "last_modified": null,
+   "content_type": "text/csv",
+   "file": "geonet-nz_20190702T120000_20200101T000000.csv",
+   "service_count": 9530,
+   "window": [
+    "20190702T120000",
+    "20200101T000000"
+   ],
+   "packed": {
+    "file": "geonet-nz_20190702T120000_20200101T000000.csv.xz",
+    "bytes": 502292,
+    "sha256": "2c632d07c4ad4a040d074c99f84c025e9449aededde91b12e35c1887b9723499"
+   }
+  },
+  {
+   "url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2020-01-01T00:00:00&enddate=2020-07-02T00:00:00",
+   "final_url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2020-01-01T00:00:00&enddate=2020-07-02T00:00:00",
+   "retrieved_utc": "2026-12-22T02:50:51Z",
+   "status": 200,
+   "bytes": 2192870,
+   "sha256": "df7a387f10d449412c4c84004abbbc9cd980fa37ec2426981b64f465de9c7888",
+   "last_modified": null,
+   "content_type": "text/csv",
+   "file": "geonet-nz_20200101T000000_20200702T000000.csv",
+   "service_count": 10683,
+   "window": [
+    "20200101T000000",
+    "20200702T000000"
+   ],
+   "packed": {
+    "file": "geonet-nz_20200101T000000_20200702T000000.csv.xz",
+    "bytes": 564316,
+    "sha256": "3e0fb11fb3ec34b0538d629c6ecedc14822edde4dfd3940b0cea2763ba7c031b"
+   }
+  },
+  {
+   "url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2020-07-02T00:00:00&enddate=2021-01-01T00:00:00",
+   "final_url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2020-07-02T00:00:00&enddate=2021-01-01T00:00:00",
+   "retrieved_utc": "2026-12-22T02:50:56Z",
+   "status": 200,
+   "bytes": 1974382,
+   "sha256": "3fe28a7b121042c8ec10f0b630d6e66a070f102123edb1b401e99ce5c42d1089",
+   "last_modified": null,
+   "content_type": "text/csv",
+   "file": "geonet-nz_20200702T000000_20210101T000000.csv",
+   "service_count": 9523,
+   "window": [
+    "20200702T000000",
+    "20210101T000000"
+   ],
+   "packed": {
+    "file": "geonet-nz_20200702T000000_20210101T000000.csv.xz",
+    "bytes": 514424,
+    "sha256": "2f8deb4d849a8a83eeb026ab2b93de18c2898952d1acf8a645c653a66728a526"
+   }
+  },
+  {
+   "url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2021-01-01T00:00:00&enddate=2021-07-02T12:00:00",
+   "final_url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2021-01-01T00:00:00&enddate=2021-07-02T12:00:00",
+   "retrieved_utc": "2026-12-22T02:51:03Z",
+   "status": 200,
+   "bytes": 2828938,
+   "sha256": "fd493fcd21eaa0f5f05738e1886c199159f08643d1b6dd7b4fb7d59314fd78a1",
+   "last_modified": null,
+   "content_type": "text/csv",
+   "file": "geonet-nz_20210101T000000_20210702T120000.csv",
+   "service_count": 13451,
+   "window": [
+    "20210101T000000",
+    "20210702T120000"
+   ],
+   "packed": {
+    "file": "geonet-nz_20210101T000000_20210702T120000.csv.xz",
+    "bytes": 712812,
+    "sha256": "9107ed13817a7b075c1b89b63b717b57417418d7297fac8754511e062c2183e1"
+   }
+  },
+  {
+   "url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2021-07-02T12:00:00&enddate=2022-01-01T00:00:00",
+   "final_url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2021-07-02T12:00:00&enddate=2022-01-01T00:00:00",
+   "retrieved_utc": "2026-12-22T02:51:09Z",
+   "status": 200,
+   "bytes": 1875476,
+   "sha256": "3efd52981d14974983053a1824464a2dbc3452972f85fdc13f85e8168119152c",
+   "last_modified": null,
+   "content_type": "text/csv",
+   "file": "geonet-nz_20210702T120000_20220101T000000.csv",
+   "service_count": 8947,
+   "window": [
+    "20210702T120000",
+    "20220101T000000"
+   ],
+   "packed": {
+    "file": "geonet-nz_20210702T120000_20220101T000000.csv.xz",
+    "bytes": 494964,
+    "sha256": "e3f4f5a987725a0cda1022b94c1d5c8dc58cabd9847ebc306e93d994aee3b980"
+   }
+  },
+  {
+   "url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2022-01-01T00:00:00&enddate=2022-07-02T12:00:00",
+   "final_url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2022-01-01T00:00:00&enddate=2022-07-02T12:00:00",
+   "retrieved_utc": "2026-12-22T02:51:16Z",
+   "status": 200,
+   "bytes": 2076870,
+   "sha256": "b4f82811e84712d5d5a492281af69e4217cf306a2e0f65c02ae5fbaf8ca4715d",
+   "last_modified": null,
+   "content_type": "text/csv",
+   "file": "geonet-nz_20220101T000000_20220702T120000.csv",
+   "service_count": 9857,
+   "window": [
+    "20220101T000000",
+    "20220702T120000"
+   ],
+   "packed": {
+    "file": "geonet-nz_20220101T000000_20220702T120000.csv.xz",
+    "bytes": 550564,
+    "sha256": "9629cfced4eee5155dfb8893f1a246c7b4b55113b75fbc6c00d5a9a114396ec6"
+   }
+  },
+  {
+   "url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2022-07-02T12:00:00&enddate=2023-01-01T00:00:00",
+   "final_url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2022-07-02T12:00:00&enddate=2023-01-01T00:00:00",
+   "retrieved_utc": "2026-12-22T02:51:20Z",
+   "status": 200,
+   "bytes": 2063136,
+   "sha256": "bb537abc8f0add9c26fdeb288122c7bf28139c0c11adf8d6e929cd521b8a6ef9",
+   "last_modified": null,
+   "content_type": "text/csv",
+   "file": "geonet-nz_20220702T120000_20230101T000000.csv",
+   "service_count": 9655,
+   "window": [
+    "20220702T120000",
+    "20230101T000000"
+   ],
+   "packed": {
+    "file": "geonet-nz_20220702T120000_20230101T000000.csv.xz",
+    "bytes": 546220,
+    "sha256": "3735188a701ebece462c88a5f04e3510085e93ff03f2f8f2475d91fcb5c8289e"
+   }
+  },
+  {
+   "url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2023-01-01T00:00:00&enddate=2023-07-02T12:00:00",
+   "final_url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2023-01-01T00:00:00&enddate=2023-07-02T12:00:00",
+   "retrieved_utc": "2026-12-22T02:51:27Z",
+   "status": 200,
+   "bytes": 2375362,
+   "sha256": "a4325266d356037168152d2cd4ebc44fd807ec638440699b4f5590c537074f09",
+   "last_modified": null,
+   "content_type": "text/csv",
+   "file": "geonet-nz_20230101T000000_20230702T120000.csv",
+   "service_count": 10999,
+   "window": [
+    "20230101T000000",
+    "20230702T120000"
+   ],
+   "packed": {
+    "file": "geonet-nz_20230101T000000_20230702T120000.csv.xz",
+    "bytes": 629544,
+    "sha256": "72379c055946413b363d00746ddd620d28ec526698737f5452a44f29d2a6b7ed"
+   }
+  },
+  {
+   "url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2023-07-02T12:00:00&enddate=2024-01-01T00:00:00",
+   "final_url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2023-07-02T12:00:00&enddate=2024-01-01T00:00:00",
+   "retrieved_utc": "2026-12-22T02:51:33Z",
+   "status": 200,
+   "bytes": 1974587,
+   "sha256": "22d06e6ff83e55140081718e2b339fc6ff522f27ceaf3fc4d913c1df0e318239",
+   "last_modified": null,
+   "content_type": "text/csv",
+   "file": "geonet-nz_20230702T120000_20240101T000000.csv",
+   "service_count": 9101,
+   "window": [
+    "20230702T120000",
+    "20240101T000000"
+   ],
+   "packed": {
+    "file": "geonet-nz_20230702T120000_20240101T000000.csv.xz",
+    "bytes": 529564,
+    "sha256": "664a622006f9640b9cdb80a016279e7e4e963598b591b898e97dacfb4fc17665"
+   }
+  },
+  {
+   "url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2024-01-01T00:00:00&enddate=2024-07-02T00:00:00",
+   "final_url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2024-01-01T00:00:00&enddate=2024-07-02T00:00:00",
+   "retrieved_utc": "2026-12-22T02:51:41Z",
+   "status": 200,
+   "bytes": 2464072,
+   "sha256": "7c437721d68b4ecdb5b70372bcaa84a30741c73805bf59a0de1c54665e859a51",
+   "last_modified": null,
+   "content_type": "text/csv",
+   "file": "geonet-nz_20240101T000000_20240702T000000.csv",
+   "service_count": 11366,
+   "window": [
+    "20240101T000000",
+    "20240702T000000"
+   ],
+   "packed": {
+    "file": "geonet-nz_20240101T000000_20240702T000000.csv.xz",
+    "bytes": 658260,
+    "sha256": "3462dfd0ac6bdd105bf3127cefdf4ef3a1827163d5f0e5d2557fc5a9a3bfc691"
+   }
+  },
+  {
+   "url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2024-07-02T00:00:00&enddate=2025-01-01T00:00:00",
+   "final_url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2024-07-02T00:00:00&enddate=2025-01-01T00:00:00",
+   "retrieved_utc": "2026-12-22T02:51:47Z",
+   "status": 200,
+   "bytes": 2770165,
+   "sha256": "52af98cdd34f3bc7096e6acdca1336f4e64771f5d78e6f9af48bd3ee740db211",
+   "last_modified": null,
+   "content_type": "text/csv",
+   "file": "geonet-nz_20240702T000000_20250101T000000.csv",
+   "service_count": 10387,
+   "window": [
+    "20240702T000000",
+    "20250101T000000"
+   ],
+   "packed": {
+    "file": "geonet-nz_20240702T000000_20250101T000000.csv.xz",
+    "bytes": 786640,
+    "sha256": "652f45b0abd88cbbcfe41790657789ea716557db122b56e550a2d814c29d74b8"
+   }
+  },
+  {
+   "url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2025-01-01T00:00:00&enddate=2025-07-02T12:00:00",
+   "final_url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2025-01-01T00:00:00&enddate=2025-07-02T12:00:00",
+   "retrieved_utc": "2026-12-22T02:51:55Z",
+   "status": 200,
+   "bytes": 3030350,
+   "sha256": "2c45e439dfbdccf26705f061113e1998389fd328fc6d3d5fc79aeb6d45b9bcad",
+   "last_modified": null,
+   "content_type": "text/csv",
+   "file": "geonet-nz_20250101T000000_20250702T120000.csv",
+   "service_count": 11370,
+   "window": [
+    "20250101T000000",
+    "20250702T120000"
+   ],
+   "packed": {
+    "file": "geonet-nz_20250101T000000_20250702T120000.csv.xz",
+    "bytes": 855944,
+    "sha256": "3410355509a42c02fd7a2884a95f52e3c6fac250694ae7369edc511ab00ff6d3"
+   }
+  },
+  {
+   "url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2025-07-02T12:00:00&enddate=2026-01-01T00:00:00",
+   "final_url": "https://quakesearch.geonet.org.nz/csv?bbox=163.60840,-49.18170,182.98828,-32.28713&startdate=2025-07-02T12:00:00&enddate=2026-01-01T00:00:00",
+   "retrieved_utc": "2026-12-22T02:51:59Z",
+   "status": 200,
+   "bytes": 2574554,
+   "sha256": "9b4207b0bbe121854425a27366184e4bea9d14e7e5ed7bfa458f5a23950cef8a",
+   "last_modified": null,
+   "content_type": "text/csv",
+   "file": "geonet-nz_20250702T120000_20260101T000000.csv",
+   "service_count": 9647,
+   "window": [
+    "20250702T120000",
+    "20260101T000000"
+   ],
+   "packed": {
+    "file": "geonet-nz_20250702T120000_20260101T000000.csv.xz",
+    "bytes": 729360,
+    "sha256": "8d27a1901f74ed5cdd7918b9f9c0519b1d487eda907c687eb06148d97fca2c91"
+   }
+  }
+ ]
+}

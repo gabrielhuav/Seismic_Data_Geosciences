@@ -1,0 +1,1008 @@
+{
+ "schema": "packed-external-catalogue/1",
+ "source": "comcat-global",
+ "title": "ANSS Comprehensive Earthquake Catalog, worldwide, reported M >= 4, 1980-2025",
+ "provider": "U.S. Geological Survey",
+ "terms": "USGS-produced data are in the U.S. public domain; credit requested. Contributed solutions keep their network attribution.",
+ "terms_url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+ "cite": [
+  "10.5066/F7MS3QZH"
+ ],
+ "format_note": null,
+ "query": {
+  "minmagnitude": "4",
+  "eventtype": "earthquake"
+ },
+ "changes": "none; every file is the provider's file, compressed without loss",
+ "original_bytes": 84534188,
+ "packed_bytes": 16112252,
+ "files": [
+  {
+   "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=1980-01-01T00:00:00&endtime=1981-01-01T00:00:00&format=csv&orderby=time-asc",
+   "final_url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=1980-01-01T00:00:00&endtime=1981-01-01T00:00:00&format=csv&orderby=time-asc",
+   "retrieved_utc": "2026-12-22T02:40:00Z",
+   "status": 200,
+   "bytes": 765023,
+   "sha256": "e677f5fd85ebf0e5afbde286f750e3814aa49458e8fd1cedff399ad63e3f43ca",
+   "last_modified": "Tue, 22 Dec 2026 02:39:59 GMT",
+   "content_type": "text/csv; charset=utf-8",
+   "file": "comcat-global_19800101T000000_19810101T000000.csv",
+   "service_count": 4805,
+   "window": [
+    "19800101T000000",
+    "19810101T000000"
+   ],
+   "packed": {
+    "file": "comcat-global_19800101T000000_19810101T000000.csv.xz",
+    "bytes": 127772,
+    "sha256": "06430ffcb7091d4d2dc265e5f2b0beb207b303f686cab0927e3ae382388ea850"
+   }
+  },
+  {
+   "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=1981-01-01T00:00:00&endtime=1982-01-01T00:00:00&format=csv&orderby=time-asc",
+   "final_url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=1981-01-01T00:00:00&endtime=1982-01-01T00:00:00&format=csv&orderby=time-asc",
+   "retrieved_utc": "2026-12-22T02:40:05Z",
+   "status": 200,
+   "bytes": 713443,
+   "sha256": "661b5a8f60709a967cdba0091e622a3f3f7e147e23ea67cacef8efeaf632b466",
+   "last_modified": "Tue, 22 Dec 2026 02:40:04 GMT",
+   "content_type": "text/csv; charset=utf-8",
+   "file": "comcat-global_19810101T000000_19820101T000000.csv",
+   "service_count": 4408,
+   "window": [
+    "19810101T000000",
+    "19820101T000000"
+   ],
+   "packed": {
+    "file": "comcat-global_19810101T000000_19820101T000000.csv.xz",
+    "bytes": 130784,
+    "sha256": "1e9399528eb1f19bef4756a41e36e16e3df55545939904c9d3a2a408302ace3a"
+   }
+  },
+  {
+   "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=1982-01-01T00:00:00&endtime=1983-01-01T00:00:00&format=csv&orderby=time-asc",
+   "final_url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=1982-01-01T00:00:00&endtime=1983-01-01T00:00:00&format=csv&orderby=time-asc",
+   "retrieved_utc": "2026-12-22T02:40:11Z",
+   "status": 200,
+   "bytes": 756035,
+   "sha256": "9ccfb4acb6d43b8f603849b34cd036e22a240e16f3caf4e41b2f85578fd43a9b",
+   "last_modified": "Tue, 22 Dec 2026 02:40:10 GMT",
+   "content_type": "text/csv; charset=utf-8",
+   "file": "comcat-global_19820101T000000_19830101T000000.csv",
+   "service_count": 4674,
+   "window": [
+    "19820101T000000",
+    "19830101T000000"
+   ],
+   "packed": {
+    "file": "comcat-global_19820101T000000_19830101T000000.csv.xz",
+    "bytes": 138320,
+    "sha256": "57ddf90043b49cd46bc8dc4f57d6642a67bbb9e2cd770dbf42c69470fa436dad"
+   }
+  },
+  {
+   "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=1983-01-01T00:00:00&endtime=1984-01-01T00:00:00&format=csv&orderby=time-asc",
+   "final_url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=1983-01-01T00:00:00&endtime=1984-01-01T00:00:00&format=csv&orderby=time-asc",
+   "retrieved_utc": "2026-12-22T02:40:16Z",
+   "status": 200,
+   "bytes": 856501,
+   "sha256": "e3eb3413864d1dc455439842733031500755b426f15cba795d8346cf8ec1822a",
+   "last_modified": "Tue, 22 Dec 2026 02:40:15 GMT",
+   "content_type": "text/csv; charset=utf-8",
+   "file": "comcat-global_19830101T000000_19840101T000000.csv",
+   "service_count": 5288,
+   "window": [
+    "19830101T000000",
+    "19840101T000000"
+   ],
+   "packed": {
+    "file": "comcat-global_19830101T000000_19840101T000000.csv.xz",
+    "bytes": 155488,
+    "sha256": "07fa36e6bb6f659872d6b8e8e5be166918963c237fca1d9f71e94d6b8c92c910"
+   }
+  },
+  {
+   "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=1984-01-01T00:00:00&endtime=1985-01-01T00:00:00&format=csv&orderby=time-asc",
+   "final_url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=1984-01-01T00:00:00&endtime=1985-01-01T00:00:00&format=csv&orderby=time-asc",
+   "retrieved_utc": "2026-12-22T02:40:23Z",
+   "status": 200,
+   "bytes": 850578,
+   "sha256": "b66c585c6a8e56fedc42ca9a073453a5097c78bd8737fc2c6f1a61deb6532e30",
+   "last_modified": "Tue, 22 Dec 2026 02:40:21 GMT",
+   "content_type": "text/csv; charset=utf-8",
+   "file": "comcat-global_19840101T000000_19850101T000000.csv",
+   "service_count": 5242,
+   "window": [
+    "19840101T000000",
+    "19850101T000000"
+   ],
+   "packed": {
+    "file": "comcat-global_19840101T000000_19850101T000000.csv.xz",
+    "bytes": 154992,
+    "sha256": "284fac19313e8f31d2da8576d8c2a22f404d1ed493c43f20dc0ee56f2837da4b"
+   }
+  },
+  {
+   "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=1985-01-01T00:00:00&endtime=1986-01-01T00:00:00&format=csv&orderby=time-asc",
+   "final_url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=1985-01-01T00:00:00&endtime=1986-01-01T00:00:00&format=csv&orderby=time-asc",
+   "retrieved_utc": "2026-12-22T02:40:28Z",
+   "status": 200,
+   "bytes": 973962,
+   "sha256": "49a7bfc53fd734532386dcbbb5af717840fe9bcd789dabc40e021329bd03817b",
+   "last_modified": "Tue, 22 Dec 2026 02:40:27 GMT",
+   "content_type": "text/csv; charset=utf-8",
+   "file": "comcat-global_19850101T000000_19860101T000000.csv",
+   "service_count": 6016,
+   "window": [
+    "19850101T000000",
+    "19860101T000000"
+   ],
+   "packed": {
+    "file": "comcat-global_19850101T000000_19860101T000000.csv.xz",
+    "bytes": 171280,
+    "sha256": "a2cccd6e463c0245f1bd8e2861f10d62e99bc581bd350540170fbe589b40a556"
+   }
+  },
+  {
+   "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=1986-01-01T00:00:00&endtime=1987-01-01T00:00:00&format=csv&orderby=time-asc",
+   "final_url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=1986-01-01T00:00:00&endtime=1987-01-01T00:00:00&format=csv&orderby=time-asc",
+   "retrieved_utc": "2026-12-22T02:40:33Z",
+   "status": 200,
+   "bytes": 1000102,
+   "sha256": "d5fbfb39f28ff32bf557e284be1370f66ddd56d6664fe59129a3df0ea1c702f5",
+   "last_modified": "Tue, 22 Dec 2026 02:40:33 GMT",
+   "content_type": "text/csv; charset=utf-8",
+   "file": "comcat-global_19860101T000000_19870101T000000.csv",
+   "service_count": 6198,
+   "window": [
+    "19860101T000000",
+    "19870101T000000"
+   ],
+   "packed": {
+    "file": "comcat-global_19860101T000000_19870101T000000.csv.xz",
+    "bytes": 175272,
+    "sha256": "94f8420ca754f724ce6b23f27f87613edcc2b76d2001576b771ee4bae6c791d7"
+   }
+  },
+  {
+   "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=1987-01-01T00:00:00&endtime=1988-01-01T00:00:00&format=csv&orderby=time-asc",
+   "final_url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=1987-01-01T00:00:00&endtime=1988-01-01T00:00:00&format=csv&orderby=time-asc",
+   "retrieved_utc": "2026-12-22T02:40:39Z",
+   "status": 200,
+   "bytes": 914533,
+   "sha256": "8fde0c4bdf68e81fa8d44d45494d479d36cde4b18bbfcf790a100dcac39d8b10",
+   "last_modified": "Tue, 22 Dec 2026 02:40:38 GMT",
+   "content_type": "text/csv; charset=utf-8",
+   "file": "comcat-global_19870101T000000_19880101T000000.csv",
+   "service_count": 5635,
+   "window": [
+    "19870101T000000",
+    "19880101T000000"
+   ],
+   "packed": {
+    "file": "comcat-global_19870101T000000_19880101T000000.csv.xz",
+    "bytes": 164536,
+    "sha256": "6d33f55f1941f183acabe01352fc4f6b327dacc3047eab7963ffa1d2864e7480"
+   }
+  },
+  {
+   "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=1988-01-01T00:00:00&endtime=1989-01-01T00:00:00&format=csv&orderby=time-asc",
+   "final_url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=1988-01-01T00:00:00&endtime=1989-01-01T00:00:00&format=csv&orderby=time-asc",
+   "retrieved_utc": "2026-12-22T02:40:43Z",
+   "status": 200,
+   "bytes": 890430,
+   "sha256": "44f62d377fe5005bd85260abddce066ee2cfbd4acccba55c54a19f45641df70f",
+   "last_modified": "Tue, 22 Dec 2026 02:40:43 GMT",
+   "content_type": "text/csv; charset=utf-8",
+   "file": "comcat-global_19880101T000000_19890101T000000.csv",
+   "service_count": 5493,
+   "window": [
+    "19880101T000000",
+    "19890101T000000"
+   ],
+   "packed": {
+    "file": "comcat-global_19880101T000000_19890101T000000.csv.xz",
+    "bytes": 162672,
+    "sha256": "a95d337c2c4e02f4b5685b418a73f72a4369de89c9f68d4b94b0b00f3135e52c"
+   }
+  },
+  {
+   "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=1989-01-01T00:00:00&endtime=1990-01-01T00:00:00&format=csv&orderby=time-asc",
+   "final_url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=1989-01-01T00:00:00&endtime=1990-01-01T00:00:00&format=csv&orderby=time-asc",
+   "retrieved_utc": "2026-12-22T02:40:48Z",
+   "status": 200,
+   "bytes": 900910,
+   "sha256": "c256336df01febffd2932750335e3c6231528ed8fee2911237b96894673a1d21",
+   "last_modified": "Tue, 22 Dec 2026 02:40:48 GMT",
+   "content_type": "text/csv; charset=utf-8",
+   "file": "comcat-global_19890101T000000_19900101T000000.csv",
+   "service_count": 5567,
+   "window": [
+    "19890101T000000",
+    "19900101T000000"
+   ],
+   "packed": {
+    "file": "comcat-global_19890101T000000_19900101T000000.csv.xz",
+    "bytes": 164356,
+    "sha256": "e181899763a37932f8cf77e992a3f8b51aa01c33d8d3c1548769de3c31547602"
+   }
+  },
+  {
+   "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=1990-01-01T00:00:00&endtime=1991-01-01T00:00:00&format=csv&orderby=time-asc",
+   "final_url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=1990-01-01T00:00:00&endtime=1991-01-01T00:00:00&format=csv&orderby=time-asc",
+   "retrieved_utc": "2026-12-22T02:40:54Z",
+   "status": 200,
+   "bytes": 1005440,
+   "sha256": "0181c67d51e1b0044fa43dfd74c6be30b46ef6d3448c1a66b8c3a0986a11081e",
+   "last_modified": "Tue, 22 Dec 2026 02:40:53 GMT",
+   "content_type": "text/csv; charset=utf-8",
+   "file": "comcat-global_19900101T000000_19910101T000000.csv",
+   "service_count": 6198,
+   "window": [
+    "19900101T000000",
+    "19910101T000000"
+   ],
+   "packed": {
+    "file": "comcat-global_19900101T000000_19910101T000000.csv.xz",
+    "bytes": 180996,
+    "sha256": "cd5af9d1b0c4d49e7eedb254d90ba0bae34bd2550a027ab26a7824cace0dc438"
+   }
+  },
+  {
+   "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=1991-01-01T00:00:00&endtime=1992-01-01T00:00:00&format=csv&orderby=time-asc",
+   "final_url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=1991-01-01T00:00:00&endtime=1992-01-01T00:00:00&format=csv&orderby=time-asc",
+   "retrieved_utc": "2026-12-22T02:40:59Z",
+   "status": 200,
+   "bytes": 951265,
+   "sha256": "5868ae823f5f9acb7b7ff843d1fbe2d14a81815e374600e489815ce5ed13fa76",
+   "last_modified": "Tue, 22 Dec 2026 02:40:58 GMT",
+   "content_type": "text/csv; charset=utf-8",
+   "file": "comcat-global_19910101T000000_19920101T000000.csv",
+   "service_count": 5879,
+   "window": [
+    "19910101T000000",
+    "19920101T000000"
+   ],
+   "packed": {
+    "file": "comcat-global_19910101T000000_19920101T000000.csv.xz",
+    "bytes": 173548,
+    "sha256": "8c968cb81bd7fbe9472c5c7f5418aed4b46b126114e032594a7f32d717dfd646"
+   }
+  },
+  {
+   "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=1992-01-01T00:00:00&endtime=1993-01-01T00:00:00&format=csv&orderby=time-asc",
+   "final_url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=1992-01-01T00:00:00&endtime=1993-01-01T00:00:00&format=csv&orderby=time-asc",
+   "retrieved_utc": "2026-12-22T02:41:05Z",
+   "status": 200,
+   "bytes": 1107920,
+   "sha256": "ce83af6bcab213611c25e38a6822ef513445061783759fbe5aaa4f3e79ca4225",
+   "last_modified": "Tue, 22 Dec 2026 02:41:03 GMT",
+   "content_type": "text/csv; charset=utf-8",
+   "file": "comcat-global_19920101T000000_19930101T000000.csv",
+   "service_count": 6803,
+   "window": [
+    "19920101T000000",
+    "19930101T000000"
+   ],
+   "packed": {
+    "file": "comcat-global_19920101T000000_19930101T000000.csv.xz",
+    "bytes": 199556,
+    "sha256": "3e2012fc314522a9968c36bb671c7a2c8f2f0b85d4dcb8528d6570668b9e563f"
+   }
+  },
+  {
+   "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=1993-01-01T00:00:00&endtime=1994-01-01T00:00:00&format=csv&orderby=time-asc",
+   "final_url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=1993-01-01T00:00:00&endtime=1994-01-01T00:00:00&format=csv&orderby=time-asc",
+   "retrieved_utc": "2026-12-22T02:41:11Z",
+   "status": 200,
+   "bytes": 1055935,
+   "sha256": "a935742d7cc0c0ac1bc2ef8e3f8ff2d1798c8f32bcc4532c27a698e710b05ca3",
+   "last_modified": "Tue, 22 Dec 2026 02:41:09 GMT",
+   "content_type": "text/csv; charset=utf-8",
+   "file": "comcat-global_19930101T000000_19940101T000000.csv",
+   "service_count": 6512,
+   "window": [
+    "19930101T000000",
+    "19940101T000000"
+   ],
+   "packed": {
+    "file": "comcat-global_19930101T000000_19940101T000000.csv.xz",
+    "bytes": 189296,
+    "sha256": "2665cd9db90cf8b2c7befbff25aa193a09f6d9125cbbfe8f9010da2fc77ed0bc"
+   }
+  },
+  {
+   "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=1994-01-01T00:00:00&endtime=1995-01-01T00:00:00&format=csv&orderby=time-asc",
+   "final_url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=1994-01-01T00:00:00&endtime=1995-01-01T00:00:00&format=csv&orderby=time-asc",
+   "retrieved_utc": "2026-12-22T02:41:16Z",
+   "status": 200,
+   "bytes": 993522,
+   "sha256": "72a756d6d4bf055db2ce63f232e96a7ad6535ab381f97540580558a627d41a09",
+   "last_modified": "Tue, 22 Dec 2026 02:41:15 GMT",
+   "content_type": "text/csv; charset=utf-8",
+   "file": "comcat-global_19940101T000000_19950101T000000.csv",
+   "service_count": 6140,
+   "window": [
+    "19940101T000000",
+    "19950101T000000"
+   ],
+   "packed": {
+    "file": "comcat-global_19940101T000000_19950101T000000.csv.xz",
+    "bytes": 178072,
+    "sha256": "a706d0bf851d9f18268bad1c2c0a5bff2e844c8ae6389e5d48caabc255dd49f3"
+   }
+  },
+  {
+   "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=1995-01-01T00:00:00&endtime=1996-01-01T00:00:00&format=csv&orderby=time-asc",
+   "final_url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=1995-01-01T00:00:00&endtime=1996-01-01T00:00:00&format=csv&orderby=time-asc",
+   "retrieved_utc": "2026-12-22T02:41:22Z",
+   "status": 200,
+   "bytes": 1540237,
+   "sha256": "48223e4055c47e2a6f9e316df240f1dd818c00b0c87cd2bff3a523e91f44ece8",
+   "last_modified": "Tue, 22 Dec 2026 02:41:20 GMT",
+   "content_type": "text/csv; charset=utf-8",
+   "file": "comcat-global_19950101T000000_19960101T000000.csv",
+   "service_count": 9552,
+   "window": [
+    "19950101T000000",
+    "19960101T000000"
+   ],
+   "packed": {
+    "file": "comcat-global_19950101T000000_19960101T000000.csv.xz",
+    "bytes": 261216,
+    "sha256": "fd94317233d464eb000de7199bb953d4ea6364e50757d1b5b6fd78fa10834e8e"
+   }
+  },
+  {
+   "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=1996-01-01T00:00:00&endtime=1997-01-01T00:00:00&format=csv&orderby=time-asc",
+   "final_url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=1996-01-01T00:00:00&endtime=1997-01-01T00:00:00&format=csv&orderby=time-asc",
+   "retrieved_utc": "2026-12-22T02:41:27Z",
+   "status": 200,
+   "bytes": 1625092,
+   "sha256": "96c6eec605230d35b8585c3af982008a6f29a567ae3a07b23313767871108c6a",
+   "last_modified": "Tue, 22 Dec 2026 02:41:26 GMT",
+   "content_type": "text/csv; charset=utf-8",
+   "file": "comcat-global_19960101T000000_19970101T000000.csv",
+   "service_count": 10088,
+   "window": [
+    "19960101T000000",
+    "19970101T000000"
+   ],
+   "packed": {
+    "file": "comcat-global_19960101T000000_19970101T000000.csv.xz",
+    "bytes": 268532,
+    "sha256": "cc656ffe2788b8af681e66911328672513bc21835d9f4a9401a3b1b4090f18d5"
+   }
+  },
+  {
+   "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=1997-01-01T00:00:00&endtime=1998-01-01T00:00:00&format=csv&orderby=time-asc",
+   "final_url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=1997-01-01T00:00:00&endtime=1998-01-01T00:00:00&format=csv&orderby=time-asc",
+   "retrieved_utc": "2026-12-22T02:41:33Z",
+   "status": 200,
+   "bytes": 1476213,
+   "sha256": "16a90e7168366de3c91800341cd7dc49c00512637e7f642499c41aca37191f60",
+   "last_modified": "Tue, 22 Dec 2026 02:41:32 GMT",
+   "content_type": "text/csv; charset=utf-8",
+   "file": "comcat-global_19970101T000000_19980101T000000.csv",
+   "service_count": 9134,
+   "window": [
+    "19970101T000000",
+    "19980101T000000"
+   ],
+   "packed": {
+    "file": "comcat-global_19970101T000000_19980101T000000.csv.xz",
+    "bytes": 247668,
+    "sha256": "07db326cad3fa09ac368e2e7da42191e97886c9ca85e2c816f80005d02dd494f"
+   }
+  },
+  {
+   "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=1998-01-01T00:00:00&endtime=1999-01-01T00:00:00&format=csv&orderby=time-asc",
+   "final_url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=1998-01-01T00:00:00&endtime=1999-01-01T00:00:00&format=csv&orderby=time-asc",
+   "retrieved_utc": "2026-12-22T02:41:39Z",
+   "status": 200,
+   "bytes": 1346476,
+   "sha256": "347adc57e2b9a20ab8ae6dfb158195eb1169e667cd639b4f612b5263e54d9391",
+   "last_modified": "Tue, 22 Dec 2026 02:41:37 GMT",
+   "content_type": "text/csv; charset=utf-8",
+   "file": "comcat-global_19980101T000000_19990101T000000.csv",
+   "service_count": 8303,
+   "window": [
+    "19980101T000000",
+    "19990101T000000"
+   ],
+   "packed": {
+    "file": "comcat-global_19980101T000000_19990101T000000.csv.xz",
+    "bytes": 236088,
+    "sha256": "e2f6c2b40619d9fd6f7cb587768f266f3d578449c3a593d754cd69fa470d1809"
+   }
+  },
+  {
+   "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=1999-01-01T00:00:00&endtime=2000-01-01T00:00:00&format=csv&orderby=time-asc",
+   "final_url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=1999-01-01T00:00:00&endtime=2000-01-01T00:00:00&format=csv&orderby=time-asc",
+   "retrieved_utc": "2026-12-22T02:41:44Z",
+   "status": 200,
+   "bytes": 1331662,
+   "sha256": "7ed7620e94849b4d3e08faad891a5332b82d4999687f4bcec06d2961427c0c46",
+   "last_modified": "Tue, 22 Dec 2026 02:41:43 GMT",
+   "content_type": "text/csv; charset=utf-8",
+   "file": "comcat-global_19990101T000000_20000101T000000.csv",
+   "service_count": 8200,
+   "window": [
+    "19990101T000000",
+    "20000101T000000"
+   ],
+   "packed": {
+    "file": "comcat-global_19990101T000000_20000101T000000.csv.xz",
+    "bytes": 235656,
+    "sha256": "82a58414b32ee4d7b6a05b4e69b7df270aadd44b63b121d4ce05ca1ea8806ef8"
+   }
+  },
+  {
+   "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=2000-01-01T00:00:00&endtime=2001-01-01T00:00:00&format=csv&orderby=time-asc",
+   "final_url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=2000-01-01T00:00:00&endtime=2001-01-01T00:00:00&format=csv&orderby=time-asc",
+   "retrieved_utc": "2026-12-22T02:41:50Z",
+   "status": 200,
+   "bytes": 1549979,
+   "sha256": "b9516bd38df763377371a35576a11e5b481354e299bbac784d3e15bb5328c7a3",
+   "last_modified": "Tue, 22 Dec 2026 02:41:49 GMT",
+   "content_type": "text/csv; charset=utf-8",
+   "file": "comcat-global_20000101T000000_20010101T000000.csv",
+   "service_count": 9461,
+   "window": [
+    "20000101T000000",
+    "20010101T000000"
+   ],
+   "packed": {
+    "file": "comcat-global_20000101T000000_20010101T000000.csv.xz",
+    "bytes": 267952,
+    "sha256": "0109bae89cd8ad2c395875bacb3d4b818e754bb4922748c6bc92f045bedb4184"
+   }
+  },
+  {
+   "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=2001-01-01T00:00:00&endtime=2002-01-01T00:00:00&format=csv&orderby=time-asc",
+   "final_url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=2001-01-01T00:00:00&endtime=2002-01-01T00:00:00&format=csv&orderby=time-asc",
+   "retrieved_utc": "2026-12-22T02:41:56Z",
+   "status": 200,
+   "bytes": 1532095,
+   "sha256": "02b1be0ffaf53331f9353c866022ced220c8c88084ec2e9ac44cc1a5cc67bc17",
+   "last_modified": "Tue, 22 Dec 2026 02:41:54 GMT",
+   "content_type": "text/csv; charset=utf-8",
+   "file": "comcat-global_20010101T000000_20020101T000000.csv",
+   "service_count": 9319,
+   "window": [
+    "20010101T000000",
+    "20020101T000000"
+   ],
+   "packed": {
+    "file": "comcat-global_20010101T000000_20020101T000000.csv.xz",
+    "bytes": 271680,
+    "sha256": "75e0fa8766295887657958f76327cbd727885927d337538aef70993e9523285f"
+   }
+  },
+  {
+   "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=2002-01-01T00:00:00&endtime=2003-01-01T00:00:00&format=csv&orderby=time-asc",
+   "final_url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=2002-01-01T00:00:00&endtime=2003-01-01T00:00:00&format=csv&orderby=time-asc",
+   "retrieved_utc": "2026-12-22T02:42:02Z",
+   "status": 200,
+   "bytes": 1606355,
+   "sha256": "3f1ce5ca0e4aa92d6982aa115b5bfc0ac5fa417e7089bee3f841cf33c345b007",
+   "last_modified": "Tue, 22 Dec 2026 02:42:00 GMT",
+   "content_type": "text/csv; charset=utf-8",
+   "file": "comcat-global_20020101T000000_20030101T000000.csv",
+   "service_count": 9788,
+   "window": [
+    "20020101T000000",
+    "20030101T000000"
+   ],
+   "packed": {
+    "file": "comcat-global_20020101T000000_20030101T000000.csv.xz",
+    "bytes": 286788,
+    "sha256": "22ce2403ccf1aace876131fe657e297c5832bbb58161e26bb8af10a69f199183"
+   }
+  },
+  {
+   "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=2003-01-01T00:00:00&endtime=2004-01-01T00:00:00&format=csv&orderby=time-asc",
+   "final_url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=2003-01-01T00:00:00&endtime=2004-01-01T00:00:00&format=csv&orderby=time-asc",
+   "retrieved_utc": "2026-12-22T02:42:09Z",
+   "status": 200,
+   "bytes": 1646878,
+   "sha256": "48b27c580cb96c8fb1b826081c237600ea58d65b5391f5ec20badc5e7bd7c4f0",
+   "last_modified": "Tue, 22 Dec 2026 02:42:07 GMT",
+   "content_type": "text/csv; charset=utf-8",
+   "file": "comcat-global_20030101T000000_20040101T000000.csv",
+   "service_count": 9821,
+   "window": [
+    "20030101T000000",
+    "20040101T000000"
+   ],
+   "packed": {
+    "file": "comcat-global_20030101T000000_20040101T000000.csv.xz",
+    "bytes": 306464,
+    "sha256": "2c959875c82810f77cf044332bbdfb2bb99ab612766ea9b808c2943bb498209f"
+   }
+  },
+  {
+   "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=2004-01-01T00:00:00&endtime=2005-01-01T00:00:00&format=csv&orderby=time-asc",
+   "final_url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=2004-01-01T00:00:00&endtime=2005-01-01T00:00:00&format=csv&orderby=time-asc",
+   "retrieved_utc": "2026-12-22T02:42:15Z",
+   "status": 200,
+   "bytes": 2128564,
+   "sha256": "cfe44a4014215e84e32419df8c85a8eb362f3ba72074aacff8f8d8278d212636",
+   "last_modified": "Tue, 22 Dec 2026 02:42:13 GMT",
+   "content_type": "text/csv; charset=utf-8",
+   "file": "comcat-global_20040101T000000_20050101T000000.csv",
+   "service_count": 12549,
+   "window": [
+    "20040101T000000",
+    "20050101T000000"
+   ],
+   "packed": {
+    "file": "comcat-global_20040101T000000_20050101T000000.csv.xz",
+    "bytes": 399484,
+    "sha256": "855f3d7a17593d828da0b383356be045169fd4033fafebdc43caccd6d9ba14b4"
+   }
+  },
+  {
+   "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=2005-01-01T00:00:00&endtime=2006-01-01T00:00:00&format=csv&orderby=time-asc",
+   "final_url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=2005-01-01T00:00:00&endtime=2006-01-01T00:00:00&format=csv&orderby=time-asc",
+   "retrieved_utc": "2026-12-22T02:42:22Z",
+   "status": 200,
+   "bytes": 2659255,
+   "sha256": "2fbdf523abc7ab4b4a917ee801e2515da54a77605d3a9f0070f5c2df927c7db0",
+   "last_modified": "Tue, 22 Dec 2026 02:42:20 GMT",
+   "content_type": "text/csv; charset=utf-8",
+   "file": "comcat-global_20050101T000000_20060101T000000.csv",
+   "service_count": 15738,
+   "window": [
+    "20050101T000000",
+    "20060101T000000"
+   ],
+   "packed": {
+    "file": "comcat-global_20050101T000000_20060101T000000.csv.xz",
+    "bytes": 482128,
+    "sha256": "5f30246262557fe5be16e7f945093f29e004bfd73fca2bbe98b8abbbc5a95304"
+   }
+  },
+  {
+   "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=2006-01-01T00:00:00&endtime=2007-01-01T00:00:00&format=csv&orderby=time-asc",
+   "final_url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=2006-01-01T00:00:00&endtime=2007-01-01T00:00:00&format=csv&orderby=time-asc",
+   "retrieved_utc": "2026-12-22T02:42:29Z",
+   "status": 200,
+   "bytes": 2480290,
+   "sha256": "b5f99bb4dbb646591b5a6cacbc2f7dc159a8a4d3c20539797339232687f563b2",
+   "last_modified": "Tue, 22 Dec 2026 02:42:27 GMT",
+   "content_type": "text/csv; charset=utf-8",
+   "file": "comcat-global_20060101T000000_20070101T000000.csv",
+   "service_count": 14721,
+   "window": [
+    "20060101T000000",
+    "20070101T000000"
+   ],
+   "packed": {
+    "file": "comcat-global_20060101T000000_20070101T000000.csv.xz",
+    "bytes": 457616,
+    "sha256": "adedfda4c9b6664e9b2f76baca2ca5a90d1d4839e13b024bc041aebbf3adfc32"
+   }
+  },
+  {
+   "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=2007-01-01T00:00:00&endtime=2008-01-01T00:00:00&format=csv&orderby=time-asc",
+   "final_url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=2007-01-01T00:00:00&endtime=2008-01-01T00:00:00&format=csv&orderby=time-asc",
+   "retrieved_utc": "2026-12-22T02:42:35Z",
+   "status": 200,
+   "bytes": 2431779,
+   "sha256": "4a9f9765ba3b86fc6f084ead36dc0cfcc3ad07a8b1385dedb706d6af56be5c45",
+   "last_modified": "Tue, 22 Dec 2026 02:42:33 GMT",
+   "content_type": "text/csv; charset=utf-8",
+   "file": "comcat-global_20070101T000000_20080101T000000.csv",
+   "service_count": 14367,
+   "window": [
+    "20070101T000000",
+    "20080101T000000"
+   ],
+   "packed": {
+    "file": "comcat-global_20070101T000000_20080101T000000.csv.xz",
+    "bytes": 453640,
+    "sha256": "070618807cd1de2011b76a56a58fc6d870c83b38c727f7be9a8751560a2c77c4"
+   }
+  },
+  {
+   "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=2008-01-01T00:00:00&endtime=2009-01-01T00:00:00&format=csv&orderby=time-asc",
+   "final_url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=2008-01-01T00:00:00&endtime=2009-01-01T00:00:00&format=csv&orderby=time-asc",
+   "retrieved_utc": "2026-12-22T02:42:42Z",
+   "status": 200,
+   "bytes": 2411928,
+   "sha256": "25feffc4007babbaedb0e17a70abc2c108a353af3bd6e779f582e7b926b33b87",
+   "last_modified": "Tue, 22 Dec 2026 02:42:40 GMT",
+   "content_type": "text/csv; charset=utf-8",
+   "file": "comcat-global_20080101T000000_20090101T000000.csv",
+   "service_count": 14262,
+   "window": [
+    "20080101T000000",
+    "20090101T000000"
+   ],
+   "packed": {
+    "file": "comcat-global_20080101T000000_20090101T000000.csv.xz",
+    "bytes": 451236,
+    "sha256": "3182c4b029354d4f0f1bb67ef839c3d5f9fdd4356b26d3b2b9b9b61b5a2fb0df"
+   }
+  },
+  {
+   "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=2009-01-01T00:00:00&endtime=2010-01-01T00:00:00&format=csv&orderby=time-asc",
+   "final_url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=2009-01-01T00:00:00&endtime=2010-01-01T00:00:00&format=csv&orderby=time-asc",
+   "retrieved_utc": "2026-12-22T02:42:48Z",
+   "status": 200,
+   "bytes": 1507972,
+   "sha256": "f6e5120b4ce9a81a4e979d476db5d6da1d158005c6a14452454f4ddcdcdb4db3",
+   "last_modified": "Tue, 22 Dec 2026 02:42:47 GMT",
+   "content_type": "text/csv; charset=utf-8",
+   "file": "comcat-global_20090101T000000_20100101T000000.csv",
+   "service_count": 8890,
+   "window": [
+    "20090101T000000",
+    "20100101T000000"
+   ],
+   "packed": {
+    "file": "comcat-global_20090101T000000_20100101T000000.csv.xz",
+    "bytes": 289412,
+    "sha256": "91dc69c8762152e6f36ae0a299c44a92c23641feb51ab082ad84d527aeda40eb"
+   }
+  },
+  {
+   "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=2010-01-01T00:00:00&endtime=2011-01-01T00:00:00&format=csv&orderby=time-asc",
+   "final_url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=2010-01-01T00:00:00&endtime=2011-01-01T00:00:00&format=csv&orderby=time-asc",
+   "retrieved_utc": "2026-12-22T02:42:54Z",
+   "status": 200,
+   "bytes": 2124216,
+   "sha256": "e136bca081d0596f944c7c65d157da3e1189c59e3d3622984f4542b192915185",
+   "last_modified": "Tue, 22 Dec 2026 02:42:52 GMT",
+   "content_type": "text/csv; charset=utf-8",
+   "file": "comcat-global_20100101T000000_20110101T000000.csv",
+   "service_count": 12536,
+   "window": [
+    "20100101T000000",
+    "20110101T000000"
+   ],
+   "packed": {
+    "file": "comcat-global_20100101T000000_20110101T000000.csv.xz",
+    "bytes": 396384,
+    "sha256": "d725c82ebbf5a6e92d06b8260dfef240cbe8c6f6c2cb7ddf7fbec592f8576942"
+   }
+  },
+  {
+   "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=2011-01-01T00:00:00&endtime=2012-01-01T00:00:00&format=csv&orderby=time-asc",
+   "final_url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=2011-01-01T00:00:00&endtime=2012-01-01T00:00:00&format=csv&orderby=time-asc",
+   "retrieved_utc": "2026-12-22T02:43:02Z",
+   "status": 200,
+   "bytes": 2674947,
+   "sha256": "ee2544878e74536528359cdefb3699d2b7e4b17c142185e383b9dd386e193930",
+   "last_modified": "Tue, 22 Dec 2026 02:42:59 GMT",
+   "content_type": "text/csv; charset=utf-8",
+   "file": "comcat-global_20110101T000000_20120101T000000.csv",
+   "service_count": 15830,
+   "window": [
+    "20110101T000000",
+    "20120101T000000"
+   ],
+   "packed": {
+    "file": "comcat-global_20110101T000000_20120101T000000.csv.xz",
+    "bytes": 490620,
+    "sha256": "8e9975842b970e612eac3008a52f6c39faf8fc77c5570ffdccd81a0797789ab9"
+   }
+  },
+  {
+   "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=2012-01-01T00:00:00&endtime=2013-01-01T00:00:00&format=csv&orderby=time-asc",
+   "final_url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=2012-01-01T00:00:00&endtime=2013-01-01T00:00:00&format=csv&orderby=time-asc",
+   "retrieved_utc": "2026-12-22T02:43:09Z",
+   "status": 200,
+   "bytes": 2149894,
+   "sha256": "26aa3cfcca070e3ebe5f1d0c3193e16c64873c8e1c803926d4db7669dbb14e12",
+   "last_modified": "Tue, 22 Dec 2026 02:43:07 GMT",
+   "content_type": "text/csv; charset=utf-8",
+   "file": "comcat-global_20120101T000000_20130101T000000.csv",
+   "service_count": 12658,
+   "window": [
+    "20120101T000000",
+    "20130101T000000"
+   ],
+   "packed": {
+    "file": "comcat-global_20120101T000000_20130101T000000.csv.xz",
+    "bytes": 406144,
+    "sha256": "f47325dacde1bcc66071a9f8ce461d201fc2237618bd42e5695d06104864d4de"
+   }
+  },
+  {
+   "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=2013-01-01T00:00:00&endtime=2014-01-01T00:00:00&format=csv&orderby=time-asc",
+   "final_url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=2013-01-01T00:00:00&endtime=2014-01-01T00:00:00&format=csv&orderby=time-asc",
+   "retrieved_utc": "2026-12-22T02:43:16Z",
+   "status": 200,
+   "bytes": 2334849,
+   "sha256": "5f0af5aac9138f137b1ccbf00aafaaebcef8578d10770ffd46e53595eb7dc5e9",
+   "last_modified": "Tue, 22 Dec 2026 02:43:14 GMT",
+   "content_type": "text/csv; charset=utf-8",
+   "file": "comcat-global_20130101T000000_20140101T000000.csv",
+   "service_count": 13490,
+   "window": [
+    "20130101T000000",
+    "20140101T000000"
+   ],
+   "packed": {
+    "file": "comcat-global_20130101T000000_20140101T000000.csv.xz",
+    "bytes": 459580,
+    "sha256": "98b4b05132fbf3684a10d4c9b7a6340d967eadd474e35ddee8318dca18f29532"
+   }
+  },
+  {
+   "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=2014-01-01T00:00:00&endtime=2015-01-01T00:00:00&format=csv&orderby=time-asc",
+   "final_url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=2014-01-01T00:00:00&endtime=2015-01-01T00:00:00&format=csv&orderby=time-asc",
+   "retrieved_utc": "2026-12-22T02:43:23Z",
+   "status": 200,
+   "bytes": 3174959,
+   "sha256": "94f4afd8f632540f0da0acfd61cfdef47beba3f107346cd805157bc5e030484b",
+   "last_modified": "Tue, 22 Dec 2026 02:43:20 GMT",
+   "content_type": "text/csv; charset=utf-8",
+   "file": "comcat-global_20140101T000000_20150101T000000.csv",
+   "service_count": 17572,
+   "window": [
+    "20140101T000000",
+    "20150101T000000"
+   ],
+   "packed": {
+    "file": "comcat-global_20140101T000000_20150101T000000.csv.xz",
+    "bytes": 629028,
+    "sha256": "7cd42e4968cab0af5ac2a20d0084fa3a49da9639c79b180e3778dca1f2077ddc"
+   }
+  },
+  {
+   "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=2015-01-01T00:00:00&endtime=2016-01-01T00:00:00&format=csv&orderby=time-asc",
+   "final_url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=2015-01-01T00:00:00&endtime=2016-01-01T00:00:00&format=csv&orderby=time-asc",
+   "retrieved_utc": "2026-12-22T02:43:31Z",
+   "status": 200,
+   "bytes": 2803904,
+   "sha256": "3c582dae395700154d13d3fb46ce0650e52dfc5a1a133f7897164024db493065",
+   "last_modified": "Tue, 22 Dec 2026 02:43:28 GMT",
+   "content_type": "text/csv; charset=utf-8",
+   "file": "comcat-global_20150101T000000_20160101T000000.csv",
+   "service_count": 15350,
+   "window": [
+    "20150101T000000",
+    "20160101T000000"
+   ],
+   "packed": {
+    "file": "comcat-global_20150101T000000_20160101T000000.csv.xz",
+    "bytes": 569620,
+    "sha256": "5f35fe85bda27576c227e11c6a33b22d19c0c532db8a88f6c0a39eb20d26a59d"
+   }
+  },
+  {
+   "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=2016-01-01T00:00:00&endtime=2017-01-01T00:00:00&format=csv&orderby=time-asc",
+   "final_url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=2016-01-01T00:00:00&endtime=2017-01-01T00:00:00&format=csv&orderby=time-asc",
+   "retrieved_utc": "2026-12-22T02:43:39Z",
+   "status": 200,
+   "bytes": 2823044,
+   "sha256": "97f2adcca3461416203294073895abbe597feee0fe2d844f1f30d3f0a7eeb32a",
+   "last_modified": "Tue, 22 Dec 2026 02:43:36 GMT",
+   "content_type": "text/csv; charset=utf-8",
+   "file": "comcat-global_20160101T000000_20170101T000000.csv",
+   "service_count": 15406,
+   "window": [
+    "20160101T000000",
+    "20170101T000000"
+   ],
+   "packed": {
+    "file": "comcat-global_20160101T000000_20170101T000000.csv.xz",
+    "bytes": 565740,
+    "sha256": "36bd6f9a452b4dd6c611e2ea9e59b3d9b49d2704c08787dbc8b875c0cf7d160c"
+   }
+  },
+  {
+   "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=2017-01-01T00:00:00&endtime=2018-01-01T00:00:00&format=csv&orderby=time-asc",
+   "final_url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=2017-01-01T00:00:00&endtime=2018-01-01T00:00:00&format=csv&orderby=time-asc",
+   "retrieved_utc": "2026-12-22T02:43:46Z",
+   "status": 200,
+   "bytes": 2415510,
+   "sha256": "e5c0f626c530d370e87bdae510e09299e7bae58bda9e1e9c2e7135f50d5841fd",
+   "last_modified": "Tue, 22 Dec 2026 02:43:44 GMT",
+   "content_type": "text/csv; charset=utf-8",
+   "file": "comcat-global_20170101T000000_20180101T000000.csv",
+   "service_count": 13110,
+   "window": [
+    "20170101T000000",
+    "20180101T000000"
+   ],
+   "packed": {
+    "file": "comcat-global_20170101T000000_20180101T000000.csv.xz",
+    "bytes": 489604,
+    "sha256": "0b97251d0b6efa30fea9e01844d15a5fbdbb91f74fcba7081cc8e496cf7c49fb"
+   }
+  },
+  {
+   "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=2018-01-01T00:00:00&endtime=2019-01-01T00:00:00&format=csv&orderby=time-asc",
+   "final_url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=2018-01-01T00:00:00&endtime=2019-01-01T00:00:00&format=csv&orderby=time-asc",
+   "retrieved_utc": "2026-12-22T02:43:55Z",
+   "status": 200,
+   "bytes": 2668666,
+   "sha256": "cf14f5cc6f0a6e7430bf615fec085c16b54c1d79978568988208db46e934c5e7",
+   "last_modified": "Tue, 22 Dec 2026 02:43:51 GMT",
+   "content_type": "text/csv; charset=utf-8",
+   "file": "comcat-global_20180101T000000_20190101T000000.csv",
+   "service_count": 14551,
+   "window": [
+    "20180101T000000",
+    "20190101T000000"
+   ],
+   "packed": {
+    "file": "comcat-global_20180101T000000_20190101T000000.csv.xz",
+    "bytes": 537088,
+    "sha256": "470ba89a30c785e2e3f1b4fe56ebad2da6b8a6b12054b82629a95da9c514ed51"
+   }
+  },
+  {
+   "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=2019-01-01T00:00:00&endtime=2020-01-01T00:00:00&format=csv&orderby=time-asc",
+   "final_url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=2019-01-01T00:00:00&endtime=2020-01-01T00:00:00&format=csv&orderby=time-asc",
+   "retrieved_utc": "2026-12-22T02:44:03Z",
+   "status": 200,
+   "bytes": 2483462,
+   "sha256": "20c332933dd2b05d45e060504f444409940ff5c18255924966d051d1f1f14092",
+   "last_modified": "Tue, 22 Dec 2026 02:44:00 GMT",
+   "content_type": "text/csv; charset=utf-8",
+   "file": "comcat-global_20190101T000000_20200101T000000.csv",
+   "service_count": 13556,
+   "window": [
+    "20190101T000000",
+    "20200101T000000"
+   ],
+   "packed": {
+    "file": "comcat-global_20190101T000000_20200101T000000.csv.xz",
+    "bytes": 505560,
+    "sha256": "d3e9e2bd6f299f97c148cf498e7d055b9dd49e7d7d0297d259fb919174ba10d7"
+   }
+  },
+  {
+   "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=2020-01-01T00:00:00&endtime=2021-01-01T00:00:00&format=csv&orderby=time-asc",
+   "final_url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=2020-01-01T00:00:00&endtime=2021-01-01T00:00:00&format=csv&orderby=time-asc",
+   "retrieved_utc": "2026-12-22T02:44:11Z",
+   "status": 200,
+   "bytes": 2556864,
+   "sha256": "5ab599fde16c11e691a70b86724952008192dc925cd449e14039c27df5360f10",
+   "last_modified": "Tue, 22 Dec 2026 02:44:08 GMT",
+   "content_type": "text/csv; charset=utf-8",
+   "file": "comcat-global_20200101T000000_20210101T000000.csv",
+   "service_count": 13965,
+   "window": [
+    "20200101T000000",
+    "20210101T000000"
+   ],
+   "packed": {
+    "file": "comcat-global_20200101T000000_20210101T000000.csv.xz",
+    "bytes": 521788,
+    "sha256": "4a271bd0938a1b264ad2d23150545f3aafde2129217a187d24f503660a0ab50b"
+   }
+  },
+  {
+   "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=2021-01-01T00:00:00&endtime=2022-01-01T00:00:00&format=csv&orderby=time-asc",
+   "final_url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=2021-01-01T00:00:00&endtime=2022-01-01T00:00:00&format=csv&orderby=time-asc",
+   "retrieved_utc": "2026-12-22T02:44:19Z",
+   "status": 200,
+   "bytes": 3159018,
+   "sha256": "2db534b3a182f24236cf0893b9d5f6a9e1fa5c456c285f5ca51d4bb59ae86421",
+   "last_modified": "Tue, 22 Dec 2026 02:44:16 GMT",
+   "content_type": "text/csv; charset=utf-8",
+   "file": "comcat-global_20210101T000000_20220101T000000.csv",
+   "service_count": 17295,
+   "window": [
+    "20210101T000000",
+    "20220101T000000"
+   ],
+   "packed": {
+    "file": "comcat-global_20210101T000000_20220101T000000.csv.xz",
+    "bytes": 626400,
+    "sha256": "4fd55d5c1ab040ef8e3e44c657d8a0e0b76e25fc45389285145b62ba6e5c2618"
+   }
+  },
+  {
+   "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=2022-01-01T00:00:00&endtime=2023-01-01T00:00:00&format=csv&orderby=time-asc",
+   "final_url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=2022-01-01T00:00:00&endtime=2023-01-01T00:00:00&format=csv&orderby=time-asc",
+   "retrieved_utc": "2026-12-22T02:44:26Z",
+   "status": 200,
+   "bytes": 2918153,
+   "sha256": "16b7becfe3a60da45febad795eadf610bc9221de5bc9bf479b1ad0bfca15dfb8",
+   "last_modified": "Tue, 22 Dec 2026 02:44:24 GMT",
+   "content_type": "text/csv; charset=utf-8",
+   "file": "comcat-global_20220101T000000_20230101T000000.csv",
+   "service_count": 15748,
+   "window": [
+    "20220101T000000",
+    "20230101T000000"
+   ],
+   "packed": {
+    "file": "comcat-global_20220101T000000_20230101T000000.csv.xz",
+    "bytes": 606348,
+    "sha256": "aa7f97ebdfbf3be0b7525987451d7b8d358bdb241584266e175b97485255721d"
+   }
+  },
+  {
+   "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=2023-01-01T00:00:00&endtime=2024-01-01T00:00:00&format=csv&orderby=time-asc",
+   "final_url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=2023-01-01T00:00:00&endtime=2024-01-01T00:00:00&format=csv&orderby=time-asc",
+   "retrieved_utc": "2026-12-22T02:44:33Z",
+   "status": 200,
+   "bytes": 3059487,
+   "sha256": "c8bd6796858b8e9038d70bd5650504282f91433c3ad66c8e628566404779a19c",
+   "last_modified": "Tue, 22 Dec 2026 02:44:31 GMT",
+   "content_type": "text/csv; charset=utf-8",
+   "file": "comcat-global_20230101T000000_20240101T000000.csv",
+   "service_count": 16219,
+   "window": [
+    "20230101T000000",
+    "20240101T000000"
+   ],
+   "packed": {
+    "file": "comcat-global_20230101T000000_20240101T000000.csv.xz",
+    "bytes": 642948,
+    "sha256": "dee7953c2ba1eaa1411f9275933731655688c5941a9437ac226d29743ea17677"
+   }
+  },
+  {
+   "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=2024-01-01T00:00:00&endtime=2025-01-01T00:00:00&format=csv&orderby=time-asc",
+   "final_url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=2024-01-01T00:00:00&endtime=2025-01-01T00:00:00&format=csv&orderby=time-asc",
+   "retrieved_utc": "2026-12-22T02:44:40Z",
+   "status": 200,
+   "bytes": 2684621,
+   "sha256": "632e26f4af5eb7afbeb35188b9afe8e4771cb748faf113b5741647f0bde16181",
+   "last_modified": "Tue, 22 Dec 2026 02:44:38 GMT",
+   "content_type": "text/csv; charset=utf-8",
+   "file": "comcat-global_20240101T000000_20250101T000000.csv",
+   "service_count": 14175,
+   "window": [
+    "20240101T000000",
+    "20250101T000000"
+   ],
+   "packed": {
+    "file": "comcat-global_20240101T000000_20250101T000000.csv.xz",
+    "bytes": 570544,
+    "sha256": "a44695e0271b7c82bbabbb49ef8c46e646324a6284a322a61f30d4c8ee14f681"
+   }
+  },
+  {
+   "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=2025-01-01T00:00:00&endtime=2025-07-02T12:00:00&format=csv&orderby=time-asc",
+   "final_url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=2025-01-01T00:00:00&endtime=2025-07-02T12:00:00&format=csv&orderby=time-asc",
+   "retrieved_utc": "2026-12-22T02:44:48Z",
+   "status": 200,
+   "bytes": 1467740,
+   "sha256": "335aca4cd0337159bb9ccedd3bfab2d2aafa7900b7f7a7a80b9de45de2091956",
+   "last_modified": "Tue, 22 Dec 2026 02:44:47 GMT",
+   "content_type": "text/csv; charset=utf-8",
+   "file": "comcat-global_20250101T000000_20250702T120000.csv",
+   "service_count": 7775,
+   "window": [
+    "20250101T000000",
+    "20250702T120000"
+   ],
+   "packed": {
+    "file": "comcat-global_20250101T000000_20250702T120000.csv.xz",
+    "bytes": 306588,
+    "sha256": "64c0718cf12d986a6d8ae737337c6189bd9638e3caf4068ed70f64594a70049c"
+   }
+  },
+  {
+   "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=2025-07-02T12:00:00&endtime=2026-01-01T00:00:00&format=csv&orderby=time-asc",
+   "final_url": "https://earthquake.usgs.gov/fdsnws/event/1/query?minmagnitude=4&eventtype=earthquake&starttime=2025-07-02T12:00:00&endtime=2026-01-01T00:00:00&format=csv&orderby=time-asc",
+   "retrieved_utc": "2026-12-22T02:44:54Z",
+   "status": 200,
+   "bytes": 2024480,
+   "sha256": "07e230ead07836de3eac379838356974eff669f2d0789518c57e80a28ab4d006",
+   "last_modified": "Tue, 22 Dec 2026 02:44:53 GMT",
+   "content_type": "text/csv; charset=utf-8",
+   "file": "comcat-global_20250702T120000_20260101T000000.csv",
+   "service_count": 10526,
+   "window": [
+    "20250702T120000",
+    "20260101T000000"
+   ],
+   "packed": {
+    "file": "comcat-global_20250702T120000_20260101T000000.csv.xz",
+    "bytes": 405768,
+    "sha256": "7c71f8218f0399264d10a47f760bec7cf232c68bda1b7bd69ee1e7fe871a77ae"
+   }
+  }
+ ]
+}

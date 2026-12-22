@@ -37,3 +37,25 @@ third-party observations, product contents, journal material or cartography.
 Original public operator aliases/contact metadata may occur inside product
 metadata. No linked binary attachments have been downloaded into this package.
 See [source-specific rights](../docs/LICENSING.md).
+
+## External test catalogues
+
+Five public catalogues serve as test beds of a method for finding nearest-neighbour
+parents exactly. They are not part of the explorer. Every file is the provider's file,
+compressed without loss; each folder keeps the download addresses, dates, sizes,
+SHA-256 hashes, terms and citation. They were
+[downloaded](../research/exact_parent_search/data/fetch_external_catalogs.py) on 21 December 2026 and
+[packed](../research/exact_parent_search/data/package_catalogs.py) with scripts of this repository.
+
+| Folder | Catalogue | Provider | Records |
+|---|---|---|---|
+| [`scsn-hs2011`](catalogs/scsn-hs2011/README.md) | Relocated southern California, 1981 to June 2011 | SCEDC | 502,962 |
+| [`scsn-gc2025`](catalogs/scsn-gc2025/README.md) | Relocated southern California, 1981 to 2025 | SCEDC | 808,517 |
+| [`scedc-qtm`](catalogs/scedc-qtm/README.md) | QTM, southern California, 2008 to 2017 | SCEDC | 1,811,362 |
+| [`comcat-global`](catalogs/comcat-global/README.md) | ComCat, worldwide, M >= 4, 1980 to 2025 | USGS | 488,813 |
+| [`geonet-nz`](catalogs/geonet-nz/README.md) | New Zealand, 1987 to 2025 | GeoNet | 714,078 |
+
+```text
+python -I -X utf8 research/exact_parent_search/data/package_catalogs.py verify
+python -I -X utf8 research/exact_parent_search/data/package_catalogs.py restore
+```

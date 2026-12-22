@@ -1,0 +1,36 @@
+{
+ "schema": "packed-external-catalogue/1",
+ "source": "scsn-gc2025",
+ "title": "Relocated SCSN catalog 1981-2025 (GrowClust, 3-D and 1-D solutions, quarry blasts removed)",
+ "provider": "Southern California Earthquake Data Center (SCEDC), Caltech",
+ "terms": "No formal licence stated. Citation of the reference and of SCEDC/SCSN requested.",
+ "terms_url": "https://scedc.caltech.edu/about/citation.html",
+ "cite": [
+  "10.1785/0120120010",
+  "10.7909/C3WD3xH1",
+  "10.7914/SN/CI"
+ ],
+ "format_note": "https://service.scedc.caltech.edu/ftp/catalogs/hauksson/Socal_DD/NOTES_hys_1981_2022_rev_A.pdf",
+ "query": null,
+ "changes": "none; every file is the provider's file, compressed without loss",
+ "original_bytes": 152809713,
+ "packed_bytes": 30376860,
+ "files": [
+  {
+   "url": "https://service.scedc.caltech.edu/ftp/catalogs/hauksson/Socal_DD/sc_1981_2025_1d_3d_gc_soda_noqb_10_1_SCSN.gc",
+   "final_url": "https://service.scedc.caltech.edu/ftp/catalogs/hauksson/Socal_DD/sc_1981_2025_1d_3d_gc_soda_noqb_10_1_SCSN.gc",
+   "retrieved_utc": "2026-12-22T02:40:18Z",
+   "status": 200,
+   "bytes": 152809713,
+   "sha256": "0435c757694bcf75ec53eca97e89c752a3c82d360ab81e413322ee9c20a43844",
+   "last_modified": "Fri, 27 Feb 2026 21:48:31 GMT",
+   "content_type": null,
+   "file": "sc_1981_2025_1d_3d_gc_soda_noqb_10_1_SCSN.gc",
+   "packed": {
+    "file": "sc_1981_2025_1d_3d_gc_soda_noqb_10_1_SCSN.gc.xz",
+    "bytes": 30376860,
+    "sha256": "cc662e451363da7f1dd4f33687b71df31a1fcc95170b437564b83c8f89aec831"
+   }
+  }
+ ]
+}
