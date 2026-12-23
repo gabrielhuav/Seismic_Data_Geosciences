@@ -1,11 +1,18 @@
 {
- "schema": "large-catalogues/1",
+ "schema": "large-catalogues/2",
  "world": {
   "path": "world.json.gz",
   "bytes": 561912,
   "sha256": "ec83bd0172eaa7153dcce27a57f31d12f9547c7b4c2d3d958c0fcfb67f996441",
   "decoded_bytes": 1654110,
   "decoded_sha256": "f5e72c73e7272af3e66553a14e6f3a277d972090c9416988eaf5558f6d082b8c"
+ },
+ "regions": {
+  "path": "regions.json.gz",
+  "bytes": 236534,
+  "sha256": "1811911fb2d44e8af221fe466290380805bc06baa7b30431f73fcf44bf1d1471",
+  "decoded_bytes": 885853,
+  "decoded_sha256": "337d4c8313fb6fd9c5071426671d7fd7dc64d1261f7868a1ace0084cce6d02fd"
  },
  "catalogues": [
   {
@@ -14,10 +21,15 @@
     "en": "ComCat, magnitude 4 and above",
     "es": "ComCat, magnitud 4 o más"
    },
+   "label": {
+    "en": "World · 1980–2025 · M ≥ 4",
+    "es": "Mundo · 1980–2025 · M ≥ 4"
+   },
    "region": {
     "en": "World",
     "es": "Mundo"
    },
+   "provider_id": "usgs",
    "provider": "U.S. Geological Survey",
    "events": 488813,
    "first_ms": 315537877200,
@@ -327,11 +339,1662 @@
     "U.S. Geological Survey (2017) Advanced National Seismic System (ANSS) Comprehensive Catalog of Earthquake Events and Products. https://doi.org/10.5066/F7MS3QZH"
    ],
    "terms": {
-    "en": "Data produced by the USGS are in the public domain in the United States (copyrights and credits: https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits); credit is requested. ComCat also carries solutions contributed by other networks, which every record names in locationSource and magSource. This page uses some columns of the original records. The CSV gives positions rounded to seven decimals, depths to the metre and magnitudes to four decimals; the table and the card of an event show fewer. The project's MIT licence does not apply to these data and no endorsement by the USGS is implied.",
-    "es": "Los datos producidos por el USGS son de dominio público en los Estados Unidos (derechos y créditos: https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits); se pide que se le dé crédito. ComCat incluye también soluciones aportadas por otras redes, que cada registro nombra en locationSource y magSource. Esta página usa algunas columnas de los registros originales. El CSV da las posiciones redondeadas a siete decimales, las profundidades al metro y las magnitudes a cuatro decimales; la tabla y la ficha de un evento muestran menos. La licencia MIT del proyecto no se aplica a estos datos y no se da a entender ningún respaldo del USGS."
+    "en": "Data produced by the USGS are in the public domain in the United States (copyrights and credits: https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits); credit is requested. ComCat also carries solutions contributed by other networks, which every record names in locationSource and magSource. This page uses some columns of the original records. The CSV gives positions rounded to seven decimals, depths to the metre, magnitudes to four decimals and errors to three; the table and the card of an event show fewer. The project's MIT licence does not apply to these data and no endorsement by the USGS is implied.",
+    "es": "Los datos producidos por el USGS son de dominio público en los Estados Unidos (derechos y créditos: https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits); se pide que se le dé crédito. ComCat incluye también soluciones aportadas por otras redes, que cada registro nombra en locationSource y magSource. Esta página usa algunas columnas de los registros originales. El CSV da las posiciones redondeadas a siete decimales, las profundidades al metro, las magnitudes a cuatro decimales y los errores a tres; la tabla y la ficha de un evento muestran menos. La licencia MIT del proyecto no se aplica a estos datos y no se da a entender ningún respaldo del USGS."
    },
    "source_page": "https://earthquake.usgs.gov/data/comcat/",
    "event_page": "https://earthquake.usgs.gov/earthquakes/eventpage/{id}",
+   "more": [
+    {
+     "name": "country"
+    },
+    {
+     "name": "state"
+    },
+    {
+     "name": "file",
+     "values": [
+      "comcat-global_19800101T000000_19810101T000000.csv",
+      "comcat-global_19810101T000000_19820101T000000.csv",
+      "comcat-global_19820101T000000_19830101T000000.csv",
+      "comcat-global_19830101T000000_19840101T000000.csv",
+      "comcat-global_19840101T000000_19850101T000000.csv",
+      "comcat-global_19850101T000000_19860101T000000.csv",
+      "comcat-global_19860101T000000_19870101T000000.csv",
+      "comcat-global_19870101T000000_19880101T000000.csv",
+      "comcat-global_19880101T000000_19890101T000000.csv",
+      "comcat-global_19890101T000000_19900101T000000.csv",
+      "comcat-global_19900101T000000_19910101T000000.csv",
+      "comcat-global_19910101T000000_19920101T000000.csv",
+      "comcat-global_19920101T000000_19930101T000000.csv",
+      "comcat-global_19930101T000000_19940101T000000.csv",
+      "comcat-global_19940101T000000_19950101T000000.csv",
+      "comcat-global_19950101T000000_19960101T000000.csv",
+      "comcat-global_19960101T000000_19970101T000000.csv",
+      "comcat-global_19970101T000000_19980101T000000.csv",
+      "comcat-global_19980101T000000_19990101T000000.csv",
+      "comcat-global_19990101T000000_20000101T000000.csv",
+      "comcat-global_20000101T000000_20010101T000000.csv",
+      "comcat-global_20010101T000000_20020101T000000.csv",
+      "comcat-global_20020101T000000_20030101T000000.csv",
+      "comcat-global_20030101T000000_20040101T000000.csv",
+      "comcat-global_20040101T000000_20050101T000000.csv",
+      "comcat-global_20050101T000000_20060101T000000.csv",
+      "comcat-global_20060101T000000_20070101T000000.csv",
+      "comcat-global_20070101T000000_20080101T000000.csv",
+      "comcat-global_20080101T000000_20090101T000000.csv",
+      "comcat-global_20090101T000000_20100101T000000.csv",
+      "comcat-global_20100101T000000_20110101T000000.csv",
+      "comcat-global_20110101T000000_20120101T000000.csv",
+      "comcat-global_20120101T000000_20130101T000000.csv",
+      "comcat-global_20130101T000000_20140101T000000.csv",
+      "comcat-global_20140101T000000_20150101T000000.csv",
+      "comcat-global_20150101T000000_20160101T000000.csv",
+      "comcat-global_20160101T000000_20170101T000000.csv",
+      "comcat-global_20170101T000000_20180101T000000.csv",
+      "comcat-global_20180101T000000_20190101T000000.csv",
+      "comcat-global_20190101T000000_20200101T000000.csv",
+      "comcat-global_20200101T000000_20210101T000000.csv",
+      "comcat-global_20210101T000000_20220101T000000.csv",
+      "comcat-global_20220101T000000_20230101T000000.csv",
+      "comcat-global_20230101T000000_20240101T000000.csv",
+      "comcat-global_20240101T000000_20250101T000000.csv",
+      "comcat-global_20250101T000000_20250702T120000.csv",
+      "comcat-global_20250702T120000_20260101T000000.csv"
+     ]
+    },
+    {
+     "name": "magnitude_type",
+     "values": [
+      [
+       "mb",
+       407121
+      ],
+      [
+       "mwc",
+       20370
+      ],
+      [
+       "mww",
+       13156
+      ],
+      [
+       "md",
+       11048
+      ],
+      [
+       "mw",
+       11046
+      ],
+      [
+       "ml",
+       9689
+      ],
+      [
+       "mwr",
+       7886
+      ],
+      [
+       "mwb",
+       3174
+      ],
+      [
+       "ms",
+       3001
+      ],
+      [
+       "m",
+       1845
+      ],
+      [
+       "mblg",
+       244
+      ],
+      [
+       "mlr",
+       61
+      ],
+      [
+       "Md",
+       48
+      ],
+      [
+       "mh",
+       40
+      ],
+      [
+       "mc",
+       22
+      ],
+      [
+       "Ml",
+       14
+      ],
+      [
+       "Mb",
+       9
+      ],
+      [
+       "mb_lg",
+       9
+      ],
+      [
+       "mwp",
+       9
+      ],
+      [
+       "ma",
+       6
+      ],
+      [
+       "mlg",
+       5
+      ],
+      [
+       "",
+       3
+      ],
+      [
+       "ml(texnet)",
+       3
+      ],
+      [
+       "ms_20",
+       2
+      ],
+      [
+       "mbLg",
+       1
+      ],
+      [
+       "mlv",
+       1
+      ]
+     ]
+    },
+    {
+     "name": "network",
+     "values": [
+      [
+       "us",
+       480813
+      ],
+      [
+       "ak",
+       3244
+      ],
+      [
+       "ci",
+       1312
+      ],
+      [
+       "nc",
+       1242
+      ],
+      [
+       "pr",
+       504
+      ],
+      [
+       "hv",
+       458
+      ],
+      [
+       "uw",
+       409
+      ],
+      [
+       "iscgem",
+       252
+      ],
+      [
+       "nn",
+       197
+      ],
+      [
+       "gcmt",
+       132
+      ],
+      [
+       "tx",
+       68
+      ],
+      [
+       "uu",
+       68
+      ],
+      [
+       "iscgemsup",
+       33
+      ],
+      [
+       "nm",
+       26
+      ],
+      [
+       "se",
+       20
+      ],
+      [
+       "official",
+       10
+      ],
+      [
+       "ok",
+       9
+      ],
+      [
+       "ld",
+       5
+      ],
+      [
+       "aacse",
+       4
+      ],
+      [
+       "mb",
+       3
+      ],
+      [
+       "ew",
+       2
+      ],
+      [
+       "av",
+       1
+      ],
+      [
+       "ushis",
+       1
+      ]
+     ]
+    },
+    {
+     "name": "location_source",
+     "values": [
+      [
+       "us",
+       455397
+      ],
+      [
+       "unm",
+       5903
+      ],
+      [
+       "guc",
+       4941
+      ],
+      [
+       "ak",
+       3823
+      ],
+      [
+       "wel",
+       3640
+      ],
+      [
+       "ath",
+       1336
+      ],
+      [
+       "ci",
+       1312
+      ],
+      [
+       "nc",
+       1279
+      ],
+      [
+       "aeic",
+       1095
+      ],
+      [
+       "teh",
+       865
+      ],
+      [
+       "isk",
+       813
+      ],
+      [
+       "pgc",
+       575
+      ],
+      [
+       "pr",
+       506
+      ],
+      [
+       "rspr",
+       462
+      ],
+      [
+       "hv",
+       460
+      ],
+      [
+       "jma",
+       417
+      ],
+      [
+       "uw",
+       409
+      ],
+      [
+       "thr",
+       387
+      ],
+      [
+       "mdd",
+       371
+      ],
+      [
+       "the",
+       361
+      ],
+      [
+       "rom",
+       338
+      ],
+      [
+       "casc",
+       292
+      ],
+      [
+       "iscgem",
+       252
+      ],
+      [
+       "ags",
+       230
+      ],
+      [
+       "trn",
+       219
+      ],
+      [
+       "lim",
+       218
+      ],
+      [
+       "nn",
+       197
+      ],
+      [
+       "sja",
+       192
+      ],
+      [
+       "tap",
+       171
+      ],
+      [
+       "ott",
+       151
+      ],
+      [
+       "gcmt",
+       134
+      ],
+      [
+       "aust",
+       120
+      ],
+      [
+       "car",
+       115
+      ],
+      [
+       "buc",
+       104
+      ],
+      [
+       "us_unm",
+       100
+      ],
+      [
+       "snet",
+       98
+      ],
+      [
+       "tul",
+       88
+      ],
+      [
+       "upa",
+       76
+      ],
+      [
+       "pdg",
+       70
+      ],
+      [
+       "tx",
+       68
+      ],
+      [
+       "uu",
+       68
+      ],
+      [
+       "rsnc",
+       67
+      ],
+      [
+       "brk",
+       66
+      ],
+      [
+       "us_wel",
+       60
+      ],
+      [
+       "ldg",
+       48
+      ],
+      [
+       "us_guc",
+       45
+      ],
+      [
+       "ecx",
+       42
+      ],
+      [
+       "spe",
+       42
+      ],
+      [
+       "iscgemsup",
+       33
+      ],
+      [
+       "csem",
+       29
+      ],
+      [
+       "pre",
+       29
+      ],
+      [
+       "but",
+       28
+      ],
+      [
+       "gii",
+       28
+      ],
+      [
+       "hdc",
+       27
+      ],
+      [
+       "nm",
+       27
+      ],
+      [
+       "b",
+       23
+      ],
+      [
+       "dda",
+       23
+      ],
+      [
+       "mpr",
+       22
+      ],
+      [
+       "tir",
+       21
+      ],
+      [
+       "qui",
+       20
+      ],
+      [
+       "str",
+       20
+      ],
+      [
+       "us_the",
+       20
+      ],
+      [
+       "nic",
+       19
+      ],
+      [
+       "ucr",
+       19
+      ],
+      [
+       "se",
+       18
+      ],
+      [
+       "aei",
+       17
+      ],
+      [
+       "dja",
+       17
+      ],
+      [
+       "ren",
+       16
+      ],
+      [
+       "zur",
+       16
+      ],
+      [
+       "p",
+       14
+      ],
+      [
+       "doe",
+       13
+      ],
+      [
+       "fdf",
+       13
+      ],
+      [
+       "gen",
+       13
+      ],
+      [
+       "grf",
+       13
+      ],
+      [
+       "pas",
+       10
+      ],
+      [
+       "ber",
+       9
+      ],
+      [
+       "bgs",
+       9
+      ],
+      [
+       "ok",
+       9
+      ],
+      [
+       "sko",
+       9
+      ],
+      [
+       "sof",
+       8
+      ],
+      [
+       "spec",
+       7
+      ],
+      [
+       "us_pgc",
+       7
+      ],
+      [
+       "us_teh",
+       7
+      ],
+      [
+       "inmg",
+       6
+      ],
+      [
+       "ld",
+       6
+      ],
+      [
+       "mb",
+       6
+      ],
+      [
+       "rey",
+       6
+      ],
+      [
+       "slc",
+       6
+      ],
+      [
+       "us_sja",
+       6
+      ],
+      [
+       "aro",
+       5
+      ],
+      [
+       "bji",
+       5
+      ],
+      [
+       "irsa",
+       5
+      ],
+      [
+       "us_isk",
+       5
+      ],
+      [
+       "aacse",
+       4
+      ],
+      [
+       "beo",
+       4
+      ],
+      [
+       "dmn",
+       4
+      ],
+      [
+       "hlw",
+       4
+      ],
+      [
+       "obn",
+       4
+      ],
+      [
+       "snm",
+       4
+      ],
+      [
+       "us_ath",
+       4
+      ],
+      [
+       "us_lim",
+       4
+      ],
+      [
+       "us_rom",
+       4
+      ],
+      [
+       "us_trn",
+       4
+      ],
+      [
+       "bdf",
+       3
+      ],
+      [
+       "bla",
+       3
+      ],
+      [
+       "css",
+       3
+      ],
+      [
+       "fbb",
+       3
+      ],
+      [
+       "nnc",
+       3
+      ],
+      [
+       "pal",
+       3
+      ],
+      [
+       "sea",
+       3
+      ],
+      [
+       "us_buc",
+       3
+      ],
+      [
+       "us_thr",
+       3
+      ],
+      [
+       "zag",
+       3
+      ],
+      [
+       "zamg",
+       3
+      ],
+      [
+       "dhmr",
+       2
+      ],
+      [
+       "ew",
+       2
+      ],
+      [
+       "jsn",
+       2
+      ],
+      [
+       "mrb",
+       2
+      ],
+      [
+       "sdd",
+       2
+      ],
+      [
+       "sjr",
+       2
+      ],
+      [
+       "ssnc",
+       2
+      ],
+      [
+       "upp",
+       2
+      ],
+      [
+       "wes",
+       2
+      ],
+      [
+       "alg",
+       1
+      ],
+      [
+       "av",
+       1
+      ],
+      [
+       "bhl",
+       1
+      ],
+      [
+       "bou",
+       1
+      ],
+      [
+       "bykl",
+       1
+      ],
+      [
+       "ceri",
+       1
+      ],
+      [
+       "co",
+       1
+      ],
+      [
+       "csc",
+       1
+      ],
+      [
+       "dnk",
+       1
+      ],
+      [
+       "gfu",
+       1
+      ],
+      [
+       "gl",
+       1
+      ],
+      [
+       "gom",
+       1
+      ],
+      [
+       "hon",
+       1
+      ],
+      [
+       "macr",
+       1
+      ],
+      [
+       "mel",
+       1
+      ],
+      [
+       "ndi",
+       1
+      ],
+      [
+       "o",
+       1
+      ],
+      [
+       "pda",
+       1
+      ],
+      [
+       "pivs",
+       1
+      ],
+      [
+       "ppt",
+       1
+      ],
+      [
+       "sors",
+       1
+      ],
+      [
+       "u",
+       1
+      ],
+      [
+       "us_hlw",
+       1
+      ],
+      [
+       "us_ldg",
+       1
+      ],
+      [
+       "us_ott",
+       1
+      ],
+      [
+       "us_rsnc",
+       1
+      ],
+      [
+       "us_snet",
+       1
+      ],
+      [
+       "usbr",
+       1
+      ],
+      [
+       "ushis",
+       1
+      ],
+      [
+       "war",
+       1
+      ]
+     ]
+    },
+    {
+     "name": "magnitude_source",
+     "values": [
+      [
+       "us",
+       430606
+      ],
+      [
+       "hrv",
+       19695
+      ],
+      [
+       "gcmt",
+       8651
+      ],
+      [
+       "unm",
+       4874
+      ],
+      [
+       "guc",
+       3553
+      ],
+      [
+       "ak",
+       3255
+      ],
+      [
+       "wel",
+       2966
+      ],
+      [
+       "nied",
+       1744
+      ],
+      [
+       "nc",
+       1725
+      ],
+      [
+       "san",
+       1423
+      ],
+      [
+       "ci",
+       1314
+      ],
+      [
+       "ath",
+       595
+      ],
+      [
+       "pgc",
+       536
+      ],
+      [
+       "pr",
+       506
+      ],
+      [
+       "hv",
+       461
+      ],
+      [
+       "mdd",
+       409
+      ],
+      [
+       "uw",
+       409
+      ],
+      [
+       "rspr",
+       345
+      ],
+      [
+       "casc",
+       269
+      ],
+      [
+       "jma",
+       254
+      ],
+      [
+       "iscgem",
+       252
+      ],
+      [
+       "the",
+       248
+      ],
+      [
+       "grf",
+       220
+      ],
+      [
+       "pmr",
+       208
+      ],
+      [
+       "ldg",
+       203
+      ],
+      [
+       "nn",
+       197
+      ],
+      [
+       "isk",
+       189
+      ],
+      [
+       "tap",
+       177
+      ],
+      [
+       "trn",
+       172
+      ],
+      [
+       "car",
+       171
+      ],
+      [
+       "aeic",
+       153
+      ],
+      [
+       "teh",
+       140
+      ],
+      [
+       "lim",
+       136
+      ],
+      [
+       "upa",
+       135
+      ],
+      [
+       "hdc",
+       105
+      ],
+      [
+       "tri",
+       100
+      ],
+      [
+       "fdf",
+       95
+      ],
+      [
+       "brk",
+       90
+      ],
+      [
+       "bji",
+       85
+      ],
+      [
+       "vie",
+       82
+      ],
+      [
+       "us_unm",
+       78
+      ],
+      [
+       "snet",
+       77
+      ],
+      [
+       "str",
+       73
+      ],
+      [
+       "uu",
+       69
+      ],
+      [
+       "ott",
+       68
+      ],
+      [
+       "tx",
+       68
+      ],
+      [
+       "sja",
+       66
+      ],
+      [
+       "pdg",
+       61
+      ],
+      [
+       "hlw",
+       59
+      ],
+      [
+       "rsnc",
+       59
+      ],
+      [
+       "rom",
+       54
+      ],
+      [
+       "vka",
+       42
+      ],
+      [
+       "jer",
+       41
+      ],
+      [
+       "zamg",
+       41
+      ],
+      [
+       "kba",
+       40
+      ],
+      [
+       "but",
+       39
+      ],
+      [
+       "qui",
+       39
+      ],
+      [
+       "buc",
+       38
+      ],
+      [
+       "ucr",
+       38
+      ],
+      [
+       "thr",
+       37
+      ],
+      [
+       "gcg",
+       35
+      ],
+      [
+       "iscgemsup",
+       33
+      ],
+      [
+       "aust",
+       31
+      ],
+      [
+       "gii",
+       28
+      ],
+      [
+       "csem",
+       27
+      ],
+      [
+       "slm",
+       27
+      ],
+      [
+       "uvc",
+       27
+      ],
+      [
+       "dja",
+       26
+      ],
+      [
+       "fur",
+       26
+      ],
+      [
+       "nm",
+       26
+      ],
+      [
+       "pas",
+       26
+      ],
+      [
+       "pre",
+       26
+      ],
+      [
+       "gs$",
+       25
+      ],
+      [
+       "mpr",
+       24
+      ],
+      [
+       "css",
+       23
+      ],
+      [
+       "pmg",
+       22
+      ],
+      [
+       "sjr",
+       22
+      ],
+      [
+       "bul",
+       21
+      ],
+      [
+       "ryd",
+       21
+      ],
+      [
+       "zag",
+       21
+      ],
+      [
+       "us_wel",
+       18
+      ],
+      [
+       "ecx",
+       17
+      ],
+      [
+       "se",
+       17
+      ],
+      [
+       "ttg",
+       17
+      ],
+      [
+       "tir",
+       16
+      ],
+      [
+       "dhmr",
+       15
+      ],
+      [
+       "sko",
+       15
+      ],
+      [
+       "irsa",
+       14
+      ],
+      [
+       "tul",
+       13
+      ],
+      [
+       "alg",
+       12
+      ],
+      [
+       "sva",
+       12
+      ],
+      [
+       "us_pgc",
+       12
+      ],
+      [
+       "bud",
+       11
+      ],
+      [
+       "dmn",
+       11
+      ],
+      [
+       "nic",
+       11
+      ],
+      [
+       "dda",
+       10
+      ],
+      [
+       "pda",
+       10
+      ],
+      [
+       "us_guc",
+       10
+      ],
+      [
+       "bhl",
+       9
+      ],
+      [
+       "slc",
+       9
+      ],
+      [
+       "aro",
+       8
+      ],
+      [
+       "par",
+       8
+      ],
+      [
+       "rba",
+       8
+      ],
+      [
+       "bgs",
+       7
+      ],
+      [
+       "official",
+       7
+      ],
+      [
+       "oth",
+       6
+      ],
+      [
+       "sss",
+       6
+      ],
+      [
+       "gen",
+       5
+      ],
+      [
+       "gs/",
+       5
+      ],
+      [
+       "ld",
+       5
+      ],
+      [
+       "lsz",
+       5
+      ],
+      [
+       "aacse",
+       4
+      ],
+      [
+       "qis",
+       4
+      ],
+      [
+       "ren",
+       4
+      ],
+      [
+       "riv",
+       4
+      ],
+      [
+       "ssnc",
+       4
+      ],
+      [
+       "us_gcmt",
+       4
+      ],
+      [
+       "bhd",
+       3
+      ],
+      [
+       "brg",
+       3
+      ],
+      [
+       "cll",
+       3
+      ],
+      [
+       "kra",
+       3
+      ],
+      [
+       "lju",
+       3
+      ],
+      [
+       "mb",
+       3
+      ],
+      [
+       "mox",
+       3
+      ],
+      [
+       "nao",
+       3
+      ],
+      [
+       "sdd",
+       3
+      ],
+      [
+       "upp",
+       3
+      ],
+      [
+       "war",
+       3
+      ],
+      [
+       "aei",
+       2
+      ],
+      [
+       "azer",
+       2
+      ],
+      [
+       "bdf",
+       2
+      ],
+      [
+       "beo",
+       2
+      ],
+      [
+       "ber",
+       2
+      ],
+      [
+       "bns",
+       2
+      ],
+      [
+       "cnb",
+       2
+      ],
+      [
+       "duputel",
+       2
+      ],
+      [
+       "ew",
+       2
+      ],
+      [
+       "fbb",
+       2
+      ],
+      [
+       "gs",
+       2
+      ],
+      [
+       "kmi",
+       2
+      ],
+      [
+       "sea",
+       2
+      ],
+      [
+       "sfs",
+       2
+      ],
+      [
+       "tio",
+       2
+      ],
+      [
+       "us_rsnc",
+       2
+      ],
+      [
+       "01023",
+       1
+      ],
+      [
+       "aba",
+       1
+      ],
+      [
+       "apy",
+       1
+      ],
+      [
+       "asp",
+       1
+      ],
+      [
+       "av",
+       1
+      ],
+      [
+       "bmu",
+       1
+      ],
+      [
+       "bra",
+       1
+      ],
+      [
+       "cms",
+       1
+      ],
+      [
+       "crm",
+       1
+      ],
+      [
+       "dou",
+       1
+      ],
+      [
+       "fir",
+       1
+      ],
+      [
+       "gfu",
+       1
+      ],
+      [
+       "gm$",
+       1
+      ],
+      [
+       "gm/",
+       1
+      ],
+      [
+       "hoj",
+       1
+      ],
+      [
+       "ifr",
+       1
+      ],
+      [
+       "inmg",
+       1
+      ],
+      [
+       "kbn",
+       1
+      ],
+      [
+       "klg",
+       1
+      ],
+      [
+       "krsc",
+       1
+      ],
+      [
+       "meri",
+       1
+      ],
+      [
+       "mso",
+       1
+      ],
+      [
+       "mth",
+       1
+      ],
+      [
+       "nau",
+       1
+      ],
+      [
+       "new",
+       1
+      ],
+      [
+       "niec",
+       1
+      ],
+      [
+       "ppt",
+       1
+      ],
+      [
+       "pto",
+       1
+      ],
+      [
+       "sjs",
+       1
+      ],
+      [
+       "snm",
+       1
+      ],
+      [
+       "tif",
+       1
+      ],
+      [
+       "tol",
+       1
+      ],
+      [
+       "too",
+       1
+      ],
+      [
+       "us_car",
+       1
+      ],
+      [
+       "us_ldg",
+       1
+      ],
+      [
+       "us_lim",
+       1
+      ],
+      [
+       "us_sja",
+       1
+      ],
+      [
+       "us_teh",
+       1
+      ],
+      [
+       "us_the",
+       1
+      ],
+      [
+       "vao",
+       1
+      ],
+      [
+       "wer",
+       1
+      ],
+      [
+       "wes",
+       1
+      ],
+      [
+       "zur",
+       1
+      ]
+     ]
+    },
+    {
+     "name": "horizontal_error",
+     "scale": 1000,
+     "given": 174982
+    },
+    {
+     "name": "depth_error",
+     "scale": 1000,
+     "given": 293409
+    },
+    {
+     "name": "magnitude_error",
+     "scale": 1000,
+     "given": 187367
+    }
+   ],
    "files": {
     "columns": {
      "path": "comcat-global.bin.gz",
@@ -346,7 +2009,44 @@
      "sha256": "b831f634cca1c57c7326ca684a7c0ef392e5819b838dff633a266034b6069d50",
      "decoded_bytes": 5384395,
      "decoded_sha256": "0b40efc13fc902d448dccd7aaeb32cdcaa3ccf80695733f6aed39d3a4c9b01ca"
+    },
+    "more": {
+     "path": "comcat-global.more.gz",
+     "bytes": 1758419,
+     "sha256": "88ad5025cc5ed0fc88d245539344f58412b7992c8ae0965fb665222d0dc8cf91",
+     "decoded_bytes": 9776260,
+     "decoded_sha256": "60927fa6619361f4f8d787a8756453c664b098accc2df637cbc128575cd8b40a"
+    },
+    "places": {
+     "path": "comcat-global.places.gz",
+     "bytes": 1455134,
+     "sha256": "4f793b6a1e0d0b0ae637611d24254511919bd9a242b0f78a96cf9d95c627079c",
+     "decoded_bytes": 2774707,
+     "decoded_sha256": "f284e503ec3a9c88a4518d0f920f1659b82f0d3f4861cfcaa4f950387c3d138a"
     }
+   },
+   "place_text": {
+    "references": 15816,
+    "names_bytes": 330642,
+    "directions": [
+     "",
+     "E",
+     "ENE",
+     "ESE",
+     "N",
+     "NE",
+     "NNE",
+     "NNW",
+     "NW",
+     "S",
+     "SE",
+     "SSE",
+     "SSW",
+     "SW",
+     "W",
+     "WNW",
+     "WSW"
+    ]
    }
   },
   {
@@ -355,10 +2055,15 @@
     "en": "Relocated catalogue, 1981 to June 2011",
     "es": "Catálogo relocalizado, 1981 a junio de 2011"
    },
+   "label": {
+    "en": "Southern California · relocated · 1981–2011",
+    "es": "Sur de California · relocalizado · 1981–2011"
+   },
    "region": {
     "en": "Southern California",
     "es": "Sur de California"
    },
+   "provider_id": "scedc",
    "provider": "Southern California Earthquake Data Center (SCEDC), Caltech",
    "events": 502962,
    "first_ms": 347161769040,
@@ -612,8 +2317,8 @@
     }
    ],
    "note": {
-    "en": "The file gives magnitude 0.0 to the events without an assigned magnitude; here they appear without magnitude.",
-    "es": "El archivo da magnitud «0.0» a los eventos sin magnitud asignada; aquí aparecen sin magnitud."
+    "en": "The file gives magnitude 0.0 to the events without an assigned magnitude; here they appear without magnitude. Errors of 0, 99 or -1 km mean that the file has none; here they appear as not given.",
+    "es": "El archivo da magnitud «0.0» a los eventos sin magnitud asignada; aquí aparecen sin magnitud. Los errores de 0, 99 o -1 km indican que el archivo no tiene ninguno; aquí aparecen como no indicados."
    },
    "citation": [
     "Hauksson E, Yang W, Shearer PM (2012) Waveform relocated earthquake catalog for southern California (1981 to June 2011). Bull Seismol Soc Am 102(5):2239-2244. https://doi.org/10.1785/0120120010",
@@ -626,6 +2331,30 @@
    },
    "source_page": "https://scedc.caltech.edu/data/alt-2011-dd-hauksson-yang-shearer.html",
    "event_page": null,
+   "more": [
+    {
+     "name": "country"
+    },
+    {
+     "name": "state"
+    },
+    {
+     "name": "file",
+     "values": [
+      "hs_1981_2011_06_comb_K2_A.cat_so_SCSN_v01"
+     ]
+    },
+    {
+     "name": "horizontal_error",
+     "scale": 1000,
+     "given": 500598
+    },
+    {
+     "name": "depth_error",
+     "scale": 1000,
+     "given": 493615
+    }
+   ],
    "files": {
     "columns": {
      "path": "scsn-hs2011.bin.gz",
@@ -640,6 +2369,13 @@
      "sha256": "bab24847ba12f5ed9c3cc5163600ab3ed0ddcc669d6fbd46efc50e7a5909e7ca",
      "decoded_bytes": 4013974,
      "decoded_sha256": "4f2c89a3cca2b9534eb30eda72477c8731533f5e68936cd9915adb700df6158d"
+    },
+    "more": {
+     "path": "scsn-hs2011.more.gz",
+     "bytes": 1076059,
+     "sha256": "6e9193fec1130002081d04d750e1d8bb6a0864fbda53ea1439293c1c4b5c03e2",
+     "decoded_bytes": 6035544,
+     "decoded_sha256": "64b3f3a0266e8c0d09f0d2f2b887b3f58bf997ca8ca0289c7eb067596e73edeb"
     }
    }
   },
@@ -649,10 +2385,15 @@
     "en": "Relocated catalogue, 1981 to 2025",
     "es": "Catálogo relocalizado, 1981 a 2025"
    },
+   "label": {
+    "en": "Southern California · relocated · 1981–2025",
+    "es": "Sur de California · relocalizado · 1981–2025"
+   },
    "region": {
     "en": "Southern California",
     "es": "Sur de California"
    },
+   "provider_id": "scedc",
    "provider": "Southern California Earthquake Data Center (SCEDC), Caltech",
    "events": 808517,
    "first_ms": 347161769554,
@@ -922,8 +2663,8 @@
     }
    ],
    "note": {
-    "en": "The file gives magnitude 0.0 to the events without an assigned magnitude; here they appear without magnitude. Some pairs of events have the same time and position; the notes of the provider describe them.",
-    "es": "El archivo da magnitud «0.0» a los eventos sin magnitud asignada; aquí aparecen sin magnitud. Algunos pares de eventos tienen la misma hora y posición; las notas del proveedor los describen."
+    "en": "The file gives magnitude 0.0 to the events without an assigned magnitude; here they appear without magnitude. Errors of 0, 99 or -1 km mean that the file has none; here they appear as not given. The errors of the events located with GrowClust are relative to their cluster. Some pairs of events have the same time and position; the notes of the provider describe them.",
+    "es": "El archivo da magnitud «0.0» a los eventos sin magnitud asignada; aquí aparecen sin magnitud. Los errores de 0, 99 o -1 km indican que el archivo no tiene ninguno; aquí aparecen como no indicados. Los errores de los eventos localizados con GrowClust son relativos a su grupo. Algunos pares de eventos tienen la misma hora y posición; las notas del proveedor los describen."
    },
    "citation": [
     "Hauksson E, Yang W, Shearer PM (2012) Waveform relocated earthquake catalog for southern California (1981 to June 2011). Bull Seismol Soc Am 102(5):2239-2244. https://doi.org/10.1785/0120120010",
@@ -936,6 +2677,71 @@
    },
    "source_page": "https://scedc.caltech.edu/data/alt-2011-dd-hauksson-yang-shearer.html",
    "event_page": null,
+   "more": [
+    {
+     "name": "country"
+    },
+    {
+     "name": "state"
+    },
+    {
+     "name": "file",
+     "values": [
+      "sc_1981_2025_1d_3d_gc_soda_noqb_10_1_SCSN.gc"
+     ]
+    },
+    {
+     "name": "magnitude_type",
+     "values": [
+      [
+       "l",
+       394810
+      ],
+      [
+       "c",
+       206590
+      ],
+      [
+       "",
+       106670
+      ],
+      [
+       "h",
+       68838
+      ],
+      [
+       "n",
+       30893
+      ],
+      [
+       "w",
+       509
+      ],
+      [
+       "r",
+       179
+      ],
+      [
+       "d",
+       27
+      ],
+      [
+       "e",
+       1
+      ]
+     ]
+    },
+    {
+     "name": "horizontal_error",
+     "scale": 1000,
+     "given": 717334
+    },
+    {
+     "name": "depth_error",
+     "scale": 1000,
+     "given": 710689
+    }
+   ],
    "files": {
     "columns": {
      "path": "scsn-gc2025.bin.gz",
@@ -950,6 +2756,13 @@
      "sha256": "890d75b20144e5194dfd428e27efd7d0498de6fefd732f32d6bef5b3877658d5",
      "decoded_bytes": 6777124,
      "decoded_sha256": "3072562b504996c86eae55559cfb0ca5e73449f8038848b642619105e6dac5c6"
+    },
+    "more": {
+     "path": "scsn-gc2025.more.gz",
+     "bytes": 2396225,
+     "sha256": "ff1fe3a657ec018ff2863eeb40dd60bae1b44d573bec317c1c445f1e522946ea",
+     "decoded_bytes": 10510721,
+     "decoded_sha256": "2f902685f864127adb16e652dc054b0533bbe253bd23af923e7e9756b7647c5b"
     }
    }
   },
@@ -959,10 +2772,15 @@
     "en": "QTM, template matching",
     "es": "QTM, comparación con plantillas"
    },
+   "label": {
+    "en": "Southern California · QTM · 2008–2017",
+    "es": "Sur de California · QTM · 2008–2017"
+   },
    "region": {
     "en": "Southern California",
     "es": "Sur de California"
    },
+   "provider_id": "scedc",
    "provider": "Southern California Earthquake Data Center (SCEDC), Caltech",
    "events": 1811362,
    "first_ms": 1199145691150,
@@ -1214,6 +3032,20 @@
    },
    "source_page": "https://scedc.caltech.edu/data/qtm-catalog.html",
    "event_page": null,
+   "more": [
+    {
+     "name": "country"
+    },
+    {
+     "name": "state"
+    },
+    {
+     "name": "file",
+     "values": [
+      "qtm_final_9.5dev.hypo"
+     ]
+    }
+   ],
    "files": {
     "columns": {
      "path": "scedc-qtm.bin.gz",
@@ -1228,6 +3060,13 @@
      "sha256": "f7b47860c8de0423213362066499d9c43b4c3a6978231d99172a8a670d79bafc",
      "decoded_bytes": 13646448,
      "decoded_sha256": "4b5839a3554257d86e49efa914b161465c554ce0334c737e1cfb5d12d231ef54"
+    },
+    "more": {
+     "path": "scedc-qtm.more.gz",
+     "bytes": 200612,
+     "sha256": "5ec40eab4e89adaaaccbe90bad9078c4d68c598d02ee729a4aa91354b14614d0",
+     "decoded_bytes": 7245448,
+     "decoded_sha256": "5cc479fa015715a0a0a09b16ff90aeca02331351b3fbcd4de3dffb15e6f4ebb2"
     }
    }
   },
@@ -1237,10 +3076,15 @@
     "en": "GeoNet earthquake catalogue",
     "es": "Catálogo de sismos de GeoNet"
    },
+   "label": {
+    "en": "New Zealand · 1987–2025",
+    "es": "Nueva Zelanda · 1987–2025"
+   },
    "region": {
     "en": "New Zealand",
     "es": "Nueva Zelanda"
    },
+   "provider_id": "geonet",
    "provider": "GeoNet, Earth Sciences New Zealand (formerly GNS Science)",
    "events": 714078,
    "first_ms": 536488007372,
@@ -1545,18 +3389,306 @@
     }
    ],
    "note": {
-    "en": "The file includes records of other types, such as quarry blasts and distant earthquakes outside the interest of the network; these types start unchecked. Records with magnitude -9.0 or 0.0 have no usable magnitude and appear without it. The magnitudes are of several types, mostly ML, M and MLv; this page does not show the type of each one. The change of processing system in 2012 caused steps in the magnitudes.",
-    "es": "El archivo incluye registros de otros tipos, como voladuras de cantera y sismos lejanos fuera del interés de la red; esos tipos empiezan sin marcar. Los registros con magnitud «-9.0» o «0.0» no tienen una magnitud utilizable y aparecen sin ella. Las magnitudes son de varios tipos, sobre todo ML, M y MLv; esta página no muestra el de cada una. El cambio de sistema de procesamiento en 2012 causó escalones en las magnitudes."
+    "en": "The file includes records of other types, such as quarry blasts and distant earthquakes outside the interest of the network; these types start unchecked. Records with magnitude -9.0 or 0.0 have no usable magnitude and appear without it, and an uncertainty of 0 appears as not given. The magnitudes are of several types, mostly ML, M and MLv. The change of processing system in 2012 caused steps in the magnitudes.",
+    "es": "El archivo incluye registros de otros tipos, como voladuras de cantera y sismos lejanos fuera del interés de la red; esos tipos empiezan sin marcar. Los registros con magnitud «-9.0» o «0.0» no tienen una magnitud utilizable y aparecen sin ella, y una incertidumbre de 0 aparece como no indicada. Las magnitudes son de varios tipos, sobre todo ML, M y MLv. El cambio de sistema de procesamiento en 2012 causó escalones en las magnitudes."
    },
    "citation": [
     "GNS Science (1970) New Zealand Earthquake Catalogue [Data set]. GNS Science, GeoNet. https://doi.org/10.21420/0S8P-TZ38"
    ],
    "terms": {
-    "en": "Licensed by GeoNet under Creative Commons Attribution 3.0 New Zealand (https://creativecommons.org/licenses/by/3.0/nz/) (data policy: https://www.geonet.org.nz/policy). This page uses some columns of the original records. The CSV gives positions rounded to seven decimals, depths to the metre and magnitudes to four decimals; the table and the card of an event show fewer. The project's MIT licence does not apply to them and no endorsement is implied. We acknowledge the New Zealand GeoNet programme and its sponsors NHC, Earth Sciences NZ, LINZ, NEMA and MBIE for providing data/images used in this study.",
-    "es": "GeoNet los publica con la licencia Creative Commons Attribution 3.0 New Zealand (https://creativecommons.org/licenses/by/3.0/nz/) (política de datos: https://www.geonet.org.nz/policy). Esta página usa algunas columnas de los registros originales. El CSV da las posiciones redondeadas a siete decimales, las profundidades al metro y las magnitudes a cuatro decimales; la tabla y la ficha de un evento muestran menos. La licencia MIT del proyecto no se les aplica y no se da a entender ningún respaldo. We acknowledge the New Zealand GeoNet programme and its sponsors NHC, Earth Sciences NZ, LINZ, NEMA and MBIE for providing data/images used in this study."
+    "en": "Licensed by GeoNet under Creative Commons Attribution 3.0 New Zealand (https://creativecommons.org/licenses/by/3.0/nz/) (data policy: https://www.geonet.org.nz/policy). This page uses some columns of the original records. The CSV gives positions rounded to seven decimals, depths to the metre, magnitudes to four decimals and errors to three; the table and the card of an event show fewer. The project's MIT licence does not apply to them and no endorsement is implied. We acknowledge the New Zealand GeoNet programme and its sponsors NHC, Earth Sciences NZ, LINZ, NEMA and MBIE for providing data/images used in this study.",
+    "es": "GeoNet los publica con la licencia Creative Commons Attribution 3.0 New Zealand (https://creativecommons.org/licenses/by/3.0/nz/) (política de datos: https://www.geonet.org.nz/policy). Esta página usa algunas columnas de los registros originales. El CSV da las posiciones redondeadas a siete decimales, las profundidades al metro, las magnitudes a cuatro decimales y los errores a tres; la tabla y la ficha de un evento muestran menos. La licencia MIT del proyecto no se les aplica y no se da a entender ningún respaldo. We acknowledge the New Zealand GeoNet programme and its sponsors NHC, Earth Sciences NZ, LINZ, NEMA and MBIE for providing data/images used in this study."
    },
    "source_page": "https://quakesearch.geonet.org.nz/",
    "event_page": "https://www.geonet.org.nz/earthquake/{id}",
+   "more": [
+    {
+     "name": "country"
+    },
+    {
+     "name": "state"
+    },
+    {
+     "name": "file",
+     "values": [
+      "geonet-nz_19870101T000000_19880101T000000.csv",
+      "geonet-nz_19880101T000000_19890101T000000.csv",
+      "geonet-nz_19890101T000000_19900101T000000.csv",
+      "geonet-nz_19900101T000000_19910101T000000.csv",
+      "geonet-nz_19910101T000000_19920101T000000.csv",
+      "geonet-nz_19920101T000000_19930101T000000.csv",
+      "geonet-nz_19930101T000000_19930702T120000.csv",
+      "geonet-nz_19930702T120000_19940101T000000.csv",
+      "geonet-nz_19940101T000000_19940702T120000.csv",
+      "geonet-nz_19940702T120000_19950101T000000.csv",
+      "geonet-nz_19950101T000000_19960101T000000.csv",
+      "geonet-nz_19960101T000000_19970101T000000.csv",
+      "geonet-nz_19970101T000000_19980101T000000.csv",
+      "geonet-nz_19980101T000000_19990101T000000.csv",
+      "geonet-nz_19990101T000000_20000101T000000.csv",
+      "geonet-nz_20000101T000000_20010101T000000.csv",
+      "geonet-nz_20010101T000000_20010702T120000.csv",
+      "geonet-nz_20010702T120000_20020101T000000.csv",
+      "geonet-nz_20020101T000000_20030101T000000.csv",
+      "geonet-nz_20030101T000000_20030702T120000.csv",
+      "geonet-nz_20030702T120000_20040101T000000.csv",
+      "geonet-nz_20040101T000000_20040702T000000.csv",
+      "geonet-nz_20040702T000000_20050101T000000.csv",
+      "geonet-nz_20050101T000000_20050702T120000.csv",
+      "geonet-nz_20050702T120000_20060101T000000.csv",
+      "geonet-nz_20060101T000000_20070101T000000.csv",
+      "geonet-nz_20070101T000000_20070702T120000.csv",
+      "geonet-nz_20070702T120000_20080101T000000.csv",
+      "geonet-nz_20080101T000000_20080702T000000.csv",
+      "geonet-nz_20080702T000000_20090101T000000.csv",
+      "geonet-nz_20090101T000000_20090702T120000.csv",
+      "geonet-nz_20090702T120000_20100101T000000.csv",
+      "geonet-nz_20100101T000000_20100702T120000.csv",
+      "geonet-nz_20100702T120000_20110101T000000.csv",
+      "geonet-nz_20110101T000000_20110702T120000.csv",
+      "geonet-nz_20110702T120000_20120101T000000.csv",
+      "geonet-nz_20120101T000000_20120702T000000.csv",
+      "geonet-nz_20120702T000000_20130101T000000.csv",
+      "geonet-nz_20130101T000000_20130702T120000.csv",
+      "geonet-nz_20130702T120000_20140101T000000.csv",
+      "geonet-nz_20140101T000000_20140702T120000.csv",
+      "geonet-nz_20140702T120000_20150101T000000.csv",
+      "geonet-nz_20150101T000000_20150702T120000.csv",
+      "geonet-nz_20150702T120000_20160101T000000.csv",
+      "geonet-nz_20160101T000000_20160702T000000.csv",
+      "geonet-nz_20160702T000000_20161001T120000.csv",
+      "geonet-nz_20161001T120000_20170101T000000.csv",
+      "geonet-nz_20170101T000000_20170702T120000.csv",
+      "geonet-nz_20170702T120000_20180101T000000.csv",
+      "geonet-nz_20180101T000000_20180702T120000.csv",
+      "geonet-nz_20180702T120000_20190101T000000.csv",
+      "geonet-nz_20190101T000000_20190702T120000.csv",
+      "geonet-nz_20190702T120000_20200101T000000.csv",
+      "geonet-nz_20200101T000000_20200702T000000.csv",
+      "geonet-nz_20200702T000000_20210101T000000.csv",
+      "geonet-nz_20210101T000000_20210702T120000.csv",
+      "geonet-nz_20210702T120000_20220101T000000.csv",
+      "geonet-nz_20220101T000000_20220702T120000.csv",
+      "geonet-nz_20220702T120000_20230101T000000.csv",
+      "geonet-nz_20230101T000000_20230702T120000.csv",
+      "geonet-nz_20230702T120000_20240101T000000.csv",
+      "geonet-nz_20240101T000000_20240702T000000.csv",
+      "geonet-nz_20240702T000000_20250101T000000.csv",
+      "geonet-nz_20250101T000000_20250702T120000.csv",
+      "geonet-nz_20250702T120000_20260101T000000.csv"
+     ]
+    },
+    {
+     "name": "magnitude_type",
+     "values": [
+      [
+       "ML",
+       403800
+      ],
+      [
+       "M",
+       226269
+      ],
+      [
+       "MLv",
+       80323
+      ],
+      [
+       "Mw",
+       1387
+      ],
+      [
+       "Mw(mB)",
+       1127
+      ],
+      [
+       "mB",
+       624
+      ],
+      [
+       "Mb",
+       480
+      ],
+      [
+       "",
+       59
+      ],
+      [
+       "MS",
+       6
+      ],
+      [
+       "Md",
+       1
+      ],
+      [
+       "Ms(BB)",
+       1
+      ],
+      [
+       "mb",
+       1
+      ]
+     ]
+    },
+    {
+     "name": "source_event_type",
+     "values": [
+      [
+       "earthquake",
+       598669
+      ],
+      [
+       "",
+       106261
+      ],
+      [
+       "quarry blast",
+       5003
+      ],
+      [
+       "outside of network interest",
+       2384
+      ],
+      [
+       "not locatable",
+       668
+      ],
+      [
+       "other",
+       630
+      ],
+      [
+       "volcano-tectonic",
+       190
+      ],
+      [
+       "explosion",
+       128
+      ],
+      [
+       "snow avalanche",
+       78
+      ],
+      [
+       "landslide",
+       35
+      ],
+      [
+       "volcanic tremor",
+       9
+      ],
+      [
+       "experimental explosion",
+       4
+      ],
+      [
+       "volcanic hybrid",
+       4
+      ],
+      [
+       "controlled explosion",
+       3
+      ],
+      [
+       "sonic boom",
+       3
+      ],
+      [
+       "volcanic eruption",
+       3
+      ],
+      [
+       "debris avalanche",
+       2
+      ],
+      [
+       "duplicate",
+       1
+      ],
+      [
+       "induced earthquake",
+       1
+      ],
+      [
+       "nuclear explosion",
+       1
+      ],
+      [
+       "volcanic long-period",
+       1
+      ]
+     ]
+    },
+    {
+     "name": "depth_type",
+     "values": [
+      [
+       "",
+       501549
+      ],
+      [
+       "operator assigned",
+       212405
+      ],
+      [
+       "from location",
+       124
+      ]
+     ]
+    },
+    {
+     "name": "evaluation_method",
+     "values": [
+      [
+       "GROPE",
+       404922
+      ],
+      [
+       "LOCSAT",
+       182704
+      ],
+      [
+       "NonLinLoc",
+       125955
+      ],
+      [
+       "",
+       384
+      ],
+      [
+       "FixedHypocenter",
+       113
+      ]
+     ]
+    },
+    {
+     "name": "evaluation_status",
+     "values": [
+      [
+       "reviewed",
+       404924
+      ],
+      [
+       "confirmed",
+       200826
+      ],
+      [
+       "",
+       106518
+      ],
+      [
+       "preliminary",
+       1810
+      ]
+     ]
+    },
+    {
+     "name": "magnitude_error",
+     "scale": 1000,
+     "given": 458865
+    }
+   ],
    "files": {
     "columns": {
      "path": "geonet-nz.bin.gz",
@@ -1571,6 +3703,13 @@
      "sha256": "db98a012bc8afd72c46e351ccb7ea640eba3222a82f6d578430b913afaed76c1",
      "decoded_bytes": 6807952,
      "decoded_sha256": "b362a71fca71cefbbe42b99a57cc5ffd00a4587685f79051e69ddb6298fc921a"
+    },
+    "more": {
+     "path": "geonet-nz.more.gz",
+     "bytes": 1306641,
+     "sha256": "d1d4f0b380d81e7e30d4b3824afdad7456d4a4b6c28f2594b724b28363035d7f",
+     "decoded_bytes": 9283014,
+     "decoded_sha256": "8932c0b73d15c5f68aab3720a478ad6ef7f038351675a54421e9995308369266"
     }
    }
   }

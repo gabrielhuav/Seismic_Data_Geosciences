@@ -8,6 +8,13 @@
   const defaults = Object.freeze({search: '', yearFrom: 1900, yearTo: 2026, magMin: 3.5, magMax: 10,
     magType: '', originSource: '', depthMax: 1000, missingOnly: false, unmOnly: false, country: '', admin1: '', exactCopies: false});
   const keys = Object.keys(defaults);
+  // Filters that came with version 6 of the addresses: exact dates, a minimum depth, the two
+  // categories of a large catalogue and which catalogues are in the joint view of all of them. A
+  // selection has them only when they are used, so the documents and the addresses of the other
+  // selections do not change.
+  const extras = Object.freeze({dateFrom: '', dateTo: '', depthMin: '', kindA: '', kindB: '', catalogs: ''});
+  const extraKeys = {dateFrom: 'dfrom', dateTo: 'dto', depthMin: 'dmin', kindA: 'ka', kindB: 'kb', catalogs: 'in'};
+  const worldCatalog = 'world-catalogs';
   const tabs = ['home', 'catalog', 'sources', 'analysis', 'comparison', 'revisions', 'sql', 'methods','quick','top','recurrence','help','sequences','figures','large'];
   const sorts = ['recent', 'oldest', 'mag'];
   const defaultCatalog = 'usgs-na-2020-2025', legacyCatalog = 'usgs-mx-historical';
@@ -19,6 +26,33 @@
   const countrySpecials = ['outside','boundary','invalid'];
   const admin1Specials = ['admin1-outside','admin1-boundary','admin1-invalid','admin1-unavailable'];
   const validHash = value => typeof value === 'string' && /^[a-f0-9]{64}$/.test(value);
+
+  const validDate = value => /^\d{4}-\d\d-\d\d$/.test(value) && value >= '1900-01-01' && value <= '2026-12-31'
+    && new Date(value + 'T00:00:00Z').toISOString().slice(0, 10) === value;
+  const isDate = value => {try {return validDate(value);} catch (_) {return false;}};
+  function validateExtras(f, options, errors) {
+    const used = {};
+    for (const key of ['dateFrom', 'dateTo']) {
+      const value = String(f[key] ?? '').trim();
+      if (value && !isDate(value)) errors.push(key);else if (value) used[key] = value;
+    }
+    if (used.dateFrom && used.dateTo && used.dateFrom > used.dateTo) errors.push('dateTo');
+    const depth = String(f.depthMin ?? '').trim();
+    if (depth !== '') {
+      used.depthMin = Number(depth);
+      if (!Number.isFinite(used.depthMin) || used.depthMin < -100 || used.depthMin > f.depthMax) errors.push('depthMin');
+    }
+    for (const key of ['kindA', 'kindB']) {
+      const value = String(f[key] ?? '');
+      if (!value) {if (options.catalog?.usual?.[key]) used[key] = '';continue;}
+      used[key] = value;
+      if (value.length > 80 || !options.catalog?.kinds?.[key]?.includes(value)) errors.push(key);
+    }
+    const members = String(f.catalogs ?? '').split(',').filter(Boolean), known = options.catalog?.members || [];
+    if (members.some(id => !known.includes(id)) || new Set(members).size !== members.length) errors.push('catalogs');
+    else if (members.length && members.length < known.length) used.catalogs = known.filter(id => members.includes(id)).join(',');
+    return used;
+  }
 
   function validateFilters(input, options = {}) {
     const f = {...defaults, ...input}, errors = [];
@@ -47,24 +81,27 @@
     }
     for (const key of ['missingOnly', 'unmOnly', 'exactCopies']) if (typeof f[key] !== 'boolean') errors.push(key);
     if (f.unmOnly && options.catalog && options.catalog.id !== legacyCatalog) errors.push('unmOnly');
-    return {valid: !errors.length, filters: Object.fromEntries(keys.map(k => [k, f[k]])), errors: [...new Set(errors)]};
+    const used = validateExtras(f, options, errors);
+    return {valid: !errors.length, filters: {...Object.fromEntries(keys.map(k => [k, f[k]])), ...used}, errors: [...new Set(errors)]};
   }
 
-  function validMap(value) {
-    return Array.isArray(value) && value.length === 3 && value.every(Number.isFinite)
-      && value[0] >= -5 && value[0] <= 85 && value[1] >= -210 && value[1] <= -40 && value[2] >= 1.5 && value[2] <= 12;
+  // The map of the large catalogues goes around the world and closer than the regional one.
+  function validMap(value, world = false) {
+    if (!Array.isArray(value) || value.length !== 3 || !value.every(Number.isFinite)) return false;
+    if (world) return Math.abs(value[0]) <= 85.06 && Math.abs(value[1]) <= 180 && value[2] >= 0 && value[2] <= 14;
+    return value[0] >= -5 && value[0] <= 85 && value[1] >= -210 && value[1] <= -40 && value[2] >= 1.5 && value[2] <= 12;
   }
 
   function catalogDefaults(catalog) {
     return {...defaults, yearFrom: catalog?.years?.[0] ?? defaults.yearFrom,
-      yearTo: catalog?.years?.[1] ?? defaults.yearTo, magMin: catalog?.minimum_magnitude ?? defaults.magMin};
+      yearTo: catalog?.years?.[1] ?? defaults.yearTo, magMin: catalog?.minimum_magnitude ?? defaults.magMin, ...catalog?.usual};
   }
 
   function catalogFromURL(input, options = {}) {
     const p = new URL(input).searchParams;
     const fallback = p.get('v') === '1' ? legacyCatalog : options.defaultCatalog || defaultCatalog;
     const requested = p.get('v') === '1' ? legacyCatalog : p.get('catalog') || fallback;
-    if (requested === 'all-catalogs' && ['4','5'].includes(p.get('v'))) return requested;
+    if (requested === 'all-catalogs' && ['4','5','6'].includes(p.get('v'))) return requested;
     return !options.catalogs || options.catalogs.some(c => (typeof c === 'string' ? c : c.id) === requested) ? requested : fallback;
   }
 
@@ -74,7 +111,9 @@
     const filterOptions = {...options,catalog:{...definition,id:catalog}};
     const initial = catalogDefaults(definition), raw = {...initial};
     if (params.has('catalog') && params.get('catalog') !== catalog) invalid.push('catalog');
+    const version = params.get('v'), world = Boolean(definition?.large);
     for (const k of keys) if (params.has(urlKeys[k])) raw[k] = params.get(urlKeys[k]);
+    for (const [k, name] of Object.entries(extraKeys)) if (params.has(name)) {if (version === '6') raw[k] = params.get(name);else invalid.push(name);}
     if (params.has('missing')) {
       if (!['0', '1'].includes(params.get('missing'))) invalid.push('missing');
       raw.missingOnly = params.get('missing') === '1';
@@ -84,12 +123,13 @@
       raw.exactCopies = params.get('copies') === '1';
     }
     if (params.has('unmOnly')) {
-      if (!['3','4','5'].includes(params.get('v')) || !['0', '1'].includes(params.get('unmOnly'))) invalid.push('unmOnly');
-      raw.unmOnly = ['3','4','5'].includes(params.get('v')) && params.get('unmOnly') === '1';
+      if (!['3','4','5','6'].includes(version) || !['0', '1'].includes(params.get('unmOnly'))) invalid.push('unmOnly');
+      raw.unmOnly = ['3','4','5','6'].includes(version) && params.get('unmOnly') === '1';
     }
-    if (params.has('country') && !['4','5'].includes(params.get('v'))) {invalid.push('country');raw.country='';}
-    if (params.has('adm') && params.get('v') !== '5') {invalid.push('adm');raw.admin1='';}
-    if (params.get('v') === '5') {
+    if (raw.exactCopies && world) {invalid.push('copies');raw.exactCopies = false;}
+    if (params.has('country') && !['4','5','6'].includes(version)) {invalid.push('country');raw.country='';}
+    if (params.has('adm') && !['5','6'].includes(version)) {invalid.push('adm');raw.admin1='';}
+    if (version === '5' || version === '6' && !world && params.has('adm')) {
       if (!params.get('adm')) invalid.push('adm');
       if (!validHash(params.get('adh')) || params.get('adh') !== options.admin1Hash) {invalid.push('adh');raw.admin1='';}
       if (!params.get('geo') || params.get('geo') !== options.geographyHash) {invalid.push('geo');raw.admin1='';}
@@ -119,41 +159,45 @@
     if (params.has('c')) {
       const pieces = params.get('c').split(',');
       const center = pieces.length === 3 && pieces.every(p => p.trim() !== '') ? pieces.map(Number) : [];
-      if (validMap(center)) view.map = center; else invalid.push('c');
+      if (validMap(center, world)) view.map = center; else invalid.push('c');
     }
     if (params.has('base')) {if (bases.includes(params.get('base'))) view.base = params.get('base');else invalid.push('base');}
-    if (params.has('v') && !['1','2','3','4','5'].includes(params.get('v'))) invalid.push('v');
+    if (params.has('v') && !['1','2','3','4','5','6'].includes(params.get('v'))) invalid.push('v');
     if (params.has('snapshot') && params.get('snapshot') !== options.snapshot) invalid.push('snapshot');
-    if (params.has('geo') && params.get('geo') !== options.geographyHash) invalid.push('geo');
+    if (params.has('geo') && params.get('geo') !== (world ? options.regionsHash : options.geographyHash)) invalid.push('geo');
     return {view, invalid: [...new Set(invalid)]};
   }
 
+  // `view.world` is a selection with events of the large catalogues, and `view.definition` the entry of its catalogue.
   function serialize(view, base) {
-    const checked = validateFilters(view.filters);
+    const checked = validateFilters(view.filters, {catalog: view.definition || (view.filters.unmOnly ? null : {})}), {world = false} = view;
     if (!checked.valid || !tabs.includes(view.tab) || !sorts.includes(view.sort) || !['es', 'en'].includes(view.lang)) throw Error('Invalid view');
     if (checked.filters.unmOnly && (view.catalog || legacyCatalog) !== legacyCatalog) throw Error('UNM attribution requires the Mexico catalogue');
-    if (checked.filters.admin1 && (!validHash(view.admin1Geography) || !validHash(view.geography))) throw Error('Admin-1 views require country and subdivision index hashes');
+    if (checked.filters.admin1 && !world && (!validHash(view.admin1Geography) || !validHash(view.geography))) throw Error('Admin-1 views require country and subdivision index hashes');
     const url = new URL(base); url.search = ''; url.hash = '';
-    const p = url.searchParams; p.set('v', checked.filters.admin1 ? '5' : checked.filters.country || view.catalog === 'all-catalogs' ? '4' : '3'); p.set('lang', view.lang);
+    const extended = world || Object.keys(extras).some(k => k in checked.filters);
+    const p = url.searchParams; p.set('v', extended ? '6' : checked.filters.admin1 ? '5' : checked.filters.country || view.catalog === 'all-catalogs' ? '4' : '3'); p.set('lang', view.lang);
     p.set('catalog', view.catalog || legacyCatalog);
     if (view.base && bases.includes(view.base) && view.base !== 'local') p.set('base', view.base);
     if (view.snapshot) p.set('snapshot', view.snapshot);
     if ((checked.filters.country || view.catalog==='all-catalogs') && view.geography) p.set('geo',view.geography);
-    if (checked.filters.admin1) p.set('adh',view.admin1Geography);
+    if (checked.filters.admin1 && !world) p.set('adh',view.admin1Geography);
     // Numeric bounds are explicit so a registry update cannot silently alter a saved selection.
     for (const k of keys) if (typeof defaults[k] === 'number' || checked.filters[k] !== defaults[k]) p.set(urlKeys[k], typeof defaults[k] === 'boolean' ? (checked.filters[k] ? '1' : '0') : String(checked.filters[k]));
+    for (const [k, name] of Object.entries(extraKeys)) if (k in checked.filters && checked.filters[k] !== (view.definition?.usual?.[k] ?? '')) p.set(name, String(checked.filters[k]));
     if (view.tab !== 'catalog') p.set('tab', view.tab);
     if (view.sort !== 'recent') p.set('sort', view.sort);
     if (view.revision) p.set('rev', view.revision);
     if (view.event) p.set('event', view.event);
-    if (validMap(view.map)) p.set('c', view.map.map((n, i) => Number(n.toFixed(i === 2 ? 2 : 5))).join(','));
+    if (validMap(view.map, world)) p.set('c', view.map.map((n, i) => Number(n.toFixed(i === 2 ? 2 : 5))).join(','));
     return url.href;
   }
 
-  function filterEvents(events, f, sort = 'recent') {
+  // Whether a record passes the filters.
+  function matcher(f) {
     const searchText = text => String(text || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-    const q = searchText(f.search);
-    const rows = events.filter(e => e.year >= f.yearFrom && e.year <= f.yearTo && e.mag >= f.magMin && e.mag <= f.magMax
+    const q = searchText(f.search), until = f.dateTo ? f.dateTo + '~' : '', least = f.depthMin ?? '';
+    return e => e.year >= f.yearFrom && e.year <= f.yearTo && e.mag >= f.magMin && e.mag <= f.magMax
       && (e.depth === null ? f.depthMax === 1000 : e.depth <= f.depthMax)
       && (!f.magType || (f.magType === '__missing__' ? !e.magType : e.magType === f.magType))
       && (!f.originSource || e.locationSource === f.originSource)
@@ -162,7 +206,12 @@
       && (!f.country || e.country_id === f.country)
       && (!f.admin1 || e.admin1_id === f.admin1)
       && (!q || searchText(e.id).includes(q) || searchText(e.source_event_id).includes(q) || searchText(e.place).includes(q)
-        || (f.exactCopies && (e.exact_member_keys||[]).some(key=>searchText(key).includes(q)))));
+        || (f.exactCopies && (e.exact_member_keys||[]).some(key=>searchText(key).includes(q))))
+      && (!f.dateFrom || e.time >= f.dateFrom) && (!until || e.time <= until)
+      && (least === '' || (e.depth !== null && e.depth >= least));
+  }
+  function filterEvents(events, f, sort = 'recent') {
+    const rows = events.filter(matcher(f));
     rows.sort(sort === 'mag' ? (a,b) => b.mag-a.mag || b.time.localeCompare(a.time)
       : sort === 'oldest' ? (a,b) => a.time.localeCompare(b.time) : (a,b) => b.time.localeCompare(a.time));
     return rows;
@@ -178,7 +227,10 @@
     } else if (geography && Object.hasOwn(geography,'admin1')) {
       const {admin1: ignored, ...countryGeography} = geography; geography = countryGeography;
     }
-    const version = activeAdmin1 ? '5' : catalog?.id === 'all-catalogs' || view.filters.country ? '4' : '3';
+    const extended = Object.keys(extras).filter(k => k in view.filters);
+    const version = extended.length ? '6' : activeAdmin1 ? '5' : catalog?.id === 'all-catalogs' || view.filters.country ? '4' : '3';
+    const extraRules = extended.length ? {dates:'Inclusive UTC calendar dates of the origin time (dateFrom, dateTo), in addition to the years.',
+      depthMin:'Inclusive minimum; records without a documented depth in kilometres are left out when it is set.'} : {};
     const withoutAdmin1 = {...view,filters:{...view.filters,admin1:''}};
     if (catalog?.id === 'all-catalogs') {
       if (!inputs?.length || !geography) throw Error('Combined queries require all source and geography evidence');
@@ -191,6 +243,7 @@
         predicate_rules:{...queryDocument({view:withoutAdmin1,catalog:inputs[0].catalog,manifest:inputs[0].manifest,assetHashes:inputs[0].hashes,rows:[],pageURL,createdUTC}).predicate_rules,
           composition:'All packaged rows retained in registry order. Composite key catalogId~packagedId. Exact USGS shared identifiers flagged; no cross-provider event reconciliation or deduplication.',
           country:'Exact match to the derived country_id in the hash-identified land-polygon index; offshore/outside, boundary/ambiguous and invalid remain separate.',
+          ...extraRules,
           ...(activeAdmin1 ? {admin1:'Exact admin1_id match in the hash-identified subdivision index, conditional on the retained country_id. No nearest-subdivision or locality-text assignment.'} : {})},
         limits:['Counts are source records, not unique or independent earthquakes. Coverage windows and source semantics differ. Shared USGS IDs are flagged, not removed.',
           'Proximity across providers does not establish event identity. No cross-provider duplicate matching is inferred.',
@@ -231,6 +284,7 @@
         originSource: 'Exact locationSource match; not a country assignment.',
         country:'Exact match to derived country_id from generalized Natural Earth land polygons. Offshore/outside and boundary/ambiguous remain separate; no nearest-country or place-name inference.',
         ...(activeAdmin1 ? {admin1:'Exact admin1_id match in the hash-identified subdivision index, conditional on the retained country_id. No nearest-subdivision or locality-text assignment.'} : {}),
+        ...extraRules,
         missing_magnitude_type: 'The sentinel __missing__ selects absent magnitude types.',
         sort_ties: 'mag uses descending origin time as a tiebreaker; time ties preserve packaged row order.',
         map: 'Map bounds, zoom, language, selected event and tab do not alter the filter or CSV.'
@@ -297,5 +351,5 @@
     ];
     return query;
   }
-  return {defaults, tabs, defaultCatalog, legacyCatalog, unmSourceCodes, isUnmAttributed, catalogDefaults, catalogFromURL, validateFilters, validMap, parseURL, serialize, filterEvents, queryDocument};
+  return {defaults, extras, tabs, defaultCatalog, legacyCatalog, worldCatalog, matcher, unmSourceCodes, isUnmAttributed, catalogDefaults, catalogFromURL, validateFilters, validMap, parseURL, serialize, filterEvents, queryDocument};
 });

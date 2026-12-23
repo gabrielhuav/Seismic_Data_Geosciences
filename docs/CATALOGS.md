@@ -129,7 +129,7 @@ No country is inferred from a reported nearby locality, source agency or the
 nearest coast, and a country filter does not silently capture that country's
 offshore seismicity.
 
-The all-catalogue view retains **287,936 rows**: 14,041 USGS North America,
+The view of the four catalogues of North America retains **287,936 rows**: 14,041 USGS North America,
 24,994 USGS Mexico, 6,613 NRCan and 242,288 direct SSN. These are source-record
 counts, not a unique earthquake count. The two USGS packages contain 39,035
 rows with 36,872 distinct ComCat identifiers: 2,163 identifiers occur in both
@@ -245,9 +245,11 @@ identify the attribution predicate separately from the actual distributor.
 
 ## Large catalogues
 
-The workspace **Large catalogues** shows five more public catalogues, one at a time.
-They are separate from the four catalogues above: they are not in
-`data/catalogs.json`, in the combined view or in the country index.
+Five more public catalogues are in the menus of the observatory next to the four above, one at a time
+or [all nine together](#the-nine-together). The four and their files stay as they are:
+the five are not in `data/catalogs.json` or in the country index, but in
+`large-catalogues/data/manifest.json`, and each one is downloaded when it is chosen. The workspace
+**Large catalogues** adds exact days, drawn areas and known sequences for one of them at a time.
 
 | Catalogue | Provider | Period | Events | Magnitudes | Without magnitude |
 | --- | --- | --- | ---: | --- | ---: |
@@ -263,17 +265,34 @@ files, after checking their SHA-256. This is what it keeps and what it changes:
 
 - **Rows.** All of them, ordered by origin time and then by identifier.
 - **Columns.** Origin time in milliseconds, latitude, longitude, depth, magnitude,
-  identifier and two categories. Uncertainties, stations, agencies, place names, the
-  magnitude types of GeoNet and the other columns stay in the packed copies.
+  identifier and two categories. A second file has, for every record, the provider's file
+  that it comes from, the country and the state of its epicentre and, where the provider
+  gives them, the type of magnitude, the contributing network, the agencies of the location
+  and of the magnitude, the errors of position, depth and magnitude, and the type of event,
+  of depth and of evaluation of GeoNet. ComCat has another file with its descriptions of the
+  place. Phases, stations, residuals and the other columns stay in the packed copies.
 - **Rounding.** The three catalogues of southern California have none. Positions of ComCat
-  and GeoNet are rounded to seven decimals of a degree, depths to the metre and
-  magnitudes to four decimals.
+  and GeoNet are rounded to seven decimals of a degree, depths to the metre, magnitudes to
+  four decimals and errors to three.
+- **What is not given.** Some files write a number where they have no value: errors of 0, 99
+  or −1 km in the two relocated catalogues of southern California, a depth error of −1 km in
+  ComCat and an uncertainty of 0 in GeoNet. They appear as not reported.
 - **Times.** In the files of SCEDC, 47 rows have 60 seconds, 60 minutes or minute −1.
   They are read as the instant that they mean.
 - **Longitudes.** GeoNet writes 16 records with longitudes above 180 degrees; they become
   negative. The map draws the western side of the antimeridian next to the eastern one,
   so that New Zealand and the Pacific are not cut. The world map is cut in the Atlantic
   at 52 degrees west, where there are few events.
+- **Country and state.** The rule is that of the four catalogues: the land polygon that
+  contains the epicentre, with edges and overlaps apart and without the nearest coast. The
+  countries come from the Natural Earth file of the map, at 1:50 million, and the states from
+  its 1:10 million file, generalised like those of North America: 242 countries and
+  territories with 4,580 subdivisions. Of the 488,813 epicentres of ComCat, 362,088 are not
+  on land, so the filter of a country leaves out its earthquakes at sea; the search for a name
+  in the place finds many of them.
+- **Places.** Only ComCat describes the place of its records. For the others, the page gives
+  the distance and the direction to the nearest town of a short list, which the manifest has,
+  and the card of the record says so.
 - **Magnitudes.** No type is converted into another. The two relocated catalogues use 0.0
   for an event without an assigned magnitude, and GeoNet has values of −9.0 and 0.0 that
   are not usable; these events appear without magnitude.
@@ -291,6 +310,18 @@ about 5 % of false detections at the threshold of this file. Its detections that
 relocated stay at the initial position of their template, so many events share one
 position. In GeoNet, the change of processing system in 2012 caused steps in the
 magnitudes ([Christophersen et al., 2024](https://doi.org/10.1785/0120230169)).
+
+### The nine together
+
+The view of all nine catalogues has 4,613,668 records: the 287,936 of the four and
+4,325,732 of the five. They are records and not distinct earthquakes. Of the identifiers of
+`scsn-hs2011`, 97 % are also in `scsn-gc2025`, which has 287,825 in common with `scedc-qtm`;
+62 % of those of `usgs-mx-historical` and 44 % of those of `usgs-na-2020-2025` are also in
+`comcat-global`. Between agencies the same earthquake has other identifiers. Nothing is
+removed, joined or converted. Each catalogue has a box to leave it out, its own colour and
+symbol, and its own statistics by type of magnitude.
+
+### Known sequences
 
 The known sequences that the page offers, such as Landers 1992 or Tohoku 2011, are only a
 period, a box and a minimum magnitude. The script stops if the event that gives its name

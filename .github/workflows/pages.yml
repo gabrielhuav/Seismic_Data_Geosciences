@@ -73,6 +73,11 @@ jobs:
           node tests/test_native_case_appearance.cjs
           node tests/test_article_gallery.cjs
           node tests/test_large_catalogues.cjs
+          node tests/test_large_files.cjs
+          node tests/test_large_rows.cjs
+          node tests/test_large_selection.cjs
+          node tests/test_globe.cjs
+          node tests/test_world_map.cjs
       - name: Reproduce historical rankings and direct spatial pairs with an independent Python oracle
         run: python scripts/audit_historical_views.py --node node
       - name: Reproduce the independent retained-product validation

@@ -8,7 +8,7 @@ main{max-width:1480px;margin:auto;padding:22px clamp(16px,3vw,46px) 45px}.intro{
 .notice{padding:16px 20px;border:1px solid var(--warning-border);border-radius:9px;background:var(--warning-bg);display:flex;gap:20px;font-size:12px;line-height:1.6;margin:16px 0}.notice>strong{white-space:nowrap}.revision-summary{display:flex;gap:35px;padding:15px 20px;background:var(--soft)}.revision-summary div{display:flex;flex-direction:column;gap:5px}.revision-summary strong{font-size:22px}.revision-summary span{font-size:11px;color:var(--muted)}#revisionScope,#revisionNote,#revisionEvidence{padding:0 20px;font-size:12px}#revisionsPanel>h2{margin:24px 0 10px}#revisionsPanel>p{font-size:13px;color:var(--muted)}.hash{font-family:Consolas,monospace;overflow-wrap:anywhere;font-size:10px!important}.prose{padding:28px;max-width:1200px;margin:18px auto 0}.prose p,.prose li{font-size:13px;line-height:1.8}.prose h2{margin:22px 0 12px}.prose>h2:first-of-type{margin-top:0}.method-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:25px;margin:24px 0}.method-number{display:block;font-size:26px;color:var(--muted);margin-bottom:8px}.method-grid h3{margin-bottom:10px}.prose li{margin:7px 0}footer{text-align:center;background:var(--soft);border-top:1px solid var(--line);padding:27px;color:var(--muted);font-size:11px}footer>div{font-weight:700;color:var(--ink);margin-bottom:10px}footer p{margin:5px}dialog{position:fixed;max-width:760px;width:calc(100% - 30px);border:1px solid var(--control-border);border-radius:12px;padding:30px;box-shadow:0 24px 100px var(--dialog-shadow);max-height:90vh;color:var(--ink)}dialog::backdrop{background:var(--backdrop)}.close{position:absolute;top:9px;right:10px;border:0;background:transparent;font-size:25px;padding:3px 9px}dialog h2{padding-right:15px;margin-bottom:25px}dialog dl{display:grid;grid-template-columns:210px 1fr;gap:10px 15px;font-size:12px;line-height:1.5}dialog dt{color:var(--muted)}dialog dd{margin:0;overflow-wrap:anywhere}dialog a{font-size:12px}
 .primary,.search-input button{color:var(--on-accent)}.search-input button:hover{color:var(--on-accent)}.detail-actions button:hover:not(:disabled){background:var(--accent-hover);color:var(--on-accent)}
 .appearance-controls{display:flex;align-items:center;gap:9px}.appearance-controls label{font-size:9px;gap:3px}.appearance-controls select{font-size:11px;min-height:34px;padding:6px 8px;width:91px}.appearance-controls label:last-child select{width:98px}header{gap:15px}.language-control{align-self:center}
-.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--paper);color:var(--ink)}.leaflet-bar a{background:var(--paper);color:var(--ink)}.leaflet-container .leaflet-control-attribution{background:var(--paper);color:var(--ink);border-top:1px solid var(--line)}.leaflet-container .leaflet-control-attribution a{color:var(--green)}.leaflet-bar a:hover{background:var(--soft)}.leaflet-popup-close-button{color:var(--ink)!important}.country-label{text-shadow:0 1px var(--map-label-halo),1px 0 var(--map-label-halo),0 -1px var(--map-label-halo),-1px 0 var(--map-label-halo)}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--paper);color:var(--ink)}.leaflet-bar a{background:var(--paper);color:var(--ink)}:root[data-mode="dark"] .leaflet-bar a.leaflet-disabled{background:var(--soft);color:var(--muted)}.leaflet-container .leaflet-control-attribution{background:var(--paper);color:var(--ink);border-top:1px solid var(--line)}.leaflet-container .leaflet-control-attribution a{color:var(--green)}.leaflet-bar a:hover{background:var(--soft)}.leaflet-popup-close-button{color:var(--ink)!important}.country-label{text-shadow:0 1px var(--map-label-halo),1px 0 var(--map-label-halo),0 -1px var(--map-label-halo),-1px 0 var(--map-label-halo)}
 .active-filters{grid-column:1/-1;display:flex;gap:7px;flex-wrap:wrap;align-items:center;border-top:1px solid var(--line);padding-top:9px}.active-filters button{font-size:11px;padding:6px 9px;background:var(--soft);border-color:var(--control-border);max-width:100%;overflow-wrap:anywhere}.active-filters button>span{font-size:14px;margin-left:6px;color:var(--green)}.record-actions{display:flex;gap:6px}.record-selected{background:var(--soft);box-shadow:inset 3px 0 var(--green)}.detail-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.detail-actions button{background:var(--green);color:var(--on-accent)}
 body.map-expanded{overflow:hidden}.map-card.is-expanded{position:fixed;inset:10px;z-index:2000;margin:0;display:flex;flex-direction:column;border:2px solid var(--control-border);box-shadow:0 12px 80px var(--dialog-shadow)}.map-card.is-expanded .map-wrap{flex:1;min-height:0}.map-card.is-expanded #map{height:100%;min-height:0}.map-card.is-expanded .map-note{display:none}.map-card.is-expanded .legend{padding-bottom:8px}.map-card.is-expanded .base-status{margin-top:0;margin-bottom:8px}.map-card.is-expanded .section-head{padding-block:12px}.map-card.is-expanded .depth-notice{margin-top:0;margin-bottom:8px}
 .map-card.is-expanded .section-head{padding-right:245px;min-height:76px}.map-card.is-expanded #expandMap{position:fixed;top:23px;right:24px;z-index:2100;min-height:44px;padding:10px 16px;background:var(--green);border:2px solid var(--green);color:var(--on-accent);font-size:14px;box-shadow:0 2px 8px var(--dialog-shadow)}.map-card.is-expanded #expandMap:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
@@ -67,6 +67,7 @@ main { max-width:1920px; padding:22px clamp(16px,2vw,36px) 36px; }
 .intro h1 { grid-column:1; font-size:clamp(24px,2vw,34px); letter-spacing:-1.1px; }
 .intro>p:last-child { grid-column:2; grid-row:1/3; max-width:650px; margin:0; font-size:13px; line-height:1.6; }
 #loadStatus { font-size:11px; }
+#loadStatus.is-error { padding:10px 14px; border:1px solid var(--warning-border); border-radius:9px; background:var(--warning-bg); color:var(--ink); font-size:13px; }
 .view-tools { gap:7px; margin:7px 0 16px; }
 .view-tools button { font-size:11px; border-color:var(--line); }
 .view-tools>span { margin-left:auto; }
@@ -672,7 +673,7 @@ header { position:sticky; top:0; z-index:1000; }
 .deliverables-card { display:block; }
 .export-workspace { display:grid; grid-template-columns:minmax(260px,.65fr) minmax(0,1.35fr); gap:25px; margin:20px 0; }
 .export-configuration { padding:20px; background:var(--paper); border:1px solid var(--line); border-radius:5px; }
-.package-formats { display:flex; gap:20px; padding:15px 0 22px; }
+.package-formats { display:flex; flex-wrap:wrap; gap:10px 14px; padding:15px 0 22px; }
 .package-formats label { font:13px Consolas,monospace; color:var(--ink); }
 #exportPackage { width:100%; min-height:48px; border-radius:4px; }
 .export-configuration details { border-top:1px solid var(--line); margin-top:20px; padding-top:15px; }
@@ -724,7 +725,7 @@ header { position:sticky; top:0; z-index:1000; }
 
 .series-numeric{color:var(--ink);border-bottom:2px dotted var(--ink)}
 
-.loading-progress{margin:10px 0 18px;padding:14px 20px;background:var(--paper);border:1px solid var(--line);border-radius:8px}.loading-progress progress{width:100%;height:12px;accent-color:var(--green)}.loading-progress[hidden]{display:none}
+.loading-progress{position:sticky;top:calc(var(--app-header-height,88px) + 8px);z-index:1000;margin:10px 0 18px;padding:14px 20px;background:var(--paper);border:1px solid var(--line);border-radius:8px}.loading-progress progress{width:100%;height:12px;accent-color:var(--green)}.loading-progress[hidden]{display:none}
 
 .map-card .map-actions{align-items:center}.plate-switch{display:flex;flex-direction:row;align-items:center;gap:6px;font-size:12px;white-space:nowrap;min-height:34px}.plate-switch input{width:16px;height:16px;min-height:16px;padding:0;margin:0;accent-color:var(--green)}.dialog-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-end}#countryPrompt{max-width:min(560px,90vw);padding:28px}#countryPrompt p{line-height:1.6}#admin1Status{font-size:11px;line-height:1.4}#tectonicStatus:empty{display:none}#tectonicStatus{max-width:100%;padding:6px 20px;margin:0;background:var(--paper)}
 .inline-report-paper iframe[srcdoc]:not([srcdoc=""]) + [data-i18n="previewPending"]{display:none}
@@ -736,7 +737,7 @@ header { position:sticky; top:0; z-index:1000; }
 .observatory-workbench{display:grid;grid-template-columns:195px minmax(0,1fr) 190px;gap:14px;align-items:stretch}
 .workbench-inputs,.workbench-outputs{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:17px 13px;min-width:0}
 .observatory-workbench h2{font-size:18px;line-height:1.25;margin:10px 0 18px}.observatory-workbench .eyebrow{font-size:9px;letter-spacing:.1em}
-.workbench-source{display:grid;grid-template-columns:1fr auto;width:100%;text-align:left;padding:13px 10px;margin:9px 0;border-radius:4px;background:var(--soft);border:1px solid var(--line);color:var(--ink)}
+.workbench-source{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;width:100%;text-align:left;padding:13px 10px;margin:9px 0;border-radius:4px;background:var(--soft);border:1px solid var(--line);color:var(--ink)}
 .workbench-source span{font-size:12px;font-weight:700}.workbench-source b{font:12px Consolas,monospace}.workbench-source small{grid-column:1/-1;font-size:10px;color:var(--muted);padding-top:7px}.workbench-source.is-active{border-color:var(--green);box-shadow:inset 3px 0 var(--green)}
 #workbenchAll,#workbenchSourceInfo{width:100%;font-size:11px;margin:8px 0;padding:11px 7px;border-radius:4px;white-space:normal}
 .workbench-outputs>button{width:100%;display:block;text-align:left;margin:8px 0;padding:11px;background:var(--soft);border:1px solid var(--line);border-radius:4px;color:var(--ink)}
@@ -755,11 +756,19 @@ header { position:sticky; top:0; z-index:1000; }
 /* Home has room for the complete desktop toolbar, rather than the narrow
    explorer sidebar toolbar. Expanded and mobile layouts retain their rules. */
 @media(min-width:1101px){.home-map-mount .map-card:not(.is-expanded) .map-actions{max-width:none;flex-direction:row;flex-wrap:wrap;align-items:flex-end}}
+@media(min-width:1101px){#catalogPanel .map-card:not(.is-expanded) .section-head>div:first-child{flex:1 1 230px;min-width:0}#catalogPanel .map-card:not(.is-expanded) .map-actions{flex:0 1 auto;max-width:560px;flex-direction:row;flex-wrap:wrap;align-items:flex-end}}
 
 /* One catalogue identity flows from source selection into the actual map canvas.
    Themes do not change these hues; codes, labels and marker shapes also identify it. */
 .source-swatch{display:inline-block;flex:none;width:12px;height:12px;background:var(--catalogue-color,#64748b);border:1px solid var(--catalogue-color,#64748b);vertical-align:middle}
 .source-swatch.shape-circle{border-radius:50%}.source-swatch.shape-square{border-radius:0}.source-swatch.shape-triangle{clip-path:polygon(50% 0,100% 100%,0 100%);width:14px;height:13px}.source-swatch.shape-diamond{transform:rotate(45deg);width:10px;height:10px;margin:2px}
+/* The large catalogues: the same corners as the symbols of the map. */
+.source-swatch:is(.shape-hexagon,.shape-down,.shape-star,.shape-plus,.shape-pentagon){width:14px;height:14px;border:0}
+.source-swatch.shape-hexagon{clip-path:polygon(100% 50%,75% 93.3%,25% 93.3%,0% 50%,25% 6.7%,75% 6.7%)}
+.source-swatch.shape-down{clip-path:polygon(50% 100%,2.5% 10%,97.5% 10%)}
+.source-swatch.shape-star{clip-path:polygon(50% 0%,63.5% 31.5%,97.6% 34.5%,71.8% 57.1%,79.4% 90.5%,50% 72.9%,20.6% 90.5%,28.2% 57.1%,2.4% 34.5%,36.5% 31.5%);width:16px;height:16px}
+.source-swatch.shape-plus{clip-path:polygon(31% 0%,69% 0%,69% 31%,100% 31%,100% 69%,69% 69%,69% 100%,31% 100%,31% 69%,0% 69%,0% 31%,31% 31%)}
+.source-swatch.shape-pentagon{clip-path:polygon(50% 0%,97.6% 34.6%,79.4% 90.4%,20.6% 90.4%,2.4% 34.6%)}
 .source-deck article.source-contract{border-top-color:var(--catalogue-color,var(--green))}.source-contract.is-active{box-shadow:inset 0 0 0 1px var(--catalogue-color,var(--green))}
 .source-contract .source-number{display:inline-flex;align-items:center;gap:7px;border-color:var(--catalogue-color,var(--line));color:var(--ink)}
 .source-contract .source-select-title{border:0;padding:0;background:transparent;color:var(--ink);font:inherit;letter-spacing:inherit;text-align:left}.source-contract .source-select-title:hover:not(:disabled){background:transparent;color:var(--green);text-decoration:underline;text-underline-offset:4px}
@@ -988,3 +997,74 @@ body[data-article-figure] .quick-answer, body[data-article-figure] #comparisonWo
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* ---------- the map of the world and the filters of the large catalogues ---------- */
+:root{--map-density:#63af9e,#168a77,#036152,#003a30,#001914;--map-depth:#e38f23,#db6400,#cc3b26,#ac1948,#790f5b,#3d0f59;--map-plates:#8a4b2a}
+:root[data-theme="blue"]{--map-density:#6fa1e3,#3977c8,#0e509d,#002e66,#001232}
+:root[data-theme="maroon"]{--map-density:#da7d9e,#ba4a77,#8e2152,#5b0530,#2b0114}
+:root[data-mode="dark"]{--map-density:#337a6c,#37a08c,#61c6b1,#a2e4d4,#e1fcf5;--map-depth:#ffe79d,#ffc18e,#ff9887,#f569a0,#c05cc2,#805ebe;--map-plates:#e0a27c}
+:root[data-mode="dark"][data-theme="blue"]{--map-density:#416da7,#4f8ddf,#7bb3ff,#b9d7ff,#eff6ff}
+:root[data-mode="dark"][data-theme="maroon"]{--map-density:#9e4d6b,#d2608c,#fb85b1,#fec0d4,#fef1f5}
+.world-map-canvas{position:absolute;pointer-events:none}
+.world-map-canvas[hidden]{display:none}
+.world-legend{display:flex;flex-wrap:wrap;align-items:flex-start;gap:12px 40px;padding:14px 20px 12px;border-top:1px solid var(--line);font-size:13px;line-height:1.5;color:var(--muted)}
+.world-legend[hidden]{display:none}
+.world-legend p{margin:0}
+.world-map-ramp{width:320px;max-width:100%}
+.world-map-ramp div{height:12px;margin-top:7px;border-radius:2px}
+.world-map-ramp ol{position:relative;height:22px;margin:0;padding:0;list-style:none;color:var(--ink);font-variant-numeric:tabular-nums}
+.world-map-ramp li{position:absolute;top:6px;transform:translateX(-50%);white-space:nowrap}
+.world-map-ramp li::before{content:"";position:absolute;left:50%;top:-5px;height:4px;border-left:1px solid var(--muted)}
+.world-map-ramp li[style="left:0.00%"]{transform:none}
+.world-map-ramp li[style="left:0.00%"]::before{left:0}
+.world-map-ramp li[style="left:100.00%"]{transform:translateX(-100%)}
+.world-map-ramp li[style="left:100.00%"]::before{left:auto;right:0}
+.world-map-unknown{display:flex;align-items:center;gap:7px}
+.world-map-unknown i{width:12px;height:12px;border-radius:50%}
+.world-map-sizes svg{display:block;margin-top:4px;fill:none;stroke:var(--ink)}
+.world-map-sizes text{fill:var(--ink);stroke:none;font:12px Inter,"Segoe UI",Arial,sans-serif;text-anchor:middle}
+.world-map-notes{flex:1 1 280px;margin:0;padding:0;list-style:none}
+.world-map-notes li+li{margin-top:4px}
+.world-map-notes svg{vertical-align:middle}
+body[data-map-extent="world"] :is(.symbol-size-legend,.legend-size-note){display:none}
+.catalog-members{min-width:0;margin:0;padding:10px 12px 12px;border:1px solid var(--line);border-radius:8px}
+.catalog-members[hidden]{display:none}
+.catalog-members legend{padding:0 5px;font-size:11px;color:var(--muted)}
+.catalog-members label{display:flex;align-items:center;gap:7px;margin-top:7px;font-size:12px;color:var(--ink)}
+.catalog-members input{flex:none;width:16px;height:16px;min-height:16px;margin:0;padding:0;accent-color:var(--catalogue-color,var(--green))}
+.catalog-members small{margin-left:auto;color:var(--muted);font-variant-numeric:tabular-nums}
+.world-offer{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:0 0 14px;padding:12px 16px;border:1px solid var(--line);border-left:4px solid var(--green);border-radius:8px;background:var(--soft);font-size:13px;line-height:1.5}
+.world-offer[hidden]{display:none}
+.world-offer button{margin-left:auto}
+.filter-note{margin:0;font-size:11px;line-height:1.6;color:var(--muted)}
+.filter-note[hidden]{display:none}
+.catalog-workspace .filter-note button{padding:3px 9px;min-height:28px;font-size:11px}
+#kindAControl,#kindBControl{grid-column:1/-1}
+.core-filters input[type="date"]{padding-inline:6px;font-size:12px}
+.explorer-toolbar>.check,.explorer-toolbar form>.check{align-self:flex-start}
+/* In the live diagram the map has the room: one line of controls and one key. The rest is in the other views. */
+@media(min-width:1101px){
+body:not(.article-figure) #architectureMapMount .map-card:not(.is-expanded) :is(#magnitudeLabelNote,.legend-size-note,.map-coordinate-control,.map-base-control,.north-arrow,.plate-switch,.map-mode-control:has(#mapPointColor),#resetMap,#largeMapKey){display:none}
+body:not(.article-figure) #architectureMapMount .map-card:not(.is-expanded):has(#mapPointLegend:not([hidden])) #worldLegend{display:none}
+body:not(.article-figure) #architectureMapMount .map-card:not(.is-expanded) .section-head{flex-wrap:nowrap;align-items:center;justify-content:space-between;flex:none}
+body:not(.article-figure) #architectureMapMount .map-card:not(.is-expanded) .map-actions{flex-wrap:nowrap;align-items:end}
+body:not(.article-figure) #architectureMapMount .map-card:not(.is-expanded) .magnitude-tone-legend{padding:5px 10px}
+body:not(.article-figure) #architectureMapMount .map-card:not(.is-expanded) .magnitude-tone-legend>*{font-size:12px}
+body:not(.article-figure) #architectureMapMount .map-card:not(.is-expanded) .magnitude-tone-legend>span>i{width:15px!important;height:15px!important;flex-basis:15px}
+}
+@media(max-width:1100px){
+body:not(.article-figure) #architectureMapMount{height:auto}
+body:not(.article-figure) #architectureMapMount .map-card:not(.is-expanded){height:auto}
+body:not(.article-figure) #architectureMapMount .map-card:not(.is-expanded) #map{height:420px}
+}
+.architecture-more p{font-size:13px;margin:0 0 6px}#architectureLarge{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}#architectureLarge .workbench-source{margin:0}
+body:not(.article-figure) #magnitudeLabelNote{margin:7px 18px 10px}
+.loading-progress #cancelLoad{margin-top:4px}
+#largePrompt{max-width:min(520px,90vw);padding:28px}
+#largePrompt h2{margin-top:0}
+@media(max-width:700px){.world-legend{gap:10px 24px;padding:12px 14px;font-size:12px}.world-offer button{margin-left:0;width:100%}}
+/* The large notes of the expanded map are for the figures of the article. */
+body:not(.article-figure) .map-card.is-expanded:not(.map-key-large) :is(.base-status,#tectonicStatus){font-size:13px!important;line-height:1.4;margin-top:4px;margin-bottom:4px}
+.integrity-status{color:var(--muted)}
+.map-status:empty{display:none}
+.is-over-card{visibility:hidden}

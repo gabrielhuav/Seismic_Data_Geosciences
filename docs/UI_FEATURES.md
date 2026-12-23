@@ -137,6 +137,8 @@ forecasts are implemented in this revision.
 Scientific exports are disabled while source bytes are loading or predicates are
 invalid. In that state the analysis view clears stale values. Language, theme and
 appearance changes relabel/redraw the view without changing the selected records.
+The Spanish page writes numbers as in Mexico, 4,613,668 and 7.2; `preferences.js`
+asks for that format wherever a module asks for `es`.
 
 The frontend checks exercise navigation/query preservation, source inventory,
 real-data summary agreement, matching report/query IDs and input hashes, CSV/JSON/
@@ -183,10 +185,12 @@ change the filter, reported coordinates, CSV, row counts or underlying evidence.
 
 ## Data sources and SSN/UNAM attribution
 
-The **Data source / Fuente de datos** selector offers three distributors: USGS,
-NRCan and direct SSN/UNAM. Four catalogues remain individually selectable;
-the combined option displays their source records together without treating the
-sum as independent earthquakes. An unversioned entry opens all four catalogues
+The **Data source / Fuente de datos** selector offers five distributors: USGS,
+NRCan, direct SSN/UNAM, SCEDC/Caltech and GeoNet. The four catalogues of North America
+are described here and the five large ones [below](#the-five-large-catalogues-and-all-nine).
+Each of the nine is individually selectable. **The four of North America** and **All nine
+catalogues** display source records together without treating the
+sum as independent earthquakes. An unversioned entry opens the four catalogues
 on Home; versioned links preserve their explicit catalogue selection. Selecting
 SSN loads or reuses its verified package; its exact byte size is
 reported during loading when supplied by the registry. Scientific controls and
@@ -312,13 +316,61 @@ their hashes remain unchanged. Mixed-source exports retain source-specific
 raw fields rather than harmonizing clocks, status vocabularies or magnitude
 types.
 
+## The five large catalogues and all nine
+
+ComCat worldwide, two relocated catalogues of southern California, QTM and GeoNet for New
+Zealand have 488,813 to 1,811,362 records each. Since interface version 2026.12.23.1 they
+are in the same menus as the four catalogues of North America, with the same filters, map,
+table, statistics and exports.
+[What their files contain, what was changed and the terms](CATALOGS.md#large-catalogues).
+
+- **Download.** A large catalogue is downloaded when it is chosen: 7 to 23 MB, and 66 MB for
+  all of them. The page shows the progress and a button to cancel, and checks the SHA-256
+  before it reads a file. In a narrow window, or when the browser asks to save data, it asks
+  before it downloads more than 4 MB. A failure gives its reason and offers Retry, and the
+  other catalogues stay available.
+- **All nine catalogues.** The joint view has 4,613,668 records. A box for each catalogue
+  leaves it out or brings it back, with the number of its selected records. The same
+  earthquake can be in several catalogues: nothing is joined or removed between them. The
+  view of the four of North America stays as it was, with its 287,936 records, and offers a
+  button that adds the five.
+- **Filters.** The filters of the other catalogues, and four more: exact days in UTC with
+  both days included, a minimum depth and up to two categories of the catalogue, such as the
+  type of event or the location method. The quarry blasts and the other types of GeoNet start
+  hidden, and the page says how many they are. A record without magnitude is kept only when no
+  limit is set on the magnitude. What a catalogue does not give, such as the type of magnitude
+  of QTM, is named instead of offering an empty filter. The search covers the identifier, the
+  place, the country and the state, without accents or capitals.
+- **Country and state.** Every country of the world and its first-order subdivisions, by the
+  land polygon that contains the epicentre. Most epicentres of ComCat are at sea: the page
+  says how many records of the selection are not on land, and offers the search of the name of
+  the country in the place.
+- **Map.** The whole world, which repeats from side to side. *Automatic* draws the symbol of
+  each catalogue when 20,000 records or fewer are in view, and above that the number of
+  records in squares of two screen pixels, on a logarithmic scale with its key. *Epicentres*,
+  *Density* and *Heat map* choose one of them. Among the records whose centres fall in the
+  same half pixel only the one with the largest magnitude is drawn; all are counted. Records
+  beyond 85.05 degrees of latitude are counted and exported, but not drawn, and the key says
+  how many they are. A click opens the largest record at that point, or the nearest one.
+- **Statistics.** The same summaries by catalogue and exact type of magnitude, without
+  conversion. Above 300,000 records they are computed after the map is drawn.
+- **Exports.** The CSV has every column that the page keeps of the selected records, with
+  its progress. The query JSON (`seismic-large-query/1`) names each file with its SHA-256,
+  the filters, the rules, the citations and the terms, and identifies the selection by the
+  number of records of each catalogue and the SHA-256 of their row numbers. The ZIP leaves out
+  the records when they are more than 500,000.
+- **Address.** Views with a large catalogue use protocol **v6**, which adds the days, the
+  minimum depth, the two categories and the catalogues on the map. The addresses of the four
+  catalogues keep their protocols and their results.
+
 ## Large catalogues
 
-Interface version 2026.12.22.1 adds a workspace for five public catalogues of 488,813 to
-1,811,362 events, too large for the map and the table of the Catalogue workspace. It
-follows Catalogue in the list of workspaces and is linked from Home. It has its own
-filters and address, `?workspace=large`, and changes nothing in the other workspaces.
-[What the files contain, what was changed and the terms](CATALOGS.md#large-catalogues).
+Interface version 2026.12.22.1 added a workspace that studies one of the five large
+catalogues at a time, with drawn areas, known sequences and linked charts. It follows
+Catalogue in the list of workspaces and is linked from Home. It has its own filters and
+address, `?workspace=large`. A link in Catalogue opens the same dates, magnitudes, depths and
+categories here, and a link here opens them in Catalogue. The country, the text and the
+agency are only in Catalogue, and the drawn area only here.
 
 - **Catalogues.** Five cards give region, period, number of events, smallest magnitude
   and download size. One catalogue is shown at a time; ComCat opens first. Its file is

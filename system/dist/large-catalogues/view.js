@@ -30,7 +30,7 @@
       largest: 'Largest events of the selection', empty: 'No event passes these filters.', timeUtc: 'Time (UTC)', latitude: 'Latitude', longitude: 'Longitude', show: 'Show on map',
       position: 'Position', noMagnitude: 'without magnitude', noIdentifiers: 'the identifiers could not be downloaded: {reason}', page: 'Page of the event at the provider, if it has one', polar: 'This event is beyond {limit}° of latitude, outside this map: the card is at the edge.', outside: 'This event is not in the current selection.', shared: 'One of {n} selected events at this position.',
       take: 'Export and share', csv: 'Download the selection (CSV)', preparing: 'Preparing: {percent} %', contents: 'The file has the numbers of the provider, the identifiers and the categories. Its first lines give the source, the citation, the terms, the filters and the meaning of the codes.',
-      address: 'Address of this view', copy: 'Copy the address of this view', copied: 'Address copied',
+      address: 'Address of this view', explore: 'Open these dates, magnitudes and depths in “Explore”, with countries, table, statistics and SQL', copy: 'Copy the address of this view', copied: 'Address copied',
       source: 'Source and terms', cite: 'Cite as', sourcePage: 'Page of the catalogue at the provider', values: 'The numbers are those of the provider. Magnitudes of different types are not converted.', joined: 'Rare types are joined under “other types”.',
       csvSource: 'Source', csvTerms: 'Terms', csvFilters: 'Filters', csvEvents: '{n} of {total} events. Times are UTC. An empty magnitude means that the provider gives no usable value.', csvEmpty: '(empty)'
     },
@@ -57,7 +57,7 @@
       largest: 'Eventos mayores de la selección', empty: 'Ningún evento cumple estos filtros.', timeUtc: 'Tiempo (UTC)', latitude: 'Latitud', longitude: 'Longitud', show: 'Ver en el mapa',
       position: 'Posición', noMagnitude: 'sin magnitud', noIdentifiers: 'no se pudieron descargar los identificadores: {reason}', page: 'Página del evento en el proveedor, si la tiene', polar: 'Este evento está a más de {limit}° de latitud, fuera de este mapa: la ficha está en el borde.', outside: 'Este evento no está en la selección actual.', shared: 'Uno de los {n} eventos seleccionados en esta posición.',
       take: 'Exportar y compartir', csv: 'Descargar la selección (CSV)', preparing: 'Preparando: {percent} %', contents: 'El archivo tiene los números del proveedor, los identificadores y las categorías. Sus primeras líneas dan la fuente, la cita, las condiciones, los filtros y el significado de los códigos.',
-      address: 'Dirección de esta vista', copy: 'Copiar la dirección de esta vista', copied: 'Dirección copiada',
+      address: 'Dirección de esta vista', explore: 'Abrir estas fechas, magnitudes y profundidades en «Explorar», con países, tabla, estadísticas y SQL', copy: 'Copiar la dirección de esta vista', copied: 'Dirección copiada',
       source: 'Fuente y condiciones', cite: 'Citar como', sourcePage: 'Página del catálogo en el proveedor', values: 'Los números son los del proveedor. Las magnitudes de distintos tipos no se convierten.', joined: 'Los tipos poco frecuentes se reúnen en «otros tipos».',
       csvSource: 'Fuente', csvTerms: 'Condiciones', csvFilters: 'Filtros', csvEvents: '{n} de {total} eventos. Los tiempos son UTC. Una magnitud vacía significa que el proveedor no da un valor utilizable.', csvEmpty: '(vacío)'
     }
@@ -70,19 +70,19 @@
   const rgb = colour => `rgb(${colour})`;
   const roundUp = value => { const ten = 10 ** Math.floor(Math.log10(value)); return [1, 2, 5, 10].find(k => k * ten >= value) * ten; };
 
-  function mount(host, {manifest, folder, query, getLanguage, onStateChange}) {
-    const catalogues = manifest.catalogues, bases = Object.keys(root.SeismicBasemaps), cache = new Map(), charts = {};
+  function mount(host, {files, query, getLanguage, onStateChange}) {
+    const R = root.SeismicLargeRows, {manifest} = files, catalogues = manifest.catalogues, bases = Object.keys(root.SeismicBasemaps), charts = {};
     const box = document.createElement('div');
     box.className = 'large-catalogues';
     host.replaceChildren(box);
     const $ = name => box.querySelector('#lc-' + name);
     let {view, invalid} = S.parse(query, catalogues, bases), catalogue = catalogues.find(c => c.key === view.catalogue);
     let data = null, rows = new Uint32Array(0), land = [], coasts = [], plates = [];
-    let beyond = 0, strongest = 0, deep = [], chosen = -1, pressed = null, drawing = null, loading = null, offered = null, opening = 0, asked = 0, exporting = false, moving = false, lastControl = '', language = '', queued = 0, tiles = null, credits = '';
+    let beyond = 0, strongest = 0, deep = [], chosen = -1, pressed = null, drawing = null, loading = null, offered = null, opening = 0, asked = 0, exporting = false, moving = false, naming = false, lastControl = '', language = '', queued = 0, tiles = null, credits = '';
 
     /* ---------- words and numbers ---------- */
     const t = (key, values = {}) => COPY[language][key].replace(/\{(\w+)\}/g, (_, name) => values[name]);
-    /* As in the other workspaces, the language gives the format: 1.811.362 and 7,20 in Spanish. */
+    /* As in the other workspaces, 1,811,362 and 7.20 in both languages: the Spanish of the page is that of Mexico (preferences.js). */
     const plain = (value, most = 4, least = 0) => value.toLocaleString(language, {minimumFractionDigits: least, maximumFractionDigits: most});
     const number = (value, digits = 0) => plain(value, digits, digits);
     const megabytes = bytes => number(bytes / 1e6, 1);
@@ -112,24 +112,8 @@
     }
 
     /* ---------- files ---------- */
-    /* Each file is asked for once; after a failure it can be asked for again. */
-    const once = (key, make) => { if (!cache.has(key)) cache.set(key, make().catch(error => { cache.delete(key); throw error; })); return cache.get(key); };
-    const unpack = async packed => new Uint8Array(await new Response(packed.stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
-
-    /* A lost connection is said in the words of the page, because those of the browser are in its own language. */
-    async function download(address, signal, progress) {
-      const online = promise => promise.catch(() => { throw new Error(t('offline')); }), response = await online(fetch(new URL(address, folder), {signal})), chunks = [];
-      if (!response.ok) throw new Error('HTTP ' + response.status);
-      const reader = response.body.getReader();
-      for (let done = 0, chunk; !(chunk = await online(reader.read())).done;) { chunks.push(chunk.value); progress?.(done += chunk.value.length); }
-      return new Blob(chunks);
-    }
-    /* Bytes of a file of the manifest: its SHA-256 is checked before it is decoded. */
-    async function fetchFile(file, signal, progress) {
-      const packed = await download('data/' + file.path + '?v=' + file.sha256.slice(0, 12), signal, progress), digest = new Uint8Array(await crypto.subtle.digest('SHA-256', await packed.arrayBuffer()));
-      if (Array.from(digest, byte => byte.toString(16).padStart(2, '0')).join('') !== file.sha256) throw new Error(t('changed'));
-      return unpack(packed);
-    }
+    /* A lost connection and a file that changed are said in the words of the page. */
+    const reason = error => error.code === 'offline' || error.code === 'changed' ? t(error.code) : error.message;
     /* Lines on the plane at zoom 0, as numbers x, y, x, y..., with their limits. */
     function shape(points) {
       const xy = new Float32Array(points.length * 2), limits = [Infinity, Infinity, -Infinity, -Infinity];
@@ -153,20 +137,20 @@
       return list.filter(line => line.length > 1).map(shape);
     }
     async function readLand() {
-      const rings = JSON.parse(new TextDecoder().decode(await fetchFile(manifest.world))).countries.flatMap(country => country.rings);
+      const rings = (await files.world()).flatMap(country => country.rings);
       return {land: rings.map(shape), coasts: coastsOf(rings)};
     }
     async function readPlates() {
-      return JSON.parse(new TextDecoder().decode(await unpack(await download('../data/tectonic-plates.geojson.gz')))).features.filter(feature => feature.properties.kind === 'boundary')
+      return JSON.parse(new TextDecoder().decode(await files.unpack(await files.download('../data/tectonic-plates.geojson.gz')))).features.filter(feature => feature.properties.kind === 'boundary')
         .flatMap(({geometry}) => geometry.type === 'LineString' ? [geometry.coordinates] : geometry.coordinates).map(shape);
     }
-    const identifiers = () => once(catalogue.key + ' ids', async () => new TextDecoder().decode(await fetchFile(catalogue.files.ids)).split('\n'));
+    const identifiers = () => files.identifiers(catalogue.key);
 
-    async function readColumns(wanted) {
-      const file = wanted.files.columns, progress = done => notice(t('downloading', {name: wanted.name[language], done: megabytes(done), size: megabytes(file.bytes)}), done / file.bytes);
+    function readColumns() {
+      const {name, files: {columns: {bytes}}} = catalogue, progress = done => notice(t('downloading', {name: name[language], done: megabytes(done), size: megabytes(bytes)}), done / bytes);
       loading = new AbortController();
       progress(0);
-      return S.decode(await fetchFile(file, loading.signal, progress), wanted);
+      return files.columns(catalogue.key, {signal: loading.signal, progress});
     }
 
     /* Loads what the view needs and is not here yet, and shows it. Only the last call counts. */
@@ -174,7 +158,7 @@
       const now = ++opening;
       let columns;
       readLines().catch(() => {});   // at the same time as the events; `drawLines` says whether it failed
-      try { columns = await once(catalogue.key, () => readColumns(catalogue)); } catch (error) { if (now === opening) failed(error, open); return; }
+      try { columns = await readColumns(); } catch (error) { if (now === opening) failed(error, open); return; }
       if (now !== opening) return;
       data = columns;
       notice('');
@@ -183,8 +167,8 @@
       if (view.event) openWanted();
     }
     /* The outlines and, when they are wanted, the plate boundaries. The events are shown without them too. The message of a failure goes away when nothing is missing. */
-    const readLines = () => Promise.all([once('world', readLand).then(world => { ({land, coasts} = world); paint(); }), view.plates && once('plates', readPlates).then(lines => { plates = lines; paint(); })]);
-    const drawLines = () => readLines().then(() => { if (offered === drawLines) notice(''); }, error => failed(error, drawLines));
+    const readLines = () => Promise.all([files.once('land of the page', readLand).then(world => { ({land, coasts} = world); paint(); }), view.plates && files.once('plates of the page', readPlates).then(lines => { plates = lines; paint(); })]);
+    const drawLines = () => readLines().then(() => { if (offered === drawLines) notice(''); }, error => { if (data) failed(error, drawLines); });
     /* The event of the address. */
     async function openWanted() {
       try {
@@ -203,7 +187,7 @@
       place.innerHTML = `<p id="lc-said">${escape(text)}</p>` + (again ? `<button type="button" id="lc-retry" class="primary">${t('retry')}</button>` : `<progress aria-labelledby="lc-said" max="1" value="${share}"></progress>`);
       if (again) $('retry').addEventListener('click', () => { notice(''); again(); });
     }
-    const failed = (error, again) => notice(t('failed', {reason: error.message}), 0, again);
+    const failed = (error, again) => notice(t('failed', {reason: reason(error)}), 0, again);
     /* A message in its own place, which is hidden while there is none. */
     function tell(name, text) { const place = $(name); place.hidden = !text; place.textContent = text; }
 
@@ -271,6 +255,7 @@
     const ranges = {period: ['from', 'to'], magnitude: ['mmin', 'mmax'], depth: ['dmin', 'dmax'], area: ['south', 'west', 'north', 'east']};
     /* Writes the state in the controls, except in the field that is being typed. */
     function writeFilters(typed) {
+      $('explore').href = root.SeismicLargeSelection.exploreAddress(view, R.definition(catalogue, manifest), language);
       for (const name of ['from', 'to', 'mmin', 'mmax', 'dmin', 'dmax']) if (name !== typed) $(name).value = view[name] ?? '';
       ranges.area.forEach((name, k) => { if (name !== typed) $(name).value = view.area ? view.area[k] : ''; });
       if ($('unknown')) $('unknown').checked = view.unknown;
@@ -303,6 +288,8 @@
       const [south, north] = [a.lat, b.lat].sort((p, q) => p - q), [west, east] = [a.lng, b.lng].sort((p, q) => p - q);
       return [Math.max(-EDGE, south), ...(east - west >= 359.9 ? [-180] : [normal(west)]), Math.min(EDGE, north), ...(east - west >= 359.9 ? [180] : [normal(east)])].map(value => Number(value.toFixed(3)));
     }
+    /* An area beyond the edge of the map changes nothing. */
+    function takeArea(area, control) { if (!S.problems({...S.initial(catalogue), area}).length) change({area}, control); }
     /* Below 1000 pixels the filters are over the map, and the button of the bar opens and closes them. */
     function showFilters(shown) {
       $('filters').classList.toggle('is-open', shown);
@@ -360,13 +347,13 @@
       if (moving) return;
       const centre = map.getCenter();
       view.map = [Number(centre.lat.toFixed(4)), Number(centre.lng.toFixed(4)), Number(map.getZoom().toFixed(2))];
-      emit('');
+      if (!naming) emit('');
     }
     map.on('move zoomend', paint).on('moveend', moved);
-    map.on('popupclose', () => { chosen = -1; if (!moving) { view.event = ''; emit(''); } map.setMaxBounds(edges()); paint(); });
+    map.on('popupclose', () => { chosen = -1; naming = false; if (!moving) { view.event = ''; emit(''); } map.setMaxBounds(edges()); paint(); });
     map.on('click', event => {
       if (drawing || !data || event.containerPoint.distanceTo(pressed) > 4) return;   // the end of a drag is no click
-      const row = S.pick(rows, data, frame(), event.containerPoint.x, event.containerPoint.y, 14, circles ? radius : () => 0);
+      const row = S.pick(rows, data, frame(), event.containerPoint.x, event.containerPoint.y, 14, circles ? radius : () => CELL);   // of the records of a square of the density, the largest
       if (row >= 0) openEvent(row);
     });
     node.addEventListener('pointerdown', event => {
@@ -378,7 +365,7 @@
       if (!drawing?.end) return;
       const area = areaBetween(drawing.start, drawing.end);
       stopDrawing();
-      if (!S.problems({...S.initial(catalogue), area}).length) change({area}, 'drawn area');
+      takeArea(area, 'drawn area');
     });
     node.addEventListener('dragstart', event => event.preventDefault());   // of the browser, when the text around is selected
     document.addEventListener('keydown', event => { if (event.key === 'Escape' && drawing) stopDrawing(); });
@@ -586,7 +573,7 @@
     }
     const ramp = (title, background, ticks) => `<div class="lc-ramp"><p>${title}</p><div style="background:${background}"></div><ol>${ticks.map(([p, text]) => `<li style="left:${(p * 100).toFixed(2)}%">${text}</li>`).join('')}</ol></div>`;
     function densityKey(top) {
-      const cosine = latitude => Math.cos(latitude * Math.PI / 180), bounds = map.getBounds(), centre = cosine(map.getCenter().lat), narrower = Math.min(cosine(bounds.getSouth()), cosine(bounds.getNorth())) < .8 * centre;
+      const cosine = latitude => Math.cos(latitude * Math.PI / 180), bounds = map.getBounds(), centre = cosine(Math.max(-EDGE, Math.min(EDGE, map.getCenter().lat))), narrower = Math.min(cosine(bounds.getSouth()), cosine(bounds.getNorth())) < .8 * centre;
       const km = CELL * 40075 * centre / (256 * 2 ** map.getZoom()), stops = colours(css('--lc-density')).map(rgb), ticks = [];
       for (let v = 1; v < top; v *= 10) { const p = Math.log(v) / Math.log(top); ticks.push([p, p * 300 + number(v).length * 3 + 8 < 300 - number(top).length * 6 ? number(v) : '']); }
       ticks.push([1, number(top)]);
@@ -625,25 +612,29 @@
       if (cardSeen()) popup.update();
     }
     /* Only the last event asked for is shown, although the identifiers arrive later. */
-    function ask() { tell('found', ''); return ++asked; }
+    function ask() { tell('found', ''); naming = false; return ++asked; }
     /* The values appear at once; the identifier, when its file arrives. */
     async function openEvent(row) {
       const now = ask(), at = map.unproject([data.x[row], Math.min(256, Math.max(0, data.y[row]))], 0);
       chosen = row;
+      naming = true;   // the move of the map for the card goes to the entry of the event, not to the one before
       map.setMaxBounds(null);   // an event near the edge needs room for its card
       if (!map.getBounds().contains(at)) map.setView(at, Math.max(map.getZoom(), 5), {reset: true});
       popup.setLatLng(at).setContent(() => eventText(row, '…')).openOn(map);
       paint();
-      const id = await identifiers().then(list => list[row], error => t('noIdentifiers', {reason: error.message}));
+      const id = await identifiers().then(list => R.idOf(list, row), error => t('noIdentifiers', {reason: reason(error)}));
       if (now !== asked || chosen !== row) return;
       popup.setContent(() => eventText(row, id));
-      if (view.event !== id && /^[\w.-]+$/.test(id)) { view.event = id; emit('event ' + id); }
+      naming = false;
+      const other = view.event !== id && /^[\w.-]+$/.test(id);
+      if (other) view.event = id;
+      emit(other ? 'event ' + id : '');
     }
     function closeEvent() { ask(); programmatic(() => map.closePopup()); }
     /* Row of an identifier, or -1; nothing when another event was asked for meanwhile. */
     async function find(id) {
       const now = ask(), list = await identifiers().catch(error => { if (now === asked) throw error; });
-      return now === asked ? list.indexOf(id) : undefined;
+      return now === asked ? R.find(list, id) : undefined;
     }
 
     /* ---------- charts ---------- */
@@ -749,7 +740,7 @@
       try {
         const ids = await identifiers();
         for (let k = 0; k < taken.length; k += SLICE) {
-          chunks.push(S.csv(taken, k, Math.min(taken.length, k + SLICE), from, ids, of));
+          chunks.push(S.csv(taken, k, Math.min(taken.length, k + SLICE), from, row => R.idOf(ids, row), of));
           $('csv').textContent = t('preparing', {percent: Math.round(100 * k / taken.length)});
           await new Promise(resolve => setTimeout(resolve));
         }
@@ -758,7 +749,7 @@
         link.download = of.key + '_selection.csv';
         link.click();
         setTimeout(() => URL.revokeObjectURL(link.href), 60000);
-      } catch (error) { tell('csv-wrong', t('failed', {reason: error.message})); }
+      } catch (error) { tell('csv-wrong', t('failed', {reason: reason(error)})); }
       exporting = false;
       $('csv').disabled = !rows.length;
       $('csv').textContent = t('csv');
@@ -812,7 +803,7 @@
 <div id="lc-key" class="lc-key"></div></section></div>
 <section class="lc-charts" aria-label="${t('charts')}"><p class="lc-legend"><span><i class="lc-chosen"></i>${t('selected')}</span><span><i class="lc-whole"></i>${t('catalogue')}</span><span>${t('scale')}</span></p>${figure('time', t('timeChart'))}${figure('magnitude', t('magnitudeChart'))}${figure('depth', t('depthChart'))}</section>
 <section class="table-card lc-largest"><h3>${t('largest')}</h3><div id="lc-largest" class="table-scroll"></div></section>
-<section class="lc-foot"><div><h3>${t('take')}</h3><button type="button" id="lc-csv" class="primary">${t('csv')}</button><p id="lc-csv-wrong" class="lc-wrong" role="alert" hidden></p><p>${t('contents')}</p><button type="button" id="lc-copy">${t('copy')}</button><label id="lc-by-hand" hidden>${root.SeismicI18n.t('copyFallback')}<input id="lc-link" readonly></label></div><div id="lc-source" class="lc-source"></div></section>
+<section class="lc-foot"><div><h3>${t('take')}</h3><button type="button" id="lc-csv" class="primary">${t('csv')}</button><p id="lc-csv-wrong" class="lc-wrong" role="alert" hidden></p><p>${t('contents')}</p><button type="button" id="lc-copy">${t('copy')}</button><label id="lc-by-hand" hidden>${root.SeismicI18n.t('copyFallback')}<input id="lc-link" readonly></label><p><a id="lc-explore" href="?workspace=large">${t('explore')}</a></p></div><div id="lc-source" class="lc-source"></div></section>
 </div></div>
 <div class="lc-bar"><p><strong class="lc-selected"></strong> <span class="lc-total"></span></p><button type="button" id="lc-toggle" class="primary" aria-expanded="false" aria-controls="lc-filters">${t('filters')}</button></div>
 <dialog id="lc-dialog" class="lc-dialog" aria-label="${t('map')}"></dialog>`;
@@ -844,7 +835,7 @@
         const row = await looking;
         if (row < 0) say(t('missing'));
         if (row >= 0) { openEvent(row); seeMap(); }
-      } catch (error) { say(t('failed', {reason: error.message})); }
+      } catch (error) { say(t('failed', {reason: reason(error)})); }
     });
     box.addEventListener('click', event => {
       const button = event.target.closest('button');
@@ -856,7 +847,7 @@
       const actions = {
         reset,
         again: reset,
-        visible() { const bounds = map.getBounds(); change({area: areaBetween(bounds.getSouthWest(), bounds.getNorthEast())}, 'visible area'); },
+        visible() { const bounds = map.getBounds(); takeArea(areaBetween(bounds.getSouthWest(), bounds.getNorthEast()), 'visible area'); },
         draw: drawArea,
         cancel: stopDrawing,
         everywhere() { change({area: null}, 'everywhere'); },

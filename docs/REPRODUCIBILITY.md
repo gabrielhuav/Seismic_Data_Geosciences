@@ -381,10 +381,29 @@ backgrounds are runtime services selected by the
 reader; builds do not fetch their tiles. Their coverage and attribution are
 documented in [CATALOGS.md](CATALOGS.md).
 
-`build_large_catalogues.py` writes the files of the workspace Large catalogues from the
-packed copies in `research-data/catalogs/`. It takes the land outlines from the Natural
-Earth file that `fetch_map_assets.py` obtains.
+`build_large_catalogues.py` writes the files of the five large catalogues from the
+packed copies in `research-data/catalogs/`, with the standard library. It takes the
+countries from the Natural Earth file that `fetch_map_assets.py` obtains and the
+subdivisions of the world from the one of `build_admin1_index.py --download`;
+`large_catalogue_regions.py` finds the country and the state of every epicentre. With
+`--verify-only` it checks the size and the SHA-256 of every file and derives the five
+catalogues again; without the source of the subdivisions, which is not in the repository, it
+uses the published outlines and checks their hashes.
 [What it keeps and what it changes](CATALOGS.md#large-catalogues).
+
+These tests compare the page with the same questions asked record by record:
+
+```console
+node tests/test_large_catalogues.cjs
+node tests/test_large_files.cjs
+node tests/test_large_rows.cjs
+node --max-old-space-size=8000 tests/test_large_selection.cjs
+node tests/test_globe.cjs
+node tests/test_world_map.cjs
+```
+
+`test_large_selection.cjs` joins the four catalogues with three of the five; with the word
+`nine` it joins all of them and needs 8 GB of memory.
 
 The country/combined-view implementation adds a sidecar, not a fifth source
 catalogue. `build_country_index.py` uses only the standard library, reads the

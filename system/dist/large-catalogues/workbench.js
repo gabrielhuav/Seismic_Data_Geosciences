@@ -7,10 +7,9 @@
     "large-catalogues/large-catalogues.css?v=81b81cf1af7f"
   ],
   "scripts": [
-    "large-catalogues/store.js?v=dba16f983937",
-    "large-catalogues/view.js?v=fbfb0368c79e"
+    "large-catalogues/view.js?v=e2851ceb8b5e"
   ],
-  "manifest": "large-catalogues/data/manifest.json?v=069dd87c0491"
+  "manifest": "large-catalogues/data/manifest.json?v=bd9b84a3a67e"
 };
   const url = path => new URL('../' + path, folder).href;
   let loaded = null;
@@ -23,15 +22,21 @@
       document.head.append(node);
     });
   }
-  async function readManifest() {
-    const address = url(ASSETS.manifest), response = await fetch(address).catch(() => null);
-    if (!response?.ok) throw new Error(address);
-    return response.json();
+  /* The files of the catalogues, shared by all the parts of the site that show them. */
+  let files = null;
+  function open(options) {
+    files ||= (async () => {
+      const address = url(ASSETS.manifest), response = await fetch(address).catch(() => null);
+      if (!response?.ok) throw new Error(address);
+      const bytes = await response.arrayBuffer(), F = global.SeismicLargeFiles;
+      return F.create({...options, manifest: JSON.parse(F.text(bytes)), folder, hash: F.hex(await crypto.subtle.digest('SHA-256', bytes))});
+    })().catch(error => { files = null; throw error; });
+    return files;
   }
   function load() {
-    loaded ||= Promise.all([readManifest(), ...ASSETS.styles.map(path => add('link', {rel: 'stylesheet', href: url(path)})),
+    loaded ||= Promise.all([open(), ...ASSETS.styles.map(path => add('link', {rel: 'stylesheet', href: url(path)})),
       ...ASSETS.scripts.map(path => add('script', {async: false, src: url(path)}))]).catch(error => { loaded = null; throw error; });
-    return loaded.then(([manifest]) => manifest);
+    return loaded.then(([files]) => files);
   }
 
   /* The state is the query of the address, `workspace=large&catalogue=...`. One that arrives while the files load is the one that opens. */
@@ -43,8 +48,8 @@
       line.textContent = text('Loading the large catalogues…', 'Cargando los catálogos grandes…');
       container.replaceChildren(line);
       try {
-        const manifest = await load();
-        page = global.LargeCatalogueView.mount(container, {manifest, folder, query, getLanguage, onStateChange});
+        const files = await load();
+        page = global.LargeCatalogueView.mount(container, {files, query, getLanguage, onStateChange});
       } catch (error) {
         const retry = document.createElement('button');
         line.setAttribute('role', 'alert');
@@ -62,5 +67,5 @@
       setVisible(visible) { page?.setVisible(visible); }
     });
   }
-  global.SeismicLargeCatalogues = Object.freeze({mount});
+  global.SeismicLargeCatalogues = Object.freeze({mount, open});
 })(window);

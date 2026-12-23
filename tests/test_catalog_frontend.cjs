@@ -118,6 +118,8 @@ async function main() {
   vm.runInContext(fs.readFileSync('system/dist/source-workbench.js','utf8'),context);
   context.window.document=document;context.window.localStorage={getItem:()=>null,setItem(){}};
   vm.runInContext(fs.readFileSync('system/dist/preferences.js','utf8'),context);
+  // The Spanish page writes numbers as in Mexico.
+  const locale=()=>context.window.SeismicI18n.language==='es' ? 'es-MX' : 'en';
   vm.runInContext(fs.readFileSync('system/dist/app.js','utf8'),context);
   for(let n=0;n<100 && !vm.runInContext('state.ready || state.loadError',context);n++)await new Promise(resolve=>setTimeout(resolve,5));
   assert.equal(vm.runInContext('state.loadError',context),null);
@@ -233,7 +235,7 @@ async function main() {
   const assertAdministrativeCounts=expected=>{
     for(const option of elements.get('admin1').children){
       if(!option.value)continue;
-      const n=expected.get(option.value)||0,formatted=new Intl.NumberFormat(context.window.SeismicI18n.language).format(n);
+      const n=expected.get(option.value)||0,formatted=new Intl.NumberFormat(locale()).format(n);
       assert(option.textContent.endsWith(' · '+formatted),option.value+' must display the currently filtered country count '+formatted);
     }
   };
@@ -345,7 +347,7 @@ async function main() {
     for(const key of ['rawUtcDate','rawUtcTime','rawLocalDate','rawLocalTime','rawMagnitude','rawDepth','rawStatus','sourceRow','ssnStatusNote'])assert(Object.hasOwn(context.window.SeismicI18n.messages[language],key));
   }
   checks++;console.log('PASS native SSN labels switch ES/EN without changing source status, fields or catalog selection');
-  const ssnCoverageNote=elements.get('ssnNotice').textContent;assert(ssnCoverageNote.includes('402.082'));assert(ssnCoverageNote.includes('17.649'));assert(ssnCoverageNote.includes('Último origen'));
+  const ssnCoverageNote=elements.get('ssnNotice').textContent;assert(ssnCoverageNote.includes('402,082'));assert(ssnCoverageNote.includes('17,649'));assert(ssnCoverageNote.includes('Último origen'));
   vm.runInContext('writeFilters({...V.catalogDefaults(state.catalog),search:'+JSON.stringify(nativeRow.id)+'});applyFilters();download=(blob,name)=>{globalThis.savedDownload={blob,name};};exportCsv()',context);
   assert.equal(elements.get('ssnNotice').textContent,ssnCoverageNote,'Filtering must retain source cutoff and magnitude exclusions');
   assert.equal(vm.runInContext('state.filtered.length',context),1);
@@ -460,8 +462,8 @@ async function main() {
   checks++;console.log('PASS on-screen summary, CSV, JSON and printable HTML use the same filtered IDs and input hashes');
   vm.runInContext("writeFilters({...V.catalogDefaults(state.catalog),yearFrom:2020,yearTo:2025,magMin:4.5,magType:'mww'});applyFilters();setTab('analysis');exportAnalysisReport()",context);
   assert.equal(vm.runInContext('state.filtered.length',context),659);
-  assert.equal(elements.get('statMeanValue').textContent,(5.311168437025796).toLocaleString(context.window.SeismicI18n.language,{maximumFractionDigits:3}));
-  assert.equal(elements.get('statMedianValue').textContent,(5.2).toLocaleString(context.window.SeismicI18n.language,{maximumFractionDigits:3}));
+  assert.equal(elements.get('statMeanValue').textContent,(5.311168437025796).toLocaleString(locale(),{maximumFractionDigits:3}));
+  assert.equal(elements.get('statMedianValue').textContent,(5.2).toLocaleString(locale(),{maximumFractionDigits:3}));
   assert.equal((elements.get('scatterChart').innerHTML.match(/<circle\b/g)||[]).length,659);
   assert(elements.get('magnitudeChart').innerHTML.includes('<rect'));
   assert(!/NaN|Infinity/.test(elements.get('magnitudeChart').innerHTML+elements.get('scatterChart').innerHTML));

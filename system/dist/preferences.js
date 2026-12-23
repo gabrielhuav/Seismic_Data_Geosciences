@@ -1,3 +1,11 @@
+/* Numbers in Spanish are written as in Mexico, 4,613,668 and 7.2. The language "es" alone would give those of Spain, 4.613.668 and 7,2. */
+(function () {
+  'use strict';
+  const local = locale => locale === 'es' ? 'es-MX' : locale, written = Number.prototype.toLocaleString;
+  Number.prototype.toLocaleString = function (locale, options) {return written.call(this, local(locale), options);};
+  Intl.NumberFormat = new Proxy(Intl.NumberFormat, {construct: (Format, [locale, options]) => new Format(local(locale), options),
+    apply: (Format, own, [locale, options]) => new Format(local(locale), options)});
+})();
 (function (root) {
   'use strict';
   const key = 'seismic-observatory:appearance:v1';

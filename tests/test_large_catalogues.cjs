@@ -2,7 +2,7 @@
 /* The workspace "Large catalogues" with its published data: every fast function is compared with a plain one written here. */
 const assert = require('node:assert/strict'), crypto = require('node:crypto'), fs = require('node:fs'), path = require('node:path'), vm = require('node:vm'), zlib = require('node:zlib');
 const dist = path.join(__dirname, '../system/dist'), folder = path.join(dist, 'large-catalogues');
-const S = require('../system/dist/large-catalogues/store.js'), read = name => fs.readFileSync(path.join(folder, name));
+const S = require('../system/dist/large-catalogues/store.js'), F = require('../system/dist/large-catalogues/files.js'), read = name => fs.readFileSync(path.join(folder, name));
 const manifest = JSON.parse(read('data/manifest.json')), bases = ['local', 'osm'], DAY = 86400000;
 const pass = text => console.log('PASS ' + text);
 
@@ -27,7 +27,7 @@ const isoDay = ms => new Date(ms).toISOString().slice(0, 10);
 }
 
 /* ---------- the published catalogues ---------- */
-assert.equal(manifest.schema, 'large-catalogues/1');
+assert.equal(manifest.schema, 'large-catalogues/2');
 assert.deepEqual(manifest.catalogues.map(catalogue => catalogue.key), ['comcat-global', 'scsn-hs2011', 'scsn-gc2025', 'scedc-qtm', 'geonet-nz']);
 const files = manifest.catalogues.map(catalogue => {
   const packed = read('data/' + catalogue.files.columns.path);
@@ -94,7 +94,7 @@ const midnight = {time: [DAY - 1, DAY, 2 * DAY - 1, 2 * DAY], latitude: zeros, l
 assert.deepEqual(Array.from(S.select(midnight, {position_scale: 1, magnitude_scale: 1}, {...none, from: '1970-01-02', to: '1970-01-02', shown: [[true], [true]]})), [1, 2], 'a day goes from its first to its last millisecond');
 assert.deepEqual(S.problems({...none, from: '2020-01-02', to: '2020-01-01', mmin: 3, mmax: 2, dmin: 9, dmax: 1, area: [10, 0, 5, 20]}), ['period', 'magnitude', 'depth', 'area']);
 assert.deepEqual(S.problems({...none, from: '2020-01-01', to: '2020-01-01', mmin: 3, mmax: 3, dmin: 0, dmax: 0, area: [-90, 170, 90, -170]}), []);
-for (const area of [[-91, 0, 0, 1], [0, 0, 91, 1], [0, -181, 1, 0], [0, 0, 1, 181], [0, 5, 1, 5]]) assert.deepEqual(S.problems({...none, area}), ['area']);
+for (const area of [[-91, 0, 0, 1], [0, 0, 91, 1], [0, -181, 1, 0], [0, 0, 1, 181], [0, 5, 1, 5], [5, 0, 5, 1]]) assert.deepEqual(S.problems({...none, area}), ['area']);
 const world = manifest.catalogues[0], last = {from: '2025-12-31', to: '1980-01-01', mmin: 9.1, mmax: 3.38, dmin: 735.8, dmax: -3.29}, beyond = {from: '2026-01-01', to: '1979-12-31', mmin: 9.2, mmax: 3.3, dmin: 736, dmax: -3.3};
 assert.deepEqual(S.outside(last, world), []); assert.deepEqual(S.outside(beyond, world), Object.keys(beyond)); assert.deepEqual(S.outside(none, world), []);
 pass(`${views.length} random selections and one across the antimeridian equal to the filters applied event by event; impossible ranges and limits outside the catalogue named`);
@@ -111,7 +111,7 @@ for (const {catalogue, data} of files) {
     assert.deepEqual(full.slice(1, -1), edges.slice(1, -1)); assert.ok(full[0] <= from && end <= full.at(-1));
     for (const room of [2.7, 3.3, 5, 10, 16]) {
       const ticks = S.timeTicks([from, end], room);
-      assert.ok(ticks.length);
+      assert.ok(ticks.length > 1);
       ticks.forEach(([at, text], k) => {
         assert.ok(from <= at && at <= end && new Date(at).toISOString().replace('T', ' ').includes(text));
         if (k) assert.ok((at - ticks[k - 1][0]) / (end - from) * room * 72 > DIGIT * text.length, `${text} runs into the date before it`);
@@ -219,7 +219,7 @@ pass('every filter returns from its address; wrong values are left out and named
 
 /* ---------- export ---------- */
 for (const {catalogue, data, ids} of files) {
-  const rows = S.select(data, catalogue, exampleView(catalogue, catalogue.examples[0])), names = S.csvHeader(catalogue).trim().split(','), lines = S.csv(rows, 0, rows.length, data, ids, catalogue).split('\r\n');
+  const rows = S.select(data, catalogue, exampleView(catalogue, catalogue.examples[0])), names = S.csvHeader(catalogue).trim().split(','), lines = S.csv(rows, 0, rows.length, data, row => ids[row], catalogue).split('\r\n');
   assert.equal(lines.pop(), ''); assert.equal(lines.length, rows.length);
   lines.forEach((line, j) => {
     const values = line.split(','), event = Object.fromEntries(names.map((name, k) => [name, values[k]])), i = rows[j];
@@ -230,7 +230,7 @@ for (const {catalogue, data, ids} of files) {
   });
 }
 const gap = files[4], unknown = [gap.data.magnitude.indexOf(S.NONE)];
-assert.equal(S.csv(unknown, 0, 1, gap.data, gap.ids, gap.catalogue).split(',')[5], '', 'no magnitude is an empty value');
+assert.equal(S.csv(unknown, 0, 1, gap.data, row => gap.ids[row], gap.catalogue).split(',')[5], '', 'no magnitude is an empty value');
 pass('the CSV has the values of the provider');
 
 /* ---------- page and loader ---------- */
@@ -267,7 +267,7 @@ async function loader() {
   }
   const asked = [], mounted = [];
   let answer = () => { throw new TypeError('Failed to fetch'); };
-  const scope = {URL, Promise, Object, Error, document: {currentScript: {src: 'https://example.test/repo/large-catalogues/workbench.js?v=0'}, createElement: tag => new Element(tag),
+  const scope = {URL, Promise, Object, Error, crypto, SeismicLargeFiles: F, document: {currentScript: {src: 'https://example.test/repo/large-catalogues/workbench.js?v=0'}, createElement: tag => new Element(tag),
     head: {append(node) { asked.push(node.href || node.src); queueMicrotask(node.onload); }}},
   fetch: async address => { asked.push(address); return answer(); }};
   scope.window = scope;
@@ -276,15 +276,16 @@ async function loader() {
   const host = new Element('div'), panel = scope.SeismicLargeCatalogues.mount(host, {query: 'workspace=large&mmin=6', getLanguage: () => 'en', onStateChange() {}});
   panel.setState('workspace=large&mmin=7'); panel.setLanguage(); panel.setVisible(false);   // while its files arrive
   await new Promise(setImmediate);
-  assert.deepEqual(asked.map(address => address.split('?')[0]), ['data/manifest.json', 'large-catalogues.css', 'store.js', 'view.js'].map(name => 'https://example.test/repo/large-catalogues/' + name));
+  assert.deepEqual(asked.map(address => address.split('?')[0]), ['data/manifest.json', 'large-catalogues.css', 'view.js'].map(name => 'https://example.test/repo/large-catalogues/' + name));
   /* Neither a lost connection nor an error of the server is taken as the manifest. */
-  for (const next of [{ok: false, status: 503, json: async () => ({})}, {ok: true, json: async () => manifest}]) {
+  for (const next of [new Response('', {status: 503}), new Response(JSON.stringify(manifest))]) {
     const [message, retry] = host.children;
     assert.equal(message.attributes.role, 'alert'); assert.match(message.textContent, /large-catalogues\/data\/manifest\.json/); assert.equal(mounted.length, 0);
     answer = () => next;
     await retry.click();
   }
-  assert.equal(mounted.length, 1); assert.equal(mounted[0].options.query, 'workspace=large&mmin=7', 'it opens the last address'); assert.equal(mounted[0].options.manifest, manifest);
+  assert.equal(mounted.length, 1); assert.equal(mounted[0].options.query, 'workspace=large&mmin=7', 'it opens the last address'); assert.equal(JSON.stringify(mounted[0].options.files.manifest), JSON.stringify(manifest));
+  assert.equal(await scope.SeismicLargeCatalogues.open(), mounted[0].options.files, 'the files are the same for the rest of the site');
   panel.setState('workspace=large'); panel.setLanguage(); panel.setVisible(true);
   assert.deepEqual(mounted[0].calls, ['workspace=large', 'language', true]);
   pass('the loader asks for its files with their keys, says a failure and retries');

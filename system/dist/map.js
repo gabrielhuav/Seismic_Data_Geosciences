@@ -87,9 +87,12 @@ window.SeismicMapHeat = (function () {
 })();
 
 // Local cartography and one canvas keep geographic context independent of tile APIs.
-window.createSeismicMap = function ({element, basemap, onSelect, onHighlight = () => {}, onViewChange = () => {}, onBaseChange = () => {}, onBaseStatus = () => {}, onCountrySelect = () => {}, onAdmin1Select = () => {}, onDisplayChange = () => {}, sourceStyle = () => null, translate = key => key, formatNumber = String, getLanguage = () => document.documentElement.lang || 'es'}) {
+window.createSeismicMap = function ({element, basemap, onSelect, onHighlight = () => {}, onViewChange = () => {}, onBaseChange = () => {}, onBaseStatus = () => {}, onCountrySelect = () => {}, onAdmin1Select = () => {}, onDisplayChange = () => {}, sourceStyle = () => null, translate = key => key, formatNumber = String, getLanguage = () => document.documentElement.lang || 'es', largeFiles = () => null}) {
   let region = L.latLngBounds([[14, -190], [84, -50]]), activeBase = 'local', tiles = null, tileErrors = 0, selectedId = '', baseSelect = null, baseLabel = null;
   let selectedCountry = '', admin1Layer = null, admin1Data = null, admin1Country = '', admin1Context = false, selectedAdmin1 = '', tectonicLayer = null, tectonicData = null, tectonicDetails = null, tectonicKey = null, overlayHover = null;
+  // The world map draws the selections with events of the large catalogues. Its view goes around the globe and closer; the others keep their limits.
+  let world=null,worldOn=false,records=[],worldPlace=null;
+  const REGION={bounds:[[-5,-210],[85,-40]],least:1.5,most:12};
   let displayMode='points',colorMode='depth',displayEvidence={mode:'points',color_encoding:'depth',selected_rows:0,visible_rows:0};
   const heat=window.SeismicMapHeat;
   const baseSpecs=window.SeismicBasemaps;
@@ -108,7 +111,7 @@ window.createSeismicMap = function ({element, basemap, onSelect, onHighlight = (
   const visualBasemap = {...basemap, features: basemap.features.map(visualFeature)};
   const map = L.map(element, {
     preferCanvas: true, trackResize:false, minZoom: 1.5, maxZoom: 12, zoomSnap: .25,
-    maxBounds: [[-5, -210], [85, -40]], maxBoundsViscosity: .8,
+    maxBounds: REGION.bounds, maxBoundsViscosity: .8,
     attributionControl: true, keyboard: true, zoomAnimation: !reducedMotion?.matches,
     fadeAnimation: !reducedMotion?.matches, markerZoomAnimation: !reducedMotion?.matches
   });
@@ -149,7 +152,7 @@ window.createSeismicMap = function ({element, basemap, onSelect, onHighlight = (
     const p = f.properties, major = ['Mexico', 'United States of America', 'Canada', 'Cuba'].includes(p.ADMIN);
     return {properties: p, minZoom: major ? 1.5 : 5, marker: L.marker([p.LABEL_Y, displayLongitude(p.LABEL_X)], {pane: 'countryLabels', interactive: false, keyboard: false, icon: countryIcon(p)})};
   });
-  function labels() {labelLayer.clearLayers();if (activeBase === 'local')for (const spec of labelSpecs) if (map.getZoom() >= spec.minZoom) {spec.marker.setIcon(countryIcon(spec.properties));labelLayer.addLayer(spec.marker);}contextualLabels();}
+  function labels() {labelLayer.clearLayers();if(worldOn){contextLabels.clearLayers();return;}if (activeBase === 'local')for (const spec of labelSpecs) if (map.getZoom() >= spec.minZoom) {spec.marker.setIcon(countryIcon(spec.properties));labelLayer.addLayer(spec.marker);}contextualLabels();}
   const spanish = () => String(getLanguage()).startsWith('es');
   function featureName(feature) {
     const p=feature.properties||{};
@@ -181,7 +184,7 @@ window.createSeismicMap = function ({element, basemap, onSelect, onHighlight = (
     if(admin1Layer)map.removeLayer(admin1Layer);admin1Layer=null;admin1Data=null;admin1Country='';admin1Context=false;selectedAdmin1='';overlayHover=null;contextualLabels();
   }
   function setAdmin1({geometry,countryId:country,selectedId:selection='',contextOnly=false}={}) {
-    if(!geometry||!country){clearAdmin1();return;}
+    if(!geometry||!country||worldOn){clearAdmin1();return;}
     if(geometry.type!=='FeatureCollection'||!Array.isArray(geometry.features))throw new Error('Invalid administrative geometry');
     const features=geometry.features.filter(f=>f.properties?.country_id===country&&f.properties?.admin1_id).map(visualFeature);
     if(admin1Layer)map.removeLayer(admin1Layer);
@@ -204,7 +207,9 @@ window.createSeismicMap = function ({element, basemap, onSelect, onHighlight = (
   }
   function tectonicLegendHTML(){return '<strong>PB2002 · '+(spanish()?'Placas tectónicas':'Tectonic plates')+'</strong><div>'+Object.entries(plateLabels).filter(([code])=>new Set(tectonicData.features.map(f=>f.properties.plate_code)).has(code)).map(([code,p])=>'<span><i style="--plate:'+platePalette[code]+'"></i>'+code+' · '+p[spanish()?'es':'en']+'</span>').join('')+'</div><small>'+(spanish()?'Límites oscuros con halo blanco. El calor muestra registros; no riesgo.':'Dark boundaries + white halo. Heat shows records, not hazard.')+'</small>';}
   const tectonicAttribution='PB2002: <a href="https://doi.org/10.1029/2001GC000252">Bird (2003)</a> · GeoJSON: Hugo Ahlenius / Nordpil / csterling · ODC-BY 1.0';
+  let plateGeometry=null;
   function setTectonics(geometry) {
+    plateGeometry=geometry||null;world?.setPlates(worldOn?plateGeometry:null);if(worldOn)geometry=null;
     if(geometry&&(geometry.type!=='FeatureCollection'||!Array.isArray(geometry.features)))throw new Error('Invalid tectonic geometry');
     if(tectonicDetails)map.removeLayer(tectonicDetails);tectonicDetails=null;if(tectonicKey)map.removeControl(tectonicKey);tectonicKey=null;
     if(tectonicLayer)map.removeLayer(tectonicLayer);tectonicLayer=null;tectonicData=null;map.attributionControl.removeAttribution(tectonicAttribution);
@@ -238,16 +243,16 @@ window.createSeismicMap = function ({element, basemap, onSelect, onHighlight = (
     if (tiles) {tiles.off('tileerror');map.removeLayer(tiles);tiles = null;}
     activeBase = id;tileErrors = 0;
     if (id === 'local') {
-      if (!map.hasLayer(countries)) countries.addTo(map);
+      if (!worldOn && !map.hasLayer(countries)) countries.addTo(map);
       map.attributionControl.addAttribution(naturalAttribution);onBaseStatus('baseLocalNote');
     } else {
       // Transparent Natural Earth hit areas retain country selection above remote
       // backgrounds; their original attribution therefore remains applicable.
-      if (!map.hasLayer(countries)) countries.addTo(map);
+      if (!worldOn && !map.hasLayer(countries)) countries.addTo(map);
       const source=baseSpecs[id];
       // Only tiles in the user's current viewport are requested. No probes,
       // prefetch, offline downloads or periodic retries are performed.
-      tiles = L.tileLayer(source.url, {attribution: source.attribution, maxZoom: 12,
+      tiles = L.tileLayer(source.url, {attribution: source.attribution, maxZoom: 14,
         maxNativeZoom: source.maxNativeZoom ?? 12, ...(source.subdomains ? {subdomains:source.subdomains} : {}), updateWhenIdle: true, keepBuffer: 0}).addTo(map);
       tiles.on('tileerror', () => {
         tileErrors++;
@@ -255,7 +260,7 @@ window.createSeismicMap = function ({element, basemap, onSelect, onHighlight = (
       });
       onBaseStatus(source.statusKey);
     }
-    countries.setStyle(countryStyle);labels();basePickerLabels();if (persist) onBaseChange(id);
+    countries.setStyle(countryStyle);world?.setBase(id);labels();basePickerLabels();if (persist) onBaseChange(id);
   }
   const baseControl=L.control({position:'topright'});
   baseControl.onAdd=()=>{
@@ -269,7 +274,7 @@ window.createSeismicMap = function ({element, basemap, onSelect, onHighlight = (
     return container;
   };
   baseControl.addTo(map);
-  window.SeismicMapTools?.install(map,{picker:false,getLanguage,geometry:basemap,getAdmin1:()=>admin1Data});
+  window.SeismicMapTools?.install(map,{picker:false,getLanguage,geometry:basemap,getAdmin1:()=>admin1Data,placeAt:latlng=>worldOn?world.placeAt(latlng)||{}:null});
 
   const EventsLayer = L.Layer.extend({
     onAdd(m) {
@@ -279,7 +284,7 @@ window.createSeismicMap = function ({element, basemap, onSelect, onHighlight = (
     },
     onRemove(m) {m.off('moveend zoomend resize viewreset', this.redraw, this);this._canvas.remove();this._overlay.remove();},
     redraw() {
-      if (!this._map || !this._canvas) return;
+      if (!this._map || !this._canvas || worldOn) return;
       const started=window.performance?.now?.();
       const size = this._map.getSize();if (!size.x || !size.y) return;
       const ratio = Math.min(window.devicePixelRatio || 1, 2), c = this._canvas;
@@ -366,98 +371,175 @@ window.createSeismicMap = function ({element, basemap, onSelect, onHighlight = (
         if(timing)timing.textContent=translate('canvasTiming',{ms:formatNumber(Math.round((window.performance.now()-started)*10)/10)});
       }
     },
-    setRecords(records) {if(this.records!==records){this.records=records;this.paintOrder=null;this.sourceStyles=null;}this.redraw();}
+    setRecords(records) {if(this.records!==records){this.records=records;this.paintOrder=null;this.sourceStyles=null;}this.redraw();},
+    clear() {this.records=[];this.points=[];this.paintOrder=this.sourceStyles=this._pointCache=this._heatCache=null;for(const canvas of [this._canvas,this._overlay])if(canvas)canvas.width=canvas.height=0;}
   });
   const events = new EventsLayer().addTo(map);
+  // One Leaflet map serves both extents: the regional one with its layers, and the world with its canvases.
+  function createWorld() {
+    const styleOf=(id,mode)=>{const identity=sourceStyle({_catalog_id:id});return window.SeismicMapTools?.pointIdentity(identity,mode)||identity;};
+    world=window.SeismicWorldMap.create({map,files:largeFiles(),panes:{ground:map.getPane('overlayPane'),events:eventPane,top:contextLabelPane},styleOf,shapes:window.SeismicSourceWorkbench?.SHAPES,tone:window.SeismicMapTools.magnitudeColor,colour:name=>color(name,''),getLanguage,
+      onDraw({evidence,key,milliseconds}){
+        displayEvidence=evidence;
+        document.getElementById('mapStatus').textContent=translate('visible',{visible:formatNumber(evidence.visible_rows),filtered:formatNumber(evidence.selected_rows)});
+        const place=document.getElementById('worldLegend'),timing=document.getElementById('renderTiming');
+        if(place&&key!==null)place.innerHTML=key;
+        if(timing)timing.textContent=translate('canvasTiming',{ms:formatNumber(Math.round(milliseconds*10)/10)});
+        onDisplayChange(JSON.parse(JSON.stringify(evidence)));
+      }});
+    world.setDisplay(displayMode);world.setColour(colorMode);world.setBase(activeBase);
+  }
+  const worldZoom=()=>{const size=map.getSize();return Math.log2(Math.max(size.x,size.y,256)/256);};
+  function setExtent(extent) {
+    const on=extent==='world';if(on===worldOn)return;
+    map.closePopup();worldOn=on;
+    if(on){
+      if(!world)createWorld();
+      for(const layer of [countries,tectonicLayer,tectonicDetails])if(layer)map.removeLayer(layer);
+      if(tectonicKey)map.removeControl(tectonicKey);
+      clearAdmin1();events.clear();
+      map.setMaxBounds([[-85.05,-Infinity],[85.05,Infinity]]);map.options.maxZoom=14;map.options.minZoom=worldZoom();
+      world.setPlates(plateGeometry);world.setCountry(selectedCountry).catch(()=>{});
+    }else{
+      world.hide();worldPlace=null;
+      map.options.minZoom=REGION.least;map.options.maxZoom=REGION.most;map.setMaxBounds(REGION.bounds);
+      countries.addTo(map);if(tiles)tiles.bringToFront?.();setTectonics(plateGeometry);
+    }
+    const box=document.getElementById('worldLegend');if(box){box.hidden=!on;if(!on)box.textContent='';}
+    labels();
+  }
+  /* The record at a point of the map and its place on it. While the pointer moves, only the drawn symbols are looked at. */
+  function locate(point,moving=false) {
+    if(!point)return null;
+    if(worldOn)return world.nearest(point,moving);
+    const event=nearestRecord(point);return event&&{event,latlng:eventLatLng(event)};
+  }
   function nearestRecord(point) {
     if(displayMode==='heat'||!point)return null;let nearest=null,best=Infinity;
     for(const candidate of events.points||[]){const distance=Math.hypot(candidate.x-point.x,candidate.y-point.y);if(distance<=Math.max(8,candidate.radius+3)&&distance<best){best=distance;nearest=candidate.event;}}
     return nearest;
   }
+  const magnitudeText=e=>e.mag===null?safe(translate('withoutMagnitude')):`M ${safe(formatNumber(e.mag))} ${safe(e.magType || translate('unknownType'))}`;
+  const placeName=({country,state})=>[state&&((spanish()?state.label_es:state.label_en)||state.source_name),country&&(spanish()?country.es:country.en)].filter(Boolean).join(' · ');
   let hoverStamp=0,hoverTip=null;
   map.on('mousemove', ev=>{
     if(Date.now()-hoverStamp<50)return;hoverStamp=Date.now();
-    const nearest=nearestRecord(ev.containerPoint);
-    element.style.cursor=nearest||overlayHover ? 'pointer' : '';
+    const found=locate(ev.containerPoint,true),nearest=found?.event;
+    if(worldOn){worldPlace=nearest||!ev.latlng?null:world.placeAt(ev.latlng);world.hover(worldPlace);}
+    element.style.cursor=nearest||overlayHover||worldPlace ? 'pointer' : '';
     if(hoverTip){map.closeTooltip(hoverTip);hoverTip=null;}
     if(nearest){const identity=sourceStyle(nearest);hoverTip=L.tooltip({direction:'top',offset:[0,-10],className:'seismic-hover'})
-      .setLatLng(eventLatLng(nearest)).setContent(`<strong>M ${safe(formatNumber(nearest.mag))} ${safe(nearest.magType || translate('unknownType'))}</strong>${identity?'<br>'+safe(identity.code+' · '+identity.label):''}<br>${safe(nearest.place)}<br>${safe(nearest.time)}`).openOn(map);}
+      .setLatLng(found.latlng).setContent(`<strong>${magnitudeText(nearest)}</strong>${identity?'<br>'+safe(identity.code+' · '+identity.label):''}<br>${safe(nearest.place)}<br>${safe(nearest.time)}`).openOn(map);}
+    else if(worldPlace&&ev.latlng)hoverTip=L.tooltip({direction:'top',offset:[0,-8],className:'seismic-hover'}).setLatLng(ev.latlng).setContent(safe(placeName(worldPlace))).openOn(map);
     else if(overlayHover&&ev.latlng)hoverTip=L.tooltip({direction:'top',offset:[0,-8],className:'seismic-hover'}).setLatLng(ev.latlng).setContent(safe(featureName(overlayHover.feature))).openOn(map);
   });
-  map.on('mouseout',()=>{overlayHover=null;element.style.cursor='';if(hoverTip){map.closeTooltip(hoverTip);hoverTip=null;}});
+  map.on('mouseout',()=>{overlayHover=null;worldPlace=null;world?.hover(null);element.style.cursor='';if(hoverTip){map.closeTooltip(hoverTip);hoverTip=null;}});
   map.on('zoomend', labels);
+  map.on('moveend',()=>uncover());
+  /* The card of a record lies under what is drawn over the map, so what would cover it waits until it closes. */
+  let card=null;
+  function uncover() {
+    const own=card?.getElement()?.querySelector('.leaflet-popup-content-wrapper')?.getBoundingClientRect();
+    for(const box of element.parentElement?.querySelectorAll?.('.leaflet-control:not(.leaflet-control-attribution,.leaflet-control-scale),.north-arrow,.map-status')||[]) {
+      const b=box.getBoundingClientRect();
+      box.classList.toggle('is-over-card',!!own&&b.left<own.right&&b.right>own.left&&b.top<own.bottom&&b.bottom>own.top);
+    }
+  }
+  map.on('popupclose',()=>{card=null;uncover();});
   map.on('popupopen', ({popup}) => {
+    card=popup;uncover();
     const close = popup.getElement()?.querySelector('.leaflet-popup-close-button');
     if (close) {close.setAttribute('aria-label', translate('closePopup'));close.title = translate('closePopup');}
   });
   map.on('click', ev => {
     if (ev.originalEvent?.target?.closest('.leaflet-popup')) return;
-    const nearest = nearestRecord(ev.containerPoint);
-    if (!nearest) {map.closePopup();return;}
+    const found = locate(ev.containerPoint), nearest = found?.event, place = worldOn && ev.latlng ? world.placeAt(ev.latlng) : null;
+    if (!nearest) {
+      map.closePopup();
+      if (place?.state) onAdmin1Select(place.state.admin1_id, place.state);
+      else if (place?.country) onCountrySelect(place.country.id, {ADMIN: place.country.en, NAME_EN: place.country.en});
+      return;
+    }
     const e = nearest;
     select(e.id);
     const identity=sourceStyle(e);
-    const content = `<strong>${safe(e.place)}</strong><p class="map-popup-meta">${safe(formatNumber(e.mag))} ${safe(e.magType || translate('unknownType'))} · ${safe(e.time)}${identity?'<br>'+safe(identity.code+' · '+identity.label):''}<br>${safe(e.id)}</p>${window.SeismicMapTools?.shakingLinks(e,getLanguage())||''}<button class="map-inspect" data-map-event="${safe(e.id)}">${safe(translate('inspectRecord'))}</button>`;
-    L.popup({maxWidth: 290}).setLatLng(eventLatLng(e)).setContent(content).openOn(map);
+    const content = `<strong>${safe(e.place)}</strong><p class="map-popup-meta">${worldOn?magnitudeText(e):`${safe(formatNumber(e.mag))} ${safe(e.magType || translate('unknownType'))}`} · ${safe(e.time)}${identity?'<br>'+safe(identity.code+' · '+identity.label):''}<br>${safe(e.id)}</p>${window.SeismicMapTools?.shakingLinks(e,getLanguage())||''}<button class="map-inspect" data-map-event="${safe(e.id)}">${safe(translate('inspectRecord'))}</button>${place?.country?` <button class="map-inspect" data-map-country="${safe(place.country.id)}">${safe(spanish()?place.country.es:place.country.en)}</button>`:''}`;
+    L.popup({maxWidth: 290}).setLatLng(found.latlng).setContent(content).openOn(map);
   });
   element.addEventListener('click', event => {
+    const place = event.target.closest('[data-map-country]');if (place) {event.stopPropagation();onCountrySelect(place.dataset.mapCountry,{NAME_EN:place.textContent});return;}
     const button = event.target.closest('[data-map-event]');if (button) {event.stopPropagation();onSelect(button.dataset.mapEvent);}
   });
+  /* The outlines of the world arrive after its events, so that a country can be asked for before them. */
+  function fitWorld(bounds) {
+    const go=()=>{const box=bounds();if(box){map.closePopup();map.fitBounds(box,{padding:[35,35],maxZoom:9,animate:false});}return !!box;};
+    if(go())return true;
+    world.ready().then(()=>{if(worldOn)go();},()=>{});return false;
+  }
   function reset() {map.closePopup();map.fitBounds(region, {padding: [20, 20], animate: false});labels();}
   function fitRecords() {
-    const rows = events.records || [],width=element.clientWidth,height=element.clientHeight;
+    const rows = worldOn ? records : events.records || [],width=element.clientWidth,height=element.clientHeight;
     if (!rows.length || !(width>0 && height>0)) return false;
     // Fitting must use the current container after expansion/reparenting. A
     // fixed 30-pixel inset on a shorter map gives Leaflet a negative available
     // height; its resulting non-finite scale otherwise selects maxZoom.
     map.invalidateSize({pan:true,animate:false});
     const padding=Math.min(30,Math.max(0,(Math.min(width,height)-1)/2));
-    const bounds = L.latLngBounds(rows.map(eventLatLng));
-    map.closePopup();map.fitBounds(bounds, {padding: [padding, padding], maxZoom: 8, animate: false});
+    const bounds = worldOn ? world.limits() : L.latLngBounds(rows.map(eventLatLng));if(!bounds)return false;
+    map.closePopup();map.fitBounds(bounds, {padding: [padding, padding], maxZoom: worldOn ? 12 : 8, animate: false});
     return true;
   }
   reset();
   map.on('moveend', onViewChange);
   function languageChanged() {
-    map.closePopup();labels();basePickerLabels();events.redraw();if(tectonicKey)tectonicKey.getContainer().innerHTML=tectonicLegendHTML();
+    map.closePopup();labels();basePickerLabels();events.redraw();if(worldOn)world.paint();if(tectonicKey)tectonicKey.getContainer().innerHTML=tectonicLegendHTML();
     for (const [selector, key] of [['.leaflet-control-zoom-in', 'zoomIn'], ['.leaflet-control-zoom-out', 'zoomOut']]) {
       const button = element.querySelector(selector);if (button) {button.title = translate(key);button.setAttribute('aria-label', translate(key));}
     }
   }
   function select(id) {
-    const next = (events.records || []).some(e => e.id === id) ? id : '';
+    const next = worldOn ? world.choose(id) ? id : '' : (events.records || []).some(e => e.id === id) ? id : '';
     if (next !== selectedId) {selectedId = next;onHighlight(next);}
     events.redraw();
   }
   languageChanged();
   return {
-    setRecords(records) {map.closePopup();events.setRecords(records);if (selectedId && !records.some(e => e.id === selectedId)) select('');},
+    // Rows that come with the columns of a large catalogue belong to the world map. An empty selection keeps the extent.
+    setRecords(rows) {
+      map.closePopup();records=rows;
+      if(rows.parts||worldOn&&!rows.length){setExtent('world');world.show(rows.parts||[]);}
+      else {setExtent('region');events.setRecords(rows);}
+      if (selectedId && !(worldOn ? world.choose(selectedId) : rows.some(e => e.id === selectedId))) select('');
+    },
     highlight: select,
     focusRecord(id) {
-      const event = (events.records || []).find(e => e.id === id);if (!event) return false;
-      select(id);map.closePopup();map.setView(eventLatLng(event),Math.max(5.5,map.getZoom()),{animate:false});return true;
+      const event = worldOn ? world.choose(id) : (events.records || []).find(e => e.id === id);if (!event) return false;
+      select(id);map.closePopup();map.setView(worldOn ? event.latlng : eventLatLng(event),Math.max(5.5,map.getZoom()),{animate:false});return true;
     },
-    themeChanged() {countries.setStyle(countryStyle);admin1Layer?.setStyle(admin1Style);tectonicLayer?.setStyle(tectonicStyle);labels();events.redraw();},
+    themeChanged() {countries.setStyle(countryStyle);admin1Layer?.setStyle(admin1Style);tectonicLayer?.setStyle(tectonicStyle);labels();events.redraw();world?.themeChanged();},
     reset, fitRecords, languageChanged, setBase, setAdmin1, clearAdmin1, setTectonics,
     setAdmin1Context({geometry,countryId}={}) {setAdmin1({geometry,countryId,contextOnly:true});},
-    setDisplayMode(mode) {if(!['points','heat'].includes(mode))throw new Error('Unknown seismic map display mode');if(mode!==displayMode){displayMode=mode;map.closePopup();if(hoverTip){map.closeTooltip(hoverTip);hoverTip=null;}events.redraw();}return displayMode;},
+    setDisplayMode(mode) {if(!['auto','points','density','heat'].includes(mode))throw new Error('Unknown seismic map display mode');world?.setDisplay(mode);if(!worldOn&&mode!=='heat')mode='points';if(mode!==displayMode){displayMode=mode;map.closePopup();if(hoverTip){map.closeTooltip(hoverTip);hoverTip=null;}events.redraw();}return displayMode;},
     getDisplayMode() {return displayMode;},
-    setColorMode(mode) {if(!['catalogue','warm','depth'].includes(mode))throw new Error('Unknown seismic point color mode');if(mode!==colorMode){colorMode=mode;events.redraw();}return colorMode;},
+    setColorMode(mode) {if(!['catalogue','warm','depth'].includes(mode))throw new Error('Unknown seismic point color mode');if(mode!==colorMode){colorMode=mode;world?.setColour(mode);events.redraw();}return colorMode;},
     getColorMode() {return colorMode;},
     getDisplayEvidence() {return JSON.parse(JSON.stringify(displayEvidence));},
-    setCountry(id) {selectedCountry=String(id||'');if(admin1Country&&admin1Country!==selectedCountry&&(!admin1Context||selectedCountry))clearAdmin1();countries.setStyle(countryStyle);},
-    fitCountry(id) {return fitGeometry(visualBasemap.features.find(f=>countryId(f.properties)===id));},
-    fitAdmin1(id) {return fitGeometry(admin1Data?.features.find(f=>f.properties.admin1_id===id));},
-    getOverlays() {return {country:selectedCountry,admin1Country,admin1:selectedAdmin1,admin1Context,tectonics:!!tectonicData};},
+    setCountry(id) {selectedCountry=String(id||'');if(admin1Country&&admin1Country!==selectedCountry&&(!admin1Context||selectedCountry))clearAdmin1();countries.setStyle(countryStyle);if(worldOn&&world.country!==selectedCountry)world.setCountry(selectedCountry).catch(()=>{});},
+    setState(id) {if(worldOn)world.setState(id);},
+    fitCountry(id) {if(worldOn)return fitWorld(()=>world.countryBounds(id));return fitGeometry(visualBasemap.features.find(f=>countryId(f.properties)===id));},
+    fitAdmin1(id) {if(worldOn)return fitWorld(()=>world.stateBounds(id));return fitGeometry(admin1Data?.features.find(f=>f.properties.admin1_id===id));},
+    getOverlays() {if(worldOn)return {country:selectedCountry,admin1Country:world.country,admin1:world.state,admin1Context:false,tectonics:!!plateGeometry};return {country:selectedCountry,admin1Country,admin1:selectedAdmin1,admin1Context,tectonics:!!tectonicData};},
     getBase() {return activeBase;},
-    setRegion(bounds) {region = L.latLngBounds(bounds);},
-    getView() {const center = map.getCenter();return [center.lat, center.lng, map.getZoom()];},
+    setRegion(bounds,extent='region') {region = L.latLngBounds(bounds);setExtent(extent);},
+    getExtent() {return worldOn?'world':'region';},
+    getView() {const center = map.getCenter();return [center.lat, worldOn?((center.lng+180)%360+360)%360-180:center.lng, map.getZoom()];},
     setView(view) {map.closePopup();map.setView([view[0], view[1]], view[2], {animate: false});},
     resize() {
       if(!element.clientWidth || !element.clientHeight)return;
       // Leaflet must compensate the changed half-size to retain the geographic
       // center when this shared map is resized, reparented or expanded.
       map.invalidateSize({pan:true,animate:false});events.redraw();
+      if(worldOn){map.options.minZoom=worldZoom();if(map.getZoom()<map.options.minZoom)map.setZoom(map.options.minZoom,{animate:false});world.draw();}
     }
   };
 };

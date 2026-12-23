@@ -78,11 +78,11 @@ The [browser-local explorer](system/README.md) provides a geographic map, Englis
 by default with Spanish available,
 text search, catalogue and provider selectors, filters, source records, CSV export,
 shareable views and downloadable local-query specifications with input hashes
-and result IDs. Unversioned entry opens all four catalogues on Home; the
+and result IDs. Unversioned entry opens the four catalogues of North America on Home; the
 USGS North America catalogue covers 2020–2025. Versioned links retain their selection;
 the original Mexico snapshot, a separately licensed NRCan historical Canadian
 catalogue and the direct SSN 1900–2026 download remain individually selectable.
-All four can also be explored together with their source records and overlap
+The four can also be explored together with their source records and overlap
 flags retained. Country/territory filtering uses generalized land polygons,
 independently of the data distributor; outside/boundary categories stay explicit.
 The separate retained-revision pilot remains available in its own view. The local
@@ -97,14 +97,15 @@ Administrative queries use v5 links with geometry/index evidence; earlier links
 remain supported. Neither country nor subdivision labels assign offshore records
 to their nearest region.
 
-**Large catalogues** shows five more public catalogues, one at a time, with 488,813
-to 1,811,362 events each: ComCat worldwide, two relocated catalogues of southern
-California, the QTM catalogue and GeoNet for New Zealand. Its filters, map, charts
-and CSV export work in the browser. These catalogues do not enter the combined view
-or the comparisons of the other workspaces. See
+Five larger public catalogues, with 488,813 to 1,811,362 events each, are in the same
+menus: ComCat worldwide, two relocated catalogues of southern California, the QTM
+catalogue and GeoNet for New Zealand. Each one is downloaded when it is chosen, alone or in
+the joint view of all nine catalogues, which has 4,613,668 records. The map, the filters,
+the statistics and the exports work in the browser. The workspace **Large catalogues**
+studies one of them at a time, with drawn areas and known sequences. See
 [what the page contains and its terms](docs/CATALOGS.md#large-catalogues).
 
-Home provides a functional counterpart of the architecture: four preserved
+Home provides a functional counterpart of the architecture: nine preserved
 inputs, the shared interactive map and real exports of the active selection.
 An optional heatmap retains equal weights for visible source rows; 8-pixel cells,
 a 32-pixel Gaussian radius and 12-pixel sigma use log1p colours relative to the

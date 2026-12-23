@@ -1,15 +1,21 @@
 """Write the data of the workspace "Large catalogues" from the packed copies in research-data/catalogs.
 
-Standard library only. Every catalogue becomes one file of columns and one file of identifiers; manifest.json describes them
-and gives their sizes and hashes. Rows are ordered by origin time, then identifier.
+Standard library only. Every catalogue becomes one file of columns, one with its other columns (country, state, type of magnitude,
+sources and errors) and one of identifiers; ComCat has another one with its descriptions of the place. manifest.json describes them
+and gives their sizes and hashes. Rows are ordered by origin time, then identifier. regions.json.gz gives the names of the countries
+and states of the world and states/ their outlines.
 
-    python -X utf8 scripts/build_large_catalogues.py                 build the five catalogues and the land outlines
+    python -X utf8 scripts/build_large_catalogues.py                 build the five catalogues, the regions and the land outlines
     python -X utf8 scripts/build_large_catalogues.py --verify-only   check every file and derive the five catalogues again
+
+The source of the outlines of the states is not in the repository (40 MB; see scripts/build_admin1_index.py). Without it, the
+published outlines are used and only their hashes are checked.
 """
 from __future__ import annotations
 import argparse
 from array import array
 from bisect import bisect_left
+from collections import Counter
 import concurrent.futures
 import csv
 from datetime import datetime, timedelta
@@ -24,16 +30,17 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "research/exact_parent_search/data")]
-from fetch_map_assets import NE_COMMIT, obtain
+import large_catalogue_regions as regions
 from package_catalogs import PACKED, open_packed, sha256
 
 OUT = ROOT / "system/dist/large-catalogues/data"
 EPOCH, MILLISECOND, DAY = datetime(1970, 1, 1), timedelta(milliseconds=1), 86_400_000
-NO_MAGNITUDE = -2147483648
+NO_MAGNITUDE = NOT_GIVEN = -2147483648
 
 
 # ---------------------------------------------------------------- the rows of each provider's file
-# Time (ms), identifier that orders, identifier, latitude, longitude, depth (km), magnitude or None, code of each field.
+# Time (ms), identifier that orders, identifier, latitude, longitude, depth (km), magnitude or None, code of each field, and a
+# tuple with the other columns, in the order of "more".
 def milliseconds(text):
     return (datetime.fromisoformat(text) - EPOCH) // MILLISECOND
 
@@ -43,38 +50,49 @@ def civil(year, month, day, hour, minute, second):
     return milliseconds(f"{year}-{month}-{day}") + (int(hour) * 60 + int(minute)) * 60_000 + round(float(second) * 1000)
 
 
+def number(text, *absent):
+    """None for an empty cell and for the values that the provider writes when it has none."""
+    value = float(text) if text else None
+    return None if value in absent else value
+
+
 def relocated(text, codes):
     for line in text.splitlines():
         r = line.split()
-        yield civil(*r[:6]), r[6], r[6], float(r[7]), float(r[8]), float(r[9]), float(r[10]) or None, *codes(r)
+        method, kind, magnitude_type, *errors = codes(r)
+        yield (civil(*r[:6]), r[6], r[6], float(r[7]), float(r[8]), float(r[9]), number(r[10], 0), method, kind,
+               (*magnitude_type, *(number(error, 0, -1, 99) for error in errors)))
 
 
 def hs2011(text):
-    return relocated(text, lambda r: (r[24], r[23]))
+    return relocated(text, lambda r: (r[24], r[23], (), r[19], r[20]))
 
 
 def gc2025(text):
-    return relocated(text, lambda r: (r[-2], r[-4]) if r[-2] == "gc" else (r[-1], r[-2]))
+    return relocated(text, lambda r: (r[-2], r[-4], (r[-3],), r[19], r[20]) if r[-2] == "gc" else (r[-1], r[-2], ("",), r[-5], r[-4]))
 
 
 def qtm(text):
     for line in text.splitlines()[1:]:
         r = line.split()
         yield (civil(*r[:6]), r[6].zfill(8), r[6], float(r[7]), float(r[8]), float(r[9]), float(r[10]),
-               r[16], "network" if r[6] == r[13] else "template")
+               r[16], "network" if r[6] == r[13] else "template", ())
 
 
 def comcat(text):
     for r in csv.DictReader(io.StringIO(text, newline="")):
         yield (milliseconds(r["time"][:-1]), r["id"], r["id"], float(r["latitude"]), float(r["longitude"]), float(r["depth"]),
-               float(r["mag"]), r["magType"].lower(), r["status"])
+               float(r["mag"]), r["magType"].lower(), r["status"],
+               (r["magType"], r["net"], r["locationSource"], r["magSource"], number(r["horizontalError"]),
+                number(r["depthError"], -1), number(r["magError"]), r["place"]))
 
 
 def geonet(text):
     for r in csv.DictReader(io.StringIO(text, newline="")):
-        magnitude = float(r["magnitude"])
         yield (milliseconds(r["origintime"][:-1]), r["publicid"], r["publicid"], float(r["latitude"]), float(r["longitude"]),
-               float(r["depth"]), None if magnitude in (-9, 0) else magnitude, r["eventtype"], r["evaluationmode"])
+               float(r["depth"]), number(r["magnitude"], -9, 0), r["eventtype"], r["evaluationmode"],
+               (r["magnitudetype"], r["eventtype"], r["depthtype"], r["evaluationmethod"], r["evaluationstatus"],
+                number(r["magnitudeuncertainty"], 0)))
 
 
 # ---------------------------------------------------------------- what the page says about each catalogue
@@ -84,6 +102,10 @@ def words(en, es):
 
 def field(name, label, *values):
     return {"name": name, "label": label, "values": [dict(zip(("code", "label", "off"), value)) for value in values]}
+
+
+# Other columns of each catalogue: name, and decimals kept of a number. A column without decimals is a list of texts of the provider.
+ERRORS = [("horizontal_error", 3), ("depth_error", 3)]
 
 
 def scedc_terms(page):
@@ -108,20 +130,22 @@ def scedc_terms(page):
 
 
 ROUNDED = words(
-    "This page uses some columns of the original records. The CSV gives positions rounded to seven decimals, depths to the metre "
-    "and magnitudes to four decimals; the table and the card of an event show fewer.",
+    "This page uses some columns of the original records. The CSV gives positions rounded to seven decimals, depths to the metre, "
+    "magnitudes to four decimals and errors to three; the table and the card of an event show fewer.",
     "Esta página usa algunas columnas de los registros originales. El CSV da las posiciones redondeadas a siete decimales, las "
-    "profundidades al metro y las magnitudes a cuatro decimales; la tabla y la ficha de un evento muestran menos.")
+    "profundidades al metro, las magnitudes a cuatro decimales y los errores a tres; la tabla y la ficha de un evento muestran menos.")
 LOCAL, REGIONAL = ("le", words("local", "local")), ("re", words("regional", "regional"))
 MODEL_3D = ("3d", words("three-dimensional velocity model", "modelo de velocidades tridimensional"))
 MODEL_1D = ("1d", words("one-dimensional velocity model", "modelo de velocidades unidimensional"))
 NO_MAGNITUDE_NOTE = words(
-    "The file gives magnitude 0.0 to the events without an assigned magnitude; here they appear without magnitude.",
-    "El archivo da magnitud «0.0» a los eventos sin magnitud asignada; aquí aparecen sin magnitud.")
+    "The file gives magnitude 0.0 to the events without an assigned magnitude; here they appear without magnitude. Errors of 0, 99 "
+    "or -1 km mean that the file has none; here they appear as not given.",
+    "El archivo da magnitud «0.0» a los eventos sin magnitud asignada; aquí aparecen sin magnitud. Los errores de 0, 99 o -1 km "
+    "indican que el archivo no tiene ninguno; aquí aparecen como no indicados.")
 RELOCATED_PAGE = "https://scedc.caltech.edu/data/alt-2011-dd-hauksson-yang-shearer.html"
 QTM_PAGE = "https://scedc.caltech.edu/data/qtm-catalog.html"
 SOUTHERN_CALIFORNIA = {
-    "region": words("Southern California", "Sur de California"),
+    "provider_id": "scedc", "region": words("Southern California", "Sur de California"),
     "wrap": -360, "position_scale": 100_000, "magnitude_scale": 100, "magnitude_decimals": 2, "event_page": None,
     "places": [("Los Angeles", 34.052, -118.244), ("San Diego", 32.716, -117.161), ("Santa Barbara", 34.421, -119.698),
                ("Bakersfield", 35.373, -119.019), ("Ridgecrest", 35.622, -117.671), ("Barstow", 34.896, -117.017),
@@ -137,7 +161,9 @@ EL_MAYOR = ("El Mayor-Cucapah 2010", "El Mayor-Cucapah 2010", "14607652", "2010-
 CATALOGUES = {
     "comcat-global": {
         "read": comcat, "name": words("ComCat, magnitude 4 and above", "ComCat, magnitud 4 o más"), "region": words("World", "Mundo"),
+        "provider_id": "usgs", "label": words("World · 1980–2025 · M ≥ 4", "Mundo · 1980–2025 · M ≥ 4"),
         "wrap": -52, "position_scale": 10_000_000, "magnitude_scale": 10_000, "magnitude_decimals": 1,
+        "more": [("magnitude_type",), ("network",), ("location_source",), ("magnitude_source",), *ERRORS, ("magnitude_error", 3), ("place",)],
         "fields": [
             field("magnitude_type", words("Magnitude type", "Tipo de magnitud"),
                   *((code, words(code, code)) for code in ("mb", "mwc", "mww", "md", "mw", "ml", "mwr", "mwb", "ms", "m")),
@@ -171,8 +197,9 @@ CATALOGUES = {
         "source_page": "https://earthquake.usgs.gov/data/comcat/",
         "event_page": "https://earthquake.usgs.gov/earthquakes/eventpage/{id}"},
     "scsn-hs2011": {
-        **SOUTHERN_CALIFORNIA, "read": hs2011,
+        **SOUTHERN_CALIFORNIA, "read": hs2011, "more": ERRORS,
         "name": words("Relocated catalogue, 1981 to June 2011", "Catálogo relocalizado, 1981 a junio de 2011"),
+        "label": words("Southern California · relocated · 1981–2011", "Sur de California · relocalizado · 1981–2011"),
         "fields": [
             field("location_method", words("Location method", "Método de localización"),
                   ("ct", words("waveform cross-correlation", "correlación cruzada de formas de onda")), MODEL_3D, MODEL_1D,
@@ -183,8 +210,9 @@ CATALOGUES = {
             LANDERS, NORTHRIDGE, HECTOR_MINE, EL_MAYOR],
         "note": NO_MAGNITUDE_NOTE, "terms": scedc_terms(RELOCATED_PAGE), "source_page": RELOCATED_PAGE},
     "scsn-gc2025": {
-        **SOUTHERN_CALIFORNIA, "read": gc2025,
+        **SOUTHERN_CALIFORNIA, "read": gc2025, "more": [("magnitude_type",), *ERRORS],
         "name": words("Relocated catalogue, 1981 to 2025", "Catálogo relocalizado, 1981 a 2025"),
+        "label": words("Southern California · relocated · 1981–2025", "Sur de California · relocalizado · 1981–2025"),
         "fields": [
             field("location_method", words("Location method", "Método de localización"),
                   ("gc", words("GrowClust (waveform cross-correlation)", "GrowClust (correlación cruzada de formas de onda)")),
@@ -196,12 +224,15 @@ CATALOGUES = {
             LANDERS, NORTHRIDGE, HECTOR_MINE, EL_MAYOR,
             ("Ridgecrest 2019", "Ridgecrest 2019", "38457511", "2019-07-04", "2019-12-31", [35.3, -118.1, 36.3, -117.1], 1.5)],
         "note": words(
-            NO_MAGNITUDE_NOTE["en"] + " Some pairs of events have the same time and position; the notes of the provider describe them.",
-            NO_MAGNITUDE_NOTE["es"] + " Algunos pares de eventos tienen la misma hora y posición; las notas del proveedor los describen."),
+            NO_MAGNITUDE_NOTE["en"] + " The errors of the events located with GrowClust are relative to their cluster. Some pairs of "
+            "events have the same time and position; the notes of the provider describe them.",
+            NO_MAGNITUDE_NOTE["es"] + " Los errores de los eventos localizados con GrowClust son relativos a su grupo. Algunos pares de "
+            "eventos tienen la misma hora y posición; las notas del proveedor los describen."),
         "terms": scedc_terms(RELOCATED_PAGE), "source_page": RELOCATED_PAGE},
     "scedc-qtm": {
-        **SOUTHERN_CALIFORNIA, "read": qtm,
+        **SOUTHERN_CALIFORNIA, "read": qtm, "more": [],
         "name": words("QTM, template matching", "QTM, comparación con plantillas"),
+        "label": words("Southern California · QTM · 2008–2017", "Sur de California · QTM · 2008–2017"),
         "fields": [
             field("relocated", words("Relocation", "Relocalización"),
                   ("1", words("relocated", "relocalizado")), ("0", words("not relocated", "sin relocalizar"))),
@@ -223,7 +254,10 @@ CATALOGUES = {
     "geonet-nz": {
         "read": geonet, "name": words("GeoNet earthquake catalogue", "Catálogo de sismos de GeoNet"),
         "region": words("New Zealand", "Nueva Zelanda"),
+        "provider_id": "geonet", "label": words("New Zealand · 1987–2025", "Nueva Zelanda · 1987–2025"),
         "wrap": 0, "position_scale": 10_000_000, "magnitude_scale": 10_000, "magnitude_decimals": 1,
+        "more": [("magnitude_type",), ("source_event_type",), ("depth_type",), ("evaluation_method",), ("evaluation_status",),
+                 ("magnitude_error", 3)],
         "fields": [
             field("event_type", words("Event type", "Tipo de evento"),
                   ("earthquake", words("earthquake", "sismo")),
@@ -251,13 +285,13 @@ CATALOGUES = {
             ("Kaikōura 2016", "Kaikōura 2016", "2016p858000", "2016-11-13", "2017-06-30", [-43.5, 172, -40.8, 175], 2)],
         "note": words(
             "The file includes records of other types, such as quarry blasts and distant earthquakes outside the interest of the "
-            "network; these types start unchecked. Records with magnitude -9.0 or 0.0 have no usable magnitude and appear without it. "
-            "The magnitudes are of several types, mostly ML, M and MLv; this page does not show the type of each one. The change of "
+            "network; these types start unchecked. Records with magnitude -9.0 or 0.0 have no usable magnitude and appear without it, "
+            "and an uncertainty of 0 appears as not given. The magnitudes are of several types, mostly ML, M and MLv. The change of "
             "processing system in 2012 caused steps in the magnitudes.",
             "El archivo incluye registros de otros tipos, como voladuras de cantera y sismos lejanos fuera del interés de la red; esos "
             "tipos empiezan sin marcar. Los registros con magnitud «-9.0» o «0.0» no tienen una magnitud utilizable y aparecen sin "
-            "ella. Las magnitudes son de varios tipos, sobre todo ML, M y MLv; esta página no muestra el de cada una. El cambio de "
-            "sistema de procesamiento en 2012 causó escalones en las magnitudes."),
+            "ella, y una incertidumbre de 0 aparece como no indicada. Las magnitudes son de varios tipos, sobre todo ML, M y MLv. El "
+            "cambio de sistema de procesamiento en 2012 causó escalones en las magnitudes."),
         "terms": words(
             "Licensed by GeoNet under Creative Commons Attribution 3.0 New Zealand (https://creativecommons.org/licenses/by/3.0/nz/) "
             f"(data policy: https://www.geonet.org.nz/policy). {ROUNDED['en']} The project's MIT licence does not apply to them and no "
@@ -277,17 +311,23 @@ CATALOGUES = {
 def planes(column):
     """The lowest byte of every value, then the second, and so on; it compresses much better."""
     data = column.tobytes()
-    return b"".join(data[k::4] for k in range(4))
+    return b"".join(data[k::column.itemsize] for k in range(column.itemsize))
 
 
-def encode(key, texts):
-    """Time of the first row, columns and identifiers of a catalogue, from the texts of its files."""
-    spec, rows, seen = CATALOGUES[key], [], set()
-    position, scale = spec["position_scale"], spec["magnitude_scale"]
-    for row in sorted((row for text in texts for row in spec["read"](text)), key=itemgetter(0, 1)):
+def ordered(key, texts):
+    """The rows of a catalogue without repeated identifiers; each one ends with the number of its file."""
+    rows, seen = [], set()
+    for row in sorted(((*row, file) for file, text in enumerate(texts) for row in CATALOGUES[key]["read"](text)), key=itemgetter(0, 1)):
         if row[1] not in seen:
             seen.add(row[1])
             rows.append(row)
+    return rows
+
+
+def encode(key, rows):
+    """Time of the first row, columns and identifiers of a catalogue."""
+    spec = CATALOGUES[key]
+    position, scale = spec["position_scale"], spec["magnitude_scale"]
     columns = [
         planes(array("I", [0, *(b[0] - a[0] for a, b in zip(rows, rows[1:]))])),
         planes(array("i", [round(row[3] * position) for row in rows])),
@@ -298,6 +338,74 @@ def encode(key, texts):
         index = {value["code"]: i for i, value in enumerate(entry["values"])}
         columns.append(bytes(index[row[k]] if row[k] in index else index["other"] for row in rows))
     return rows[0][0], b"".join(columns), "".join(row[2] + "\n" for row in rows).encode("ascii")
+
+
+def texts_column(name, values):
+    """One byte per row, and the list of texts with their numbers of rows, the most frequent first."""
+    count = Counter(values)
+    order = sorted(count, key=lambda value: (-count[value], value))
+    index = {value: i for i, value in enumerate(order)}
+    return {"name": name, "values": [[value, count[value]] for value in order]}, bytes(map(index.__getitem__, values))
+
+
+def numbers_column(name, values, decimals):
+    column = array("i", [NOT_GIVEN if value is None else round(value * 10 ** decimals) for value in values])
+    return {"name": name, "scale": 10 ** decimals, "given": len(values) - column.count(NOT_GIVEN)}, planes(column)
+
+
+def places_file(values):
+    """Descriptions of the place such as "24 km S of Adak, Alaska": the references, then the number of the reference, the
+    distance and the direction of every row. A description of another form is a reference without direction."""
+    parts = []
+    for value in values:
+        match = re.fullmatch(r"(0|[1-9]\d{0,3}) km ([NSEW]{1,3}) of (.+)", value)
+        parts.append((match[3], int(match[1]), match[2]) if match else (value, 0, ""))
+    count = Counter(part[0] for part in parts)
+    references = sorted(count, key=lambda value: (-count[value], value))
+    index, directions = {value: i for i, value in enumerate(references)}, sorted({part[2] for part in parts})
+    names = "".join(value + "\n" for value in references).encode("utf-8")
+    if any("\n" in value for value in references):
+        raise ValueError("A description of the place has a line break")
+    return {"references": len(references), "names_bytes": len(names), "directions": directions}, b"".join([
+        names, planes(array("H", [index[part[0]] for part in parts])), planes(array("H", [part[1] for part in parts])),
+        bytes(directions.index(part[2]) for part in parts)])
+
+
+def more(key, rows, data):
+    """The other columns: country and state (positions in the lists of regions.json.gz), file, and those of the provider."""
+    spec, lands, n = CATALOGUES[key], json.loads(gzip.decompress((OUT / "regions.json.gz").read_bytes())), len(rows)
+    _, latitude, longitude, *_ = decode(data, n)
+    position, places = spec["position_scale"], None
+    country_code = {**{land["id"]: i for i, land in enumerate(lands["countries"])}, **lands["country_codes"]}
+    state_code = {**{state["id"]: i for i, state in enumerate(lands["states"])}, **lands["state_codes"]}
+    with_file = {land["id"]: land["states"] for land in lands["countries"] if "states" in land}
+    land_of = regions.Regions(regions.named_polygons(regions.world()))
+    states_of, country, state = {}, bytearray(n), array("H", bytes(2 * n))
+    for i, (y, x) in enumerate(zip(latitude, longitude)):
+        y, x = y / position, x / position
+        land = land_of(x, y)
+        country[i] = country_code[land]
+        if land in lands["country_codes"]:
+            unit = land                                        # outside or boundary
+        elif land not in with_file:
+            unit = "unavailable"
+        else:
+            if land not in states_of:
+                outlines = json.loads(gzip.decompress((OUT / with_file[land]["path"]).read_bytes()))
+                states_of[land] = regions.Regions((feature["properties"]["admin1_id"], polygon) for feature in outlines["features"]
+                                                  for polygon in regions.polygons(feature["geometry"]))
+            unit = states_of[land](x, y)
+        state[i] = state_code[unit]
+    files = [record["file"] for record in json.loads((PACKED / key / "manifest.json").read_text(encoding="utf-8"))["files"]]
+    columns = [({"name": "country"}, bytes(country)), ({"name": "state"}, planes(state)),
+               ({"name": "file", "values": files}, bytes(row[-1] for row in rows))]
+    for k, (name, *decimals) in enumerate(spec["more"]):
+        values = [row[-2][k] for row in rows]
+        if name == "place":
+            places = places_file(values)
+        else:
+            columns.append(numbers_column(name, values, *decimals) if decimals else texts_column(name, values))
+    return [entry for entry, _ in columns], b"".join(column for _, column in columns), places
 
 
 def decode(data, n):
@@ -335,7 +443,7 @@ def describe(key, first_ms, data, ids):
         examples.append({"name": words(en, es), "id": event, "largest": magnitude[first] / scale, "from": start, "to": end,
                          "box": box, "magnitude": minimum, "events": len(chosen)})
     return {
-        "key": key, "name": spec["name"], "region": spec["region"],
+        "key": key, "name": spec["name"], "label": spec["label"], "region": spec["region"], "provider_id": spec["provider_id"],
         "provider": json.loads((PACKED / key / "manifest.json").read_text(encoding="utf-8"))["provider"],
         "events": len(ids), "first_ms": first_ms, "last_ms": time[-1],
         "magnitude": [min(known) / scale, max(known) / scale], "without_magnitude": len(ids) - len(known),
@@ -357,18 +465,32 @@ def packed_texts(key):
     return [open_packed(key, record).decode("utf-8") for record in manifest["files"]]
 
 
+def compact(value):
+    return json.dumps(value, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+
+
 def land():
     """Outlines of the countries of Natural Earth, 1:50 million, with three decimals."""
-    source = json.loads(obtain(
-        f"https://raw.githubusercontent.com/nvkelso/natural-earth-vector/{NE_COMMIT}/geojson/ne_50m_admin_0_countries.geojson",
-        ROOT / "data/raw/cartography/ne_50m_admin_0_countries.geojson"))
-    countries = []
-    for feature in source["features"]:
-        shape = feature["geometry"]
-        polygons = shape["coordinates"] if shape["type"] == "MultiPolygon" else [shape["coordinates"]]
-        countries.append({"name": feature["properties"]["NAME_EN"],
-                          "rings": [[[round(x, 3), round(y, 3)] for x, y in ring] for polygon in polygons for ring in polygon]})
-    return json.dumps({"countries": countries}, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    return compact({"countries": [
+        {"name": feature["properties"]["NAME_EN"], "rings": [[[round(x, 3), round(y, 3)] for x, y in ring]
+                                                             for polygon in regions.polygons(feature["geometry"]) for ring in polygon]}
+        for feature in regions.world()]})
+
+
+def world_regions(states):
+    """The lists of countries and states whose positions are the codes of the columns, from the outlines of the states."""
+    countries, units = regions.countries(regions.world()), []
+    for entry in countries:
+        if entry["id"] in states:
+            record, features = states[entry["id"]]
+            entry["states"] = record
+            units += [{"id": p["admin1_id"], "country": p["country_id"], "en": p["label_en"], "es": p["label_es"],
+                       "iso": p["source_iso_3166_2"], "type": p["source_type"], "bounds": p["bounds"]}
+                      for p in (feature["properties"] for feature in features)]
+    units.sort(key=itemgetter("id"))
+    return compact({"countries": countries, "states": units,
+                    "country_codes": {"boundary": len(countries), "outside": len(countries) + 1},
+                    "state_codes": {"boundary": len(units), "outside": len(units) + 1, "unavailable": len(units) + 2}})
 
 
 def receipt(name, packed, data):
@@ -390,27 +512,58 @@ def read(record):
 
 
 def build(key):
-    first_ms, data, ids = encode(key, packed_texts(key))
+    rows = ordered(key, packed_texts(key))
+    first_ms, data, ids = encode(key, rows)
     entry = describe(key, first_ms, data, ids)
-    entry["files"] = {"columns": write(f"{key}.bin.gz", data), "ids": write(f"{key}.ids.gz", ids)}
-    print(f"{key}: {entry['events']} events, {entry['files']['columns']['bytes']} + {entry['files']['ids']['bytes']} bytes", flush=True)
+    entry["more"], others, places = more(key, rows, data)
+    entry["files"] = {"columns": write(f"{key}.bin.gz", data), "ids": write(f"{key}.ids.gz", ids), "more": write(f"{key}.more.gz", others)}
+    if places:
+        entry["place_text"], texts = places
+        entry["files"]["places"] = write(f"{key}.places.gz", texts)
+    print(f"{key}: {entry['events']} events, {[record['bytes'] for record in entry['files'].values()]} bytes", flush=True)
     return entry
+
+
+def derive(entry):
+    """The files of a catalogue agree with the manifest and with the packed source."""
+    key, files = entry["key"], {name: read(record) for name, record in entry["files"].items()}
+    described = {**describe(key, entry["first_ms"], files["columns"], files["ids"]), "files": entry["files"]}
+    if described != {name: value for name, value in entry.items() if name not in ("more", "place_text")}:
+        raise ValueError(f"{key}: the manifest differs from the contents of the files")
+    rows = ordered(key, packed_texts(key))
+    if (entry["first_ms"], files["columns"], files["ids"]) != encode(key, rows):
+        raise ValueError(f"{key}: the files differ from those derived from the packed source")
+    columns, others, places = more(key, rows, files["columns"])
+    if (entry["more"], files["more"]) != (columns, others) or places != ((entry["place_text"], files["places"]) if "places" in files else None):
+        raise ValueError(f"{key}: the other columns differ from those derived from the packed source")
+    return entry["events"]
+
+
+def states_file(features):
+    return compact({"type": "FeatureCollection", "features": features})
 
 
 def verify():
     manifest = json.loads((OUT / "manifest.json").read_text(encoding="utf-8"))
-    entries = manifest["catalogues"]
-    records = [manifest["world"], *(record for entry in entries for record in entry["files"].values())]
-    if {path.name for path in OUT.iterdir()} != {"manifest.json", *(record["path"] for record in records)}:
+    entries, lands = manifest["catalogues"], read(manifest["regions"])
+    states = {land["id"]: land["states"] for land in json.loads(lands)["countries"] if "states" in land}
+    records = [manifest["world"], manifest["regions"], *states.values(), *(record for entry in entries for record in entry["files"].values())]
+    if {path.relative_to(OUT).as_posix() for path in OUT.rglob("*") if path.is_file()} != {"manifest.json", *(record["path"] for record in records)}:
         raise ValueError("The folder and the manifest do not name the same files")
-    read(manifest["world"])
-    for key, entry in zip(CATALOGUES, entries, strict=True):
-        data, ids = read(entry["files"]["columns"]), read(entry["files"]["ids"])
-        if entry != {**describe(key, entry["first_ms"], data, ids), "files": entry["files"]}:
-            raise ValueError(f"{key}: the manifest differs from the contents of the files")
-        if (entry["first_ms"], data, ids) != encode(key, packed_texts(key)):
-            raise ValueError(f"{key}: the files differ from those derived from the packed source")
-    return {"catalogues": len(entries), "events": sum(entry["events"] for entry in entries)}
+    if [entry["key"] for entry in entries] != list(CATALOGUES):
+        raise ValueError("The manifest does not list the catalogues of this script")
+    if read(manifest["world"]) != land():
+        raise ValueError("The land outlines differ from those derived from the source")
+    published = {key: read(record) for key, record in states.items()}
+    if lands != world_regions({key: (states[key], json.loads(data)["features"]) for key, data in published.items()}):
+        raise ValueError("The lists of regions differ from those derived from the outlines")
+    from_source = regions.admin1.SOURCE.exists()
+    if from_source and published != {key: states_file(features) for key, features in regions.subdivisions(regions.world()).items()}:
+        raise ValueError("The outlines of the states differ from those derived from the source")
+    with concurrent.futures.ProcessPoolExecutor(3) as pool:
+        events = list(pool.map(derive, entries))
+    return {"catalogues": len(entries), "events": sum(events), "countries_with_states": len(states),
+            "outlines_of_states": "derived again from the source" if from_source else "hashes checked; the source is not in this copy"}
 
 
 def main():
@@ -419,10 +572,17 @@ def main():
     if parser.parse_args().verify_only:
         print(json.dumps(verify()))
         return
-    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / "states").mkdir(parents=True, exist_ok=True)
+    if regions.admin1.SOURCE.exists():
+        outlines = regions.subdivisions(regions.world())
+        states = {key: (write(f"states/{key}.json.gz", states_file(features)), features) for key, features in outlines.items()}
+    else:
+        published = json.loads(gzip.decompress((OUT / "regions.json.gz").read_bytes()))["countries"]
+        states = {entry["id"]: (entry["states"], json.loads(read(entry["states"]))["features"]) for entry in published if "states" in entry}
+    lists = write("regions.json.gz", world_regions(states))
     with concurrent.futures.ProcessPoolExecutor(3) as pool:
         entries = list(pool.map(build, CATALOGUES))
-    manifest = {"schema": "large-catalogues/1", "world": write("world.json.gz", land()), "catalogues": entries}
+    manifest = {"schema": "large-catalogues/2", "world": write("world.json.gz", land()), "regions": lists, "catalogues": entries}
     (OUT / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
 
 

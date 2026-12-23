@@ -103,12 +103,12 @@
     return {edges: [first, ...full.slice(1, -1), end], full, step: step || {1: 'month', 3: 'quarter', 12: 'year'}[months]};
   }
 
-  /* Dates below the time chart, as pairs of time and text: the shortest step of which no more than `room` fit, or else 10 years. */
+  /* Dates below the time chart, as pairs of time and text: the shortest step of which no more than `room` fit, or else 10 years. Fewer than two give way to the first and the last day. */
   function timeTicks([first, end], room) {
     const hours = [1, 3, 6, 12, 24, 48, 168, 336].find(k => (end - first) / (k * 3600000) <= room), months = [1, 3, 6, 12, 24, 60].find(k => (end - first) / (k * 30.4 * DAY) <= room) || 120;
     const tick = k => hours ? first + k * hours * 3600000 : Date.UTC(2000, (Math.ceil(month(first) / months) + k) * months), cut = hours ? hours < 24 ? [5, 16] : [0, 10] : [0, months < 12 ? 7 : 4], ticks = [];
     for (let k = 0; tick(k) <= end; k++) if (tick(k) >= first) ticks.push([tick(k), new Date(tick(k)).toISOString().slice(...cut).replace('T', ' ')]);
-    return ticks;
+    return ticks.length > 1 ? ticks : [first, end - DAY].map(day => [day, isoDay(day)]);
   }
 
   /* ---------- counts ---------- */
@@ -286,11 +286,11 @@
 
   /* ---------- export ---------- */
   /* Lines of the CSV for the rows `start` to `end` of the selection, with the values of the provider. */
-  function csv(rows, start, end, data, ids, catalogue) {
+  function csv(rows, start, end, data, idOf, catalogue) {
     const {position_scale: p, magnitude_scale: s, fields} = catalogue, lines = [];
     for (let j = start; j < end; j++) {
       const i = rows[j], m = data.magnitude[i];
-      lines.push([ids[i], new Date(data.time[i]).toISOString(), data.latitude[i] / p, data.longitude[i] / p, data.depth[i] / 1000, m === NONE ? '' : m / s,
+      lines.push([idOf(i), new Date(data.time[i]).toISOString(), data.latitude[i] / p, data.longitude[i] / p, data.depth[i] / 1000, m === NONE ? '' : m / s,
         ...fields.map((field, k) => field.values[data.codes[k][i]].code)].join(','));
     }
     return lines.join('\r\n') + '\r\n';

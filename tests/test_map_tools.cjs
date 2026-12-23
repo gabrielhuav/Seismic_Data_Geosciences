@@ -8,8 +8,22 @@ assert.equal(M.coordinateText(15.688,-99.212),'15.6880° N · 99.2120° W');asse
 const tones=[2.99,3,4.99,5,6.99,7].map(m=>M.magnitudeColor('#0d9471',m));assert(tones[0].endsWith('78%)'));assert.equal(tones[1],tones[2]);assert(tones[3].endsWith('42%)'));assert(tones[5].endsWith('27%)'));assert.notEqual(M.magnitudeColor('#2563eb',5),M.magnitudeColor('#0d9471',5));
 assert.equal(M.shakingLinks({id:'us2000ahv0',mag:5.9}), '');assert(M.shakingLinks({id:'us2000ahv0',mag:8.2}).includes('/us2000ahv0/shakemap/intensity'));
 assert(M.shakingLinks({id:'usgs-na~us2000ahv0',source_event_id:'us2000ahv0',mag:8.2}).includes('/us2000ahv0/dyfi/intensity'));
+assert(M.shakingLinks({id:'comcat-global~official20110311054624120_30',source_event_id:'official20110311054624120_30',mag:9.1}).includes('/official20110311054624120_30/dyfi/intensity'));for(const id of ['2016p858000','3031111'])assert(!M.shakingLinks({id,mag:7.8}).includes('href='));
 assert(!M.shakingLinks({id:'ssn-key',mag:7.8,_catalog_id:'ssn-mx-historical'}).includes('href='));assert(!M.shakingLinks({id:'<script>',mag:8}).includes('<script>'));
-console.log('PASS coordinate wrap, polygon holes/dateline, magnitude boundaries and source-safe official intensity links');
+/* The plates of PB2002 cover the globe once, as they are and as the maps draw them, with rings made continuous around a pole. */
+{
+  const fs=require('node:fs'),path=require('node:path'),dist=path.join(__dirname,'../system/dist'),code=fs.readFileSync(path.join(dist,'map.js'),'utf8'),from=code.indexOf('window.SeismicMapGeometry'),shift={};
+  new Function('window',code.slice(from,code.indexOf('})();',from)+5))(shift);const draw=shift.SeismicMapGeometry.displayPolygon;
+  const plates=JSON.parse(fs.readFileSync(path.join(dist,'data/tectonic-plates.geojson'),'utf8')).features.filter(p=>p.properties.kind==='plate');let covered=0,all=0;
+  const parts=plates.map(p=>p.geometry.type==='Polygon'?[p.geometry.coordinates]:p.geometry.coordinates),drawn=parts.map(polygons=>({geometry:{type:'MultiPolygon',coordinates:polygons.map(draw)}}));
+  for(let lon=-177;lon<180;lon+=6)for(let lat=-87;lat<90;lat+=6){
+    const weight=Math.cos(lat*Math.PI/180),own=plates.filter(p=>M.contains(p,lon,lat)).length;assert.equal(drawn.filter(p=>M.contains(p,lon,lat)).length,own);covered+=own*weight;all+=weight;
+  }
+  assert(Math.abs(covered/all-1)<.005,'the plates cover the globe '+covered/all+' times');
+  const plateOf=(lon,lat)=>plates.filter(p=>M.contains(p,lon,lat)).map(p=>p.properties.plate_code).join();
+  assert.equal(plateOf(-99,18),'NA');assert.equal(plateOf(-156,20),'PA');assert.equal(plateOf(-95,12),'CO');assert.equal(plateOf(172,-40),'AU');assert.equal(plateOf(0,-89),'AN');
+}
+console.log('PASS coordinate wrap, polygon holes/dateline, plates that cover the globe once, magnitude boundaries and source-safe official intensity links');
 
 // Pan outside and back: a displaced rank badge must travel with its epicentre.
 const rankLayers=new Set(),rankHandlers={},rankLeaders={layers:[],addTo(){rankLayers.add(this);return this;},clearLayers(){this.layers=[];}};

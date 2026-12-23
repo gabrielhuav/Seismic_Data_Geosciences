@@ -4,7 +4,7 @@
 (function(root,factory){'use strict';const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.SeismicMapTools=api;})(typeof globalThis==='object'?globalThis:this,function(){
   'use strict';
   const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  function pointIdentity(identity,mode){if(mode!=='warm'||!identity)return identity;const palette={'usgs-na-2020-2025':'#c04b12','usgs-mx-historical':'#8c244d','nrcan-ca-historical':'#a72885','ssn-mx-historical':'#08775b'};return {...identity,color:palette[identity.catalogue_id]||identity.color};}
+  function pointIdentity(identity,mode){if(mode!=='warm'||!identity)return identity;const palette={'usgs-na-2020-2025':'#c04b12','usgs-mx-historical':'#8c244d','nrcan-ca-historical':'#a72885','ssn-mx-historical':'#08775b','comcat-global':'#a87c0a','scsn-hs2011':'#c22a2a','scsn-gc2025':'#7a2fa3','scedc-qtm':'#7a7d0c','geonet-nz':'#cf3f7c'};return {...identity,color:palette[identity.catalogue_id]||identity.color};}
   function heatSourceColor(identity){return identity?.catalogue_id==='usgs-mx-historical'?'#d45c16':identity?.color||'#334155';}
   function magnitudeColor(hex,magnitude){
     const rgb=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255),hi=Math.max(...rgb),lo=Math.min(...rgb),d=hi-lo;
@@ -12,19 +12,30 @@
     const light=magnitude<3?78:magnitude<5?59:magnitude<7?42:27;
     return `hsl(${Math.round((hue*60+360)%360)} 58% ${light}%)`;
   }
-  function ringContains(ring,lon,lat){let inside=false;for(let i=0,j=ring.length-1;i<ring.length;j=i++){
-    const ax=ring[i][0]+360*Math.round((lon-ring[i][0])/360),ay=ring[i][1],bx=ring[j][0]+360*Math.round((lon-ring[j][0])/360),by=ring[j][1];
-    if((ay>lat)!==(by>lat)&&lon<(bx-ax)*(lat-ay)/(by-ay)+ax)inside=!inside;
-  }return inside;}
+  // The ring is followed vertex by vertex. An edge that jumps the antimeridian takes the short way, except along a pole,
+  // and the point is tried in the three turns that the ring can reach. A ring that goes around a pole, once its copy for the map
+  // has been made continuous, ends a whole turn away from its start: both ends are joined through that pole.
+  function ringContains(ring,lon,lat){
+    const own=((lon+180)%360+360)%360-180;let first=false,second=false,third=false,x=ring[0][0];
+    const cross=(from,ay,to,by)=>{if((ay>lat)!==(by>lat)){const cut=(to-from)*(lat-ay)/(by-ay)+from;if(own-360<cut)first=!first;if(own<cut)second=!second;if(own+360<cut)third=!third;}};
+    for(let i=1;i<=ring.length;i++){
+      const p=ring[i-1][0],ay=ring[i-1][1],q=ring[i%ring.length][0],by=ring[i%ring.length][1],to=x+q-p-(Math.abs(ay)<90?360*Math.round((q-p)/360):0);
+      cross(x,ay,to,by);x=to;
+    }
+    const [start,edge]=ring[0];
+    if(Math.abs(x-start)>180){const pole=ring.reduce((top,p)=>Math.abs(p[1])>Math.abs(top)?p[1]:top,0)>0?90:-90;cross(x,edge,x,pole);cross(start,pole,start,edge);}
+    return first||second||third;
+  }
   function contains(feature,lon,lat){const g=feature?.geometry;if(!g)return false;const polygons=g.type==='Polygon'?[g.coordinates]:g.type==='MultiPolygon'?g.coordinates:[];return polygons.some(p=>ringContains(p[0],lon,lat)&&!p.slice(1).some(r=>ringContains(r,lon,lat)));}
   function coordinateText(lat,lon){lon=((lon+180)%360+360)%360-180;return Math.abs(lat).toFixed(4)+'° '+(lat<0?'S':'N')+' · '+Math.abs(lon).toFixed(4)+'° '+(lon<0?'W':'E');}
   function shakingLinks(e,language='en'){
     if(!(Number(e.mag??e.reported_magnitude)>=6))return '';
     const en=language!=='es',id=String(e.source_event_id||e.source_id||e.id||'');
-    if(!/^(us|ci|nc|ak|uw|uu|pr|at|nm|hv)[a-z0-9]+$/i.test(id)||String(e._catalog_id||'').startsWith('ssn')||String(e._catalog_id||'').startsWith('nrcan'))return '<p class="shaking-note">'+(en?'Felt extent is not supplied by this record. Magnitude alone cannot locate where shaking was felt.':'Este registro no incluye extensión sentida. La magnitud no determina dónde se sintió.')+'</p>';
+    if(!/^((us|ci|nc|nn|ak|uw|uu|pr|at|nm|hv|iscgem)[a-z0-9]+|official\d+_\d+)$/i.test(id)||String(e._catalog_id||'').startsWith('ssn')||String(e._catalog_id||'').startsWith('nrcan'))return '<p class="shaking-note">'+(en?'Felt extent is not supplied by this record. Magnitude alone cannot locate where shaking was felt.':'Este registro no incluye extensión sentida. La magnitud no determina dónde se sintió.')+'</p>';
     return '<div class="shaking-links"><b>'+(en?'Official shaking information':'Información oficial de sacudida')+'</b><a target="_blank" rel="noopener noreferrer" href="https://earthquake.usgs.gov/earthquakes/eventpage/'+encodeURIComponent(id)+'/shakemap/intensity">USGS ShakeMap ↗</a><a target="_blank" rel="noopener noreferrer" href="https://earthquake.usgs.gov/earthquakes/eventpage/'+encodeURIComponent(id)+'/dyfi/intensity">Did You Feel It? ↗</a><small>'+(en?'Available products only. ShakeMap estimates intensity; DYFI summarizes felt reports. Neither is an animation of measured wave travel.':'Sólo productos disponibles. ShakeMap estima intensidad; DYFI resume reportes sentidos. No son animaciones de propagación medida.')+'</small></div>';
   }
-  function install(map,{picker=true,getLanguage=()=>document.documentElement.lang,geometry,getAdmin1=()=>null}={}){
+  // `placeAt` gives the country and the state of a point when the map has its own outlines, and null when these have to be used.
+  function install(map,{picker=true,getLanguage=()=>document.documentElement.lang,geometry,getAdmin1=()=>null,placeAt=()=>null}={}){
     const L=window.L,en=()=>getLanguage()!=='es';let point=null,locked=false,busy=false,lastRequest=0,lookup=0;const cache=new Map();
     const control=L.control({position:'topleft'});let coords,place,button,source;
     control.onAdd=()=>{const box=L.DomUtil.create('div','map-coordinate-control');coords=document.createElement('strong');place=document.createElement('span');button=document.createElement('button');source=document.createElement('small');
@@ -37,8 +48,9 @@
         }catch(_){if(own===lookup)place.textContent=contextText+(en()?' · Locality service unavailable.':' · Servicio de localidad no disponible.');}finally{busy=false;button.disabled=false;}
       });return box;};control.addTo(map);
     function update(event){if(locked||!event.latlng||event.originalEvent?.target?.closest('.leaflet-control'))return;point={lat:event.latlng.lat,lng:event.latlng.lng};lookup++;coords.textContent=coordinateText(point.lat,point.lng);button.disabled=busy;
-      const country=geometry?.features?.find(f=>contains(f,point.lng,point.lat)),admin=getAdmin1()?.features?.find(f=>contains(f,point.lng,point.lat));
-      place.textContent=[admin?.properties?.[en()?'label_en':'label_es']||admin?.properties?.source_name,country?.properties?.NAME_EN||country?.properties?.ADMIN].filter(Boolean).join(' · ')||(en()?'Offshore / no local land match':'Mar / sin correspondencia terrestre local');source.textContent=en()?'Approximate Natural Earth context · locality on request':'Contexto Natural Earth aproximado · localidad bajo consulta';
+      const own=placeAt(event.latlng),admin=own?{properties:own.state}:getAdmin1()?.features?.find(f=>contains(f,point.lng,point.lat));
+      const country=own?own.country&&(en()?own.country.en:own.country.es):(feature=>feature?.properties?.NAME_EN||feature?.properties?.ADMIN)(geometry?.features?.find(f=>contains(f,point.lng,point.lat)));
+      place.textContent=[admin?.properties?.[en()?'label_en':'label_es']||admin?.properties?.source_name,country].filter(Boolean).join(' · ')||(en()?'Offshore / no local land match':'Mar / sin correspondencia terrestre local');source.textContent=en()?'Approximate Natural Earth context · locality on request':'Contexto Natural Earth aproximado · localidad bajo consulta';
     }
     map.on('mousemove click',update);map.on('unload',()=>lookup++);
     if(picker){let tile=null,active='local';const originals=new WeakMap(),base=L.control({position:'topright'});base.onAdd=()=>{const box=L.DomUtil.create('div','map-base-control'),label=document.createElement('label'),span=document.createElement('span'),select=document.createElement('select');span.textContent=en()?'Map background':'Fondo del mapa';select.setAttribute('aria-label',span.textContent);

@@ -95,4 +95,9 @@ test('six theme/mode combinations meet text and focus contrast thresholds',()=>{
     for(const [fg,bg] of [['--focus','--paper'],['--point-selected','--map-ocean'],['--point-shallow','--map-land'],['--point-deep','--map-land'],['--point-unknown','--map-land']])assert(ratio(c(fg),c(bg))>=3,context+' UI '+fg+' '+bg);
   }
 });
+test('numbers in Spanish are written as in Mexico, and the others stay as they were',()=>{
+  const page=vm.createContext({window:{document:{documentElement:{setAttribute(){}}}}});vm.runInContext(code,page);
+  const written=vm.runInContext("[(4613668.25).toLocaleString('es'),(7.25).toLocaleString('es',{maximumFractionDigits:1}),new Intl.NumberFormat('es').format(1234.5),Intl.NumberFormat('es',{minimumFractionDigits:2}).format(9),(1234.5).toLocaleString('en'),new Intl.NumberFormat('de').format(1234.5),new Intl.NumberFormat('es') instanceof Intl.NumberFormat].join(' ')",page);
+  assert.equal(written,'4,613,668.25 7.3 1,234.5 9.00 1,234.5 1.234,5 true');
+});
 console.log(JSON.stringify({passed:checks,appearance_combinations:6},null,2));

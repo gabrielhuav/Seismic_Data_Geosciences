@@ -1,4 +1,5 @@
-"""The data of the workspace "Large catalogues": the rules of each format on synthetic rows, then the published files."""
+"""The data of the large catalogues: the rules of each format on synthetic rows and on a small map, then the published files."""
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import redirect_stdout
 import gzip
 import importlib.util
@@ -18,7 +19,7 @@ spec.loader.exec_module(builder)
 HS2011 = """\
 1970 01 01 04 13 16.002   3301565 33.25524 -115.96763   5.664  2.26  45  17   0.21   1   4   260   460      76   0.300   0.800   0.003   0.003  le ct Poly5
 1970 01 01 01 -1 59.630     42595 36.29400 -120.35500   7.050  0.00   7   4   0.20   1   3     0     0       0   0.800   0.200  99.000  99.000  re 3d
-1970 01 01 00 60 60.000       900 36.00000 -117.00000  -1.250 -0.60   7   4   0.20   1   3     0     0       0   0.800   0.200  99.000  99.000  le xx
+1970 01 01 00 60 60.000       900 36.00000 -117.00000  -1.250 -0.60   7   4   0.20   1   3     0     0       0  99.000   0.000  99.000  99.000  le xx
 """
 GC2025 = """\
 1970 01 01 00 00 01.000   3301565  33.25271 -115.96758   7.848  2.26   21942       7    1598   130  1824  1564  0.40  0.39   0.109   0.571   0.015    33.25320 -115.96768   6.192 le h gc 48
@@ -46,9 +47,67 @@ def geonet(identifier, second, kind, longitude, magnitude, mode):
     return f"{identifier},{kind},1970-01-01T00:00:{second:02}.500Z,,{longitude},-41.5,{magnitude},27.9076,ML,,GROPE,reviewed,{mode},nz1dr,1,1,1,1,1,1,1\n"
 
 
+def square(west, south, east, north):
+    return [[west, south], [east, south], [east, north], [west, north], [west, south]]
+
+
+def feature(shape, **properties):
+    return {"type": "Feature", "properties": properties, "geometry": {"type": "Polygon", "coordinates": shape}}
+
+
+# A map of three countries: one with two states and a part outside them, one that touches it and has no states, and one far away.
+WORLD = [feature([square(170, -45, 180, -35)], ISO_A3="NZL", ADM0_A3="NZL", ADMIN="New Zealand", NAME_EN="New Zealand", NAME_ES="Nueva Zelanda",
+                 LABEL_X=172.7, LABEL_Y=-39.7, MIN_LABEL=2),
+         feature([square(160, -45, 170, -35)], ISO_A3="-99", ADM0_A3="WST", ADMIN="West Land", NAME_EN="West Land", NAME_ES="Tierra del Oeste",
+                 LABEL_X=165, LABEL_Y=-40, MIN_LABEL=4),
+         feature([square(-125, 30, -110, 40)], ISO_A3="USA", ADM0_A3="USA", ADMIN="United States of America", NAME_EN="United States of America",
+                 NAME_ES="Estados Unidos", LABEL_X=-97, LABEL_Y=39, MIN_LABEL=1.7)]
+STATES = {"NZL": [feature([square(170, -45, 176, -40)], admin1_id="NZL-1", country_id="NZL", label_en="South", label_es="Sur", source_iso_3166_2="NZ-S",
+                          source_type="Region", bounds=[[-45, 170], [-40, 176]]),
+                  feature([square(176, -45, 179, -40)], admin1_id="NZL-2", country_id="NZL", label_en="East", label_es="Este", source_iso_3166_2="NZ-E",
+                          source_type="Region", bounds=[[-45, 176], [-40, 179]])]}
+
+
+def small_map(folder):
+    """Writes the files of regions of that map in a folder, which becomes the one of the script."""
+    Path(folder, "states").mkdir()
+    with mock.patch.object(builder, "OUT", Path(folder)), mock.patch.object(builder.regions, "world", lambda: WORLD):
+        states = {key: (builder.write(f"states/{key}.json.gz", builder.states_file(features)), features) for key, features in STATES.items()}
+        return builder.write("regions.json.gz", builder.world_regions(states))
+
+
+def others(key, *texts):
+    """The columns beside the first ones, by name, with the texts and numbers that they stand for."""
+    with (tempfile.TemporaryDirectory() as out, tempfile.TemporaryDirectory() as sources, mock.patch.object(builder, "OUT", Path(out)),
+          mock.patch.object(builder, "PACKED", Path(sources)), mock.patch.object(builder.regions, "world", lambda: WORLD)):
+        small_map(out)
+        (Path(sources) / key).mkdir()
+        (Path(sources) / key / "manifest.json").write_text(json.dumps({"files": [{"file": f"file {k}"} for k in range(len(texts))]}))
+        rows = builder.ordered(key, texts)
+        columns, data, places = builder.more(key, rows, builder.encode(key, rows)[1])
+        lists = json.loads(gzip.decompress((Path(out) / "regions.json.gz").read_bytes()))
+    n, at, result = len(rows), 0, {}
+    codes = {"country": [land["id"] for land in lists["countries"]] + ["boundary", "outside"],
+             "state": [state["id"] for state in lists["states"]] + ["boundary", "outside", "unavailable"]}
+    for column in columns:
+        name, size = column["name"], 4 if "scale" in column else 2 if column["name"] == "state" else 1
+        values = [int.from_bytes(bytes(data[at + k * n + row] for k in range(size)), "little", signed=size == 4) for row in range(n)]
+        at += size * n
+        if size == 4:
+            result[name] = [None if value == builder.NOT_GIVEN else value / column["scale"] for value in values]
+            assert column["given"] == n - result[name].count(None)
+        else:
+            names = codes.get(name) or [value if name == "file" else value[0] for value in column["values"]]
+            result[name] = [names[value] for value in values]
+            if name not in codes and name != "file":
+                assert [[value, result[name].count(value)] for value in names] == column["values"]
+    assert at == len(data)
+    return result, places
+
+
 def events(key, *texts):
     """What a reader of the published layout sees: the columns are decoded here without the script."""
-    first, data, ids = builder.encode(key, texts)
+    first, data, ids = builder.encode(key, builder.ordered(key, texts))
     ids = ids.decode("ascii").split("\n")
     n = len(ids) - 1
     values = [[value["code"] for value in entry["values"]] for entry in builder.CATALOGUES[key]["fields"]]
@@ -92,13 +151,49 @@ class FormatTests(unittest.TestCase):
         kinds = builder.CATALOGUES["geonet-nz"]["fields"][0]["values"]
         self.assertEqual([kind["code"] for kind in kinds if "off" not in kind], ["earthquake", ""])
 
+    def test_errors_and_types_that_the_relocated_files_do_not_give(self):
+        columns, places = others("scsn-hs2011", HS2011)
+        self.assertEqual(columns, {"country": ["USA"] * 3, "state": ["unavailable"] * 3, "file": ["file 0"] * 3,
+                                   "horizontal_error": [0.8, None, 0.3], "depth_error": [0.2, None, 0.8]})
+        self.assertIsNone(places)
+        columns, _ = others("scsn-gc2025", GC2025.replace("5.100   0.220 ex", "-1.000   0.220 ex"))
+        self.assertEqual([columns[name] for name in ("magnitude_type", "horizontal_error", "depth_error")],
+                         [["h", "", ""], [0.109, 2.3, 2.3], [0.571, 5.1, None]])
+        self.assertEqual(list(others("scedc-qtm", QTM)[0]), ["country", "state", "file"])
+
+    def test_comcat_keeps_literal_types_sources_errors_and_places(self):
+        text = COMCAT.replace("earthquake,,,,,reviewed,us,us", "earthquake,7.61,-1,0.0345,,reviewed,us,gcmt", 1)
+        columns, (description, places) = others("comcat-global", text)
+        self.assertEqual({name: values for name, values in columns.items() if name not in ("country", "state", "file")}, {
+            "magnitude_type": ["Md", "mb", "mb_lg"], "network": ["us"] * 3, "location_source": ["us"] * 3, "magnitude_source": ["us", "gcmt", "us"],
+            "horizontal_error": [None, 7.61, None], "depth_error": [None, None, None], "magnitude_error": [None, 0.034, None]})
+        self.assertEqual(columns["country"], ["outside"] * 3)
+        names, rest = places[:description["names_bytes"]].decode().split("\n"), places[description["names_bytes"]:]
+        read = [(names[rest[row] + 256 * rest[3 + row]], rest[6 + row] + 256 * rest[9 + row], description["directions"][rest[12 + row]]) for row in range(3)]
+        self.assertEqual((read, description["references"]), ([("Fiji region", 0, ""), ("Port Blair, India", 276, "ENE"), ("", 0, "")], 3))
+        for value in ("03 km S of Here", "12345 km S of Here", "3 km S of ", "3 kilometres S of Here", "3 km s of Here", "Here, 3 km S of There"):
+            description, places = builder.places_file([value])
+            self.assertEqual((places[:description["names_bytes"]].decode(), description["directions"]), (value + "\n", [""]), "kept as it is")
+        with self.assertRaisesRegex(ValueError, "line break"):
+            builder.places_file(["one\ntwo"])
+
+    def test_country_and_state_of_an_event(self):
+        """In each state, on their border, in the country outside them, on the border of two countries, in one without states, and at sea."""
+        points = [173, 177.5, 176, 179.5, 170, 165, -170]
+        text = GEONET_FIELDS + "".join(geonet(f"e{k}", k, "earthquake", longitude, 2.5, "manual") for k, longitude in enumerate(points))
+        columns, _ = others("geonet-nz", text)
+        self.assertEqual(list(zip(columns["country"], columns["state"])), [
+            ("NZL", "NZL-1"), ("NZL", "NZL-2"), ("NZL", "boundary"), ("NZL", "outside"), ("boundary", "boundary"), ("NE_west-land", "unavailable"),
+            ("outside", "outside")])
+        self.assertEqual((columns["magnitude_error"], columns["evaluation_method"]), ([1.0] * 7, ["GROPE"] * 7))
+
 
 def packed(folder, rows):
     """The two documents that the script reads beside the packed files of a catalogue."""
     source = Path(folder) / "geonet-nz"
     source.mkdir()
     (source / "README.md").write_text(f"# Title\n\n{rows} records of a test.\n\n## Citation\n\n- Author (2026)\n  Title.\n- Other\n")
-    (source / "manifest.json").write_text('{"provider": "Provider"}')
+    (source / "manifest.json").write_text('{"provider": "Provider", "files": [{"file": "one.csv"}]}')
     return mock.patch.object(builder, "PACKED", Path(folder))
 
 
@@ -108,7 +203,7 @@ class DescriptionTests(unittest.TestCase):
                                        for i, m in enumerate(magnitudes))
         with tempfile.TemporaryDirectory() as folder:
             with packed(folder, rows), mock.patch.dict(builder.CATALOGUES["geonet-nz"], examples=[example]):
-                return builder.describe("geonet-nz", *builder.encode("geonet-nz", [text]))
+                return builder.describe("geonet-nz", *builder.encode("geonet-nz", builder.ordered("geonet-nz", [text])))
 
     def test_ranges_counts_and_example(self):
         entry = self.describe("4", [9, 2.5, 6.1, 1.9], ("Name", "Nombre", "e2", "1970-01-01", "1970-01-01", [-42, 178, -41, 180], 2))
@@ -141,18 +236,31 @@ class FilesTests(unittest.TestCase):
 
         spec = {**builder.CATALOGUES["geonet-nz"], "examples": []}
         with (tempfile.TemporaryDirectory() as folder, tempfile.TemporaryDirectory() as out, packed(folder, "2"), source("12"),
-              mock.patch.object(builder, "OUT", Path(out)), mock.patch.dict(builder.CATALOGUES, {"geonet-nz": spec}, clear=True)):
-            manifest = Path(out) / "manifest.json"
+              mock.patch.object(builder, "OUT", Path(out)), mock.patch.dict(builder.CATALOGUES, {"geonet-nz": spec}, clear=True),
+              mock.patch.object(builder.regions, "world", lambda: WORLD), mock.patch.object(builder.regions.admin1, "SOURCE", Path(folder) / "none"),
+              mock.patch.object(builder.concurrent.futures, "ProcessPoolExecutor", ThreadPoolExecutor)):
+            manifest, lists = Path(out) / "manifest.json", small_map(out)
             with redirect_stdout(io.StringIO()):
-                right = json.dumps({"world": builder.write("world.json.gz", b"{}"), "catalogues": [builder.build("geonet-nz")]})
+                right = json.dumps({"world": builder.write("world.json.gz", builder.land()), "regions": lists, "catalogues": [builder.build("geonet-nz")]})
             manifest.write_text(right)
-            self.assertEqual(builder.verify(), {"catalogues": 1, "events": 2})
+            self.assertEqual({name: value for name, value in builder.verify().items() if name != "outlines_of_states"},
+                             {"catalogues": 1, "events": 2, "countries_with_states": 1})
             self.assertEqual((Path(out) / "world.json.gz").read_bytes()[4:8], bytes(4), "the date of the build is not in the file")
             with source("13"):
                 rejected("derived from the packed source")
             manifest.write_text(right.replace("GeoNet earthquake catalogue", "Other name"))
             rejected("manifest differs from the contents")
+            manifest.write_text(right.replace('"given": 2', '"given": 1'))
+            rejected("other columns differ")
             manifest.write_text(right)
+            with mock.patch.object(builder.regions, "world", lambda: WORLD[:2]):
+                rejected("land outlines differ")
+            Path(out, "states").rename(Path(folder) / "before")
+            with mock.patch.dict(STATES["NZL"][0]["properties"], label_en="Another"):
+                other = small_map(out)
+            rejected("regions.json.gz differs from the manifest")
+            manifest.write_text(json.dumps({**json.loads(right), "regions": other}))
+            self.assertEqual(builder.verify()["events"], 2, "the names of the states are those of their outlines")
             builder.write("world.json.gz", b"[]")
             rejected("world.json.gz differs from the manifest")
             builder.write("other.gz", b"")

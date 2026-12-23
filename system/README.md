@@ -1,9 +1,9 @@
 # Seismic Data Observatory
 
-Buildless, browser-local explorer with four shared catalogues from three
-providers and a separate workspace with five [large ones](#large-catalogues). The
-shared ones are individually selectable: USGS North America (2020–2025), the frozen USGS
-Mexico paper snapshot, NRCan Canada and surroundings (1985–2019), and the
+Buildless, browser-local explorer with nine catalogues from five providers: four of
+North America, which load at the start, and five [large ones](#large-catalogues), which are
+downloaded when they are chosen. The first four are USGS North America (2020–2025), the
+frozen USGS Mexico paper snapshot, NRCan Canada and surroundings (1985–2019), and the
 native SSN download (1900–6 November 2026, partial year; M≥3.5). Text
 search, provider/catalogue selectors and scientific filters operate on the
 selected catalogue or an explicit combined view. The verified public baseline
@@ -20,14 +20,19 @@ or operational alert service.
 
 ## Large catalogues
 
-`dist/index.html?workspace=large` shows five public catalogues, one at a time: ComCat
-worldwide (M ≥ 4, 1980–2025), two relocated catalogues of southern California, the
-QTM catalogue and GeoNet for New Zealand. They have 488,813 to 1,811,362 events and
-are independent of the four catalogues of the other workspaces. The page is in
-`dist/large-catalogues/` and loads when its workspace opens: `workbench.js` mounts it,
-`store.js` decodes, filters and counts without the page, and `view.js` draws it. A
-catalogue is downloaded when it is chosen; its SHA-256 is checked before it is read.
-The address keeps the catalogue, the filters, the display and the position of the map.
+The five are ComCat worldwide (M ≥ 4, 1980–2025), two relocated catalogues of southern
+California, the QTM catalogue and GeoNet for New Zealand, with 488,813 to 1,811,362 events.
+They stay in columns of numbers, not in objects: `dist/large-catalogues/` has
+
+- `store.js`, which decodes, filters and counts without the page;
+- `rows.js`, which gives a catalogue the shape of the other four, with a row made only when
+  it is read, and `selection.js`, with its filters, statistics, exports and proofs, for one
+  catalogue or several together;
+- `files.js`, which downloads, checks the SHA-256, decompresses and keeps the files;
+- `globe.js` and `world-map.js`, which draw millions of records on the map of the page;
+- `workbench.js` and `view.js`, the workspace `dist/index.html?workspace=large`, which studies
+  one of them with drawn areas and known sequences. Its address keeps the catalogue, the
+  filters, the display and the position of the map.
 
 `python scripts/build_large_catalogues.py` writes `dist/large-catalogues/data/` from the
 packed copies in `research-data/catalogs/`, with the standard library. `--verify-only`
@@ -161,7 +166,7 @@ No recurrence rate, hazard, risk, earthquake probability or forecast is estimate
 zero pairs do not establish safety. Maps preserve source coordinates and unwrap
 only display copies at the antimeridian. **Fit records** restores their extent.
 
-**Help and about** supplies interface version `2026.12.22.1`, fifteen searchable
+**Help and about** supplies interface version `2026.12.23.1`, fifteen searchable
 ES/EN questions, human authors, academic correspondence at `ghurtadoa@ipn.mx`,
 repository/issue links and licence information. The repository code is MIT;
 SSN/UNAM, NRCan, USGS and third-party data/component terms remain distinct.
@@ -316,7 +321,7 @@ For a complete data rebuild follow the ordered commands in the
 `build_ssn_catalog.py` packages the preserved official SSN CSV;
 `build_catalogs.py` packages North America and assembles the four-catalogue
 registry. These data builders preserve the frontend and other catalogue files.
-`build_large_catalogues.py` writes the files of Large catalogues.
+`build_large_catalogues.py` writes the files of the five large catalogues.
 `build_country_index.py` rebuilds the geographic sidecar from the four fixed
 packages and local map geometry. `build_admin1_index.py --download` verifies the
 pinned Natural Earth subdivision input and builds its separate sidecar;
