@@ -312,6 +312,59 @@ their hashes remain unchanged. Mixed-source exports retain source-specific
 raw fields rather than harmonizing clocks, status vocabularies or magnitude
 types.
 
+## Large catalogues
+
+Interface version 2026.12.22.1 adds a workspace for five public catalogues of 488,813 to
+1,811,362 events, too large for the map and the table of the Catalogue workspace. It
+follows Catalogue in the list of workspaces and is linked from Home. It has its own
+filters and address, `?workspace=large`, and changes nothing in the other workspaces.
+[What the files contain, what was changed and the terms](CATALOGS.md#large-catalogues).
+
+- **Catalogues.** Five cards give region, period, number of events, smallest magnitude
+  and download size. One catalogue is shown at a time; ComCat opens first. Its file is
+  downloaded when it is chosen, with progress, and its SHA-256 is checked before it is
+  read. A failed download gives the reason and offers Retry. A note says what to bear in
+  mind about each catalogue, such as the false detections of QTM.
+- **Filters.** Period in UTC with both days included, magnitude, events without magnitude,
+  depth, area, and the categories of the catalogue with their counts. The area can be
+  typed, taken from the visible map or drawn on it. A limit of magnitude leaves out the
+  events without one until their box is checked again. Filters apply at once, and the
+  number of selected events stays in view. A limit that is incomplete, impossible or
+  outside the catalogue is explained next to its field, and the last valid selection is
+  kept.
+- **Known sequences.** Buttons such as Landers 1992, Tohoku 2011 or Kaikōura 2016 set a
+  period, an area and a minimum magnitude, which can then be edited. They do not identify
+  aftershocks.
+- **Map.** *Density* counts the events in cells of two screen pixels, on a logarithmic
+  scale with its key. It is neither a rate nor a hazard map. *Epicentres* draws a circle
+  for each event, with its area by magnitude and its colour by depth, time or magnitude;
+  where several fall on the same point, only the largest is drawn. A small ring marks an
+  event without magnitude. The sizes follow the largest selected event and the depth
+  colours the depths of the selection, so compare two maps with their keys.
+  *Automatic* shows epicentres when 20,000 events or fewer are in view. Land outlines are
+  local; the online backgrounds of the other maps are optional. Plate boundaries start
+  visible in the world catalogue, whose map is cut in the Atlantic at 52° W. Events beyond
+  85.05 degrees of latitude are selected and exported, but they are outside this map: they
+  are neither drawn nor counted as in view, and the key says how many they are.
+  *Expand map* gives a larger map in any window: a phone or a low window leaves out the
+  title, the controls or the key that do not fit. When no event passes the filters, the map
+  says so and offers to reset them.
+- **One event.** A click opens it, with time, position, depth, magnitude, categories,
+  identifier and, for ComCat and GeoNet, the address of its page at the provider, which
+  some events do not have. The card says when the event is outside the map or the selection,
+  or how many selected events share its position. An event can also be opened by identifier.
+  The file of identifiers is downloaded the first time that it is needed.
+- **Charts.** Events through time, magnitude in steps of 0.1 and depth, with the selection
+  in front of the whole catalogue and logarithmic counts. A click on a bar or a drag across
+  a chart sets its filter, by whole days in the chart of time. A first or last bar with
+  only a part of its days is lighter. Each chart has its values as a table. A list gives
+  the ten largest events of the selection.
+- **Export and address.** The CSV has the numbers, identifiers and categories of the
+  selected events, after comment lines with the source, citation, terms, filters and the
+  meaning of the codes. The address keeps the catalogue, filters, display, map position
+  and open event. A value that is not valid is left out and named on the page. Back and
+  Forward restore the earlier views.
+
 ## Expanded map and keyboard access
 
 - **Expand map** creates a reversible map overlay. Other interface regions become
@@ -367,7 +420,9 @@ node tests/test_map_basemaps.cjs
 node tests/test_system_labels.cjs
 node tests/test_quick_start.cjs
 node tests/test_history_explorer.cjs
+node tests/test_large_catalogues.cjs
 python -m unittest discover -s tests -p test_country_index.py
+python -m unittest discover -s tests -p test_large_catalogues.py
 ```
 
 The behavior scripts cover blocked storage,

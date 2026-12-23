@@ -36,6 +36,8 @@ jobs:
         run: python scripts/build_tectonic_assets.py --verify-only
       - name: Verify lossless deterministic transport against every original data asset
         run: python scripts/build_transport_assets.py --verify-only
+      - name: Verify the data of the large catalogues and derive them again from their sources
+        run: python scripts/build_large_catalogues.py --verify-only
       - name: Check shared views, filters and bilingual labels
         run: |
           node tests/test_view_state.cjs
@@ -70,6 +72,7 @@ jobs:
           node tests/test_sequence_factory_routes.cjs
           node tests/test_native_case_appearance.cjs
           node tests/test_article_gallery.cjs
+          node tests/test_large_catalogues.cjs
       - name: Reproduce historical rankings and direct spatial pairs with an independent Python oracle
         run: python scripts/audit_historical_views.py --node node
       - name: Reproduce the independent retained-product validation

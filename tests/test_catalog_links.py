@@ -23,6 +23,7 @@ class CatalogueLinkTests(unittest.TestCase):
         self.usgs = self.catalog("usgs-fixture", "usgs", ["us-fixture-1"])
         self.canada = self.catalog("nrcan-fixture", "nrcan", ["nrcan-local-0123456789abcdef01234567-1", "nrcan-local-0123456789abcdef01234567-2"], derived=True)
         self.registry()
+        self.large([])
         self.app = self.dist / "app.js"
         self.app.write_text("", encoding="utf-8")
         for name, value in [("ROOT", self.root), ("DIST", self.dist)]:
@@ -61,6 +62,9 @@ class CatalogueLinkTests(unittest.TestCase):
 
     def registry(self):
         self.write_json(self.dist / "data/catalogs.json", {"catalogs": self.catalogs, "default_catalog_id": self.usgs["id"]})
+
+    def large(self, catalogues):
+        self.write_json(self.dist / "large-catalogues/data/manifest.json", {"catalogues": catalogues})
 
     def test_loopback_preview_examples_do_not_exempt_application_navigation(self):
         readme = self.root / "README.md"
@@ -116,6 +120,14 @@ class CatalogueLinkTests(unittest.TestCase):
                 self.assertFalse(any("nrcan-local" in route for route in routes))
                 self.assertEqual(routes, [] if mode == "none" else ["https://earthquake.usgs.gov/earthquakes/eventpage/us-fixture-1"])
         self.urlopen.assert_not_called()
+
+    def test_large_catalogues_add_only_the_pages_of_their_examples(self):
+        self.large([{"key": "geonet-nz", "events": 900, "event_page": "https://www.geonet.org.nz/earthquake/{id}", "examples": [{"id": "3366146"}]},
+                    {"key": "scedc-qtm", "events": 800, "event_page": None, "examples": [{"id": "14607652"}]}])
+        for mode, pages in [("none", []), ("sample", ["https://www.geonet.org.nz/earthquake/3366146"]), ("all", ["https://www.geonet.org.nz/earthquake/3366146"])]:
+            inventory, routes = check_links.event_routes(mode)
+            self.assertEqual([route for route in routes if "usgs" not in route], pages)
+            self.assertEqual(inventory["large_catalogues"], [{"id": "geonet-nz", "records": 900, "example_event_routes": len(pages)}])
 
     def test_derived_identity_blocks_routes_even_if_provider_is_mislabelled(self):
         # A provider-label mistake cannot turn a local record key into an agency ID.
@@ -187,7 +199,7 @@ class CatalogueLinkTests(unittest.TestCase):
         self.assertEqual(checked, ["https://example.test/policy"])
         self.assertEqual(len(report["url_templates"]), 4)
         self.assertEqual(report["dynamic_events"]["route_count"], 0)
-        self.assertFalse(report["generated_event_links_exhaustively_checked"])
+        self.assertFalse(report["shared_catalogue_event_links_exhaustively_checked"])
         self.urlopen.assert_not_called()
 
 

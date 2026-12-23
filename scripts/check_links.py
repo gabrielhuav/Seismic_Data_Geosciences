@@ -142,7 +142,7 @@ def collect_links(scope, manuscripts=()):
                 templates.append({"source": name, "prefix": url, "status": "resolved separately from typed packaged event IDs"})
             elif text[match.end():match.end()+1] == "{":
                 templates.append({"source": name, "prefix": url,
-                                  "status": "parameterized provider URL; event routes inventoried separately and map tiles requested only for a user-selected visible view, never prefetched by this checker"})
+                                  "status": "parameterized provider URL; its event routes are described in dynamic_events, and map tiles are requested only for a user-selected visible view, never prefetched by this checker"})
             elif ENCODED_URL_SUFFIX.match(text, match.end()):
                 templates.append({"source": name, "prefix": url,
                                   "status": "URL prefix concatenated with an encoded identifier; typed packaged event routes inventoried separately, prefix is not a literal navigation target"})
@@ -444,12 +444,19 @@ def event_routes(mode):
         chosen = set(local_ids if mode == "all" else sample.values() if mode == "sample" else []) if catalog["provider"] == "usgs" and not derived_keys else set()
         routes.update("https://earthquake.usgs.gov/earthquakes/eventpage/" + quote(eid, safe="~()*!.'-") for eid in chosen)
         summaries.append({"id": catalog["id"], "provider": catalog["provider"], "records": len(records), "sampled_or_selected_event_routes": len(chosen)})
+    # In the large catalogues the page of every event can be opened; here, those of the example events.
+    large = []
+    for entry in json.loads((DIST / "large-catalogues/data/manifest.json").read_text(encoding="utf-8"))["catalogues"]:
+        if entry["event_page"]:
+            pages = [entry["event_page"].replace("{id}", example["id"]) for example in entry["examples"]] if mode != "none" else []
+            routes.update(pages)
+            large.append({"id": entry["key"], "records": entry["events"], "example_event_routes": len(pages)})
     routes = sorted(routes)
     return {"event_count": len(ids), "unique_event_ids": len(set(ids)), "counting_unit": "catalogue records, namespaced by catalogue; overlapping observations are not asserted to be independent earthquakes",
-            "catalogues": summaries, "malformed_event_ids": malformed,
+            "catalogues": summaries, "large_catalogues": large, "malformed_event_ids": malformed,
             "unmapped_raw_csv_files": unmapped, "mode": mode,
-            "route_count": len(routes), "generated_route_family": "USGS current event page, URL-encoded packaged event ID",
-            "limits": "HTTP success on an event-page route does not prove that a current event exists or that current parameters equal the frozen observation. Sampling never certifies unvisited links."}, routes
+            "route_count": len(routes), "generated_route_family": "USGS current event page, URL-encoded packaged event ID; in large_catalogues, the page of each example event at its provider",
+            "limits": "HTTP success on an event-page route does not prove that a current event exists or that current parameters equal the frozen observation. Sampling never certifies unvisited links, and the pages of the other events of large_catalogues are never visited."}, routes
 
 
 def main():
@@ -484,7 +491,7 @@ def main():
               "dependency_scope": "Third-party Leaflet JS and sql.js/SQLite WASM engine bytes are covered by independent version/file pins and packaged provenance, not interpreted as application navigation. Leaflet CSS resources are checked as local references. Engine provenance, Natural Earth admin-1 and PB2002 model/citation/licence URLs are included in the literal external inventory and need fresh network verification for publication; offline byte checks never certify those destinations. Original application JS, including map attribution and generated-event templates, is scanned. Every transport entry verifies original and compressed hashes, sizes and lossless decoding.",
               "archived_response_scope": "Raw official response bodies in research-data/comcat preserve historical product-content URLs as captured evidence, not as current website navigation. Their bytes and acquisition manifest are checked by prepare_public_evidence.py; this link report covers the source/query links exposed by the article, technical documentation and deployed explorer, without dereferencing every unexposed media URL inside archived products.",
               "url_templates": templates, "dynamic_events": dynamic, "external_checked": checked,
-              "network_checked": args.network, "generated_event_links_exhaustively_checked": args.network and args.dynamic_events == "all",
+              "network_checked": args.network, "shared_catalogue_event_links_exhaustively_checked": args.network and args.dynamic_events == "all",
               "failed_local": failures, "failed_external": network_failures,
               "publication_gate": "No automatic exceptions. Match this source/artifact inventory to the exact proposed push; resolve failures with fresh evidence or explicit authorization for that push. Offline or sampled coverage does not certify unvisited URLs."}
     output = ROOT / "outputs/links"

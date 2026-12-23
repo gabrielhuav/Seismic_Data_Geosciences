@@ -41,9 +41,10 @@ See [source-specific rights](../docs/LICENSING.md).
 ## External test catalogues
 
 Five public catalogues serve as test beds of a method for finding nearest-neighbour
-parents exactly. They are not part of the explorer. Every file is the provider's file,
-compressed without loss; each folder keeps the download addresses, dates, sizes,
-SHA-256 hashes, terms and citation. They were
+parents exactly. The explorer shows [some of their columns](../docs/CATALOGS.md#large-catalogues)
+in its workspace Large catalogues, from files made with these copies. Every file here is
+the provider's file, compressed without loss; each folder keeps the download addresses,
+dates, sizes, SHA-256 hashes, terms and citation. They were
 [downloaded](../research/exact_parent_search/data/fetch_external_catalogs.py) on 21 December 2026 and
 [packed](../research/exact_parent_search/data/package_catalogs.py) with scripts of this repository.
 

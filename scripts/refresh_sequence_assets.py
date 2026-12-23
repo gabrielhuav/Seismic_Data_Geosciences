@@ -1,7 +1,8 @@
-"""Refresh or check same-document sequence-workspace dependency cache keys.
+"""Refresh or check the cache keys of the two workspaces that load their files on demand.
 
-The graph is acyclic: component bytes -> loader manifest -> loader bytes ->
-application HTML. Scientific input manifests and source observations are untouched.
+The graph is acyclic: component bytes -> ASSETS of the loader -> loader bytes ->
+application HTML. The loader of the large catalogues also names the manifest of its
+data. Scientific input manifests and source observations are untouched.
 """
 from __future__ import annotations
 
@@ -13,6 +14,7 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "system/dist"
+LOADERS = "sequence-workbench.js", "large-catalogues/workbench.js"
 
 
 def digest(data: bytes) -> str:
@@ -25,26 +27,25 @@ def text(path: Path) -> str:
 
 def component(name: str) -> bytes:
     path = (DIST / name).resolve()
-    if not path.is_relative_to(DIST.resolve()) or path.suffix not in {".js", ".css"}:
+    if not path.is_relative_to(DIST.resolve()) or path.suffix not in {".js", ".css", ".json"}:
         raise ValueError("Invalid local component: " + name)
     return path.read_bytes()
 
 
-def expected_files() -> dict[Path, bytes]:
-    loader = DIST / "sequence-workbench.js"
-    source = text(loader)
+def loader(name: str) -> bytes:
+    """A loader with the current key of every file named in its ASSETS."""
+    source = text(DIST / name)
     match = re.search(r"const ASSETS=(\{.*?\});", source, re.S)
     if match is None:
-        raise ValueError("The sequence-workspace dependency manifest is missing")
-    assets = json.loads(match[1])
-    for index, value in enumerate(assets["styles"]):
-        name = value.split("?", 1)[0]
-        assets["styles"][index] = name + "?v=" + digest(component(name))
-    for value in assets["scripts"]:
-        name = value[0].split("?", 1)[0]
-        value[0] = name + "?v=" + digest(component(name))
-    source = source[:match.start(1)] + json.dumps(assets, ensure_ascii=False, indent=2) + source[match.end(1):]
-    planned = {loader: source.encode("utf-8")}
+        raise ValueError("The dependencies are missing in " + name)
+    assets = re.sub(r'"([A-Za-z0-9_./-]+\.(?:js|css|json))(?:\?v=[a-f0-9]+)?"',
+                    lambda file: f'"{file[1]}?v={digest(component(file[1]))}"', match[1])
+    json.loads(assets)
+    return (source[:match.start(1)] + assets + source[match.end(1):]).encode("utf-8")
+
+
+def expected_files() -> dict[Path, bytes]:
+    planned = {DIST / name: loader(name) for name in LOADERS}
 
     compatibility = DIST / "sequences/index.html"
     source = text(compatibility)
@@ -59,24 +60,19 @@ def expected_files() -> dict[Path, bytes]:
 
     application = DIST / "index.html"
     source = text(application)
-    loader_references = 0
+    references = []
 
     def application_key(match: re.Match) -> str:
-        nonlocal loader_references
         prefix, name = match[1], match[2]
         if name.startswith("vendor/"):
             return match[0]  # Third-party provenance and pins are maintained separately.
-        if name == "sequence-workbench.js":
-            loader_references += 1
-            data = planned[loader]
-        else:
-            data = component(name)
-        return prefix + name + "?v=" + digest(data)
+        references.append(name)
+        return prefix + name + "?v=" + digest(planned.get(DIST / name) or component(name))
 
     source = re.sub(r"((?:src|href)=[\"'])([A-Za-z0-9_./-]+\.(?:js|css))(?:\?v=[a-f0-9]+)?(?=[\"'])",
                     application_key, source)
-    if loader_references != 1:
-        raise ValueError("Expected one sequence-workspace loader in the application")
+    if any(references.count(name) != 1 for name in LOADERS):
+        raise ValueError("Expected one reference to each loader in the application")
     planned[application] = source.encode("utf-8")
     return planned
 
@@ -89,13 +85,13 @@ def main() -> int:
     stale = [path for path, data in planned.items() if path.read_bytes() != data]
     if args.check:
         if stale:
-            print("Stale sequence cache keys: " + ", ".join(path.relative_to(ROOT).as_posix() for path in stale))
+            print("Stale cache keys: " + ", ".join(path.relative_to(ROOT).as_posix() for path in stale))
             return 1
-        print("PASS: sequence dependencies, compatibility entry and all application-owned JS/CSS cache keys; vendor references unchanged")
+        print("PASS: dependencies of both loaders, compatibility entry and all application-owned JS/CSS cache keys; vendor references unchanged")
         return 0
     for path in stale:
         path.write_bytes(planned[path])
-    print("Updated sequence cache references in " + str(len(stale)) + " file(s)")
+    print("Updated cache references in " + str(len(stale)) + " file(s)")
     return 0
 
 

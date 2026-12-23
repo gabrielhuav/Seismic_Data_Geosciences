@@ -342,6 +342,7 @@ python scripts/build_canada_catalog.py
 python scripts/build_ssn_catalog.py
 python scripts/build_catalogs.py --download
 python scripts/fetch_map_assets.py
+python -X utf8 scripts/build_large_catalogues.py
 python scripts/build_catalogs.py --verify-only
 python scripts/build_country_index.py
 python scripts/build_diagnostic_coverage.py
@@ -379,6 +380,11 @@ OpenStreetMap, humanitarian OSM, USGS Topo and static NASA Blue Marble
 backgrounds are runtime services selected by the
 reader; builds do not fetch their tiles. Their coverage and attribution are
 documented in [CATALOGS.md](CATALOGS.md).
+
+`build_large_catalogues.py` writes the files of the workspace Large catalogues from the
+packed copies in `research-data/catalogs/`. It takes the land outlines from the Natural
+Earth file that `fetch_map_assets.py` obtains.
+[What it keeps and what it changes](CATALOGS.md#large-catalogues).
 
 The country/combined-view implementation adds a sidecar, not a fifth source
 catalogue. `build_country_index.py` uses only the standard library, reads the

@@ -86,15 +86,23 @@ All four can also be explored together with their source records and overlap
 flags retained. Country/territory filtering uses generalized land polygons,
 independently of the data distributor; outside/boundary categories stay explicit.
 The separate retained-revision pilot remains available in its own view. The local
-revision has fourteen workspaces: Home, Catalogue, Sources, Analysis, Revisions,
-Evidence/methods, SQL, country comparison, Simple view, historical Top 10,
-historical proximity, Sequences, Article figures and Help. The four sequence
-views share this application; their fixed pilot cohort is distinct from the
-editable historical catalogue selection. Country clicks require confirmation;
-743 generalized Natural Earth first-order units support state/province selection
-within the existing 47 country/territory land classes. Administrative queries use
-v5 links with geometry/index evidence; earlier links remain supported. Neither
-country nor subdivision labels assign offshore records to their nearest region.
+revision has fifteen workspaces: Home, Catalogue, Large catalogues, Sources,
+Analysis, Revisions, Evidence/methods, SQL, country comparison, Simple view,
+historical Top 10, historical proximity, Sequences, Article figures and Help.
+The four sequence views share this application; their fixed pilot cohort is
+distinct from the editable historical catalogue selection. Country clicks require
+confirmation; 743 generalized Natural Earth first-order units support
+state/province selection within the existing 47 country/territory land classes.
+Administrative queries use v5 links with geometry/index evidence; earlier links
+remain supported. Neither country nor subdivision labels assign offshore records
+to their nearest region.
+
+**Large catalogues** shows five more public catalogues, one at a time, with 488,813
+to 1,811,362 events each: ComCat worldwide, two relocated catalogues of southern
+California, the QTM catalogue and GeoNet for New Zealand. Its filters, map, charts
+and CSV export work in the browser. These catalogues do not enter the combined view
+or the comparisons of the other workspaces. See
+[what the page contains and its terms](docs/CATALOGS.md#large-catalogues).
 
 Home provides a functional counterpart of the architecture: four preserved
 inputs, the shared interactive map and real exports of the active selection.
@@ -153,6 +161,7 @@ python -m unittest discover -s tests
 python scripts/build_catalogs.py --verify-only
 python scripts/build_tectonic_assets.py --verify-only
 python scripts/build_transport_assets.py --verify-only
+python scripts/build_large_catalogues.py --verify-only
 node tests/test_analytics.cjs
 node tests/test_research_charts.cjs
 node tests/test_catalog_frontend.cjs
@@ -160,6 +169,7 @@ node tests/test_system_labels.cjs
 node tests/test_asset_loader.cjs
 node tests/test_sql_explorer.cjs
 node tests/test_country_comparison.cjs
+node tests/test_large_catalogues.cjs
 python -m http.server 8787 --bind 127.0.0.1 --directory system/dist
 ```
 

@@ -1,0 +1,1578 @@
+{
+ "schema": "large-catalogues/1",
+ "world": {
+  "path": "world.json.gz",
+  "bytes": 561912,
+  "sha256": "ec83bd0172eaa7153dcce27a57f31d12f9547c7b4c2d3d958c0fcfb67f996441",
+  "decoded_bytes": 1654110,
+  "decoded_sha256": "f5e72c73e7272af3e66553a14e6f3a277d972090c9416988eaf5558f6d082b8c"
+ },
+ "catalogues": [
+  {
+   "key": "comcat-global",
+   "name": {
+    "en": "ComCat, magnitude 4 and above",
+    "es": "ComCat, magnitud 4 o más"
+   },
+   "region": {
+    "en": "World",
+    "es": "Mundo"
+   },
+   "provider": "U.S. Geological Survey",
+   "events": 488813,
+   "first_ms": 315537877200,
+   "last_ms": 1767225131327,
+   "magnitude": [
+    3.38,
+    9.1
+   ],
+   "without_magnitude": 0,
+   "depth_km": [
+    -3.29,
+    735.8
+   ],
+   "box": [
+    -84.422,
+    -51.9006,
+    87.386,
+    307.973
+   ],
+   "wrap": -52,
+   "position_scale": 10000000,
+   "magnitude_scale": 10000,
+   "magnitude_decimals": 1,
+   "columns": [
+    "time",
+    "latitude",
+    "longitude",
+    "depth",
+    "magnitude"
+   ],
+   "fields": [
+    {
+     "name": "magnitude_type",
+     "label": {
+      "en": "Magnitude type",
+      "es": "Tipo de magnitud"
+     },
+     "values": [
+      {
+       "code": "mb",
+       "label": {
+        "en": "mb",
+        "es": "mb"
+       },
+       "events": 407130
+      },
+      {
+       "code": "mwc",
+       "label": {
+        "en": "mwc",
+        "es": "mwc"
+       },
+       "events": 20370
+      },
+      {
+       "code": "mww",
+       "label": {
+        "en": "mww",
+        "es": "mww"
+       },
+       "events": 13156
+      },
+      {
+       "code": "md",
+       "label": {
+        "en": "md",
+        "es": "md"
+       },
+       "events": 11096
+      },
+      {
+       "code": "mw",
+       "label": {
+        "en": "mw",
+        "es": "mw"
+       },
+       "events": 11046
+      },
+      {
+       "code": "ml",
+       "label": {
+        "en": "ml",
+        "es": "ml"
+       },
+       "events": 9703
+      },
+      {
+       "code": "mwr",
+       "label": {
+        "en": "mwr",
+        "es": "mwr"
+       },
+       "events": 7886
+      },
+      {
+       "code": "mwb",
+       "label": {
+        "en": "mwb",
+        "es": "mwb"
+       },
+       "events": 3174
+      },
+      {
+       "code": "ms",
+       "label": {
+        "en": "ms",
+        "es": "ms"
+       },
+       "events": 3001
+      },
+      {
+       "code": "m",
+       "label": {
+        "en": "m",
+        "es": "m"
+       },
+       "events": 1845
+      },
+      {
+       "code": "other",
+       "label": {
+        "en": "other types",
+        "es": "otros tipos"
+       },
+       "events": 406
+      }
+     ]
+    },
+    {
+     "name": "review_status",
+     "label": {
+      "en": "Review status",
+      "es": "Estado de revisión"
+     },
+     "values": [
+      {
+       "code": "reviewed",
+       "label": {
+        "en": "reviewed",
+        "es": "revisado"
+       },
+       "events": 488670
+      },
+      {
+       "code": "automatic",
+       "label": {
+        "en": "automatic",
+        "es": "automático"
+       },
+       "events": 143
+      }
+     ]
+    }
+   ],
+   "places": [],
+   "examples": [
+    {
+     "name": {
+      "en": "Michoacán 1985",
+      "es": "Michoacán 1985"
+     },
+     "id": "usp0002jwe",
+     "largest": 8.0,
+     "from": "1985-09-19",
+     "to": "1986-04-30",
+     "box": [
+      16.5,
+      -104.5,
+      19.5,
+      -99
+     ],
+     "magnitude": 4,
+     "events": 45
+    },
+    {
+     "name": {
+      "en": "Sumatra 2004",
+      "es": "Sumatra 2004"
+     },
+     "id": "official20041226005853450_30",
+     "largest": 9.1,
+     "from": "2004-12-26",
+     "to": "2005-03-27",
+     "box": [
+      1,
+      90,
+      15,
+      98
+     ],
+     "magnitude": 4,
+     "events": 2419
+    },
+    {
+     "name": {
+      "en": "Maule 2010",
+      "es": "Maule 2010"
+     },
+     "id": "official20100227063411530_30",
+     "largest": 8.8,
+     "from": "2010-02-27",
+     "to": "2010-12-31",
+     "box": [
+      -39,
+      -76,
+      -33,
+      -69
+     ],
+     "magnitude": 4,
+     "events": 1853
+    },
+    {
+     "name": {
+      "en": "Tohoku 2011",
+      "es": "Tohoku 2011"
+     },
+     "id": "official20110311054624120_30",
+     "largest": 9.1,
+     "from": "2011-03-09",
+     "to": "2011-12-31",
+     "box": [
+      34,
+      139,
+      42,
+      146
+     ],
+     "magnitude": 4,
+     "events": 4838
+    },
+    {
+     "name": {
+      "en": "Kaikōura 2016",
+      "es": "Kaikōura 2016"
+     },
+     "id": "us1000778i",
+     "largest": 7.8,
+     "from": "2016-11-13",
+     "to": "2017-06-30",
+     "box": [
+      -44,
+      172,
+      -40.5,
+      176
+     ],
+     "magnitude": 4,
+     "events": 342
+    },
+    {
+     "name": {
+      "en": "Tehuantepec 2017",
+      "es": "Tehuantepec 2017"
+     },
+     "id": "us2000ahv0",
+     "largest": 8.2,
+     "from": "2017-09-08",
+     "to": "2018-03-31",
+     "box": [
+      13.5,
+      -96.5,
+      17.5,
+      -92
+     ],
+     "magnitude": 4,
+     "events": 579
+    },
+    {
+     "name": {
+      "en": "Türkiye 2023",
+      "es": "Turquía 2023"
+     },
+     "id": "us6000jllz",
+     "largest": 7.8,
+     "from": "2023-02-06",
+     "to": "2023-12-31",
+     "box": [
+      35.5,
+      35,
+      39,
+      40
+     ],
+     "magnitude": 4,
+     "events": 587
+    },
+    {
+     "name": {
+      "en": "Kamchatka 2025",
+      "es": "Kamchatka 2025"
+     },
+     "id": "us6000qw60",
+     "largest": 8.8,
+     "from": "2025-07-20",
+     "to": "2025-12-31",
+     "box": [
+      48,
+      154,
+      55,
+      165
+     ],
+     "magnitude": 4,
+     "events": 3774
+    }
+   ],
+   "note": {
+    "en": "The provider was asked for magnitudes of 4 or more; one record came with a smaller one. The catalogue is open: a new request may return different records.",
+    "es": "Se pidieron al proveedor magnitudes de 4 o más; un registro llegó con una menor. El catálogo está abierto: una nueva consulta puede devolver registros distintos."
+   },
+   "citation": [
+    "U.S. Geological Survey (2017) Advanced National Seismic System (ANSS) Comprehensive Catalog of Earthquake Events and Products. https://doi.org/10.5066/F7MS3QZH"
+   ],
+   "terms": {
+    "en": "Data produced by the USGS are in the public domain in the United States (copyrights and credits: https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits); credit is requested. ComCat also carries solutions contributed by other networks, which every record names in locationSource and magSource. This page uses some columns of the original records. The CSV gives positions rounded to seven decimals, depths to the metre and magnitudes to four decimals; the table and the card of an event show fewer. The project's MIT licence does not apply to these data and no endorsement by the USGS is implied.",
+    "es": "Los datos producidos por el USGS son de dominio público en los Estados Unidos (derechos y créditos: https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits); se pide que se le dé crédito. ComCat incluye también soluciones aportadas por otras redes, que cada registro nombra en locationSource y magSource. Esta página usa algunas columnas de los registros originales. El CSV da las posiciones redondeadas a siete decimales, las profundidades al metro y las magnitudes a cuatro decimales; la tabla y la ficha de un evento muestran menos. La licencia MIT del proyecto no se aplica a estos datos y no se da a entender ningún respaldo del USGS."
+   },
+   "source_page": "https://earthquake.usgs.gov/data/comcat/",
+   "event_page": "https://earthquake.usgs.gov/earthquakes/eventpage/{id}",
+   "files": {
+    "columns": {
+     "path": "comcat-global.bin.gz",
+     "bytes": 6164039,
+     "sha256": "62a5690b365afe98978baafa0beac7027b1c2ae37d61376f7a38d21c02351c27",
+     "decoded_bytes": 10753886,
+     "decoded_sha256": "416a51533b5ec08ab0d5a86aab48539d1a64dd9dbd730585c98617cacb7692a2"
+    },
+    "ids": {
+     "path": "comcat-global.ids.gz",
+     "bytes": 1297013,
+     "sha256": "b831f634cca1c57c7326ca684a7c0ef392e5819b838dff633a266034b6069d50",
+     "decoded_bytes": 5384395,
+     "decoded_sha256": "0b40efc13fc902d448dccd7aaeb32cdcaa3ccf80695733f6aed39d3a4c9b01ca"
+    }
+   }
+  },
+  {
+   "key": "scsn-hs2011",
+   "name": {
+    "en": "Relocated catalogue, 1981 to June 2011",
+    "es": "Catálogo relocalizado, 1981 a junio de 2011"
+   },
+   "region": {
+    "en": "Southern California",
+    "es": "Sur de California"
+   },
+   "provider": "Southern California Earthquake Data Center (SCEDC), Caltech",
+   "events": 502962,
+   "first_ms": 347161769040,
+   "last_ms": 1309476123440,
+   "magnitude": [
+    -0.6,
+    7.3
+   ],
+   "without_magnitude": 2283,
+   "depth_km": [
+    -3.132,
+    79.31
+   ],
+   "box": [
+    30.031,
+    -122.0,
+    37.5,
+    -113.08317
+   ],
+   "wrap": -360,
+   "position_scale": 100000,
+   "magnitude_scale": 100,
+   "magnitude_decimals": 2,
+   "columns": [
+    "time",
+    "latitude",
+    "longitude",
+    "depth",
+    "magnitude"
+   ],
+   "fields": [
+    {
+     "name": "location_method",
+     "label": {
+      "en": "Location method",
+      "es": "Método de localización"
+     },
+     "values": [
+      {
+       "code": "ct",
+       "label": {
+        "en": "waveform cross-correlation",
+        "es": "correlación cruzada de formas de onda"
+       },
+       "events": 370986
+      },
+      {
+       "code": "3d",
+       "label": {
+        "en": "three-dimensional velocity model",
+        "es": "modelo de velocidades tridimensional"
+       },
+       "events": 127817
+      },
+      {
+       "code": "1d",
+       "label": {
+        "en": "one-dimensional velocity model",
+        "es": "modelo de velocidades unidimensional"
+       },
+       "events": 1895
+      },
+      {
+       "code": "xx",
+       "label": {
+        "en": "not relocated (network location)",
+        "es": "sin relocalizar (localización de la red)"
+       },
+       "events": 2264
+      }
+     ]
+    },
+    {
+     "name": "event_type",
+     "label": {
+      "en": "Event type",
+      "es": "Tipo de evento"
+     },
+     "values": [
+      {
+       "code": "le",
+       "label": {
+        "en": "local",
+        "es": "local"
+       },
+       "events": 491008
+      },
+      {
+       "code": "re",
+       "label": {
+        "en": "regional",
+        "es": "regional"
+       },
+       "events": 11954
+      }
+     ]
+    }
+   ],
+   "places": [
+    {
+     "name": "Los Angeles",
+     "latitude": 34.052,
+     "longitude": -118.244
+    },
+    {
+     "name": "San Diego",
+     "latitude": 32.716,
+     "longitude": -117.161
+    },
+    {
+     "name": "Santa Barbara",
+     "latitude": 34.421,
+     "longitude": -119.698
+    },
+    {
+     "name": "Bakersfield",
+     "latitude": 35.373,
+     "longitude": -119.019
+    },
+    {
+     "name": "Ridgecrest",
+     "latitude": 35.622,
+     "longitude": -117.671
+    },
+    {
+     "name": "Barstow",
+     "latitude": 34.896,
+     "longitude": -117.017
+    },
+    {
+     "name": "San Bernardino",
+     "latitude": 34.108,
+     "longitude": -117.29
+    },
+    {
+     "name": "Palm Springs",
+     "latitude": 33.83,
+     "longitude": -116.545
+    },
+    {
+     "name": "El Centro",
+     "latitude": 32.792,
+     "longitude": -115.563
+    },
+    {
+     "name": "Mexicali",
+     "latitude": 32.624,
+     "longitude": -115.452
+    },
+    {
+     "name": "Ensenada",
+     "latitude": 31.867,
+     "longitude": -116.596
+    },
+    {
+     "name": "Las Vegas",
+     "latitude": 36.17,
+     "longitude": -115.14
+    }
+   ],
+   "examples": [
+    {
+     "name": {
+      "en": "Superstition Hills 1987",
+      "es": "Superstition Hills 1987"
+     },
+     "id": "628016",
+     "largest": 6.6,
+     "from": "1987-11-24",
+     "to": "1987-12-31",
+     "box": [
+      32.8,
+      -116.1,
+      33.4,
+      -115.5
+     ],
+     "magnitude": 1.5,
+     "events": 2284
+    },
+    {
+     "name": {
+      "en": "Landers 1992",
+      "es": "Landers 1992"
+     },
+     "id": "3031111",
+     "largest": 7.3,
+     "from": "1992-06-28",
+     "to": "1992-12-31",
+     "box": [
+      33.8,
+      -117.2,
+      35.2,
+      -116
+     ],
+     "magnitude": 2,
+     "events": 12623
+    },
+    {
+     "name": {
+      "en": "Northridge 1994",
+      "es": "Northridge 1994"
+     },
+     "id": "3144585",
+     "largest": 6.7,
+     "from": "1994-01-17",
+     "to": "1994-12-31",
+     "box": [
+      34,
+      -119,
+      34.55,
+      -118.2
+     ],
+     "magnitude": 1.5,
+     "events": 5657
+    },
+    {
+     "name": {
+      "en": "Hector Mine 1999",
+      "es": "Hector Mine 1999"
+     },
+     "id": "9108652",
+     "largest": 7.1,
+     "from": "1999-10-16",
+     "to": "2000-06-30",
+     "box": [
+      34.1,
+      -116.7,
+      35.1,
+      -115.9
+     ],
+     "magnitude": 1.5,
+     "events": 11050
+    },
+    {
+     "name": {
+      "en": "El Mayor-Cucapah 2010",
+      "es": "El Mayor-Cucapah 2010"
+     },
+     "id": "14607652",
+     "largest": 7.2,
+     "from": "2010-04-04",
+     "to": "2010-12-31",
+     "box": [
+      31.6,
+      -116.4,
+      33,
+      -114.6
+     ],
+     "magnitude": 1.5,
+     "events": 14374
+    }
+   ],
+   "note": {
+    "en": "The file gives magnitude 0.0 to the events without an assigned magnitude; here they appear without magnitude.",
+    "es": "El archivo da magnitud «0.0» a los eventos sin magnitud asignada; aquí aparecen sin magnitud."
+   },
+   "citation": [
+    "Hauksson E, Yang W, Shearer PM (2012) Waveform relocated earthquake catalog for southern California (1981 to June 2011). Bull Seismol Soc Am 102(5):2239-2244. https://doi.org/10.1785/0120120010",
+    "SCEDC (2013) Southern California Earthquake Center. Caltech. Dataset. https://doi.org/10.7909/C3WD3xH1",
+    "California Institute of Technology and United States Geological Survey Pasadena (1926) Southern California Seismic Network. International Federation of Digital Seismograph Networks. https://doi.org/10.7914/SN/CI"
+   ],
+   "terms": {
+    "en": "The catalogue belongs to its authors and to the Southern California Earthquake Data Center (SCEDC, Caltech). The project's MIT licence does not apply to it. The SCEDC citation page (https://scedc.caltech.edu/about/citation.html) and the catalogue page (https://scedc.caltech.edu/data/alt-2011-dd-hauksson-yang-shearer.html) state no licence for this file. In the Registry of Open Data on AWS (https://registry.opendata.aws/southern-california-earthquakes/) SCEDC grants a \"non-exclusive, royalty free, non-transferable, worldwide right and license to use, reproduce and publicly display in all media public data from the Southern California Seismic Network\", with a request to cite SCEDC and SCSN; that entry does not name this file. This page uses some columns of the file. The CSV gives them without rounding; the table and the card of an event show fewer decimals. Take the current version from SCEDC for any other purpose. No endorsement by SCEDC, Caltech or USGS is implied.",
+    "es": "El catálogo pertenece a sus autores y al Southern California Earthquake Data Center (SCEDC, Caltech). La licencia MIT del proyecto no se le aplica. La página de citas del SCEDC (https://scedc.caltech.edu/about/citation.html) y la página del catálogo (https://scedc.caltech.edu/data/alt-2011-dd-hauksson-yang-shearer.html) no indican ninguna licencia para este archivo. En el Registry of Open Data on AWS (https://registry.opendata.aws/southern-california-earthquakes/) el SCEDC concede un derecho y una licencia mundiales, no exclusivos, gratuitos e intransferibles para usar, reproducir y mostrar públicamente en todos los medios los datos públicos de la Southern California Seismic Network, y pide que se cite al SCEDC y a la SCSN; esa entrada no nombra este archivo. Esta página usa algunas columnas del archivo. El CSV las da sin redondeo; la tabla y la ficha de un evento muestran menos decimales. Para cualquier otro fin conviene tomar del SCEDC la versión vigente. No se da a entender ningún respaldo del SCEDC, de Caltech ni del USGS."
+   },
+   "source_page": "https://scedc.caltech.edu/data/alt-2011-dd-hauksson-yang-shearer.html",
+   "event_page": null,
+   "files": {
+    "columns": {
+     "path": "scsn-hs2011.bin.gz",
+     "bytes": 5168944,
+     "sha256": "1099855fb07f309a3f04d98a11acee4839b3ed0469e6ae03f372c52d72e66ca1",
+     "decoded_bytes": 11065164,
+     "decoded_sha256": "d214d912e8b3472851f23c7b10b0661abaa4e6fc28db604ae99bd0f2f4c1f10f"
+    },
+    "ids": {
+     "path": "scsn-hs2011.ids.gz",
+     "bytes": 1218302,
+     "sha256": "bab24847ba12f5ed9c3cc5163600ab3ed0ddcc669d6fbd46efc50e7a5909e7ca",
+     "decoded_bytes": 4013974,
+     "decoded_sha256": "4f2c89a3cca2b9534eb30eda72477c8731533f5e68936cd9915adb700df6158d"
+    }
+   }
+  },
+  {
+   "key": "scsn-gc2025",
+   "name": {
+    "en": "Relocated catalogue, 1981 to 2025",
+    "es": "Catálogo relocalizado, 1981 a 2025"
+   },
+   "region": {
+    "en": "Southern California",
+    "es": "Sur de California"
+   },
+   "provider": "Southern California Earthquake Data Center (SCEDC), Caltech",
+   "events": 808517,
+   "first_ms": 347161769554,
+   "last_ms": 1767224229738,
+   "magnitude": [
+    -1.02,
+    7.3
+   ],
+   "without_magnitude": 2512,
+   "depth_km": [
+    -3.08,
+    51.1
+   ],
+   "box": [
+    31.50019,
+    -121.12483,
+    37.36,
+    -114.005
+   ],
+   "wrap": -360,
+   "position_scale": 100000,
+   "magnitude_scale": 100,
+   "magnitude_decimals": 2,
+   "columns": [
+    "time",
+    "latitude",
+    "longitude",
+    "depth",
+    "magnitude"
+   ],
+   "fields": [
+    {
+     "name": "location_method",
+     "label": {
+      "en": "Location method",
+      "es": "Método de localización"
+     },
+     "values": [
+      {
+       "code": "gc",
+       "label": {
+        "en": "GrowClust (waveform cross-correlation)",
+        "es": "GrowClust (correlación cruzada de formas de onda)"
+       },
+       "events": 701847
+      },
+      {
+       "code": "3d",
+       "label": {
+        "en": "three-dimensional velocity model",
+        "es": "modelo de velocidades tridimensional"
+       },
+       "events": 99966
+      },
+      {
+       "code": "1d",
+       "label": {
+        "en": "one-dimensional velocity model",
+        "es": "modelo de velocidades unidimensional"
+       },
+       "events": 6704
+      }
+     ]
+    },
+    {
+     "name": "event_type",
+     "label": {
+      "en": "Event type",
+      "es": "Tipo de evento"
+     },
+     "values": [
+      {
+       "code": "le",
+       "label": {
+        "en": "local",
+        "es": "local"
+       },
+       "events": 808144
+      },
+      {
+       "code": "re",
+       "label": {
+        "en": "regional",
+        "es": "regional"
+       },
+       "events": 351
+      },
+      {
+       "code": "e",
+       "label": {
+        "en": "code e, not explained by the provider",
+        "es": "código e, sin explicación del proveedor"
+       },
+       "events": 14
+      },
+      {
+       "code": "ex",
+       "label": {
+        "en": "explosion",
+        "es": "explosión"
+       },
+       "events": 7
+      },
+      {
+       "code": "ts",
+       "label": {
+        "en": "teleseismic",
+        "es": "telesísmico"
+       },
+       "events": 1
+      }
+     ]
+    }
+   ],
+   "places": [
+    {
+     "name": "Los Angeles",
+     "latitude": 34.052,
+     "longitude": -118.244
+    },
+    {
+     "name": "San Diego",
+     "latitude": 32.716,
+     "longitude": -117.161
+    },
+    {
+     "name": "Santa Barbara",
+     "latitude": 34.421,
+     "longitude": -119.698
+    },
+    {
+     "name": "Bakersfield",
+     "latitude": 35.373,
+     "longitude": -119.019
+    },
+    {
+     "name": "Ridgecrest",
+     "latitude": 35.622,
+     "longitude": -117.671
+    },
+    {
+     "name": "Barstow",
+     "latitude": 34.896,
+     "longitude": -117.017
+    },
+    {
+     "name": "San Bernardino",
+     "latitude": 34.108,
+     "longitude": -117.29
+    },
+    {
+     "name": "Palm Springs",
+     "latitude": 33.83,
+     "longitude": -116.545
+    },
+    {
+     "name": "El Centro",
+     "latitude": 32.792,
+     "longitude": -115.563
+    },
+    {
+     "name": "Mexicali",
+     "latitude": 32.624,
+     "longitude": -115.452
+    },
+    {
+     "name": "Ensenada",
+     "latitude": 31.867,
+     "longitude": -116.596
+    },
+    {
+     "name": "Las Vegas",
+     "latitude": 36.17,
+     "longitude": -115.14
+    }
+   ],
+   "examples": [
+    {
+     "name": {
+      "en": "Landers 1992",
+      "es": "Landers 1992"
+     },
+     "id": "3031111",
+     "largest": 7.3,
+     "from": "1992-06-28",
+     "to": "1992-12-31",
+     "box": [
+      33.8,
+      -117.2,
+      35.2,
+      -116
+     ],
+     "magnitude": 2,
+     "events": 12662
+    },
+    {
+     "name": {
+      "en": "Northridge 1994",
+      "es": "Northridge 1994"
+     },
+     "id": "3144585",
+     "largest": 6.7,
+     "from": "1994-01-17",
+     "to": "1994-12-31",
+     "box": [
+      34,
+      -119,
+      34.55,
+      -118.2
+     ],
+     "magnitude": 1.5,
+     "events": 5665
+    },
+    {
+     "name": {
+      "en": "Hector Mine 1999",
+      "es": "Hector Mine 1999"
+     },
+     "id": "9108652",
+     "largest": 7.1,
+     "from": "1999-10-16",
+     "to": "2000-06-30",
+     "box": [
+      34.1,
+      -116.7,
+      35.1,
+      -115.9
+     ],
+     "magnitude": 1.5,
+     "events": 11182
+    },
+    {
+     "name": {
+      "en": "El Mayor-Cucapah 2010",
+      "es": "El Mayor-Cucapah 2010"
+     },
+     "id": "14607652",
+     "largest": 7.2,
+     "from": "2010-04-04",
+     "to": "2010-12-31",
+     "box": [
+      31.6,
+      -116.4,
+      33,
+      -114.6
+     ],
+     "magnitude": 1.5,
+     "events": 16682
+    },
+    {
+     "name": {
+      "en": "Ridgecrest 2019",
+      "es": "Ridgecrest 2019"
+     },
+     "id": "38457511",
+     "largest": 7.1,
+     "from": "2019-07-04",
+     "to": "2019-12-31",
+     "box": [
+      35.3,
+      -118.1,
+      36.3,
+      -117.1
+     ],
+     "magnitude": 1.5,
+     "events": 15503
+    }
+   ],
+   "note": {
+    "en": "The file gives magnitude 0.0 to the events without an assigned magnitude; here they appear without magnitude. Some pairs of events have the same time and position; the notes of the provider describe them.",
+    "es": "El archivo da magnitud «0.0» a los eventos sin magnitud asignada; aquí aparecen sin magnitud. Algunos pares de eventos tienen la misma hora y posición; las notas del proveedor los describen."
+   },
+   "citation": [
+    "Hauksson E, Yang W, Shearer PM (2012) Waveform relocated earthquake catalog for southern California (1981 to June 2011). Bull Seismol Soc Am 102(5):2239-2244. https://doi.org/10.1785/0120120010",
+    "SCEDC (2013) Southern California Earthquake Center. Caltech. Dataset. https://doi.org/10.7909/C3WD3xH1",
+    "California Institute of Technology and United States Geological Survey Pasadena (1926) Southern California Seismic Network. International Federation of Digital Seismograph Networks. https://doi.org/10.7914/SN/CI"
+   ],
+   "terms": {
+    "en": "The catalogue belongs to its authors and to the Southern California Earthquake Data Center (SCEDC, Caltech). The project's MIT licence does not apply to it. The SCEDC citation page (https://scedc.caltech.edu/about/citation.html) and the catalogue page (https://scedc.caltech.edu/data/alt-2011-dd-hauksson-yang-shearer.html) state no licence for this file. In the Registry of Open Data on AWS (https://registry.opendata.aws/southern-california-earthquakes/) SCEDC grants a \"non-exclusive, royalty free, non-transferable, worldwide right and license to use, reproduce and publicly display in all media public data from the Southern California Seismic Network\", with a request to cite SCEDC and SCSN; that entry does not name this file. This page uses some columns of the file. The CSV gives them without rounding; the table and the card of an event show fewer decimals. Take the current version from SCEDC for any other purpose. No endorsement by SCEDC, Caltech or USGS is implied.",
+    "es": "El catálogo pertenece a sus autores y al Southern California Earthquake Data Center (SCEDC, Caltech). La licencia MIT del proyecto no se le aplica. La página de citas del SCEDC (https://scedc.caltech.edu/about/citation.html) y la página del catálogo (https://scedc.caltech.edu/data/alt-2011-dd-hauksson-yang-shearer.html) no indican ninguna licencia para este archivo. En el Registry of Open Data on AWS (https://registry.opendata.aws/southern-california-earthquakes/) el SCEDC concede un derecho y una licencia mundiales, no exclusivos, gratuitos e intransferibles para usar, reproducir y mostrar públicamente en todos los medios los datos públicos de la Southern California Seismic Network, y pide que se cite al SCEDC y a la SCSN; esa entrada no nombra este archivo. Esta página usa algunas columnas del archivo. El CSV las da sin redondeo; la tabla y la ficha de un evento muestran menos decimales. Para cualquier otro fin conviene tomar del SCEDC la versión vigente. No se da a entender ningún respaldo del SCEDC, de Caltech ni del USGS."
+   },
+   "source_page": "https://scedc.caltech.edu/data/alt-2011-dd-hauksson-yang-shearer.html",
+   "event_page": null,
+   "files": {
+    "columns": {
+     "path": "scsn-gc2025.bin.gz",
+     "bytes": 8255297,
+     "sha256": "c2442c1d4731d41be9b1fa38f2c0d2f95f21a8aed76d72d161ff6237917e6db0",
+     "decoded_bytes": 17787374,
+     "decoded_sha256": "0fb83ae088440bdc1eaae7d7d7fec056faedbc51e088d0b1d5db3e6a2d6d2a52"
+    },
+    "ids": {
+     "path": "scsn-gc2025.ids.gz",
+     "bytes": 1997493,
+     "sha256": "890d75b20144e5194dfd428e27efd7d0498de6fefd732f32d6bef5b3877658d5",
+     "decoded_bytes": 6777124,
+     "decoded_sha256": "3072562b504996c86eae55559cfb0ca5e73449f8038848b642619105e6dac5c6"
+    }
+   }
+  },
+  {
+   "key": "scedc-qtm",
+   "name": {
+    "en": "QTM, template matching",
+    "es": "QTM, comparación con plantillas"
+   },
+   "region": {
+    "en": "Southern California",
+    "es": "Sur de California"
+   },
+   "provider": "Southern California Earthquake Data Center (SCEDC), Caltech",
+   "events": 1811362,
+   "first_ms": 1199145691150,
+   "last_ms": 1514764390630,
+   "magnitude": [
+    -1.99,
+    7.2
+   ],
+   "without_magnitude": 0,
+   "depth_km": [
+    -1.608,
+    49.09
+   ],
+   "box": [
+    31.86317,
+    -121.953,
+    37.22333,
+    -114.026
+   ],
+   "wrap": -360,
+   "position_scale": 100000,
+   "magnitude_scale": 100,
+   "magnitude_decimals": 2,
+   "columns": [
+    "time",
+    "latitude",
+    "longitude",
+    "depth",
+    "magnitude"
+   ],
+   "fields": [
+    {
+     "name": "relocated",
+     "label": {
+      "en": "Relocation",
+      "es": "Relocalización"
+     },
+     "values": [
+      {
+       "code": "1",
+       "label": {
+        "en": "relocated",
+        "es": "relocalizado"
+       },
+       "events": 701262
+      },
+      {
+       "code": "0",
+       "label": {
+        "en": "not relocated",
+        "es": "sin relocalizar"
+       },
+       "events": 1110100
+      }
+     ]
+    },
+    {
+     "name": "detection",
+     "label": {
+      "en": "Detection",
+      "es": "Detección"
+     },
+     "values": [
+      {
+       "code": "template",
+       "label": {
+        "en": "found by template matching",
+        "es": "hallado por comparación con plantillas"
+       },
+       "events": 1631541
+      },
+      {
+       "code": "network",
+       "label": {
+        "en": "catalogued by the network",
+        "es": "catalogado por la red"
+       },
+       "events": 179821
+      }
+     ]
+    }
+   ],
+   "places": [
+    {
+     "name": "Los Angeles",
+     "latitude": 34.052,
+     "longitude": -118.244
+    },
+    {
+     "name": "San Diego",
+     "latitude": 32.716,
+     "longitude": -117.161
+    },
+    {
+     "name": "Santa Barbara",
+     "latitude": 34.421,
+     "longitude": -119.698
+    },
+    {
+     "name": "Bakersfield",
+     "latitude": 35.373,
+     "longitude": -119.019
+    },
+    {
+     "name": "Ridgecrest",
+     "latitude": 35.622,
+     "longitude": -117.671
+    },
+    {
+     "name": "Barstow",
+     "latitude": 34.896,
+     "longitude": -117.017
+    },
+    {
+     "name": "San Bernardino",
+     "latitude": 34.108,
+     "longitude": -117.29
+    },
+    {
+     "name": "Palm Springs",
+     "latitude": 33.83,
+     "longitude": -116.545
+    },
+    {
+     "name": "El Centro",
+     "latitude": 32.792,
+     "longitude": -115.563
+    },
+    {
+     "name": "Mexicali",
+     "latitude": 32.624,
+     "longitude": -115.452
+    },
+    {
+     "name": "Ensenada",
+     "latitude": 31.867,
+     "longitude": -116.596
+    },
+    {
+     "name": "Las Vegas",
+     "latitude": 36.17,
+     "longitude": -115.14
+    }
+   ],
+   "examples": [
+    {
+     "name": {
+      "en": "Chino Hills 2008",
+      "es": "Chino Hills 2008"
+     },
+     "id": "14383980",
+     "largest": 5.44,
+     "from": "2008-07-29",
+     "to": "2008-08-31",
+     "box": [
+      33.85,
+      -117.9,
+      34.05,
+      -117.65
+     ],
+     "magnitude": 0,
+     "events": 653
+    },
+    {
+     "name": {
+      "en": "El Mayor-Cucapah 2010",
+      "es": "El Mayor-Cucapah 2010"
+     },
+     "id": "14607652",
+     "largest": 7.2,
+     "from": "2010-04-04",
+     "to": "2010-12-31",
+     "box": [
+      31.6,
+      -116.4,
+      33,
+      -114.6
+     ],
+     "magnitude": 2,
+     "events": 9837
+    },
+    {
+     "name": {
+      "en": "Brawley 2012",
+      "es": "Brawley 2012"
+     },
+     "id": "15200401",
+     "largest": 5.41,
+     "from": "2012-08-26",
+     "to": "2012-09-30",
+     "box": [
+      32.9,
+      -115.7,
+      33.15,
+      -115.4
+     ],
+     "magnitude": 0,
+     "events": 7477
+    },
+    {
+     "name": {
+      "en": "La Habra 2014",
+      "es": "La Habra 2014"
+     },
+     "id": "15481673",
+     "largest": 5.09,
+     "from": "2014-03-29",
+     "to": "2014-06-30",
+     "box": [
+      33.85,
+      -118.05,
+      34,
+      -117.85
+     ],
+     "magnitude": 0,
+     "events": 1561
+    },
+    {
+     "name": {
+      "en": "Borrego Springs 2016",
+      "es": "Borrego Springs 2016"
+     },
+     "id": "37374687",
+     "largest": 5.19,
+     "from": "2016-06-10",
+     "to": "2016-12-31",
+     "box": [
+      33.3,
+      -116.65,
+      33.6,
+      -116.25
+     ],
+     "magnitude": 0,
+     "events": 9398
+    }
+   ],
+   "note": {
+    "en": "The authors estimate about 5 % of false detections at the threshold of this file. Detections that were not relocated stay at the initial position of their template, so many events share one position.",
+    "es": "Los autores estiman cerca de un 5 % de detecciones falsas con el umbral de este archivo. Las detecciones sin relocalizar quedan en la posición inicial de su plantilla, así que muchos eventos comparten una misma posición."
+   },
+   "citation": [
+    "Ross ZE, Trugman DT, Hauksson E, Shearer PM (2019) Searching for hidden earthquakes in Southern California. Science 364(6442):767-771. https://doi.org/10.1126/science.aaw6888",
+    "SCEDC (2013) Southern California Earthquake Center. Caltech. Dataset. https://doi.org/10.7909/C3WD3xH1",
+    "California Institute of Technology and United States Geological Survey Pasadena (1926) Southern California Seismic Network. International Federation of Digital Seismograph Networks. https://doi.org/10.7914/SN/CI"
+   ],
+   "terms": {
+    "en": "The catalogue belongs to its authors and to the Southern California Earthquake Data Center (SCEDC, Caltech). The project's MIT licence does not apply to it. The SCEDC citation page (https://scedc.caltech.edu/about/citation.html) and the catalogue page (https://scedc.caltech.edu/data/qtm-catalog.html) state no licence for this file. In the Registry of Open Data on AWS (https://registry.opendata.aws/southern-california-earthquakes/) SCEDC grants a \"non-exclusive, royalty free, non-transferable, worldwide right and license to use, reproduce and publicly display in all media public data from the Southern California Seismic Network\", with a request to cite SCEDC and SCSN; that entry does not name this file. This page uses some columns of the file. The CSV gives them without rounding; the table and the card of an event show fewer decimals. Take the current version from SCEDC for any other purpose. No endorsement by SCEDC, Caltech or USGS is implied.",
+    "es": "El catálogo pertenece a sus autores y al Southern California Earthquake Data Center (SCEDC, Caltech). La licencia MIT del proyecto no se le aplica. La página de citas del SCEDC (https://scedc.caltech.edu/about/citation.html) y la página del catálogo (https://scedc.caltech.edu/data/qtm-catalog.html) no indican ninguna licencia para este archivo. En el Registry of Open Data on AWS (https://registry.opendata.aws/southern-california-earthquakes/) el SCEDC concede un derecho y una licencia mundiales, no exclusivos, gratuitos e intransferibles para usar, reproducir y mostrar públicamente en todos los medios los datos públicos de la Southern California Seismic Network, y pide que se cite al SCEDC y a la SCSN; esa entrada no nombra este archivo. Esta página usa algunas columnas del archivo. El CSV las da sin redondeo; la tabla y la ficha de un evento muestran menos decimales. Para cualquier otro fin conviene tomar del SCEDC la versión vigente. No se da a entender ningún respaldo del SCEDC, de Caltech ni del USGS."
+   },
+   "source_page": "https://scedc.caltech.edu/data/qtm-catalog.html",
+   "event_page": null,
+   "files": {
+    "columns": {
+     "path": "scedc-qtm.bin.gz",
+     "bytes": 18378218,
+     "sha256": "cb8d86e4f54e7ed62794608cd900b5741c11fb510ef575e7ff5b9b4773d6b53a",
+     "decoded_bytes": 39849964,
+     "decoded_sha256": "4c6fbf70e23cc1cd8a671ce9a8e6d14856db2ef7d41ac36a98087ababe28b202"
+    },
+    "ids": {
+     "path": "scedc-qtm.ids.gz",
+     "bytes": 4272559,
+     "sha256": "f7b47860c8de0423213362066499d9c43b4c3a6978231d99172a8a670d79bafc",
+     "decoded_bytes": 13646448,
+     "decoded_sha256": "4b5839a3554257d86e49efa914b161465c554ce0334c737e1cfb5d12d231ef54"
+    }
+   }
+  },
+  {
+   "key": "geonet-nz",
+   "name": {
+    "en": "GeoNet earthquake catalogue",
+    "es": "Catálogo de sismos de GeoNet"
+   },
+   "region": {
+    "en": "New Zealand",
+    "es": "Nueva Zelanda"
+   },
+   "provider": "GeoNet, Earth Sciences New Zealand (formerly GNS Science)",
+   "events": 714078,
+   "first_ms": 536488007372,
+   "last_ms": 1767223475107,
+   "magnitude": [
+    -0.909,
+    7.8204
+   ],
+   "without_magnitude": 6874,
+   "depth_km": [
+    -10.0,
+    750.0
+   ],
+   "box": [
+    -49.18137,
+    163.81799,
+    -32.2877884,
+    182.9638519
+   ],
+   "wrap": 0,
+   "position_scale": 10000000,
+   "magnitude_scale": 10000,
+   "magnitude_decimals": 1,
+   "columns": [
+    "time",
+    "latitude",
+    "longitude",
+    "depth",
+    "magnitude"
+   ],
+   "fields": [
+    {
+     "name": "event_type",
+     "label": {
+      "en": "Event type",
+      "es": "Tipo de evento"
+     },
+     "values": [
+      {
+       "code": "earthquake",
+       "label": {
+        "en": "earthquake",
+        "es": "sismo"
+       },
+       "events": 598669
+      },
+      {
+       "code": "",
+       "label": {
+        "en": "not labelled (very probably an earthquake)",
+        "es": "sin etiqueta (muy probablemente un sismo)"
+       },
+       "events": 106261
+      },
+      {
+       "code": "quarry blast",
+       "label": {
+        "en": "quarry blast",
+        "es": "voladura de cantera"
+       },
+       "off": true,
+       "events": 5003
+      },
+      {
+       "code": "outside of network interest",
+       "label": {
+        "en": "outside of network interest",
+        "es": "fuera del interés de la red"
+       },
+       "off": true,
+       "events": 2384
+      },
+      {
+       "code": "not locatable",
+       "label": {
+        "en": "not locatable",
+        "es": "no localizable"
+       },
+       "off": true,
+       "events": 668
+      },
+      {
+       "code": "volcano-tectonic",
+       "label": {
+        "en": "volcano-tectonic",
+        "es": "volcanotectónico"
+       },
+       "off": true,
+       "events": 190
+      },
+      {
+       "code": "explosion",
+       "label": {
+        "en": "explosion",
+        "es": "explosión"
+       },
+       "off": true,
+       "events": 128
+      },
+      {
+       "code": "other",
+       "label": {
+        "en": "other types",
+        "es": "otros tipos"
+       },
+       "off": true,
+       "events": 775
+      }
+     ]
+    },
+    {
+     "name": "evaluation_mode",
+     "label": {
+      "en": "Evaluation mode",
+      "es": "Modo de evaluación"
+     },
+     "values": [
+      {
+       "code": "manual",
+       "label": {
+        "en": "manual",
+        "es": "manual"
+       },
+       "events": 605173
+      },
+      {
+       "code": "automatic",
+       "label": {
+        "en": "automatic",
+        "es": "automático"
+       },
+       "events": 106739
+      },
+      {
+       "code": "",
+       "label": {
+        "en": "not stated",
+        "es": "sin indicar"
+       },
+       "events": 2166
+      }
+     ]
+    }
+   ],
+   "places": [
+    {
+     "name": "Auckland",
+     "latitude": -36.849,
+     "longitude": 174.763
+    },
+    {
+     "name": "Tauranga",
+     "latitude": -37.688,
+     "longitude": 176.165
+    },
+    {
+     "name": "Gisborne",
+     "latitude": -38.662,
+     "longitude": 178.018
+    },
+    {
+     "name": "Taupō",
+     "latitude": -38.686,
+     "longitude": 176.07
+    },
+    {
+     "name": "New Plymouth",
+     "latitude": -39.056,
+     "longitude": 174.075
+    },
+    {
+     "name": "Napier",
+     "latitude": -39.493,
+     "longitude": 176.912
+    },
+    {
+     "name": "Wellington",
+     "latitude": -41.287,
+     "longitude": 174.776
+    },
+    {
+     "name": "Nelson",
+     "latitude": -41.271,
+     "longitude": 173.284
+    },
+    {
+     "name": "Kaikōura",
+     "latitude": -42.401,
+     "longitude": 173.681
+    },
+    {
+     "name": "Christchurch",
+     "latitude": -43.532,
+     "longitude": 172.636
+    },
+    {
+     "name": "Queenstown",
+     "latitude": -45.031,
+     "longitude": 168.663
+    },
+    {
+     "name": "Dunedin",
+     "latitude": -45.879,
+     "longitude": 170.503
+    },
+    {
+     "name": "Invercargill",
+     "latitude": -46.413,
+     "longitude": 168.354
+    }
+   ],
+   "examples": [
+    {
+     "name": {
+      "en": "Edgecumbe 1987",
+      "es": "Edgecumbe 1987"
+     },
+     "id": "04228",
+     "largest": 6.5,
+     "from": "1987-02-21",
+     "to": "1987-06-30",
+     "box": [
+      -38.4,
+      176.4,
+      -37.5,
+      177.4
+     ],
+     "magnitude": 2,
+     "events": 1019
+    },
+    {
+     "name": {
+      "en": "Dusky Sound 2009",
+      "es": "Dusky Sound 2009"
+     },
+     "id": "3124785",
+     "largest": 7.8,
+     "from": "2009-07-15",
+     "to": "2010-06-30",
+     "box": [
+      -47,
+      165.3,
+      -45,
+      168
+     ],
+     "magnitude": 2,
+     "events": 4390
+    },
+    {
+     "name": {
+      "en": "Darfield and Christchurch 2010–2011",
+      "es": "Darfield y Christchurch 2010–2011"
+     },
+     "id": "3366146",
+     "largest": 7.2,
+     "from": "2010-09-03",
+     "to": "2011-12-31",
+     "box": [
+      -44,
+      171.5,
+      -43.2,
+      173.2
+     ],
+     "magnitude": 2,
+     "events": 10173
+    },
+    {
+     "name": {
+      "en": "Cook Strait 2013",
+      "es": "Estrecho de Cook 2013"
+     },
+     "id": "2013p543824",
+     "largest": 6.4933,
+     "from": "2013-07-18",
+     "to": "2013-12-31",
+     "box": [
+      -42.1,
+      173.5,
+      -41.2,
+      175
+     ],
+     "magnitude": 2,
+     "events": 5245
+    },
+    {
+     "name": {
+      "en": "Kaikōura 2016",
+      "es": "Kaikōura 2016"
+     },
+     "id": "2016p858000",
+     "largest": 7.8204,
+     "from": "2016-11-13",
+     "to": "2017-06-30",
+     "box": [
+      -43.5,
+      172,
+      -40.8,
+      175
+     ],
+     "magnitude": 2,
+     "events": 14082
+    }
+   ],
+   "note": {
+    "en": "The file includes records of other types, such as quarry blasts and distant earthquakes outside the interest of the network; these types start unchecked. Records with magnitude -9.0 or 0.0 have no usable magnitude and appear without it. The magnitudes are of several types, mostly ML, M and MLv; this page does not show the type of each one. The change of processing system in 2012 caused steps in the magnitudes.",
+    "es": "El archivo incluye registros de otros tipos, como voladuras de cantera y sismos lejanos fuera del interés de la red; esos tipos empiezan sin marcar. Los registros con magnitud «-9.0» o «0.0» no tienen una magnitud utilizable y aparecen sin ella. Las magnitudes son de varios tipos, sobre todo ML, M y MLv; esta página no muestra el de cada una. El cambio de sistema de procesamiento en 2012 causó escalones en las magnitudes."
+   },
+   "citation": [
+    "GNS Science (1970) New Zealand Earthquake Catalogue [Data set]. GNS Science, GeoNet. https://doi.org/10.21420/0S8P-TZ38"
+   ],
+   "terms": {
+    "en": "Licensed by GeoNet under Creative Commons Attribution 3.0 New Zealand (https://creativecommons.org/licenses/by/3.0/nz/) (data policy: https://www.geonet.org.nz/policy). This page uses some columns of the original records. The CSV gives positions rounded to seven decimals, depths to the metre and magnitudes to four decimals; the table and the card of an event show fewer. The project's MIT licence does not apply to them and no endorsement is implied. We acknowledge the New Zealand GeoNet programme and its sponsors NHC, Earth Sciences NZ, LINZ, NEMA and MBIE for providing data/images used in this study.",
+    "es": "GeoNet los publica con la licencia Creative Commons Attribution 3.0 New Zealand (https://creativecommons.org/licenses/by/3.0/nz/) (política de datos: https://www.geonet.org.nz/policy). Esta página usa algunas columnas de los registros originales. El CSV da las posiciones redondeadas a siete decimales, las profundidades al metro y las magnitudes a cuatro decimales; la tabla y la ficha de un evento muestran menos. La licencia MIT del proyecto no se les aplica y no se da a entender ningún respaldo. We acknowledge the New Zealand GeoNet programme and its sponsors NHC, Earth Sciences NZ, LINZ, NEMA and MBIE for providing data/images used in this study."
+   },
+   "source_page": "https://quakesearch.geonet.org.nz/",
+   "event_page": "https://www.geonet.org.nz/earthquake/{id}",
+   "files": {
+    "columns": {
+     "path": "geonet-nz.bin.gz",
+     "bytes": 9224425,
+     "sha256": "4a32c5fc63d55b7290be6f02b52e39ed275474137eaf800d1407a79bc7fbc1db",
+     "decoded_bytes": 15709716,
+     "decoded_sha256": "e7ec9a846e3b3efee661f3e64e52ebe2e9731f8f10da347dfd8cf42c3addd7aa"
+    },
+    "ids": {
+     "path": "geonet-nz.ids.gz",
+     "bytes": 1896607,
+     "sha256": "db98a012bc8afd72c46e351ccb7ea640eba3222a82f6d578430b913afaed76c1",
+     "decoded_bytes": 6807952,
+     "decoded_sha256": "b362a71fca71cefbbe42b99a57cc5ffd00a4587685f79051e69ddb6298fc921a"
+    }
+   }
+  }
+ ]
+}

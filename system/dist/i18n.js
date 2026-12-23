@@ -258,6 +258,8 @@
   messages.en.sequenceWorkspace = 'Sequences across catalogues';
   Object.assign(messages.es,{articleFigures:'Figuras del artículo',workspaces:'Áreas de trabajo',tools:'Herramientas',appNavigation:'Navegación del observatorio',openNavigation:'Abrir navegación',closeNavigation:'Cerrar navegación',studyScopeShort:'Secuencias · selección propia',figuresScopeShort:'Figuras · vistas reproducibles'});
   Object.assign(messages.en,{articleFigures:'Article figures',workspaces:'Workspaces',tools:'Tools',appNavigation:'Observatory navigation',openNavigation:'Open navigation',closeNavigation:'Close navigation',studyScopeShort:'Sequences · dedicated selection',figuresScopeShort:'Figures · reproducible views'});
+  Object.assign(messages.es,{largeCatalogues:'Catálogos grandes',largeScopeShort:'Catálogos grandes · selección propia',largeCataloguesLink:'Cinco catálogos grandes: más de cuatro millones de registros',largeTerms:'ComCat, SCEDC y GeoNet: créditos y condiciones de los catálogos grandes'});
+  Object.assign(messages.en,{largeCatalogues:'Large catalogues',largeScopeShort:'Large catalogues · dedicated selection',largeCataloguesLink:'Five large catalogues: more than four million records',largeTerms:'ComCat, SCEDC and GeoNet: credits and terms of the large catalogues'});
   let language = 'en';
   function t(key, values = {}) {
     return String(messages[language][key] ?? messages.en[key] ?? key).replace(/\{(\w+)\}/g, (_, k) => String(values[k] ?? ''));

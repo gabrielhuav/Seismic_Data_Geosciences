@@ -1,0 +1,214 @@
+/* Large catalogues. Every rule is under .large-catalogues and uses the variables of the site. */
+.large-catalogues{
+  --lc-density:#63af9e,#168a77,#036152,#003a30,#001914;
+  --lc-depth:#e38f23,#db6400,#cc3b26,#ac1948,#790f5b,#3d0f59;
+  --lc-scale:var(--lc-depth);
+  --lc-plates:#8a4b2a;
+  --lc-quiet:#c5d2ca;
+  color:var(--ink);font-size:13px;line-height:1.5}
+:root[data-theme="blue"] .large-catalogues{--lc-density:#6fa1e3,#3977c8,#0e509d,#002e66,#001232}
+:root[data-theme="maroon"] .large-catalogues{--lc-density:#da7d9e,#ba4a77,#8e2152,#5b0530,#2b0114}
+:root[data-mode="dark"] .large-catalogues{
+  --lc-density:#337a6c,#37a08c,#61c6b1,#a2e4d4,#e1fcf5;
+  --lc-depth:#ffe79d,#ffc18e,#ff9887,#f569a0,#c05cc2,#805ebe;
+  --lc-scale:#805ebe,#c05cc2,#f569a0,#ff9887,#ffc18e,#ffe79d;
+  --lc-plates:#e0a27c;
+  --lc-quiet:#40584d}
+:root[data-mode="dark"][data-theme="blue"] .large-catalogues{--lc-density:#416da7,#4f8ddf,#7bb3ff,#b9d7ff,#eff6ff}
+:root[data-mode="dark"][data-theme="maroon"] .large-catalogues{--lc-density:#9e4d6b,#d2608c,#fb85b1,#fec0d4,#fef1f5}
+
+.large-catalogues p,.large-catalogues figure,.large-catalogues fieldset,.large-catalogues h3,.large-catalogues h4,.large-catalogues ul,.large-catalogues ol{margin:0;padding:0;border:0}
+.large-catalogues .panel-heading{margin:0 0 16px}
+.large-catalogues .panel-heading>div{flex:none}
+.large-catalogues .panel-heading>p{max-width:640px}
+.large-catalogues .eyebrow{margin-bottom:4px}
+.large-catalogues h3{font-size:16px;line-height:1.35;letter-spacing:-.01em}
+.large-catalogues h4{font-size:12px;color:var(--muted)}
+.large-catalogues a{color:var(--green)}
+.large-catalogues small{font-size:11px;color:var(--muted)}
+/* A control with the focus, a message about it or the map is not hidden by the header or by the bar of the phone. */
+.large-catalogues :is(a,button,input,select,summary,.lc-wrong,.lc-map){scroll-margin:calc(var(--app-header-height,76px) + 12px) 0 72px}
+.large-catalogues label{display:flex;flex-direction:column;gap:4px;min-width:0;font-size:11px;font-weight:600;color:var(--muted)}
+
+/* Cards */
+.large-catalogues .lc-cards{display:grid;grid-template:repeat(4,auto)/repeat(5,minmax(0,1fr));gap:12px;margin-bottom:18px}
+#main #largeWorkspace .lc-cards button{display:grid;grid-row:span 4;grid-template-rows:subgrid;gap:3px;padding:12px 14px;text-align:left;font-weight:400;border-color:var(--line);border-left:4px solid var(--control-border);border-radius:10px}
+#main #largeWorkspace .lc-cards button[aria-pressed="true"]{background:var(--soft);border-color:var(--green)}
+.large-catalogues .lc-cards strong{font-size:13px;line-height:1.35}
+.large-catalogues .lc-region{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--green)}
+.large-catalogues .lc-cards small span{display:block}
+.large-catalogues .lc-events{color:var(--muted);font-size:12px}
+.large-catalogues .lc-events b{font-size:19px;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}
+
+/* Filters */
+.large-catalogues .lc-columns{display:grid;grid-template-columns:300px minmax(0,1fr);gap:18px;align-items:start}
+.large-catalogues .lc-filters{position:sticky;top:calc(var(--app-header-height,76px) + 14px);max-height:calc(100vh - var(--app-header-height,76px) - 28px);overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:var(--app-radius)}
+.large-catalogues .lc-count{position:sticky;top:0;z-index:1;display:grid;grid-template-columns:1fr auto;align-items:end;gap:0 10px;padding:16px 18px 12px;background:var(--paper);border-bottom:1px solid var(--line)}
+.large-catalogues .lc-count .eyebrow{grid-column:1/-1}
+.large-catalogues .lc-count strong{display:block;font-size:24px;line-height:1.15;letter-spacing:-.02em;color:var(--green);font-variant-numeric:tabular-nums}
+.large-catalogues .lc-total{font-size:12px;color:var(--muted)}
+#main #largeWorkspace .lc-filters :is(button,.lc-pair input,.lc-find input){min-height:34px;padding:5px 8px;font-size:12px}
+.large-catalogues .lc-filters fieldset{padding:13px 18px;border-bottom:1px solid var(--line)}
+.large-catalogues .lc-filters legend{float:left;width:100%;margin-bottom:8px;padding:0;font-size:12px;font-weight:700;color:var(--ink)}
+.large-catalogues .lc-filters legend+*{clear:both}
+.large-catalogues .lc-buttons{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.large-catalogues .lc-examples{display:grid;gap:1px;margin:0 -9px}
+#main #largeWorkspace .lc-filters .lc-examples button{display:flex;justify-content:space-between;align-items:baseline;gap:8px;min-height:28px;padding:3px 9px;border-color:transparent;text-align:left}
+#main #largeWorkspace .lc-filters .lc-examples button[aria-pressed="true"]{background:var(--soft);border-color:var(--green);color:var(--green)}
+.large-catalogues .lc-examples small{white-space:nowrap;font-variant-numeric:tabular-nums}
+.large-catalogues .lc-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px}
+.large-catalogues .lc-check{flex-direction:row;align-items:baseline;gap:8px;padding:4px 0;font-size:12px;font-weight:400;line-height:1.35;color:var(--ink);cursor:pointer}
+.large-catalogues .lc-check input{flex:none;width:15px;height:15px;min-height:0;margin:0;accent-color:var(--green);transform:translateY(2px)}
+.large-catalogues .lc-check span{flex:1;min-width:0}
+.large-catalogues .lc-check small{font-variant-numeric:tabular-nums}
+.large-catalogues .lc-pair+.lc-check{margin-top:6px}
+.large-catalogues .lc-short{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.large-catalogues .lc-find{display:flex;gap:7px}
+.large-catalogues .lc-find button{flex:none}
+.large-catalogues .lc-wrong{margin-top:8px;font-size:12px;line-height:1.4;color:var(--danger)}
+.large-catalogues input::placeholder{color:var(--muted);opacity:1}
+.large-catalogues input[aria-invalid="true"]{border-color:var(--danger);box-shadow:0 0 0 1px var(--danger)}
+
+/* Map. In a low window it is not higher than the window. */
+.large-catalogues .lc-results{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;min-width:0}
+.large-catalogues .map-card{margin:0;overflow:hidden;scroll-margin-top:calc(var(--app-header-height,76px) + 10px)}
+.large-catalogues .lc-map-head{padding:14px 18px 0}
+.large-catalogues .lc-map-head p{margin-top:2px;min-height:1.5em;font-size:12px;color:var(--muted)}
+.large-catalogues .lc-map-head #lc-caption{color:var(--ink)}
+.large-catalogues .lc-tools{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 12px;padding:10px 18px 14px}
+#main #largeWorkspace .lc-tools :is(button,select){width:auto;min-height:36px;padding:6px 10px;font-size:12px}
+.large-catalogues .lc-tools .lc-check{align-items:center;min-height:36px}
+.large-catalogues .lc-tools .lc-check input{transform:none}
+.large-catalogues .lc-actions{display:flex;gap:8px;margin-left:auto}
+.large-catalogues .lc-tools p{width:100%;margin:0}
+.large-catalogues .lc-map-slot{position:relative;background:var(--map-ocean);border-block:1px solid var(--line)}
+.large-catalogues .lc-map{isolation:isolate;height:clamp(420px,58vh,760px);max-height:max(140px,100svh - 90px);background:var(--map-ocean);font-family:inherit;outline:none}
+.large-catalogues .lc-map-slot:has(.lc-map:focus-visible)::after{content:"";position:absolute;inset:0;border:3px solid var(--focus);pointer-events:none}
+.large-catalogues .lc-drawing{cursor:crosshair;touch-action:none}
+.large-catalogues .lc-hint,.large-catalogues .lc-notice{position:absolute;left:50%;z-index:1;transform:translateX(-50%);background:var(--paper);border:1px solid var(--control-border);border-radius:9px;box-shadow:0 3px 14px var(--dialog-shadow);pointer-events:none}
+.large-catalogues :is(.lc-hint,.lc-notice) button{pointer-events:auto}
+.large-catalogues .lc-hint{top:12px;display:flex;align-items:center;gap:12px;width:max-content;max-width:calc(100% - 120px);padding:6px 7px 6px 13px;font-size:12px}
+#main #largeWorkspace .lc-hint button{min-height:30px;padding:3px 10px;font-size:12px}
+.large-catalogues .lc-notice{top:50%;display:grid;gap:11px;justify-items:center;width:min(340px,calc(100% - 32px));padding:17px 20px;text-align:center;transform:translate(-50%,-50%);overflow-wrap:anywhere}
+.large-catalogues #lc-none:has(+.lc-notice:not([hidden])){display:none}
+.large-catalogues progress{width:100%;height:7px;accent-color:var(--green)}
+.large-catalogues .lc-event{font-size:12px}
+.large-catalogues .lc-event>strong{font-size:17px}
+.large-catalogues .lc-event p{margin:2px 0 8px}
+.large-catalogues .lc-event .lc-standing:empty{display:none}
+.large-catalogues .lc-event dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0 0 9px}
+.large-catalogues .lc-event dt{color:var(--muted)}
+.large-catalogues .lc-event dd{margin:0;overflow-wrap:anywhere}
+.large-catalogues .leaflet-bottom.leaflet-right{left:140px}
+.large-catalogues .leaflet-control-attribution{max-width:none}
+.large-catalogues .leaflet-control-attribution a{font-size:inherit}
+.large-catalogues .leaflet-control-scale-line{background:color-mix(in srgb,var(--paper) 70%,transparent);color:var(--map-label);border-color:var(--map-label);text-shadow:none}
+
+/* Key of the map */
+.large-catalogues .lc-key{display:flex;flex-wrap:wrap;align-items:flex-start;gap:12px 40px;min-height:88px;padding:12px 18px 10px;font-size:11px;color:var(--muted)}
+.large-catalogues .lc-ramp{width:300px;max-width:100%}
+.large-catalogues .lc-ramp div{height:11px;margin-top:7px;border-radius:2px}
+.large-catalogues .lc-ramp ol{position:relative;height:20px;list-style:none;color:var(--ink);font-variant-numeric:tabular-nums}
+.large-catalogues .lc-ramp li{position:absolute;top:5px;transform:translateX(-50%);white-space:nowrap}
+.large-catalogues .lc-ramp li::before{content:"";position:absolute;left:50%;top:-5px;height:4px;border-left:1px solid var(--muted)}
+.large-catalogues .lc-ramp li[style="left:0.00%"]{transform:none}
+.large-catalogues .lc-ramp li[style="left:0.00%"]::before{left:0}
+.large-catalogues .lc-ramp li[style="left:100.00%"]{transform:translateX(-100%)}
+.large-catalogues .lc-ramp li[style="left:100.00%"]::before{left:auto;right:0}
+.large-catalogues .lc-sizes circle{fill:none;stroke:var(--ink);stroke-width:1.2}
+.large-catalogues .lc-sizes text{fill:var(--ink);font-size:11px;text-anchor:middle}
+.large-catalogues .lc-view{flex:1 1 180px;list-style:none;text-align:right;font-variant-numeric:tabular-nums}
+.large-catalogues .lc-view svg{margin-right:7px;vertical-align:-1px;fill:none}
+.large-catalogues .lc-view circle{stroke:var(--muted)}
+.large-catalogues .lc-view path{stroke:var(--lc-plates);stroke-width:1.1;stroke-dasharray:5 3}
+
+/* Charts */
+.large-catalogues.is-loading :is(.lc-charts,.lc-largest){visibility:hidden}
+.large-catalogues .lc-charts{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px}
+.large-catalogues .lc-legend{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 18px;font-size:12px;color:var(--muted)}
+.large-catalogues i{display:inline-block;width:11px;height:11px;margin-right:6px;border-radius:2px;vertical-align:-1px}
+.large-catalogues i.lc-chosen{background:var(--green)}
+.large-catalogues i.lc-whole{background:var(--lc-quiet)}
+.large-catalogues .lc-chart{display:grid;grid:subgrid/minmax(0,1fr);grid-row:span 3;row-gap:0;min-width:0;padding:13px 16px 10px;background:var(--paper);border:1px solid var(--line);border-radius:var(--app-radius)}
+.large-catalogues #lc-time{grid-column:1/-1}
+.large-catalogues figcaption{display:flex;flex-wrap:wrap;align-items:center;align-content:start;gap:0 10px;min-height:30px;font-size:14px}
+.large-catalogues figcaption strong{line-height:26px}
+.large-catalogues .lc-unit{font-size:12px;color:var(--muted)}
+#main #largeWorkspace .lc-chart figcaption .text-button{min-height:26px;margin-left:auto;padding:2px 8px;font-size:12px}
+.large-catalogues .lc-plot{position:relative;min-height:158px;cursor:crosshair;touch-action:pan-y;user-select:none}
+.large-catalogues .lc-plot svg{display:block;overflow:visible}
+.large-catalogues .lc-plot path.lc-whole{fill:var(--lc-quiet)}
+.large-catalogues .lc-plot path.lc-chosen{fill:var(--green)}
+.large-catalogues .lc-part{fill:var(--paper);opacity:.5}
+.large-catalogues .lc-grid{stroke:var(--line);fill:none;shape-rendering:crispEdges}
+.large-catalogues .lc-axis{stroke:var(--muted);fill:none;shape-rendering:crispEdges}
+.large-catalogues .lc-plot text{fill:var(--muted);font-size:11px;text-anchor:middle;font-variant-numeric:tabular-nums}
+.large-catalogues .lc-plot text.lc-count-label{text-anchor:end}
+.large-catalogues .lc-band{fill:var(--ink);opacity:.13}
+.large-catalogues .lc-tip{position:absolute;bottom:calc(100% - 6px);z-index:2;display:grid;gap:2px;width:max-content;padding:7px 10px;font-size:11px;line-height:1.4;background:var(--paper);border:1px solid var(--control-border);border-radius:7px;box-shadow:0 3px 12px var(--dialog-shadow);pointer-events:none}
+.large-catalogues .lc-chart summary{padding:4px 0;font-size:12px;color:var(--muted)}
+.large-catalogues .lc-chart .table-scroll{max-height:240px;overflow:auto}
+.large-catalogues th,.large-catalogues td:nth-child(n){min-width:0;padding:7px 14px;font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.large-catalogues th{position:sticky;top:0;font-size:11px}
+
+/* Largest events, export, source */
+.large-catalogues .table-card{margin:0}
+.large-catalogues .lc-largest h3{padding:14px 18px 10px}
+#main #largeWorkspace .lc-largest td button{min-height:28px;padding:3px 9px;font-size:12px}
+.large-catalogues .lc-empty{padding:4px 18px 18px;color:var(--muted)}
+.large-catalogues .lc-foot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:18px;align-items:start}
+.large-catalogues .lc-foot>div{display:grid;gap:10px;padding:16px 18px;background:var(--paper);border:1px solid var(--line);border-radius:var(--app-radius);font-size:12px;overflow-wrap:anywhere}
+.large-catalogues .lc-source ul{display:grid;gap:6px;padding-left:17px}
+.large-catalogues .lc-bar{display:none}
+
+/* The map card alone, over the page. A smaller window leaves less around the map, which is always larger than in the page. */
+.large-catalogues .lc-dialog{width:calc(100vw - 24px);max-width:none;height:calc(100vh - 24px);max-height:none;padding:0;border-radius:var(--app-radius);background:var(--paper);overflow:hidden}
+.large-catalogues .lc-dialog .map-card{display:flex;flex-direction:column;height:100%;border:0}
+.large-catalogues .lc-dialog .lc-map-slot{flex:1;min-height:0}
+.large-catalogues .lc-dialog .lc-map{height:100%;max-height:none}
+@media(max-width:860px),(max-height:900px){
+  .large-catalogues .lc-dialog{width:100%;height:100%;border:0;border-radius:0}
+  .large-catalogues .lc-dialog #lc-note{display:none}
+}
+@media(max-width:860px),(max-height:720px){.large-catalogues .lc-dialog .lc-map-head{display:none}}
+@media(max-height:620px),(min-width:601px) and (max-width:860px) and (max-height:740px){.large-catalogues .lc-dialog .lc-key{display:none}}
+@media(max-height:560px){.large-catalogues .lc-dialog .lc-tools label{display:none}}
+
+@media(max-width:1250px){
+  .large-catalogues .lc-columns{grid-template-columns:268px minmax(0,1fr)}
+  .large-catalogues .lc-cards{gap:9px}
+  #main #largeWorkspace .lc-cards button{padding:10px 9px}
+  .large-catalogues .lc-events{font-size:11px}
+  .large-catalogues .lc-events b{font-size:16px}
+  .large-catalogues .lc-foot{grid-template-columns:1fr}
+}
+@media(max-width:1000px){
+  .large-catalogues .lc-columns{grid-template-columns:minmax(0,1fr)}
+  .large-catalogues .lc-filters{position:static;max-height:none;display:none;scroll-margin-top:calc(var(--app-header-height,76px) + 10px)}
+  .large-catalogues .lc-filters.is-open{display:block}
+  .large-catalogues .lc-count{position:static}
+  .large-catalogues .lc-bar{position:sticky;bottom:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px -16px -32px;padding:8px 16px;background:var(--paper);border-top:1px solid var(--line);box-shadow:0 -3px 12px var(--dialog-shadow)}
+  .large-catalogues .lc-bar strong{font-size:17px;color:var(--green);font-variant-numeric:tabular-nums}
+}
+@media(max-width:860px){
+  .large-catalogues .lc-cards{grid-template:none/1fr}
+  #main #largeWorkspace .lc-cards button{grid-row:auto;grid-template:none/1fr auto;gap:0 12px;padding:9px 12px}
+  .large-catalogues .lc-cards strong{grid-column:1}
+  .large-catalogues .lc-region{grid-column:1/-1}
+  .large-catalogues .lc-events{grid-column:2}
+  .large-catalogues .lc-events b{font-size:15px}
+  .large-catalogues .lc-cards small{grid-column:1/-1}
+  .large-catalogues .lc-cards small span{display:inline}
+  .large-catalogues .lc-cards small span::before{content:" · "}
+}
+@media(max-width:600px){
+  .large-catalogues .lc-charts{grid-template-columns:minmax(0,1fr)}
+  .large-catalogues .lc-map{height:400px}
+  .large-catalogues .lc-map:has(.leaflet-popup) .leaflet-control-zoom{display:none}
+  .large-catalogues .lc-actions{margin-left:0}
+  .large-catalogues .lc-dialog :is(.lc-tools label,.lc-sizes,.lc-view){display:none}
+  .large-catalogues .lc-dialog .lc-key{height:94px}
+  .large-catalogues .lc-bar{margin:14px -12px -28px;padding:8px 12px}
+  .large-catalogues .lc-view{text-align:left}
+  .large-catalogues .lc-largest :is(th,td):is(:nth-child(3),:nth-child(4),:nth-child(5),:nth-child(6)){display:none}
+}

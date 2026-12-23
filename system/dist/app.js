@@ -196,7 +196,7 @@ function ensureQuickPanel(){
 }
 function ensureHelpPanel(){
   if(!helpPanel && window.SeismicQuickStart)helpPanel=window.SeismicQuickStart.mountHelp($('helpWorkspace'),{
-    getLanguage:()=>I.language,version:'2026.11.18.1',onNavigate:name=>setTab(name)
+    getLanguage:()=>I.language,version:'2026.12.22.1',onNavigate:name=>setTab(name)
   });
   return helpPanel;
 }
@@ -279,7 +279,7 @@ function choices() {
 }
 function readFilters() {return Object.fromEntries(controls.map(k => [k, typeof V.defaults[k] === 'boolean' ? $(k).checked : $(k).value]));}
 function writeFilters(filters) {for (const k of controls) if (typeof V.defaults[k] === 'boolean') $(k).checked = filters[k]; else $(k).value = filters[k];}
-const APP_TABS=['home','catalog','sources','analysis','revisions','comparison','sql','methods','quick','top','recurrence','help','sequences','figures'];
+const APP_TABS=['home','catalog','sources','analysis','revisions','comparison','sql','methods','quick','top','recurrence','help','sequences','figures','large'];
 let sequencePanel=null,sequenceMount=null,mainLoading=null,galleryPanel=null;
 state.sequenceState={view:'cases',case:'2017',lang:I.language};
 function isStudyLocation(href=location.href){const p=new URL(href).searchParams;return p.get('workspace')==='sequences'||p.get('tab')==='sequences';}
@@ -288,6 +288,7 @@ function studyURL(input=state.sequenceState){const url=new URL(location.href);ur
 function updateAppContext(){
   if(state.tab==='sequences')$('integrityStatus').textContent=t('studyScopeShort');
   else if(state.tab==='figures')$('integrityStatus').textContent=t('figuresScopeShort');
+  else if(state.tab==='large')$('integrityStatus').textContent=t('largeScopeShort');
   else if(state.tab==='help')$('integrityStatus').textContent=t('helpAbout');
   else $('integrityStatus').textContent=state.ready?t('verifiedMemory',{n:fmt(state.activePacks.length)}):t('integrityLoading');
   $('query').hidden=['sequences','figures'].includes(state.tab);
@@ -309,6 +310,18 @@ async function ensureSequencePanel(){
     });
   }
   return sequenceMount;
+}
+state.largeQuery='workspace=large';
+let largePanel=null;
+function isLargeLocation(href=location.href){return new URL(href).searchParams.get('workspace')==='large';}
+function largeURL(){const url=new URL(location.href);url.search=state.largeQuery+'&lang='+I.language;url.hash='';return url.href;}
+function ensureLargePanel(){
+  largePanel||=window.SeismicLargeCatalogues.mount($('largeWorkspace'),{query:state.largeQuery,getLanguage:()=>I.language,onStateChange:(query,{push})=>{
+    state.largeQuery=query;
+    if(state.tab!=='large'||state.routing)return;
+    if(push)state.locationRequest++;
+    if(largeURL()!==location.href)history[push?'pushState':'replaceState'](null,'',largeURL());
+  }});
 }
 function ensureFigureGallery(){
   if(!galleryPanel)galleryPanel=window.SeismicArticleGallery.mount($('figureGallery'),{getLanguage:()=>I.language,onNavigate:href=>navigateApplication(href)});
@@ -356,13 +369,14 @@ function currentView() {
     snapshot: snapshot(), catalog: state.catalog?.id, admin1Geography:state.admin1Hash, base: state.map?.getBase() || 'local',geography:state.geographyHash};
 }
 function syncURL(push = false) {
-  if (state.routing || state.restoring || (!['sequences','figures','help'].includes(state.tab)&&(!state.ready||!state.formValid))) return;
+  if (state.routing || state.restoring || (!['sequences','figures','help','large'].includes(state.tab)&&(!state.ready||!state.formValid))) return;
   const url=viewURL();
   if(url!==location.href)history[push===true?'pushState':'replaceState'](null, '', url);
   if (!$('viewLink').hidden) $('viewLink').value = url;
 }
 function viewURL(view=currentView()){
   if(view.tab==='sequences')return studyURL();
+  if(view.tab==='large')return largeURL();
   if(['figures','help'].includes(view.tab)){const simple=new URL(location.href);simple.search='tab='+view.tab+'&lang='+I.language;simple.hash='';return simple.href;}
   const url=new URL(V.serialize(view,location.href));
   if(state.map?.getDisplayMode?.()==='heat')url.searchParams.set('display','heat');else url.searchParams.delete('display');
@@ -385,8 +399,10 @@ function setTab(name, persist = true) {
   document.body.dataset.view=name;
   sequencePanel?.setVisible(name==='sequences');
   if(name==='sequences')ensureSequencePanel();
+  largePanel?.setVisible(name==='large');
+  if(name==='large')ensureLargePanel();
   if(name==='figures')ensureFigureGallery();
-  if(!state.ready&&state.registry&&!['sequences','figures','help'].includes(name)){if(persist&&previousTab!==name){const pendingURL=new URL(location.href);pendingURL.search='v=4&tab='+name+'&catalog=all-catalogs&lang='+I.language;history.pushState(null,'',pendingURL.href);}state.pendingRootTab=name;if(!mainLoading)mainLoading=loadCatalog('all-catalogs',false).then(()=>{mainLoading=null;if(state.ready&&!['sequences','figures','help'].includes(state.tab))setTab(state.pendingRootTab,persist);});}
+  if(!state.ready&&state.registry&&!['sequences','figures','help','large'].includes(name)){if(persist&&previousTab!==name){const pendingURL=new URL(location.href);pendingURL.search='v=4&tab='+name+'&catalog=all-catalogs&lang='+I.language;history.pushState(null,'',pendingURL.href);}state.pendingRootTab=name;if(!mainLoading)mainLoading=loadCatalog('all-catalogs',false).then(()=>{mainLoading=null;if(state.ready&&!['sequences','figures','help','large'].includes(state.tab))setTab(state.pendingRootTab,persist);});}
   if(name==='quick')ensureQuickPanel()?.activate();
   const mapMount=name==='quick' ? quickPanel?.getMapMount() : name==='home' ? $('homeMapMount') : name==='sources' ? sourceMapMount() : name==='methods' ? $('architectureMapMount') : $('catalogMapMount');
   const mapMoved=mapMount && $('mapCard').parentElement!==mapMount;
@@ -403,9 +419,9 @@ function setTab(name, persist = true) {
   if(name==='top')ensureHistoryPanel('top')?.activate();
   if(name==='recurrence')ensureHistoryPanel('recurrence')?.activate();
   if(name==='help')ensureHelpPanel()?.activate?.();
-  const sharedTools=document.querySelector('.view-tools');if(sharedTools)sharedTools.hidden=['quick','top','recurrence','help','comparison','figures'].includes(name);
-  $('loadStatus').hidden=['top','recurrence','help','comparison','sequences','figures'].includes(name);
-  $('loadingProgress').hidden=['sequences','figures','help'].includes(name)||state.ready||!!state.loadError;
+  const sharedTools=document.querySelector('.view-tools');if(sharedTools)sharedTools.hidden=['quick','top','recurrence','help','comparison','figures','large'].includes(name);
+  $('loadStatus').hidden=['top','recurrence','help','comparison','sequences','figures','large'].includes(name);
+  $('loadingProgress').hidden=['sequences','figures','help','large'].includes(name)||state.ready||!!state.loadError;
   updateAppContext();
   if (persist){syncURL(previousTab!==name);if(previousTab!==name){window.scrollTo({top:0,behavior:'auto'});$('main').focus({preventScroll:true});}}
 }
@@ -469,7 +485,7 @@ function showWarnings() {
 function buttons() {
   for(const id of ['sourceExplore','sourceInspect','sourceExport','sourceStageAnalysis','sourceStageExport'])$(id).disabled=!state.ready||!state.formValid;
   for(const id of ['quickTab','topTab','recurrenceTab'])$(id).disabled=!state.registry;
-  if($('loadingProgress'))$('loadingProgress').hidden=['sequences','figures','help'].includes(state.tab)||state.ready || !!state.loadError;
+  if($('loadingProgress'))$('loadingProgress').hidden=['sequences','figures','help','large'].includes(state.tab)||state.ready || !!state.loadError;
   if(!state.ready || !state.formValid)sqlPanel?.invalidate();
   for (const id of ['share', 'query', 'download', 'analysisRecordCsv', 'analysisQueryJson', 'analysisCsv', 'analysisJson', 'analysisReport','previewAnalysisReport','exportPackage','refreshInlineReport','workbenchCsv','workbenchJson','workbenchZip','workbenchReport','workbenchStats','workbenchSql','workbenchCompare']) $(id).disabled = !state.ready || !state.formValid;
   if(!state.ready || !state.formValid){$('inlineReportFrame').srcdoc='';$('printInlineReport').disabled=true;}
@@ -1002,8 +1018,8 @@ function describeDataset() {
   $('placeHeader').textContent = t(derivedKey() ? 'placeLocalKey' : 'placeId');
 }
 function changeLanguage(lang, persist = true) {
-  I.apply(lang);state.sequenceState={...state.sequenceState,lang:I.language};sequencePanel?.setLanguage(lang);galleryPanel?.render?.();updateAppContext();updateDisplayEvidence();revisionStory?.refreshLanguage?.();sqlPanel?.refreshLanguage();comparisonPanel?.refreshLanguage();topPanel?.refreshLanguage();recurrencePanel?.refreshLanguage();quickPanel?.refreshLanguage();helpPanel?.refreshLanguage();if($('tectonicToggle').checked)showTectonics();expandedLabel();populateCatalogControls();localizeFilterOptions();$('baseStatus').textContent = t(state.baseStatus);state.map?.languageChanged();
-  if (!state.ready) {describeDataset();$('loadStatus').textContent = state.loadError ? t('loadFailed') + ' ' + state.loadError : loadingText(state.catalog);if(persist&&['sequences','figures','help'].includes(state.tab))syncURL();return;}
+  I.apply(lang);state.sequenceState={...state.sequenceState,lang:I.language};sequencePanel?.setLanguage(lang);largePanel?.setLanguage();galleryPanel?.render?.();updateAppContext();updateDisplayEvidence();revisionStory?.refreshLanguage?.();sqlPanel?.refreshLanguage();comparisonPanel?.refreshLanguage();topPanel?.refreshLanguage();recurrencePanel?.refreshLanguage();quickPanel?.refreshLanguage();helpPanel?.refreshLanguage();if($('tectonicToggle').checked)showTectonics();expandedLabel();populateCatalogControls();localizeFilterOptions();$('baseStatus').textContent = t(state.baseStatus);state.map?.languageChanged();
+  if (!state.ready) {describeDataset();$('loadStatus').textContent = state.loadError ? t('loadFailed') + ' ' + state.loadError : loadingText(state.catalog);if(persist&&['sequences','figures','help','large'].includes(state.tab))syncURL();return;}
   describeDataset();showWarnings();render();renderRevision();renderCoverage();state.map?.languageChanged();
   updateAppContext();
   if (state.selectedEvent && $('detail').open) detail(state.selectedEvent, false);
@@ -1163,6 +1179,10 @@ async function restoreLocation() {
       if(panel)await panel.setState(desired);if(!current())return;state.sequenceState=panel?panel.getState():desired;return;
     }
     const params=new URL(href).searchParams;
+    if(isLargeLocation(href)){
+      const mounted=largePanel;params.delete('lang');state.largeQuery=params.toString().replace(/%2C/g,',');I.apply(new URL(href).searchParams.get('lang')||I.language);setTab('large',false);
+      mounted?.setState(state.largeQuery);return;
+    }
     if(['figures','help'].includes(params.get('tab'))||params.get('workspace')==='figures'){I.apply(params.get('lang')||I.language);setTab(params.get('tab')==='help'?'help':'figures',false);return;}
     if(params.get('adm')&&!state.admin1)await ensureAdmin1();if(!current())return;
     const id=V.catalogFromURL(href,choices());
@@ -1194,7 +1214,7 @@ async function initialize() {
     state.map.setColorMode?.((['depth','warm'].includes(new URL(location.href).searchParams.get('pointColor'))?new URL(location.href).searchParams.get('pointColor'):'catalogue'));
     state.map.setDisplayMode?.(new URL(location.href).searchParams.get('display')==='heat'?'heat':'points');updateDisplayEvidence();
     buttons();
-    if(isStudyLocation()||['figures','help'].includes(new URL(location.href).searchParams.get('tab'))||new URL(location.href).searchParams.get('workspace')==='figures'){await restoreLocation();}
+    if(isStudyLocation()||isLargeLocation()||['figures','help'].includes(new URL(location.href).searchParams.get('tab'))||new URL(location.href).searchParams.get('workspace')==='figures'){await restoreLocation();}
     else if(!new URL(location.href).searchParams.has('v')&&!new URL(location.href).searchParams.has('tab')){const homeNavigation=state.navigationRequest||0;state.tab='home';await loadCatalog('all-catalogs',false);if((state.navigationRequest||0)===homeNavigation){setTab('home',false);syncURL();requestAnimationFrame(()=>state.map.fitRecords());}}
     else {if(new URL(location.href).searchParams.get('adm'))await ensureAdmin1();await restoreLocation();}
   } catch (error) {state.loadError = error.message;$('loadStatus').textContent = t('loadFailed') + ' ' + state.loadError;$('retry').hidden = false;buttons();}

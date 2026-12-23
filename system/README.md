@@ -1,7 +1,8 @@
 # Seismic Data Observatory
 
-Buildless, browser-local explorer with four individually selectable catalogues
-from three providers: USGS North America (2020–2025), the frozen USGS
+Buildless, browser-local explorer with four shared catalogues from three
+providers and a separate workspace with five [large ones](#large-catalogues). The
+shared ones are individually selectable: USGS North America (2020–2025), the frozen USGS
 Mexico paper snapshot, NRCan Canada and surroundings (1985–2019), and the
 native SSN download (1900–6 November 2026, partial year; M≥3.5). Text
 search, provider/catalogue selectors and scientific filters operate on the
@@ -16,6 +17,23 @@ Records retain their source and are not counted as
 independent physical earthquakes. Retained origin-product revisions remain a
 separate 36-event pilot. This is a research audit interface, not a forecasting
 or operational alert service.
+
+## Large catalogues
+
+`dist/index.html?workspace=large` shows five public catalogues, one at a time: ComCat
+worldwide (M ≥ 4, 1980–2025), two relocated catalogues of southern California, the
+QTM catalogue and GeoNet for New Zealand. They have 488,813 to 1,811,362 events and
+are independent of the four catalogues of the other workspaces. The page is in
+`dist/large-catalogues/` and loads when its workspace opens: `workbench.js` mounts it,
+`store.js` decodes, filters and counts without the page, and `view.js` draws it. A
+catalogue is downloaded when it is chosen; its SHA-256 is checked before it is read.
+The address keeps the catalogue, the filters, the display and the position of the map.
+
+`python scripts/build_large_catalogues.py` writes `dist/large-catalogues/data/` from the
+packed copies in `research-data/catalogs/`, with the standard library. `--verify-only`
+checks every file and derives the five catalogues again. See the
+[data and their terms](../docs/CATALOGS.md#large-catalogues) and the
+[functions of the page](../docs/UI_FEATURES.md#large-catalogues).
 
 ## Sequence comparison and scientific figures
 
@@ -107,8 +125,8 @@ summaries, annual source-row counts and conditional descriptive Pearson
 associations. Unknown types and undocumented units remain explicit; no magnitude
 conversion or cross-provider event reconciliation is inferred.
 
-Four local access tools extend the eight baseline workspaces; Sequences and
-Article figures complete the fourteen-area application. **Simple
+Four local access tools extend the eight baseline workspaces; Sequences, Article
+figures and Large catalogues complete the fifteen-area application. **Simple
 view** offers three large task buttons: historical map, descriptive statistics
 and personal report. A short source/place form narrows the catalogue footprint
 to an optional Mexico/Canada/USA land class and recorded state/province; years,
@@ -143,7 +161,7 @@ No recurrence rate, hazard, risk, earthquake probability or forecast is estimate
 zero pairs do not establish safety. Maps preserve source coordinates and unwrap
 only display copies at the antimeridian. **Fit records** restores their extent.
 
-**Help and about** supplies interface version `2026.11.16.4`, fifteen searchable
+**Help and about** supplies interface version `2026.12.22.1`, fifteen searchable
 ES/EN questions, human authors, academic correspondence at `ghurtadoa@ipn.mx`,
 repository/issue links and licence information. The repository code is MIT;
 SSN/UNAM, NRCan, USGS and third-party data/component terms remain distinct.
@@ -174,6 +192,7 @@ python scripts/build_country_index.py --verify-only
 python scripts/build_diagnostic_coverage.py --verify-only
 python scripts/build_tectonic_assets.py --verify-only
 python scripts/build_transport_assets.py --verify-only
+python scripts/build_large_catalogues.py --verify-only
 node tests/test_analytics.cjs
 node tests/test_catalog_frontend.cjs
 node tests/test_asset_loader.cjs
@@ -184,6 +203,7 @@ node tests/test_revision_story.cjs
 node tests/test_source_workbench.cjs
 node tests/test_quick_start.cjs
 node tests/test_history_explorer.cjs
+node tests/test_large_catalogues.cjs
 python -m http.server 8787 --bind 127.0.0.1 --directory system/dist
 ```
 
@@ -296,7 +316,8 @@ For a complete data rebuild follow the ordered commands in the
 `build_ssn_catalog.py` packages the preserved official SSN CSV;
 `build_catalogs.py` packages North America and assembles the four-catalogue
 registry. These data builders preserve the frontend and other catalogue files.
-`build_country_index.py` then rebuilds the geographic sidecar from those fixed
+`build_large_catalogues.py` writes the files of Large catalogues.
+`build_country_index.py` rebuilds the geographic sidecar from the four fixed
 packages and local map geometry. `build_admin1_index.py --download` verifies the
 pinned Natural Earth subdivision input and builds its separate sidecar;
 `build_tectonic_assets.py --download` preserves pinned PB2002 source geometry.

@@ -725,12 +725,17 @@ async function main() {
       async setState(next){sequenceState=context.window.SeismicSequenceView.normalize(next);if(next.case==='2022'){waitingStudy=true;await new Promise(resolve=>{releaseStudy=resolve;});}}};
   }};
   context.window.SeismicArticleGallery={mount(){galleryMountCount++;return {render(){}};}};
+  let largeOptions=null;const largeCalls=[];
+  context.window.SeismicLargeCatalogues={mount(container,options){
+    assert.equal(largeOptions,null,'The large catalogues must be mounted once');largeOptions=options;
+    return {setState:query=>largeCalls.push(query),setLanguage(){},setVisible(){}};
+  }};
   tamper=catalogs[0].events_url;vm.runInContext('state.cache.clear()',context);
   await vm.runInContext("loadCatalog('usgs-na-2020-2025')",context);
   assert.equal(vm.runInContext('state.ready',context),false);
   const requestsBeforeWorkspaces=[...fetchCounts.values()].reduce((a,b)=>a+b,0);
   const failedRequest=vm.runInContext('state.request',context);
-  for(const [href,tab] of [['?workspace=sequences&view=cases&case=2017&lang=en','sequences'],['?tab=figures&lang=en','figures'],['?tab=help&lang=en','help']]){
+  for(const [href,tab] of [['?workspace=sequences&view=cases&case=2017&lang=en','sequences'],['?tab=figures&lang=en','figures'],['?workspace=large&catalogue=geonet-nz&mmin=6&lang=en','large'],['?tab=help&lang=en','help']]){
     await vm.runInContext('navigateApplication('+JSON.stringify(href)+')',context);
     assert.equal(vm.runInContext('state.tab',context),tab);assert.equal(elements.get(tab+'Panel').hidden,false);
     assert.equal(vm.runInContext('state.ready',context),false);assert.equal(elements.get('download').disabled,true);
@@ -738,6 +743,13 @@ async function main() {
     assert.equal([...fetchCounts.values()].reduce((a,b)=>a+b,0),requestsBeforeWorkspaces);
   }
   assert.equal(sequenceMountCount,1);assert.equal(galleryMountCount,1);
+  assert.equal(largeOptions.query,'workspace=large&catalogue=geonet-nz&mmin=6');
+  largeOptions.onStateChange('workspace=large&catalogue=geonet-nz&mmin=7',{push:true});
+  assert.equal(new URL(location.href).search,'?tab=help&lang=en','A hidden workspace must not write the address');
+  vm.runInContext("setTab('large')",context);assert.equal(new URL(location.href).search,'?workspace=large&catalogue=geonet-nz&mmin=7&lang=en');
+  largeOptions.onStateChange('workspace=large&catalogue=geonet-nz&area=-44,172,-40,175',{push:true});
+  assert.equal(new URL(location.href).search,'?workspace=large&catalogue=geonet-nz&area=-44,172,-40,175&lang=en');
+  await vm.runInContext('navigateApplication("?workspace=large&mmin=5&lang=en")',context);assert.deepEqual(largeCalls,['workspace=large&mmin=5']);
   const lateStudy=vm.runInContext('navigateApplication("?workspace=sequences&view=cases&case=2022&lang=en")',context);
   for(let n=0;n<100&&!waitingStudy;n++)await new Promise(resolve=>setTimeout(resolve,1));
   assert.equal(waitingStudy,true,'The sequence restore must reach its asynchronous panel');

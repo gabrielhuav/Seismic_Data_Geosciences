@@ -243,6 +243,75 @@ resource remain unresolved. This attribution predicate leaves all four
 catalogue event/manifest pairs unchanged. The URL and JSON query
 identify the attribution predicate separately from the actual distributor.
 
+## Large catalogues
+
+The workspace **Large catalogues** shows five more public catalogues, one at a time.
+They are separate from the four catalogues above: they are not in
+`data/catalogs.json`, in the combined view or in the country index.
+
+| Catalogue | Provider | Period | Events | Magnitudes | Without magnitude |
+| --- | --- | --- | ---: | --- | ---: |
+| `comcat-global`: ComCat, worldwide, M ≥ 4 requested | USGS | 1980–2025 | 488,813 | 3.38 to 9.1 | 0 |
+| `scsn-hs2011`: southern California, relocated | SCEDC | 1981–June 2011 | 502,962 | −0.6 to 7.3 | 2,283 |
+| `scsn-gc2025`: southern California, relocated, later version | SCEDC | 1981–2025 | 808,517 | −1.02 to 7.3 | 2,512 |
+| `scedc-qtm`: southern California, template matching (QTM) | SCEDC | 2008–2017 | 1,811,362 | −1.99 to 7.2 | 0 |
+| `geonet-nz`: New Zealand | GeoNet | 1987–2025 | 714,078 | −0.909 to 7.8204 | 6,874 |
+
+`scripts/build_large_catalogues.py` makes the files of the page from the
+[packed copies](../research-data/README.md#external-test-catalogues) of the providers'
+files, after checking their SHA-256. This is what it keeps and what it changes:
+
+- **Rows.** All of them, ordered by origin time and then by identifier.
+- **Columns.** Origin time in milliseconds, latitude, longitude, depth, magnitude,
+  identifier and two categories. Uncertainties, stations, agencies, place names, the
+  magnitude types of GeoNet and the other columns stay in the packed copies.
+- **Rounding.** The three catalogues of southern California have none. Positions of ComCat
+  and GeoNet are rounded to seven decimals of a degree, depths to the metre and
+  magnitudes to four decimals.
+- **Times.** In the files of SCEDC, 47 rows have 60 seconds, 60 minutes or minute −1.
+  They are read as the instant that they mean.
+- **Longitudes.** GeoNet writes 16 records with longitudes above 180 degrees; they become
+  negative. The map draws the western side of the antimeridian next to the eastern one,
+  so that New Zealand and the Pacific are not cut. The world map is cut in the Atlantic
+  at 52 degrees west, where there are few events.
+- **Magnitudes.** No type is converted into another. The two relocated catalogues use 0.0
+  for an event without an assigned magnitude, and GeoNet has values of −9.0 and 0.0 that
+  are not usable; these events appear without magnitude.
+
+| Catalogue | Categories |
+| --- | --- |
+| `comcat-global` | Magnitude type, with `Mb`, `Md` and `Ml` joined to `mb`, `md` and `ml`; 403 events of rare types and three without a type are under `other`. Review status. |
+| `scsn-hs2011` | Location method: `ct` waveform cross-correlation, `3d` or `1d` velocity model, `xx` not relocated. Local (`le`) or regional (`re`) event. |
+| `scsn-gc2025` | Location method: `gc` GrowClust, `3d` or `1d` velocity model. Event type: `le`, `re`, `ex` (explosion) and `ts` (teleseismic); the code `e`, which the provider does not explain, is shown as it is. |
+| `scedc-qtm` | Relocated or not. Catalogued by the network, when the event is its own template, or found by template matching. |
+| `geonet-nz` | Event type. A blank type means that the event was very probably an earthquake, but nobody has confirmed it. The 9,148 records with another type, such as quarry blasts, are hidden until their type is chosen; the rare ones are under `other`. Evaluation mode. |
+
+The authors of QTM ([Ross et al., 2019](https://doi.org/10.1126/science.aaw6888)) estimate
+about 5 % of false detections at the threshold of this file. Its detections that were not
+relocated stay at the initial position of their template, so many events share one
+position. In GeoNet, the change of processing system in 2012 caused steps in the
+magnitudes ([Christophersen et al., 2024](https://doi.org/10.1785/0120230169)).
+
+The known sequences that the page offers, such as Landers 1992 or Tohoku 2011, are only a
+period, a box and a minimum magnitude. The script stops if the event that gives its name
+to a sequence is not the largest one within those limits. They are not a declustering.
+
+`system/dist/large-catalogues/data/manifest.json` gives the size and SHA-256 of every
+file, compressed and decoded, together with the ranges, the counts of each category, the
+citation and the terms of each catalogue. The land outlines are all the countries of the
+Natural Earth file of the default background, with three decimals.
+
+```text
+python -X utf8 scripts/build_large_catalogues.py
+python -X utf8 scripts/build_large_catalogues.py --verify-only
+```
+
+The first command writes the files again and needs the pinned Natural Earth file, which it
+takes from `data/raw/cartography/` or downloads. The second one works without network: it
+checks the hashes, computes the manifest again from the files, compares the numbers of rows
+with the README of each packed copy and derives the five catalogues again from their sources.
+The terms of each provider are in the [licensing document](LICENSING.md).
+
 ## Map backgrounds
 
 - **Natural Earth local** is the default and works without a tile service.
