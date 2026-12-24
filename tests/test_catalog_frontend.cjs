@@ -217,7 +217,7 @@ async function main() {
   const administrativeSQL=vm.runInContext('getSQLContext()',context);
   assert.equal(administrativeSQL.evidence.schema,'seismic-local-query/4');assert.equal(administrativeSQL.evidence.geography.admin1.index_sha256,adminHash);
   assert.equal(administrativeSQL.evidence.geography.admin1.selected_admin1,null);
-  assert(administrativeSQL.records.some(e=>e.admin1_id==='MEX-2727'));
+  assert((await administrativeSQL.build()).records.some(e=>e.admin1_id==='MEX-2727'));
   checks++;console.log('PASS v5 navigation loads subdivisions, restores populated controls and retains SQL derivation hashes without a state filter');
   const savedAdministrativeFilters=vm.runInContext('({...state.applied})',context);
   const independentAdmin=JSON.parse(fs.readFileSync('system/dist/data/admin1-index.json','utf8'));
@@ -663,8 +663,7 @@ async function main() {
   assert.equal(new URL(location.href).searchParams.get('copies'),'1');
   assert(elements.get('activeFilters').innerHTML.includes('data-remove-filter="exactCopies"'));
   assert.equal(vm.runInContext('getSQLContext().evidence.count_unit',context),'exact_source_record_groups');
-  assert.equal(vm.runInContext('getSQLContext().records.reduce((n,row)=>n+row.source_record_count,0)',context),287936);
-  assert.equal(vm.runInContext('getSQLContext().exact_membership.length',context),4336);
+  {const own=await vm.runInContext('getSQLContext().build()',context);assert.equal(own.records.reduce((n,row)=>n+row.source_record_count,0),287936);assert.equal(own.exact_membership.length,4336);}
   assert.equal(vm.runInContext('analysisDocument().count_unit',context),'exact_source_record_groups');
   map.setDisplayMode('heat');
   const groupedHeat=JSON.parse(vm.runInContext('JSON.stringify(currentCartography())',context));
@@ -697,7 +696,7 @@ async function main() {
   assert.equal(proof.original_source_proofs.length,2168);
   assert(proof.original_source_proofs.every(g=>g.source_fields.length===g.source_cells.length));
   vm.runInContext("removeFilter('exactCopies')",context);
-  assert.equal(map.records.length,287936);assert.equal(vm.runInContext('getSQLContext().exact_membership.length',context),0);
+  assert.equal(map.records.length,287936);assert.equal((await vm.runInContext('getSQLContext().build()',context)).exact_membership.length,0);
   assert.equal(new URL(location.href).searchParams.has('copies'),false);
   checks++;console.log('PASS exact-copy mode keeps every original member, binds SQL/export evidence and restores legacy row counts when cleared');
   await vm.runInContext("loadCatalog('nrcan-ca-historical',false)",context);

@@ -35,7 +35,7 @@
 #main #largeWorkspace .lc-cards button{display:grid;grid-row:span 4;grid-template-rows:subgrid;gap:3px;padding:12px 14px;text-align:left;font-weight:400;border-color:var(--line);border-left:4px solid var(--control-border);border-radius:10px}
 #main #largeWorkspace .lc-cards button[aria-pressed="true"]{background:var(--soft);border-color:var(--green)}
 .large-catalogues .lc-cards strong{font-size:13px;line-height:1.35}
-.large-catalogues .lc-region{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--green)}
+.large-catalogues .lc-region{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--green)}
 .large-catalogues .lc-cards small span{display:block}
 .large-catalogues .lc-events{color:var(--muted);font-size:12px}
 .large-catalogues .lc-events b{font-size:19px;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}

@@ -14,9 +14,10 @@ class Element {
   fire(type,event={}){for(const callback of this.listeners[type]||[])callback(event);}
 }
 const nodeById={mapStatus:new Element()},controls=[],tileLayers=[],geoLayers=[],panes={},layers=new Set(),attributions=new Set();
+const heard={};   // what the map listens to
 const map={options:{},controls,layers,
   attributionControl:{setPrefix(){},addAttribution(value){attributions.add(value);},removeAttribution(value){attributions.delete(value);}},
-  on(){},off(){},createPane(name){return panes[name]=new Element();},getPanes(){return {overlayPane:new Element()};},getSize(){return {x:800,y:500};},containerPointToLayerPoint(){return {x:0,y:0};},
+  on(types,callback){for(const type of types.split(' '))(heard[type]??=[]).push(callback);return this;},off(){},createPane(name){return panes[name]=new Element();},getPanes(){return {overlayPane:new Element()};},getSize(){return {x:800,y:500};},containerPointToLayerPoint(){return {x:0,y:0};},
   latLngToContainerPoint(){return {x:400,y:250};},getZoom(){return 3;},getCenter(){return {lat:50,lng:-120};},
   removeControl(control){const i=controls.indexOf(control);if(i>=0)controls.splice(i,1);},hasLayer(layer){return layers.has(layer);},removeLayer(layer){if(layers.delete(layer)){layer.onRemove?.(this);layer.fire?.('remove');}return this;},closePopup(){},fitBounds(bounds,options){this.lastFit={bounds,options};},setView(){},invalidateSize(){}};
 class Layer {
@@ -247,7 +248,7 @@ test('real Leaflet resize compensation preserves the center through mobile, expa
     // Confirm the old pan:false behavior actually exposes the reported defect.
     reset();mapElement.clientWidth=346;mapElement.clientHeight=360;invalidate.call(map,{pan:false,animate:false});
     assert(Math.abs(map.getCenter().lng-expected[1])>50);
-    reset();
+    reset();for(const callback of heard.movestart)callback();   // the reader has moved the map: its centre stays
     for(const [width,height] of [[346,360],[346,500],[346,360],[992,600],[346,360]]){
       mapElement.clientWidth=width;mapElement.clientHeight=height;api.resize();
       const view=api.getView();assert(Math.abs(view[0]-expected[0])<1e-10);assert(Math.abs(view[1]-expected[1])<1e-10);assert.equal(view[2],expected[2]);
@@ -258,6 +259,11 @@ test('real Leaflet resize compensation preserves the center through mobile, expa
     const view=api.getView();assert(Math.abs(view[0]-expected[0])<1e-10);assert(Math.abs(view[1]-expected[1])<1e-10);
     assert.equal(map.lastFit,beforeFit);assert.equal(JSON.stringify(records),beforeRows);
     assert.equal(map.options.trackResize,false);
+    // What the page chose to show is shown again in a box of another size, once, until the reader moves the map.
+    const fits=[],own=map.fitBounds;map.fitBounds=(bounds,options)=>{fits.push([bounds,options]);};
+    assert.equal(api.fitRecords(),true);api.resize();assert.equal(fits.length,1);
+    mapElement.clientWidth=700;api.resize();assert.equal(fits.length,2);assert.equal(fits[1][0],fits[0][0]);assert.equal(fits[1][1].maxZoom,8);assert.equal(fits[1][1].animate,false);
+    for(const callback of heard.movestart)callback();mapElement.clientWidth=900;api.resize();assert.equal(fits.length,2);map.fitBounds=own;
   }finally{Object.assign(map,saved);delete map._size;delete map._sizeChanged;delete map._loaded;}
 });
 test('record fitting avoids the real Leaflet maximum-zoom fallback for a collapsed or hidden container',()=>{

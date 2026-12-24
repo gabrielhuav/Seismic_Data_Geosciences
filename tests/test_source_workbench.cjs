@@ -49,7 +49,7 @@ test('USGS profiles distinguish a common regional window from a separate revisio
  const na=W.profile(catalogs.find(c=>c.id==='usgs-na-2020-2025'),'en');
  const mx=W.profile(catalogs.find(c=>c.id==='usgs-mx-historical'),'en');
  assert(na.purpose.includes('same 2020–2025 window'));assert(na.limit.includes('does not establish completeness'));
- assert(mx.purpose.includes('revisions separately'));assert(mx.limit.includes('retain both source rows'));
+ assert(mx.purpose.includes('revisions separately'));assert(mx.limit.includes('retain every source row'));
 });
 
 test('both interface languages retain scientific identifiers, source counts and explicit contracts',()=>{

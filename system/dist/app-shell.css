@@ -4,12 +4,12 @@ body{min-width:320px}
 body>header{position:sticky;top:0;z-index:1200;max-width:none;margin:0;padding:12px 24px;min-height:76px;gap:16px;border-bottom:1px solid var(--line);background:var(--paper);box-shadow:0 2px 12px var(--shadow)}
 body>header .brand{flex-shrink:0}
 body>header .integrity-status{margin-left:auto;max-width:260px;overflow-wrap:anywhere;line-height:1.45}
-body>header .build-version{white-space:nowrap;font-size:10px;color:var(--muted)}
+body>header .build-version{white-space:nowrap;font-size:11px;color:var(--muted)}
 body>header .appearance-controls{margin-left:0}
-body>header .appearance-controls label{font-size:10px}
+body>header .appearance-controls label{font-size:11px}
 body>header .appearance-controls select,body>header .language-control select{min-height:40px}
 /* The language is always in view, with its whole name. */
-body>header .language-control{display:flex;flex-direction:column;gap:3px;font-size:10px;color:var(--muted)}body>header .language-control>span{display:flex;align-items:center;gap:4px}
+body>header .language-control{display:flex;flex-direction:column;gap:3px;font-size:11px;color:var(--muted)}body>header .language-control>span{display:flex;align-items:center;gap:4px}
 body>header .language-control b{font-weight:inherit}body>header .language-control svg{flex:none;fill:none;stroke:currentColor;stroke-width:1.3}
 body>header .language-control select{width:auto;min-width:92px;font-size:11px;padding:6px 8px}
 #appMenuToggle{display:none;align-items:center;justify-content:center;min-width:44px;min-height:44px;margin:0;padding:8px;border:1px solid var(--control-border);border-radius:8px;background:var(--paper);color:var(--ink);font-size:20px}
@@ -57,7 +57,7 @@ body>footer{margin-left:var(--app-rail-width);width:calc(100% - var(--app-rail-w
   body>header{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px 12px;padding:12px 16px;min-height:0}
   body>header .brand{grid-column:2;grid-row:1;margin:0;min-width:0}
   body>header .brand b{font-size:11px}
-  body>header .brand div>span{font-size:9px}
+  body>header .brand div>span{font-size:11px}
   body>header .language-control{grid-column:3;grid-row:1;margin:0;align-self:center;flex-direction:row;align-items:center;gap:6px}
   body>header .language-control svg{width:18px;height:18px}
   body>header .language-control b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -65,9 +65,9 @@ body>footer{margin-left:var(--app-rail-width);width:calc(100% - var(--app-rail-w
   body>header .build-version{grid-column:3;grid-row:2;max-width:110px;text-align:right;align-self:end}
   body>header .integrity-status{grid-column:1/-1;grid-row:3;max-width:none;margin:0;font-size:11px}
   body>header .integrity-status:empty{display:none}
-  .app-navigation{width:min(290px,86vw);transform:translateX(-105%);transition:transform .18s ease;box-shadow:12px 0 32px var(--dialog-shadow)}
+  .app-navigation{width:min(290px,86vw);transform:translateX(-105%);transition:transform .18s ease}
   body.nav-open{overflow:hidden}
-  body.nav-open .app-navigation{transform:translateX(0)}
+  body.nav-open .app-navigation{transform:translateX(0);box-shadow:12px 0 32px var(--dialog-shadow)}
   body.nav-open .app-nav-backdrop:not([hidden]){display:block!important;position:fixed;top:var(--app-header-height);right:0;bottom:0;left:0;z-index:1050;width:100%;height:calc(100vh - var(--app-header-height));height:calc(100dvh - var(--app-header-height));min-height:0;margin:0;padding:0;border:0;border-radius:0;background:var(--backdrop);cursor:pointer}
   body>main#main{width:100%;margin-left:0;padding:20px 16px 32px}
   body>footer{width:100%;margin-left:0}

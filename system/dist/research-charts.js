@@ -99,31 +99,37 @@
   // Data and bin counts remain unchanged; no second mobile series is created.
   const box = {left:100, right:690, top:45, bottom:240};
   function settings(options = {}) {
-    return {labels:{title:'Selected source records',x:'Reported magnitude',y:'Source records',empty:'No valid values in this group',density:'Binned source-record counts; no sampling',records:'source records',...options.labels},
+    return {round:options.round === true,labels:{title:'Selected source records',x:'Reported magnitude',y:'Source records',empty:'No valid values in this group',density:'Binned source-record counts; no sampling',records:'source records',bins:'M bins [lower, upper), width 0.2.',everyPair:'Every valid reported pair is plotted.',...options.labels},
       format:typeof options.format === 'function' ? options.format : (n, dec = 1) => Number(n).toLocaleString('en', {maximumFractionDigits:dec}),
       colors:{ink:'#233a4a',muted:'#607584',grid:'#dce6ea',accent:'#137f83',secondary:'#c05e31',paper:'#ffffff',...options.colors}};
   }
   const pos = n => Number(n.toFixed(4));
   const xScale = (n, min, max) => box.left + (n - min) / (max - min) * (box.right - box.left);
   const yScale = (n, min, max) => box.bottom - (n - min) / (max - min) * (box.bottom - box.top);
+  // `labels.count` writes a number with its unit in the language of the page.
+  const counted = (s, n, shown = n) => s.labels.count?.(n) ?? `${shown} ${s.labels.records}`;
   function base(s, description) {
     return `<title>${esc(s.labels.title)}</title><desc>${esc(description)}</desc><g font-family="system-ui, sans-serif" font-size="11" fill="${esc(s.colors.muted)}">`;
   }
   function noValues(s) {
     return base(s, s.labels.empty) + `<text x="360" y="145" text-anchor="middle" font-size="15">${esc(s.labels.empty)}</text></g>`;
   }
+  // The round numbers between the two ends of an axis: 1, 2, 5 (or 2.5 when they are counts) times a power of ten, no more than about `most` of them.
+  function roundTicks(min, max, most, whole = false) {
+    const raw = (max - min) / most, power = 10 ** Math.floor(Math.log10(raw)), step = Number([1, 2, 2.5, 5, 10].map(n => n * power).find(n => n >= raw * .999999 && (whole ? Number.isInteger(n) : n !== 2.5 * power)).toPrecision(6));
+    const values = [];for (let k = Math.ceil(min / step - 1e-9); k * step <= max + step * 1e-9; k++) values.push(Number((k * step).toPrecision(12)));
+    return {values, decimals: (String(step).split('.')[1] || '').length};
+  }
+  const evenTicks = (min, max, parts, whole = false) => ({values: [...new Set(Array.from({length: parts + 1}, (_, i) => min + (max - min) * i / parts).map(v => whole ? Math.round(v) : v))], decimals: whole ? 0 : 1});
   function frame(s, xMin, xMax, yMin, yMax, integerY = false) {
     let markup = '';
-    const seenY = new Set();
-    for (let i = 0; i <= 4; i++) {
-      const raw = yMin + (yMax - yMin) * i / 4, tick = integerY ? Math.round(raw) : raw;
-      if (seenY.has(tick)) continue;seenY.add(tick);
+    const across = s.round ? roundTicks(xMin, xMax, 7) : evenTicks(xMin, xMax, 5), up = s.round ? roundTicks(yMin, yMax, 6, integerY) : evenTicks(yMin, yMax, 4, integerY);
+    for (const tick of up.values) {
       const y = pos(yScale(tick, yMin, yMax));
-      markup += `<line x1="${box.left}" x2="${box.right}" y1="${y}" y2="${y}" stroke="${esc(s.colors.grid)}" stroke-dasharray="3 5"/><text x="${box.left - 12}" y="${y + 4}" text-anchor="end">${esc(s.format(tick, integerY ? 0 : 1))}</text>`;
+      markup += `<line x1="${box.left}" x2="${box.right}" y1="${y}" y2="${y}" stroke="${esc(s.colors.grid)}" stroke-dasharray="3 5"/><text x="${box.left - 12}" y="${y + 4}" text-anchor="end">${esc(s.format(tick, up.decimals))}</text>`;
     }
-    for (let i = 0; i <= 5; i++) {
-      const tick = xMin + (xMax - xMin) * i / 5;
-      markup += `<text x="${pos(xScale(tick, xMin, xMax))}" y="268" text-anchor="middle">${esc(s.format(tick, 1))}</text>`;
+    for (const tick of across.values) {
+      markup += `<text x="${pos(xScale(tick, xMin, xMax))}" y="268" text-anchor="middle">${esc(s.format(tick, across.decimals))}</text>`;
     }
     markup += `<line x1="${box.left}" x2="${box.right}" y1="${box.bottom}" y2="${box.bottom}" stroke="${esc(s.colors.grid)}"/><text x="${box.left}" y="24" font-size="11" fill="${esc(s.colors.ink)}">${esc(s.labels.y)}</text><text x="395" y="295" text-anchor="middle" font-size="12" fill="${esc(s.colors.ink)}">${esc(s.labels.x)}</text>`;
     return markup;
@@ -133,11 +139,11 @@
     if (!model?.bins?.length) return noValues(s);
     const xMin = model.bins[0].lower, xMax = model.bins[model.bins.length - 1].upper;
     const yMax = Math.max(1, ...model.bins.map(bin => bin.count));
-    let markup = base(s, `${model.magnitude_count} ${s.labels.records}; M bins [lower, upper), width 0.2.`) + frame(s, xMin, xMax, 0, yMax, true);
+    let markup = base(s, `${counted(s, model.magnitude_count)}; ${s.labels.bins}`) + frame(s, xMin, xMax, 0, yMax, true);
     for (const bin of model.bins) {
       const x = xScale(bin.lower, xMin, xMax), next = xScale(bin.upper, xMin, xMax);
       const y = yScale(bin.count, 0, yMax);
-      markup += `<rect x="${pos(x + 1)}" y="${pos(y)}" width="${pos(Math.max(.1,next - x - 2))}" height="${pos(box.bottom - y)}" rx="2" fill="${esc(s.colors.accent)}" opacity=".88"><title>[${esc(s.format(bin.lower, 1))}, ${esc(s.format(bin.upper, 1))}): ${esc(s.format(bin.count, 0))} ${esc(s.labels.records)}</title></rect>`;
+      markup += `<rect x="${pos(x + 1)}" y="${pos(y)}" width="${pos(Math.max(.1,next - x - 2))}" height="${pos(box.bottom - y)}" rx="2" fill="${esc(s.colors.accent)}" opacity=".88"><title>[${esc(s.format(bin.lower, 1))}, ${esc(s.format(bin.upper, 1))}): ${esc(counted(s, bin.count, s.format(bin.count, 0)))}</title></rect>`;
     }
     return markup + '</g>';
   }
@@ -153,7 +159,7 @@
     const yExtent = model.scatter_grid?.depth_extent || model.depth_extent;
     const [xMin,xMax] = padded(xExtent,.1), [yMin,yMax] = padded(yExtent,1);
     const density = model.scatter_mode === 'density';
-    let markup = base(s, `${model.depth_pair_count} ${s.labels.records}. ${density ? s.labels.density : 'Every valid reported pair is plotted.'}`) + frame(s, xMin, xMax, yMin, yMax);
+    let markup = base(s, `${counted(s, model.depth_pair_count)}. ${density ? s.labels.density : s.labels.everyPair}`) + frame(s, xMin, xMax, yMin, yMax);
     const maxCount = Math.max(1, ...model.points.map(point => point.count));
     for (const point of model.points) {
       if (density) {
@@ -162,7 +168,7 @@
         const opacity = .22 + .78 * Math.sqrt(point.count / maxCount);
         const decimals = span => Math.max(3,Math.min(12,Math.ceil(-Math.log10(span)) + 1));
         const xDecimals = decimals(point.x1 - point.x0), yDecimals = decimals(point.y1 - point.y0);
-        markup += `<rect x="${pos(x)}" y="${pos(y)}" width="${pos(right - x)}" height="${pos(bottom - y)}" rx="1" fill="${esc(s.colors.accent)}" opacity="${pos(opacity)}"><title>M [${esc(s.format(point.x0, xDecimals))}, ${esc(s.format(point.x1, xDecimals))}${point.x_upper_inclusive ? ']' : ')'}; km [${esc(s.format(point.y0, yDecimals))}, ${esc(s.format(point.y1, yDecimals))}${point.y_upper_inclusive ? ']' : ')'}: ${esc(s.format(point.count, 0))} ${esc(s.labels.records)}</title></rect>`;
+        markup += `<rect x="${pos(x)}" y="${pos(y)}" width="${pos(right - x)}" height="${pos(bottom - y)}" rx="1" fill="${esc(s.colors.accent)}" opacity="${pos(opacity)}"><title>M [${esc(s.format(point.x0, xDecimals))}, ${esc(s.format(point.x1, xDecimals))}${point.x_upper_inclusive ? ']' : ')'}; km [${esc(s.format(point.y0, yDecimals))}, ${esc(s.format(point.y1, yDecimals))}${point.y_upper_inclusive ? ']' : ')'}: ${esc(counted(s, point.count, s.format(point.count, 0)))}</title></rect>`;
       } else {
         markup += `<circle cx="${pos(xScale(point.magnitude,xMin,xMax))}" cy="${pos(yScale(point.depth,yMin,yMax))}" r="3.1" fill="${esc(s.colors.accent)}" fill-opacity=".55" stroke="${esc(s.colors.paper)}" stroke-width=".5"><title>M ${esc(s.format(point.magnitude, 3))} · ${esc(s.format(point.depth, 3))} km</title></circle>`;
       }
@@ -179,12 +185,12 @@
     let markup = base(s, annual.map(row => `${row.year}: ${row.record_count}`).join('; ') + ` ${s.labels.records}.`) + frame(s,xMin,xMax,0,yMax,true);
     // Use exact year labels instead of fractional ticks from the generic frame.
     markup = markup.replace(/<text x="[\d.]+" y="268"[^>]*>[^<]*<\/text>/g, '');
-    const tickStep = Math.max(1,Math.ceil(annual.length / 7)), ticks = new Set([from,to]);
-    for (let year = from; year <= to; year += tickStep) ticks.add(year);
+    const tickStep = Math.max(1,Math.ceil(annual.length / 7)), ticks = new Set(s.round && to - from > 7 ? roundTicks(from,to,7,true).values : [from,to]);
+    if (!s.round || to - from <= 7) for (let year = from; year <= to; year += tickStep) ticks.add(year);
     const width = Math.max(.4,(box.right - box.left) / (to - from + 1) * .72);
     for (const row of annual) {
       const x = xScale(row.year,xMin,xMax), y = yScale(row.record_count,0,yMax);
-      markup += `<rect x="${pos(x - width / 2)}" y="${pos(y)}" width="${pos(width)}" height="${pos(box.bottom - y)}" rx="2" fill="${esc(s.colors.accent)}" opacity=".86"><title>${row.year}: ${esc(s.format(row.record_count,0))} ${esc(s.labels.records)}</title></rect>`;
+      markup += `<rect x="${pos(x - width / 2)}" y="${pos(y)}" width="${pos(width)}" height="${pos(box.bottom - y)}" rx="2" fill="${esc(s.colors.accent)}" opacity=".86"><title>${row.year}: ${esc(counted(s, row.record_count, s.format(row.record_count, 0)))}</title></rect>`;
     }
     for (const year of ticks) markup += `<text x="${pos(xScale(year,xMin,xMax))}" y="268" text-anchor="middle">${year}</text>`;
     return markup + '</g>';

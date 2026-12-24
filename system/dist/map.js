@@ -22,11 +22,19 @@ window.SeismicMapGeometry = (function () {
   function displayPolygon(rings) {
     let shellCenter;
     return rings.map((ring, index) => {
-      const continuous = ring.map((point, i) => {
-        let longitude = point[0];
-        return [longitude, ...point.slice(1)];
-      });
+      // A ring around a pole reaches it along 180°. Here it goes on without that detour, from its point nearest to the pole, and closes there.
+      const pole = ring.find(p => Math.abs(p[1]) === 90)?.[1];
+      let continuous = ring.map(point => [...point]);
+      if (pole) {
+        continuous = continuous.slice(0, -1).filter(p => p[1] !== pole);
+        const first = continuous.reduce((best, p, i) => Math.abs(p[1] - pole) < Math.abs(continuous[best][1] - pole) ? i : best, 0);
+        continuous = [...continuous.slice(first), ...continuous.slice(0, first), [...continuous[first]]];
+      }
       for (let i = 1; i < continuous.length; i++) continuous[i][0] += 360 * Math.round((continuous[i - 1][0] - continuous[i][0]) / 360);
+      if (pole) {
+        const [start, end] = [continuous[0], continuous[continuous.length - 1]];
+        continuous.push([end[0], pole], [(start[0] + end[0]) / 2, pole], [start[0], pole], [...start]);
+      }
       const center = continuous.reduce((sum, p) => sum + p[0], 0) / Math.max(1, continuous.length);
       if (!index) shellCenter = center > 0 ? center - 360 : center;
       const shift = 360 * Math.round((shellCenter - center) / 360);
@@ -87,7 +95,7 @@ window.SeismicMapHeat = (function () {
 })();
 
 // Local cartography and one canvas keep geographic context independent of tile APIs.
-window.createSeismicMap = function ({element, basemap, onSelect, onHighlight = () => {}, onViewChange = () => {}, onBaseChange = () => {}, onBaseStatus = () => {}, onCountrySelect = () => {}, onAdmin1Select = () => {}, onDisplayChange = () => {}, sourceStyle = () => null, translate = key => key, formatNumber = String, getLanguage = () => document.documentElement.lang || 'es', largeFiles = () => null}) {
+window.createSeismicMap = function ({element, basemap, onSelect, onHighlight = () => {}, onViewChange = () => {}, onBaseChange = () => {}, onBaseStatus = () => {}, onCountrySelect = () => {}, onAdmin1Select = () => {}, onDisplayChange = () => {}, sourceStyle = () => null, translate = key => key, formatNumber = String, getLanguage = () => window.SeismicI18n?.language || document.documentElement.lang || 'es', largeFiles = () => null}) {
   let region = L.latLngBounds([[14, -190], [84, -50]]), activeBase = 'local', tiles = null, tileErrors = 0, selectedId = '', baseSelect = null, baseLabel = null;
   let selectedCountry = '', admin1Layer = null, admin1Data = null, admin1Country = '', admin1Context = false, selectedAdmin1 = '', tectonicLayer = null, tectonicData = null, tectonicDetails = null, tectonicKey = null, overlayHover = null;
   // The world map draws the selections with events of the large catalogues. Its view goes around the globe and closer; the others keep their limits.
@@ -143,21 +151,23 @@ window.createSeismicMap = function ({element, basemap, onSelect, onHighlight = (
   labelPane.style.zIndex = 420; labelPane.style.pointerEvents = 'none';
   const labelLayer = L.layerGroup().addTo(map);
   const safe = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  // A text and the name of a place in the language of the page.
+  const spanish = () => String(getLanguage()).startsWith('es'), say = (en, es) => window.SeismicI18n?.words?.({en, es}, getLanguage()) ?? (spanish() ? es : en);
+  const nameOf = (id, en, es) => window.SeismicI18n?.nameOf?.(id, en, es, getLanguage()) ?? (spanish() ? es : en);
   function countryIcon(properties) {
     const key = 'country.' + properties.ADMIN, translated = translate(key);
     return L.divIcon({className: 'country-label', iconSize: [130, 22], iconAnchor: [65, 11],
-      html: safe(translated === key ? properties.NAME_EN || properties.ADMIN : translated)});
+      html: safe(translated === key ? nameOf(properties.ISO_A3, properties.NAME_EN, properties.NAME_EN) || properties.ADMIN : translated)});
   }
   const labelSpecs = basemap.features.filter(f => Number.isFinite(f.properties.LABEL_X) && Number.isFinite(f.properties.LABEL_Y)).map(f => {
     const p = f.properties, major = ['Mexico', 'United States of America', 'Canada', 'Cuba'].includes(p.ADMIN);
     return {properties: p, minZoom: major ? 1.5 : 5, marker: L.marker([p.LABEL_Y, displayLongitude(p.LABEL_X)], {pane: 'countryLabels', interactive: false, keyboard: false, icon: countryIcon(p)})};
   });
   function labels() {labelLayer.clearLayers();if(worldOn){contextLabels.clearLayers();return;}if (activeBase === 'local')for (const spec of labelSpecs) if (map.getZoom() >= spec.minZoom) {spec.marker.setIcon(countryIcon(spec.properties));labelLayer.addLayer(spec.marker);}contextualLabels();}
-  const spanish = () => String(getLanguage()).startsWith('es');
   function featureName(feature) {
     const p=feature.properties||{};
-    if(p.admin1_id)return (spanish()?p.label_es:p.label_en)||p.source_name||p.admin1_id;
-    const key='country.'+p.ADMIN,value=translate(key);return value===key?p.NAME_EN||p.ADMIN:value;
+    if(p.admin1_id)return nameOf(p.admin1_id,p.label_en,p.label_es)||p.source_name||p.admin1_id;
+    const key='country.'+p.ADMIN,value=translate(key);return value===key?nameOf(p.ISO_A3,p.NAME_EN,p.NAME_EN)||p.ADMIN:value;
   }
   // These positions are presentation anchors for regional plate names, not event
   // membership or model geometry. All outlines come from the supplied PB2002 data.
@@ -176,7 +186,7 @@ window.createSeismicMap = function ({element, basemap, onSelect, onHighlight = (
   }
   function contextualLabels() {
     contextLabels.clearLayers();
-    if(tectonicData){const codes=new Set(tectonicData.features.filter(f=>f.properties?.kind==='plate').map(f=>f.properties.plate_code));for(const [code,label] of Object.entries(plateLabels))if(codes.has(code)&&(map.getZoom()>=3||['PA','NA','CA'].includes(code)))contextLabels.addLayer(L.marker(label.point,{pane:'seismicContextLabels',interactive:false,keyboard:false,icon:labelIcon(code+' · '+label[spanish()?'es':'en'],true)}));}
+    if(tectonicData){const codes=new Set(tectonicData.features.filter(f=>f.properties?.kind==='plate').map(f=>f.properties.plate_code));for(const [code,label] of Object.entries(plateLabels))if(codes.has(code)&&(map.getZoom()>=3||['PA','NA','CA'].includes(code)))contextLabels.addLayer(L.marker(label.point,{pane:'seismicContextLabels',interactive:false,keyboard:false,icon:labelIcon(code+' · '+say(label.en,label.es),true)}));}
     if(admin1Data&&selectedAdmin1){const f=admin1Data.features.find(f=>f.properties.admin1_id===selectedAdmin1);if(f){const points=coordinatePoints(f.geometry,true);if(points.length){let south=Infinity,north=-Infinity,west=Infinity,east=-Infinity;for(const [lat,lon] of points){south=Math.min(south,lat);north=Math.max(north,lat);west=Math.min(west,lon);east=Math.max(east,lon);}contextLabels.addLayer(L.marker([(south+north)/2,(west+east)/2],{pane:'seismicContextLabels',interactive:false,keyboard:false,icon:labelIcon(featureName(f))}));}}}
   }
   const admin1Style = f => ({pane:'seismicAdmin1',color:color('--green','#126a5b'),weight:f.properties.admin1_id===selectedAdmin1?2.5:1.1,fillColor:color('--green','#126a5b'),fillOpacity:f.properties.admin1_id===selectedAdmin1?.11:.002});
@@ -203,9 +213,10 @@ window.createSeismicMap = function ({element, basemap, onSelect, onHighlight = (
   function tectonicStyle(feature) {
     const p=feature.properties||{};
     if(p.kind==='boundary')return {pane:'seismicTectonics',interactive:false,color:color('--chart-alt','#b57132'),weight:1.6,opacity:.9,dashArray:'5 5',fill:false};
-    return {pane:'seismicTectonics',interactive:false,color:platePalette[p.plate_code]||color('--map-boundary','#889e97'),weight:1.1,opacity:.75,fillColor:platePalette[p.plate_code]||'#7e919e',fillOpacity:.24};
+    // Without a stroke: the boundaries are drawn apart, and a plate also ends where its data were cut at 180°.
+    return {pane:'seismicTectonics',interactive:false,stroke:false,fillColor:platePalette[p.plate_code]||'#7e919e',fillOpacity:.24};
   }
-  function tectonicLegendHTML(){return '<strong>PB2002 · '+(spanish()?'Placas tectónicas':'Tectonic plates')+'</strong><div>'+Object.entries(plateLabels).filter(([code])=>new Set(tectonicData.features.map(f=>f.properties.plate_code)).has(code)).map(([code,p])=>'<span><i style="--plate:'+platePalette[code]+'"></i>'+code+' · '+p[spanish()?'es':'en']+'</span>').join('')+'</div><small>'+(spanish()?'Límites oscuros con halo blanco. El calor muestra registros; no riesgo.':'Dark boundaries + white halo. Heat shows records, not hazard.')+'</small>';}
+  function tectonicLegendHTML(){return '<strong>PB2002 · '+say('Tectonic plates','Placas tectónicas')+'</strong><div>'+Object.entries(plateLabels).filter(([code])=>new Set(tectonicData.features.map(f=>f.properties.plate_code)).has(code)).map(([code,p])=>'<span><i style="--plate:'+platePalette[code]+'"></i>'+code+' · '+say(p.en,p.es)+'</span>').join('')+'</div><small>'+say('Dark boundaries + white halo. Heat shows records, not hazard.','Límites oscuros con halo blanco. El calor muestra registros; no riesgo.')+'</small>';}
   const tectonicAttribution='PB2002: <a href="https://doi.org/10.1029/2001GC000252">Bird (2003)</a> · GeoJSON: Hugo Ahlenius / Nordpil / csterling · ODC-BY 1.0';
   let plateGeometry=null;
   function setTectonics(geometry) {
@@ -216,20 +227,33 @@ window.createSeismicMap = function ({element, basemap, onSelect, onHighlight = (
     if(geometry){tectonicData={...geometry,features:geometry.features.map(visualFeature)};tectonicLayer=L.geoJSON(tectonicData,{pane:'seismicTectonics',interactive:false,renderer:L.canvas({pane:'seismicTectonics',padding:.25}),style:tectonicStyle}).addTo(map);map.attributionControl.addAttribution(tectonicAttribution);}
     if(tectonicData){
       const boundaries={...tectonicData,features:tectonicData.features.filter(f=>f.properties.kind==='boundary')};
-      const outlines={...tectonicData,features:tectonicData.features.filter(f=>f.properties.kind==='plate')};
       const layer= (data,style)=>L.geoJSON(data,{pane:'seismicTectonicDetails',interactive:false,renderer:L.canvas({pane:'seismicTectonicDetails',padding:.25}),style});
       tectonicDetails=L.layerGroup([
-        layer(outlines,f=>({color:platePalette[f.properties.plate_code]||'#64748b',weight:2,opacity:.95,fill:false})),
         layer(boundaries,{color:'#ffffff',weight:6,opacity:.97,fill:false}),
         layer(boundaries,{color:'#203854',weight:2.4,opacity:1,fill:false})
       ]).addTo(map);
-      tectonicKey=L.control({position:'bottomright'});tectonicKey.onAdd=()=>{const box=L.DomUtil.create('div','tectonic-key');box.setAttribute('aria-label',spanish()?'Leyenda de placas tectónicas PB2002':'PB2002 tectonic plate legend');const codes=new Set(tectonicData.features.map(f=>f.properties.plate_code));box.innerHTML=tectonicLegendHTML();L.DomEvent.disableClickPropagation(box);return box;};tectonicKey.addTo(map);
+      tectonicKey=L.control({position:'bottomright'});tectonicKey.onAdd=()=>{const box=L.DomUtil.create('div','tectonic-key');box.setAttribute('aria-label',say('PB2002 tectonic plate legend','Leyenda de placas tectónicas PB2002'));const codes=new Set(tectonicData.features.map(f=>f.properties.plate_code));box.innerHTML=tectonicLegendHTML();L.DomEvent.disableClickPropagation(box);return box;};tectonicKey.addTo(map);
     }
     countries.setStyle(countryStyle);contextualLabels();
   }
+  /* What the page itself chose to show (all the records, a country…) is shown again when the box of the map changes, until the reader moves the map. */
+  let framing=null,ours=0,raised=null;
+  const quietly=work=>{ours++;try{return work();}finally{ours--;}};
+  // Leaflet goes back inside the limits with an animation, which would end after the next frame has been chosen and undo it: here it is immediate.
+  function settle(){
+    const inside=map.panInsideBounds;if(inside)map.panInsideBounds=(limits,options)=>inside.call(map,limits,{animate:false,...options});
+    quietly(()=>map.invalidateSize({pan:true,animate:false}));if(inside)map.panInsideBounds=inside;
+  }
+  function show(bounds,inset,maxZoom){
+    // A fixed inset on a very low map gives Leaflet a negative height, whose zoom is not a number.
+    const {x,y}=map.getSize(),room=Math.min(inset,Math.max(0,(Math.min(x,y)-1)/2));
+    // A low map may go further out than the others, to show the whole region. The figures of the article keep their zoom.
+    if(!worldOn&&map.getBoundsZoom&&L.point&&!document.body?.classList?.contains('article-figure')){map.options.minZoom=.5;map.options.minZoom=Math.min(REGION.least,map.getBoundsZoom(bounds,false,L.point(2*room,2*room)));map.fire?.('zoomlevelschange');}
+    quietly(()=>map.fitBounds(bounds,{padding:[room,room],...(maxZoom?{maxZoom}:{}),animate:false}));framing=[bounds,inset,maxZoom];raised=null;
+  }
   function fitGeometry(feature) {
     if(!feature)return false;const points=coordinatePoints(feature.geometry,true);if(!points.length)return false;
-    map.closePopup();map.fitBounds(L.latLngBounds(points),{padding:[35,35],maxZoom:8,animate:false});return true;
+    map.closePopup();show(L.latLngBounds(points),35,8);return true;
   }
   function basePickerLabels() {
     if(!baseSelect)return;
@@ -274,7 +298,7 @@ window.createSeismicMap = function ({element, basemap, onSelect, onHighlight = (
     return container;
   };
   baseControl.addTo(map);
-  window.SeismicMapTools?.install(map,{picker:false,getLanguage,geometry:basemap,getAdmin1:()=>admin1Data,placeAt:latlng=>worldOn?world.placeAt(latlng)||{}:null});
+  const mapTools=window.SeismicMapTools?.install(map,{picker:false,getLanguage,geometry:basemap,getAdmin1:()=>admin1Data,placeAt:latlng=>worldOn?world.placeAt(latlng)||{}:null});
 
   const EventsLayer = L.Layer.extend({
     onAdd(m) {
@@ -324,7 +348,7 @@ window.createSeismicMap = function ({element, basemap, onSelect, onHighlight = (
         const cached=this._heatCache;ctx.imageSmoothingEnabled=true;ctx.drawImage(this._heatCanvas,0,0,cached.columns*heat.spec.grid_css_pixels,cached.rows*heat.spec.grid_css_pixels);
         if(selectedId){const selected=(this.records||[]).find(e=>e.id===selectedId);if(selected){const p=this._map.latLngToContainerPoint(eventLatLng(selected));if(p.x>=0&&p.y>=0&&p.x<size.x&&p.y<size.y)selectedPoint={x:p.x,y:p.y,radius:4};}}
         visible=cached.visible;
-        const dots=overlay.getContext('2d');dots.setTransform(ratio,0,0,ratio,0,0);const paths=window.SeismicSourceWorkbench?.markerPath;let overlayRows=0;for(const {event:e,point:p} of cached.projected){overlayRows++;const identity=sourceStyle(e),radius=Math.max(.8,(e.mag-2.5)*.65);dots.beginPath();dots.globalAlpha=.52;dots.fillStyle=window.SeismicMapTools?.magnitudeColor(window.SeismicMapTools?.heatSourceColor(identity)||identity?.color||'#334155',e.mag)||identity?.color||'#334155';if(paths&&identity)paths(dots,p.x,p.y,radius,identity.shape);else dots.arc(p.x,p.y,radius,0,Math.PI*2);dots.fill();if(e.mag>=6){dots.strokeStyle='#fff';dots.lineWidth=.8;dots.stroke();}}
+        const dots=overlay.getContext('2d');dots.setTransform(ratio,0,0,ratio,0,0);const paths=window.SeismicSourceWorkbench?.markerPath;let overlayRows=0;/* The heat surface has the same colours in every theme, and its points too. */for(const {event:e,point:p} of cached.projected){overlayRows++;const identity=sourceStyle(e),radius=Math.max(.8,(e.mag-2.5)*.65);dots.beginPath();dots.globalAlpha=.52;dots.fillStyle=window.SeismicMapTools?.magnitudeColor(window.SeismicMapTools?.heatSourceColor(identity)||identity?.color||'#334155',e.mag,false)||identity?.color||'#334155';if(paths&&identity)paths(dots,p.x,p.y,radius,identity.shape);else dots.arc(p.x,p.y,radius,0,Math.PI*2);dots.fill();if(e.mag>=6){dots.strokeStyle='#fff';dots.lineWidth=.8;dots.stroke();}}
         displayEvidence={mode:'heat',epicentre_overlay:{visible_rows:overlayRows,encoding:'Catalogue hue/shape and reported-magnitude shade; USGS Mexico uses warm orange in heat view. Every visible selected source row, no sampling.'},color_encoding:'relative_source_row_concentration',...heat.spec,selected_rows:(this.records||[]).length,visible_rows:visible,occupied_cells:cached.occupied,
           max_smoothed_cell_weight:cached.max,viewport_css_pixels:[size.x,size.y],palette:heat.palette.map(p=>({...p})),
           limits:['One equal weight per selected row whose epicentre center is inside the viewport; no sampling.',
@@ -335,7 +359,7 @@ window.createSeismicMap = function ({element, basemap, onSelect, onHighlight = (
       }else{
       // Paint small symbols first so larger observations remain selectable and visible.
       this.paintOrder ||= [...(this.records||[])].sort((a,b)=>a.mag-b.mag);
-      const visibleCatalogues=new Map();
+      const visibleCatalogues=new Map(),dark=window.SeismicMapTools?.darkPage?.(),tones=window.SeismicMapTools?.magnitudeTones?.(dark)||[];
       this.sourceStyles ||= new Map();const marker=window.SeismicSourceWorkbench?.markerPath;
       for (const e of this.paintOrder) {
         const p = this._map.latLngToContainerPoint(eventLatLng(e));
@@ -348,14 +372,14 @@ window.createSeismicMap = function ({element, basemap, onSelect, onHighlight = (
         const identity=colorMode!=='depth'?this.sourceStyles.get(styleKey):null;
         if(identity?.catalogue_id&&!visibleCatalogues.has(identity.catalogue_id))visibleCatalogues.set(identity.catalogue_id,{...identity});
         ctx.beginPath();ctx.globalAlpha = dense ? .65 : .9;
-        ctx.fillStyle = (identity ? window.SeismicMapTools?.magnitudeColor(identity.color,e.mag) || identity.color : null) || (e.depth === null ? colors.unknown : e.depth > 70 ? colors.deep : colors.shallow);
+        ctx.fillStyle = (identity ? window.SeismicMapTools?.magnitudeColor(identity.color,e.mag,dark) || identity.color : null) || (e.depth === null ? colors.unknown : e.depth > 70 ? colors.deep : colors.shallow);
         if(identity&&marker)marker(ctx,p.x,p.y,radius,identity.shape);else ctx.arc(p.x,p.y,radius,0,Math.PI*2);
         ctx.fill();
         if(radius>=3.5){ctx.globalAlpha=.85;ctx.lineWidth=.7;ctx.strokeStyle=color('--selection-halo','#fff');ctx.stroke();}
         if (e.id === selectedId) selectedPoint = {x:p.x,y:p.y,radius};
       }
       visible=this.points.length;
-      displayEvidence={mode:'points',magnitude_labels:{shown:0,rule:'No automatic text labels. Inspect a point or table row for its reported magnitude.'},color_encoding:colorMode,magnitude_tones:colorMode!=='depth'?[{range:'M < 3',lightness:78},{range:'3 ≤ M < 5',lightness:59},{range:'5 ≤ M < 7',lightness:42},{range:'M ≥ 7',lightness:27}]:null,catalogue_palette:[...visibleCatalogues.values()],symbol_size:'Above 3000 selected rows: radius max(1, (reported M - 2.5) * 0.85), opacity 0.65. Otherwise radius max(2.5, (reported M - 2.5) * 1.5), opacity 0.9. CSS pixels; no sampling or coordinate displacement.',selected_rows:(this.records||[]).length,visible_rows:visible,viewport_css_pixels:[size.x,size.y]};
+      displayEvidence={mode:'points',magnitude_labels:{shown:0,rule:'No automatic text labels. Inspect a point or table row for its reported magnitude.'},color_encoding:colorMode,magnitude_tones:colorMode!=='depth'?['M < 3','3 ≤ M < 5','5 ≤ M < 7','M ≥ 7'].map((range,i)=>({range,lightness:tones[i]})):null,catalogue_palette:[...visibleCatalogues.values()],symbol_size:'Above 3000 selected rows: radius max(1, (reported M - 2.5) * 0.85), opacity 0.65. Otherwise radius max(2.5, (reported M - 2.5) * 1.5), opacity 0.9. CSS pixels; no sampling or coordinate displacement.',selected_rows:(this.records||[]).length,visible_rows:visible,viewport_css_pixels:[size.x,size.y]};
       }
       if (selectedPoint) {
         ctx.globalAlpha = 1;ctx.beginPath();ctx.arc(selectedPoint.x,selectedPoint.y,Math.max(8,selectedPoint.radius+4),0,Math.PI*2);
@@ -392,7 +416,7 @@ window.createSeismicMap = function ({element, basemap, onSelect, onHighlight = (
   const worldZoom=()=>{const size=map.getSize();return Math.log2(Math.max(size.x,size.y,256)/256);};
   function setExtent(extent) {
     const on=extent==='world';if(on===worldOn)return;
-    map.closePopup();worldOn=on;
+    map.closePopup();worldOn=on;framing=raised=null;element.classList?.toggle('map-is-world',on);
     if(on){
       if(!world)createWorld();
       for(const layer of [countries,tectonicLayer,tectonicDetails])if(layer)map.removeLayer(layer);
@@ -420,7 +444,7 @@ window.createSeismicMap = function ({element, basemap, onSelect, onHighlight = (
     return nearest;
   }
   const magnitudeText=e=>e.mag===null?safe(translate('withoutMagnitude')):`M ${safe(formatNumber(e.mag))} ${safe(e.magType || translate('unknownType'))}`;
-  const placeName=({country,state})=>[state&&((spanish()?state.label_es:state.label_en)||state.source_name),country&&(spanish()?country.es:country.en)].filter(Boolean).join(' · ');
+  const placeName=({country,state})=>[state&&(nameOf(state.admin1_id,state.label_en,state.label_es)||state.source_name),country&&nameOf(country.id,country.en,country.es)].filter(Boolean).join(' · ');
   let hoverStamp=0,hoverTip=null;
   map.on('mousemove', ev=>{
     if(Date.now()-hoverStamp<50)return;hoverStamp=Date.now();
@@ -463,7 +487,7 @@ window.createSeismicMap = function ({element, basemap, onSelect, onHighlight = (
     const e = nearest;
     select(e.id);
     const identity=sourceStyle(e);
-    const content = `<strong>${safe(e.place)}</strong><p class="map-popup-meta">${worldOn?magnitudeText(e):`${safe(formatNumber(e.mag))} ${safe(e.magType || translate('unknownType'))}`} · ${safe(e.time)}${identity?'<br>'+safe(identity.code+' · '+identity.label):''}<br>${safe(e.id)}</p>${window.SeismicMapTools?.shakingLinks(e,getLanguage())||''}<button class="map-inspect" data-map-event="${safe(e.id)}">${safe(translate('inspectRecord'))}</button>${place?.country?` <button class="map-inspect" data-map-country="${safe(place.country.id)}">${safe(spanish()?place.country.es:place.country.en)}</button>`:''}`;
+    const content = `<strong>${safe(e.place)}</strong><p class="map-popup-meta">${worldOn?magnitudeText(e):`${safe(formatNumber(e.mag))} ${safe(e.magType || translate('unknownType'))}`} · ${safe(e.time)}${identity?'<br>'+safe(identity.code+' · '+identity.label):''}<br>${safe(e.id)}</p>${window.SeismicMapTools?.shakingLinks(e,getLanguage())||''}<button class="map-inspect" data-map-event="${safe(e.id)}">${safe(translate('inspectRecord'))}</button>${place?.country?` <button class="map-inspect" data-map-country="${safe(place.country.id)}">${safe(nameOf(place.country.id,place.country.en,place.country.es))}</button>`:''}`;
     L.popup({maxWidth: 290}).setLatLng(found.latlng).setContent(content).openOn(map);
   });
   element.addEventListener('click', event => {
@@ -472,27 +496,25 @@ window.createSeismicMap = function ({element, basemap, onSelect, onHighlight = (
   });
   /* The outlines of the world arrive after its events, so that a country can be asked for before them. */
   function fitWorld(bounds) {
-    const go=()=>{const box=bounds();if(box){map.closePopup();map.fitBounds(box,{padding:[35,35],maxZoom:9,animate:false});}return !!box;};
+    const go=()=>{const box=bounds();if(box){map.closePopup();show(box,35,9);}return !!box;};
     if(go())return true;
     world.ready().then(()=>{if(worldOn)go();},()=>{});return false;
   }
-  function reset() {map.closePopup();map.fitBounds(region, {padding: [20, 20], animate: false});labels();}
+  function reset() {map.closePopup();show(region,20);labels();}
   function fitRecords() {
     const rows = worldOn ? records : events.records || [],width=element.clientWidth,height=element.clientHeight;
     if (!rows.length || !(width>0 && height>0)) return false;
-    // Fitting must use the current container after expansion/reparenting. A
-    // fixed 30-pixel inset on a shorter map gives Leaflet a negative available
-    // height; its resulting non-finite scale otherwise selects maxZoom.
-    map.invalidateSize({pan:true,animate:false});
-    const padding=Math.min(30,Math.max(0,(Math.min(width,height)-1)/2));
+    // Fitting must use the current container after expansion/reparenting.
+    settle();
     const bounds = worldOn ? world.limits() : L.latLngBounds(rows.map(eventLatLng));if(!bounds)return false;
-    map.closePopup();map.fitBounds(bounds, {padding: [padding, padding], maxZoom: worldOn ? 12 : 8, animate: false});
+    map.closePopup();show(bounds,30,worldOn?12:8);
     return true;
   }
+  map.on('movestart zoomstart',()=>{if(!ours)framing=null;});
   reset();
   map.on('moveend', onViewChange);
   function languageChanged() {
-    map.closePopup();labels();basePickerLabels();events.redraw();if(worldOn)world.paint();if(tectonicKey)tectonicKey.getContainer().innerHTML=tectonicLegendHTML();
+    map.closePopup();labels();basePickerLabels();mapTools?.languageChanged();events.redraw();if(worldOn)world.paint();if(tectonicKey)tectonicKey.getContainer().innerHTML=tectonicLegendHTML();
     for (const [selector, key] of [['.leaflet-control-zoom-in', 'zoomIn'], ['.leaflet-control-zoom-out', 'zoomOut']]) {
       const button = element.querySelector(selector);if (button) {button.title = translate(key);button.setAttribute('aria-label', translate(key));}
     }
@@ -538,8 +560,17 @@ window.createSeismicMap = function ({element, basemap, onSelect, onHighlight = (
       if(!element.clientWidth || !element.clientHeight)return;
       // Leaflet must compensate the changed half-size to retain the geographic
       // center when this shared map is resized, reparented or expanded.
-      map.invalidateSize({pan:true,animate:false});events.redraw();
-      if(worldOn){map.options.minZoom=worldZoom();if(map.getZoom()<map.options.minZoom)map.setZoom(map.options.minZoom,{animate:false});world.draw();}
+      const before=map.getSize(),changed=before.x!==element.clientWidth||before.y!==element.clientHeight;
+      settle();
+      if(worldOn){
+        // The whole world has to fill a larger map. Back in the smaller one, the zoom is the one of before.
+        const least=worldZoom(),zoom=map.getZoom(),go=to=>quietly(()=>map.setZoom(to,{animate:false}));map.options.minZoom=least;
+        if(zoom<least){const from=raised?.to===zoom?raised.from:zoom;go(least);raised={from,to:map.getZoom()};}
+        else if(raised?.to===zoom&&least<zoom){const {from}=raised;go(Math.max(least,from));raised=map.getZoom()>from?{from,to:map.getZoom()}:null;}
+        map.fire?.('zoomlevelschange');
+      }
+      if(changed&&framing)show(...framing);
+      events.redraw();if(worldOn)world.draw();
     }
   };
 };

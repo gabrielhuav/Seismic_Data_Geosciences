@@ -122,6 +122,15 @@
     const types = list('magType'), sources = list('locationSource'), named = counts => [...counts.keys()].filter(value => value !== '__missing__');
     return {magTypes: [...named(types), '__missing__'], originSources: named(sources), counts: {magType: types, originSource: sources}, events: {includes: id => Boolean(rowOf(packs, id))}};
   }
+  /* Whether a name is nearly always a whole word in the descriptions of the places: «India» is mostly in «Indian Ocean». */
+  function ownWord(packs, name) {
+    const text = name.toLowerCase(), word = new RegExp('(^|[^\\p{L}])' + text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '($|[^\\p{L}])', 'u'), found = [0, 0, 0];
+    for (const {references, reference} of packs) if (references) {
+      const kinds = Uint8Array.from(references, place => { const own = place.toLowerCase(); return own.includes(text) ? word.test(own) ? 1 : 2 : 0; });
+      for (let i = 0; i < reference.length; i++) found[kinds[reference[i]]]++;
+    }
+    return found[1] > 0 && found[2] < .03 * found[1];
+  }
   /* The row with an identifier, or null. */
   function rowOf(packs, id) {
     for (const pack of packs) {
@@ -314,5 +323,5 @@
     return '?' + query;
   }
 
-  return Object.freeze({studyAddress, exploreAddress, typeField, ownFilters, included, partsOf, sizeOf, count, filter, merge, countries, countriesOf, states, choices, rowOf, figures, annual, summarize, distribution, csv, fieldsOf, quote, proof, queryDocument});
+  return Object.freeze({studyAddress, exploreAddress, typeField, ownFilters, included, partsOf, sizeOf, count, filter, merge, countries, countriesOf, states, choices, ownWord, rowOf, figures, annual, summarize, distribution, csv, fieldsOf, quote, proof, queryDocument});
 });

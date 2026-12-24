@@ -100,4 +100,9 @@ test('numbers in Spanish are written as in Mexico, and the others stay as they w
   const written=vm.runInContext("[(4613668.25).toLocaleString('es'),(7.25).toLocaleString('es',{maximumFractionDigits:1}),new Intl.NumberFormat('es').format(1234.5),Intl.NumberFormat('es',{minimumFractionDigits:2}).format(9),(1234.5).toLocaleString('en'),new Intl.NumberFormat('de').format(1234.5),new Intl.NumberFormat('es') instanceof Intl.NumberFormat].join(' ')",page);
   assert.equal(written,'4,613,668.25 7.3 1,234.5 9.00 1,234.5 1.234,5 true');
 });
+test('numbers in French have a thin space between thousands and the decimal point of the source data',()=>{
+  const page=vm.createContext({window:{document:{documentElement:{setAttribute(){}}}}});vm.runInContext(code,page);
+  const written=vm.runInContext("[(4613668.25).toLocaleString('fr'),(7.25).toLocaleString('fr',{maximumFractionDigits:1}),new Intl.NumberFormat('fr').format(1234.5)].join('|')",page);
+  assert.equal(written,'4\u202f613\u202f668.25|7.3|1\u202f234.5');
+});
 console.log(JSON.stringify({passed:checks,appearance_combinations:6},null,2));

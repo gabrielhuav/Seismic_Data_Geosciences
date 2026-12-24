@@ -34,7 +34,7 @@
     {number:13,title:'proximity',description:'proximityText',targets:[{legacy:'9b'}]}
   ];
   const additional=[{title:'descriptive',targets:[{legacy:'5'}]},{title:'simple',targets:[{legacy:'8'}]}];
-  const language=value=>value==='es'?'es':'en';
+  const words=language=>globalThis.SeismicI18n?.words?.(text,language)??(text[language]||text.en);
   function href(target,lang='en'){
     const p=new URLSearchParams();
     if(target.legacy)p.set('figure',target.legacy);
@@ -43,7 +43,7 @@
       for(const key of ['case','panel','cut','pair_cut','point_size','expanded_map','full_lat','full_lon','full_zoom','local_lat','local_lon','local_zoom','inspect_source','inspect_record'])if(target[key])p.set(key,target[key]);
       if(target.view==='cases'){p.set('comparison','both');p.set('membership','native');}
     }
-    p.set('lang',language(lang));return '?'+p.toString();
+    p.set('lang',lang);return '?'+p.toString();
   }
   function targets(lang='en'){
     const result=[];
@@ -71,7 +71,7 @@
       e.append(actions);return e;
     }
     function render(){
-      if(disposed)return;const lang=language(getLanguage()),w=text[lang],grid=node('div','article-gallery-grid');
+      if(disposed)return;const lang=getLanguage(),w=words(lang),grid=node('div','article-gallery-grid');
       for(const def of figures)grid.append(card(def,w,lang));
       const extra=node('section','article-gallery-additional'),extraGrid=node('div','article-gallery-grid');extra.append(node('h2','',w.additional));for(const def of additional)extraGrid.append(card(def,w,lang,true));extra.append(extraGrid);
       const title=node('h1','',w.title),status=node('p','article-gallery-status');status.setAttribute('role','status');status.setAttribute('aria-live','polite');

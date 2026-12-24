@@ -81,14 +81,15 @@
     let beyond = 0, strongest = 0, deep = [], chosen = -1, pressed = null, drawing = null, loading = null, offered = null, opening = 0, asked = 0, exporting = false, moving = false, naming = false, lastControl = '', language = '', queued = 0, tiles = null, credits = '';
 
     /* ---------- words and numbers ---------- */
-    const t = (key, values = {}) => COPY[language][key].replace(/\{(\w+)\}/g, (_, name) => values[name]);
-    /* As in the other workspaces, 1,811,362 and 7.20 in both languages: the Spanish of the page is that of Mexico (preferences.js). */
+    const own = label => root.SeismicI18n?.words?.(label, language) ?? (label[language] || label.en);
+    const t = (key, values = {}) => own(COPY)[key].replace(/\{(\w+)\}/g, (_, name) => values[name]);
+    /* The numbers are written as in the other workspaces, 1,811,362 and 7.20 in English (preferences.js). */
     const plain = (value, most = 4, least = 0) => value.toLocaleString(language, {minimumFractionDigits: least, maximumFractionDigits: most});
     const number = (value, digits = 0) => plain(value, digits, digits);
     const megabytes = bytes => number(bytes / 1e6, 1);
     const magnitudeOf = row => data.magnitude[row] === S.NONE ? '—' : number(data.magnitude[row] / catalogue.magnitude_scale, catalogue.magnitude_decimals);
     const degrees = (value, negative, positive) => plain(Math.abs(value)) + '°' + (value % 180 ? ' ' + (value < 0 ? negative : positive) : '');
-    const latitudeText = value => degrees(value, 'S', 'N'), longitudeText = value => degrees(value, language === 'es' ? 'O' : 'W', 'E');
+    const latitudeText = value => degrees(value, 'S', 'N'), longitudeText = value => degrees(value, language === 'en' ? 'W' : 'O', 'E');
     const css = name => getComputedStyle(box).getPropertyValue(name).trim();
     /* Limits in words. An upper limit taken from a chart ends just before the next bar, and is written as less than the start of that bar. */
     const interval = (low, high, scale, step) => {
@@ -106,7 +107,7 @@
       if (view.dmin !== null || view.dmax !== null) list.push(`${t('byDepth')} ${interval(view.dmin, view.dmax, 1000, 1000)} km`);
       if (view.area) { const [south, west, north, east] = view.area; list.push(`${latitudeText(south)} – ${latitudeText(north)}, ${east - west === 360 ? t('allLongitudes') : longitudeText(west) + ' – ' + longitudeText(east)}`); }
       catalogue.fields.forEach((field, k) => {
-        if (view.shown[k].includes(false)) list.push(field.label[language] + ': ' + (field.values.filter((_, i) => view.shown[k][i]).map(value => value.label[language]).join('; ') || t('none')));
+        if (view.shown[k].includes(false)) list.push(own(field.label) + ': ' + (field.values.filter((_, i) => view.shown[k][i]).map(value => own(value.label)).join('; ') || t('none')));
       });
       return list;
     }
@@ -147,7 +148,7 @@
     const identifiers = () => files.identifiers(catalogue.key);
 
     function readColumns() {
-      const {name, files: {columns: {bytes}}} = catalogue, progress = done => notice(t('downloading', {name: name[language], done: megabytes(done), size: megabytes(bytes)}), done / bytes);
+      const {name, files: {columns: {bytes}}} = catalogue, progress = done => notice(t('downloading', {name: own(name), done: megabytes(done), size: megabytes(bytes)}), done / bytes);
       loading = new AbortController();
       progress(0);
       return files.columns(catalogue.key, {signal: loading.signal, progress});
@@ -249,7 +250,7 @@
       open();
     }
 
-    function sayInvalid() { tell('invalid', invalid.length ? t('invalid', {names: invalid.join(', ')}) : ''); }
+    function sayInvalid() { tell('invalid', invalid.length ? t('invalid', {names: root.SeismicI18n?.list?.(invalid) ?? invalid.join(', ')}) : ''); }
 
     /* ---------- filters ---------- */
     const ranges = {period: ['from', 'to'], magnitude: ['mmin', 'mmax'], depth: ['dmin', 'dmax'], area: ['south', 'west', 'north', 'east']};
@@ -599,7 +600,7 @@
     }
     function eventText(row, id) {
       const list = [[t('position'), latitudeText(data.latitude[row] / catalogue.position_scale) + ', ' + longitudeText(data.longitude[row] / catalogue.position_scale)],
-        [t('depth'), plain(data.depth[row] / 1000)], ...catalogue.fields.map((field, k) => [field.label[language], field.values[data.codes[k][row]].label[language]]), [t('identifier'), id]];
+        [t('depth'), plain(data.depth[row] / 1000)], ...catalogue.fields.map((field, k) => [own(field.label), own(field.values[data.codes[k][row]].label)]), [t('identifier'), id]];
       const magnitude = data.magnitude[row] === S.NONE ? t('noMagnitude') : 'M ' + magnitudeOf(row), page = catalogue.event_page && /^[\w.-]+$/.test(id);
       return `<div class="lc-event"><strong>${magnitude}</strong><p>${new Date(data.time[row]).toISOString().replace('T', ' ').replace('Z', ' UTC')}</p><dl>${list.map(([name, value]) => `<dt>${escape(name)}</dt><dd>${escape(value)}</dd>`).join('')}</dl>`
         + `<p class="lc-standing">${standing(row)}</p>` + (page ? `<a href="${catalogue.event_page.replace('{id}', encodeURIComponent(id))}" target="_blank" rel="noopener">${t('page')} ↗</a>` : '') + '</div>';
@@ -724,15 +725,15 @@
 
     function drawLargest(top) {
       const field = catalogue.fields[0];
-      $('largest').innerHTML = rows.length ? `<table><thead><tr>${[t('magnitude'), t('timeUtc'), t('latitude'), t('longitude'), t('depth'), field.label[language], t('map')].map(name => `<th scope="col">${escape(name)}</th>`).join('')}</tr></thead><tbody>`
-        + top.map(i => `<tr><td><strong>${magnitudeOf(i)}</strong></td><td>${new Date(data.time[i]).toISOString().slice(0, 19).replace('T', ' ')}</td><td>${number(data.latitude[i] / catalogue.position_scale, 3)}</td><td>${number(data.longitude[i] / catalogue.position_scale, 3)}</td><td>${number(data.depth[i] / 1000, 1)}</td><td>${escape(field.values[data.codes[0][i]].label[language])}</td><td><button type="button" data-row="${i}">${t('show')}</button></td></tr>`).join('') + '</tbody></table>' : `<p class="lc-empty">${t('empty')}</p>`;
+      $('largest').innerHTML = rows.length ? `<table><thead><tr>${[t('magnitude'), t('timeUtc'), t('latitude'), t('longitude'), t('depth'), own(field.label), t('map')].map(name => `<th scope="col">${escape(name)}</th>`).join('')}</tr></thead><tbody>`
+        + top.map(i => `<tr><td><strong>${magnitudeOf(i)}</strong></td><td>${new Date(data.time[i]).toISOString().slice(0, 19).replace('T', ' ')}</td><td>${number(data.latitude[i] / catalogue.position_scale, 3)}</td><td>${number(data.longitude[i] / catalogue.position_scale, 3)}</td><td>${number(data.depth[i] / 1000, 1)}</td><td>${escape(own(field.values[data.codes[0][i]].label))}</td><td><button type="button" data-row="${i}">${t('show')}</button></td></tr>`).join('') + '</tbody></table>' : `<p class="lc-empty">${t('empty')}</p>`;
     }
 
     /* ---------- export ---------- */
     async function exportCsv() {
       const taken = rows, from = data, of = catalogue, comment = text => '# ' + text + '\r\n', SLICE = 50000;
-      const codes = of.fields.map(field => comment(`${field.name}: ${field.values.map(({code, label}) => label[language] === code ? code : `${code || t('csvEmpty')} = ${label[language]}`).join('; ')}`));
-      const chunks = [comment(`${of.name[language]} (${of.region[language]})`), comment(of.note[language]), comment(`${t('csvSource')}: ${of.provider}, ${of.source_page}`), ...of.citation.map(text => comment(`${t('cite')}: ${text}`)), comment(`${t('csvTerms')}: ${of.terms[language]}`),
+      const codes = of.fields.map(field => comment(`${field.name}: ${field.values.map(({code, label}) => own(label) === code ? code : `${code || t('csvEmpty')} = ${own(label)}`).join('; ')}`));
+      const chunks = [comment(`${own(of.name)} (${own(of.region)})`), comment(own(of.note)), comment(`${t('csvSource')}: ${of.provider}, ${of.source_page}`), ...of.citation.map(text => comment(`${t('cite')}: ${text}`)), comment(`${t('csvTerms')}: ${own(of.terms)}`),
         comment(`${t('csvFilters')}: ${description().join(' · ')}`), comment(`${t('address')}: ${location.href}`), comment(t('csvEvents', {n: number(taken.length), total: number(of.events)})), ...codes, S.csvHeader(of)];
       exporting = $('csv').disabled = true;
       $('csv').textContent = t('preparing', {percent: 0});
@@ -768,19 +769,19 @@
       box.querySelectorAll('[data-catalogue]').forEach(card => card.setAttribute('aria-pressed', String(card.dataset.catalogue === catalogue.key)));
       box.querySelectorAll('.lc-total').forEach(place => { place.textContent = t('of', {n: number(catalogue.events)}); });
       box.querySelectorAll('.lc-selected').forEach(place => { place.textContent = '…'; });
-      $('map-title').textContent = `${catalogue.name[language]}\u00a0· ${catalogue.region[language]}`;
+      $('map-title').textContent = `${own(catalogue.name)}\u00a0· ${own(catalogue.region)}`;
       $('caption').textContent = '';
       for (const name of ['fit', 'csv']) $(name).disabled = true;
       $('none').hidden = true;
-      $('note').textContent = catalogue.note[language];
+      $('note').textContent = own(catalogue.note);
       $('key').innerHTML = key = '';
-      $('fields').innerHTML = `<fieldset><legend>${t('known')}</legend><div class="lc-examples">${catalogue.examples.map((example, k) => `<button type="button" data-example="${k}"><span>${escape(example.name[language])}</span><small>M ${number(example.largest, catalogue.magnitude_decimals)}</small></button>`).join('')}</div></fieldset>`
+      $('fields').innerHTML = `<fieldset><legend>${t('known')}</legend><div class="lc-examples">${catalogue.examples.map((example, k) => `<button type="button" data-example="${k}"><span>${escape(own(example.name))}</span><small>M ${number(example.largest, catalogue.magnitude_decimals)}</small></button>`).join('')}</div></fieldset>`
         + group('period', t('period'), `<div class="lc-pair">${field('from', t('from'), 'type="date" ' + days)}${field('to', t('to'), 'type="date" ' + days)}</div>`)
         + group('magnitude', t('magnitude'), `<div class="lc-pair">${numeric('mmin', t('from'), magnitude[0])}${numeric('mmax', t('to'), magnitude[1])}</div>` + (catalogue.without_magnitude ? `<label class="lc-check"><input id="lc-unknown" type="checkbox"><span>${t('unknown', {n: number(catalogue.without_magnitude)})}</span></label>` : ''))
         + group('depth', t('depth'), `<div class="lc-pair">${numeric('dmin', t('from'), depth[0])}${numeric('dmax', t('to'), depth[1])}</div>`)
         + group('area', t('area'), `<div class="lc-pair">${numeric('south', t('south'), -90)}${numeric('north', t('north'), 90)}${numeric('west', t('west'), -180)}${numeric('east', t('east'), 180)}</div><div class="lc-buttons"><button type="button" id="lc-visible">${t('visible')}</button><button type="button" id="lc-draw">${t('draw')}</button><button type="button" id="lc-everywhere">${t('everywhere')}</button></div>`)
-        + catalogue.fields.map((item, k) => `<fieldset><legend>${escape(item.label[language])}</legend><div class="${item.values.every(value => (value.label[language] + number(value.events)).length < 15) ? 'lc-short' : ''}">${item.values.map((value, i) => `<label class="lc-check"><input type="checkbox" data-field="${k}" data-value="${i}"><span>${escape(value.label[language])}</span><small>${number(value.events)}</small></label>`).join('')}</div></fieldset>`).join('');
-      $('source').innerHTML = `<h3>${t('source')}</h3><p><strong>${escape(catalogue.provider)}</strong> · <a href="${catalogue.source_page}">${t('sourcePage')}</a></p><h4>${t('cite')}</h4><ul>${catalogue.citation.map(text => `<li>${linked(text)}</li>`).join('')}</ul><p>${linked(catalogue.terms[language])}</p><p>${t('values')}${catalogue.fields.some(item => item.values.some(value => value.code === 'other')) ? ' ' + t('joined') : ''}</p>`;
+        + catalogue.fields.map((item, k) => `<fieldset><legend>${escape(own(item.label))}</legend><div class="${item.values.every(value => (own(value.label) + number(value.events)).length < 15) ? 'lc-short' : ''}">${item.values.map((value, i) => `<label class="lc-check"><input type="checkbox" data-field="${k}" data-value="${i}"><span>${escape(own(value.label))}</span><small>${number(value.events)}</small></label>`).join('')}</div></fieldset>`).join('');
+      $('source').innerHTML = `<h3>${t('source')}</h3><p><strong>${escape(catalogue.provider)}</strong> · <a href="${catalogue.source_page}">${t('sourcePage')}</a></p><h4>${t('cite')}</h4><ul>${catalogue.citation.map(text => `<li>${linked(text)}</li>`).join('')}</ul><p>${linked(own(catalogue.terms))}</p><p>${t('values')}${catalogue.fields.some(item => item.values.some(value => value.code === 'other')) ? ' ' + t('joined') : ''}</p>`;
     }
 
     function render() {
@@ -788,7 +789,7 @@
       const counts = catalogues.map(item => item.events), year = ms => new Date(ms).getUTCFullYear();
       box.innerHTML = `<div class="panel-heading"><div><p class="eyebrow">${t('eyebrow')}</p><h2>${t('title')}</h2></div><p>${t('lead', {least: number(Math.min(...counts)), most: number(Math.max(...counts))})}</p></div>
 <p id="lc-invalid" class="link-warning" role="status" hidden></p>
-<div class="lc-cards" role="group" aria-label="${t('choose')}">${catalogues.map(item => `<button type="button" data-catalogue="${item.key}"><span class="lc-region">${escape(item.region[language])}</span><strong>${escape(item.name[language])}</strong><span class="lc-events"><b>${number(item.events)}</b> ${t('events')}</span><small>${year(item.first_ms)}–${year(item.last_ms)} · ${megabytes(item.files.columns.bytes)} MB<span>${t('smallest', {m: plain(item.magnitude[0])})}</span></small></button>`).join('')}</div>
+<div class="lc-cards" role="group" aria-label="${t('choose')}">${catalogues.map(item => `<button type="button" data-catalogue="${item.key}"><span class="lc-region">${escape(own(item.region))}</span><strong>${escape(own(item.name))}</strong><span class="lc-events"><b>${number(item.events)}</b> ${t('events')}</span><small>${year(item.first_ms)}–${year(item.last_ms)} · ${megabytes(item.files.columns.bytes)} MB<span>${t('smallest', {m: plain(item.magnitude[0])})}</span></small></button>`).join('')}</div>
 <div class="lc-columns">
 <aside id="lc-filters" class="lc-filters" aria-label="${t('filters')}">
 <div class="lc-count"><p class="eyebrow">${t('selection')}</p><p role="status"><strong class="lc-selected"></strong> <span class="lc-total"></span></p><button type="button" id="lc-reset">${t('reset')}</button></div>

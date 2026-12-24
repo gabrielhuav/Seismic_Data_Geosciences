@@ -4,10 +4,10 @@
   const folder = new URL('.', document.currentScript.src);
   const ASSETS={
   "styles": [
-    "large-catalogues/large-catalogues.css?v=81b81cf1af7f"
+    "large-catalogues/large-catalogues.css?v=bc66ae1b1832"
   ],
   "scripts": [
-    "large-catalogues/view.js?v=e2851ceb8b5e"
+    "large-catalogues/view.js?v=b403a9284c0d"
   ],
   "manifest": "large-catalogues/data/manifest.json?v=bd9b84a3a67e"
 };
@@ -43,7 +43,7 @@
   function mount(container, {query, getLanguage, onStateChange}) {
     let page = null;
     async function start() {
-      const text = (en, es) => getLanguage() === 'en' ? en : es, line = document.createElement('p');
+      const text = (en, es) => global.SeismicI18n?.say?.(en, es) ?? (getLanguage() === 'es' ? es : en), line = document.createElement('p');
       line.setAttribute('role', 'status');
       line.textContent = text('Loading the large catalogues…', 'Cargando los catálogos grandes…');
       container.replaceChildren(line);

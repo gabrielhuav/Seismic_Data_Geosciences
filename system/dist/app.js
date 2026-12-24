@@ -4,7 +4,7 @@ const I = window.SeismicI18n, V = window.SeismicViewState, C = window.SeismicCat
 const t = (key, values) => I.t(key, values);
 const state = {events: [], fields: [], filtered: [], manifest: null, registry: null, catalog: null, page: 0, size: 40, revisions: null,
   applied: {...V.defaults}, tab: 'catalog', selectedEvent: '', ready: false, restoring: false,
-  formValid: true, invalidLink: [], hashes: {}, action: '', loadError: null, request: 0, locationRequest:0, cache: new Map(), packageLoads:new Map(), baseStatus: 'baseLocalNote', highlightedEvent:'', expanded:false,
+  formValid: true, invalidLink: [], hashes: {}, action: '', loadError: null, request: 0, locationRequest:0, cache: new Map(), released: new Set(), packageLoads:new Map(), baseStatus: 'baseLocalNote', highlightedEvent:'', expanded:false,
   geography:null, geographyHash:'', activePacks:[], composition:null,filtersOpen:false,coverage:null,revisionsHash:'',coverageHash:'',sourceView:'atlas',exactAsset:null,exactGrouping:null,rawPack:null};
 const fmt = n => new Intl.NumberFormat(I.language).format(n);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -12,19 +12,26 @@ const value = (n, dec = 2) => n === null || n === undefined || n === '' ? t('not
 const date = s => s ? s.replace('T', ' ').replace(/Z$/, ' UTC') : t('notReported');
 const unm = V.isUnmAttributed;
 const extraControls = Object.keys(V.extras), controls = [...Object.keys(V.defaults), ...extraControls];
-const catalogLabel = c => c.id === 'all-catalogs' ? t('allCatalogs') : c.label?.[I.language] || c.label?.en || c.id;
+const {say, words} = I, catalogLabel = c => c.id === 'all-catalogs' ? t('allCatalogs') : c.label && words(c.label) || c.id;
 const megabytes = bytes => value(bytes/1000000,1);
 const loadingText = c => {const bytes=c?.large ? missingBytes(c) : c?.events_bytes;return c ? t('loadingCatalog', {label:catalogLabel(c)})
   + (Number.isFinite(bytes) && bytes > 0 ? ' ' + t('loadingSize', {size:megabytes(bytes)}) : '') : t('loading');};
 // The five large catalogues come in files of columns, which are opened only when somebody asks for them. Their
 // rows have the same names as the others, and G answers from the columns what would take too long row by row.
-const G = window.SeismicLargeSelection, WORLD = V.worldCatalog, SQL_ROWS = 300000, PACKAGE_ROWS = 500000;
+const G = window.SeismicLargeSelection, WORLD = V.worldCatalog, PACKAGE_ROWS = 500000;
 const largeCatalogues = () => state.large?.catalogues || [];
 const catalogues = () => [...(state.registry?.catalogs || []), ...largeCatalogues()];
 const isLarge = () => Boolean(state.catalog?.large);
 const isJoint = id => id === 'all-catalogs' || id === WORLD;
 const definitionOf = id => id === 'all-catalogs' ? combinedDefinition() : id === WORLD ? largeCatalogues().length ? worldDefinition() : undefined : catalogues().find(c => c.id === id);
-const missingBytes = c => (c.id === WORLD ? largeCatalogues() : [c]).reduce((sum, own) => sum + (state.cache.has(own.id) ? 0 : own.bytes), 0);
+const missingBytes = c => (c.id === WORLD ? largeCatalogues() : [c]).reduce((sum, own) => sum + (state.cache.has(own.id) || state.released.has(own.id) ? 0 : own.bytes), 0);
+// On a phone, the large catalogues that the view no longer shows give their memory back. The browser has their files, so they open again without asking.
+const narrow = () => Boolean(window.matchMedia?.('(max-width: 760px)').matches);
+function releaseLarge(...used) {
+  if(!narrow())return;
+  const shown=new Set([...used,...state.activePacks.map(p=>p.catalog.id)]);
+  for(const {id} of largeCatalogues())if(state.cache.has(id) && !shown.has(id)){state.cache.delete(id);state.released.add(id);state.large.forget(id);}
+}
 const sizeNote = c => {const bytes=c.large ? missingBytes(c) : 0;return bytes ? ' · ' + megabytes(bytes) + ' MB' : '';};
 const selectRows = filters => isLarge() ? G.filter(state.selectionPacks, filters, $('sort').value) : V.filterEvents(analyticalRows(), filters, $('sort').value);
 const countRows = filters => isLarge() ? G.count(state.selectionPacks, filters) : V.filterEvents(analyticalRows(), filters).length;
@@ -36,7 +43,11 @@ const partCounts = () => new Map((state.filtered.parts || []).map(part => [(part
 const isGiven = (...names) => !isLarge() || state.activePacks.some(p => !p.large || names.some(name => p.texts[name] || p.numbers[name]));
 const statistics = (options, rows = state.filtered) => (isLarge() ? G : window.SeismicAnalytics).summarize(rows, options);
 const distributionOf = (options, rows = state.filtered) => (isLarge() && rows.parts ? G : window.SeismicResearchCharts).distribution(rows, options);
-function applyLanguage(lang) {I.apply(lang);if (window.SeismicLargeRows) window.SeismicLargeRows.settings.language = I.language;}
+function applyLanguage(lang) {I.apply(lang);nameExtraTabs();if (window.SeismicLargeRows) window.SeismicLargeRows.settings.language = I.language;$('studyLanguageNote').hidden=['en','es'].includes(I.language);I.readPlaces().then(come => {if (come) changeLanguage(I.language,false);});
+  // The lines that tell the state of the data have a first text of their own, which the new language has just put back.
+  if (state.ready) describeDataset();
+  for (const button of document.querySelectorAll('[data-export-svg]')) button.setAttribute('aria-label',button.textContent+' · '+(button.parentElement.querySelector('h3')?.textContent || ''));
+}
 // The figures of the published article list and name what they were printed with: the four catalogues.
 function figureMode(on) {document.body.classList.toggle('article-figure',on);I.print?.(on);applyLanguage(I.language);}
 function closeFigure() {
@@ -49,14 +60,21 @@ const listedCatalogues = () => state.articleFigure ? state.registry.catalogs : c
 // The period and the magnitudes of the selection, as the page says them.
 function periodText(f = state.applied) {
   const from=f.dateFrom && f.dateFrom > f.yearFrom+'-01-01' ? f.dateFrom : f.yearFrom, to=f.dateTo && f.dateTo < f.yearTo+'-12-31' ? f.dateTo : f.yearTo;
-  return {from, to, both: from + (from === f.yearFrom && to === f.yearTo ? '–' : ' – ') + to};
+  return {from, to, both: from === to && !state.articleFigure ? from : from + (from === f.yearFrom && to === f.yearTo ? '–' : ' – ') + to};
 }
 const everyMagnitude = f => isLarge() && f.magMin <= state.catalog.minimum_magnitude && f.magMax >= 10;
-const magnitudeText = f => everyMagnitude(f) ? t('allMagnitudes') : f.magMax < 10 ? 'M ' + value(f.magMin,1) + (I.language === 'es' ? ' a ' : ' to ') + value(f.magMax,1) : 'M ≥ ' + value(f.magMin,1);
+// A limit is written with all its decimals: 7.25 is not 7.3.
+const limitText = n => {let decimals=1;while(decimals<4 && Number(Number(n).toFixed(decimals))!==Number(n))decimals++;return value(n,decimals);};
+const magnitudeText = f => everyMagnitude(f) ? t('allMagnitudes') : f.magMax < 10 ? 'M ' + limitText(f.magMin) + ' ' + say('to','a') + ' ' + limitText(f.magMax) : 'M ≥ ' + limitText(f.magMin);
+// With some catalogues of a joint view left out, the name says which remain.
+function selectionCatalogue() {
+  const chosen=state.applied.catalogs ? state.applied.catalogs.split(',') : [],only=chosen.length===1 && catalogues().find(c=>c.id===chosen[0]);
+  return only ? catalogLabel(only) : chosen.length ? t('membersShown',{n:fmt(chosen.length),total:fmt(state.catalog.members.length)}) : catalogLabel(state.catalog);
+}
 const snapshot = () => String(state.manifest?.snapshot_commit || state.catalog?.snapshot || '');
 const derivedKey = () => state.catalog?.identifier_kind === 'derived_row_key' || state.manifest?.identifier_kind === 'derived_row_key';
 const countUnit = () => state.applied.exactCopies ? 'exact_source_record_groups' : 'source_records';
-const selectionUnitLabel = () => t(state.applied.exactCopies ? 'exactGroupsUnit' : 'sourceRows');
+const selectionUnitLabel = () => t(state.applied.exactCopies ? 'exactGroupsUnit' : 'sourceRows'), selectionCount = n => t(state.applied.exactCopies ? 'exactGroupsN' : 'recordsN', {n: fmt(n)});
 const analyticalRows = () => state.applied.exactCopies && state.exactGrouping ? state.exactGrouping.events : state.events;
 function groupingEvidence() {
   if (!state.applied.exactCopies) return undefined;
@@ -101,9 +119,9 @@ const depthKnown = () => state.catalog?.depth_unit_status !== 'not_documented_in
 const packFor = event => state.activePacks.find(p=>p.catalog.id===(event?._catalog_id || state.catalog?.id));
 const eventDepthKnown = event => {const c=packFor(event)?.catalog || state.catalog;return c?.provider==='usgs' || c?.depth_unit==='km';};
 const regionLabel = id => {
-  const own=isLarge() ? placeNames().get(id) : null;if (own) return own[I.language] || own.en;
-  if (I.language === 'es' && I.spanishNames?.[id]) return I.spanishNames[id];
-  const r=state.geography?.regions.find(r=>r.id===id);return r?.label?.[I.language] || r?.label?.en || id || t('notReported');
+  const own=isLarge() && placeNames().get(id), other=state.geography?.regions.find(r=>r.id===id)?.label;
+  if (own) return I.nameOf(id, own.en, own.es);
+  return other ? realCountry(id) ? I.nameOf(id, other.en, I.spanishNames[id] || other.es) : words(other) : id || t('notReported');
 };
 // Names of the countries and of the states of the large catalogues, by their identifier.
 const placeNames = () => state.regions ? state.placeNames ||= new Map([...state.regions.countries,...state.regions.states].map(place=>[place.id,place])) : new Map();
@@ -133,8 +151,9 @@ const downloadJobs=new Map();let lastProgressPaint=0,sqlPanel=null,sqlContextCac
 // Initial access is gated by actual data verification and view rendering.
 const startupTargets=[...document.querySelectorAll('header,main,.app-navigation')];
 startupTargets.forEach(node=>node.inert=true);
-function startupWords(){if(I.language!=='es')return;$('startupTitle').textContent='Preparando el sistema';$('startupPhase').textContent='Cargando los datos conservados y comprobando las fuentes…';$('startupNote').textContent='El mapa se habilita después de verificar los datos y preparar la vista.';$('startupRetry').textContent='Reintentar carga';}
-function startupPhase(phase){if(!$('startupScreen')||$('startupScreen').hidden)return;const en=I.language==='en';const labels={download:en?'Loading preserved catalogue files…':'Cargando los archivos sísmicos conservados…',verify:en?'Verifying source hashes…':'Verificando hashes de las fuentes…',decompress:en?'Decompressing the verified payload…':'Descomprimiendo los datos verificados…',parse:en?'Reading source records…':'Leyendo los registros de las fuentes…',render:en?'Preparing the selected map and controls…':'Preparando el mapa y los controles seleccionados…'};$('startupPhase').textContent=labels[phase]||labels.verify;}
+// index.html has these texts in English.
+function startupWords(){if(I.language==='en')return;$('startupTitle').textContent=say('Preparing the working system','Preparando el sistema');$('startupPhase').textContent=say('Loading preserved data and checking source integrity…','Cargando los datos conservados y comprobando las fuentes…');$('startupNote').textContent=say('The map becomes available after verification and rendering.','El mapa se habilita después de verificar los datos y preparar la vista.');$('startupRetry').textContent=t('retry');}
+function startupPhase(phase){if(!$('startupScreen')||$('startupScreen').hidden)return;const labels={download:say('Loading preserved catalogue files…','Cargando los archivos sísmicos conservados…'),verify:say('Verifying source hashes…','Verificando hashes de las fuentes…'),decompress:say('Decompressing the verified payload…','Descomprimiendo los datos verificados…'),parse:say('Reading source records…','Leyendo los registros de las fuentes…'),render:say('Preparing the selected map and controls…','Preparando el mapa y los controles seleccionados…')};$('startupPhase').textContent=labels[phase]||labels.verify;}
 const architectureObject=$('architectureDrawing');
 function connectArchitectureLinks(){try{const doc=architectureObject?.contentDocument;if(!doc||doc.documentElement.dataset.navigationConnected)return;doc.documentElement.dataset.navigationConnected='true';doc.addEventListener('click',event=>{const a=event.target.closest('a');const href=a?.getAttribute('href')||a?.getAttribute('xlink:href');if(href&&href.startsWith('?')){event.preventDefault();navigateApplication(href).catch(error=>{$('actionStatus').textContent=error.message;});}});}catch(_){/* The visible architecture retains its HTML controls. */}}
 architectureObject?.addEventListener('load',connectArchitectureLinks);connectArchitectureLinks();
@@ -150,7 +169,7 @@ async function waitForPresentation(){
 function finishStartup(){
   // Without a large catalogue the page still opens: it says what happened, and another one can be chosen.
   const failed=!!state.loadError&&!(state.catalog?.large&&state.map)||document.body.dataset.articleStatus==='error';
-  if(failed){$('startupTitle').textContent=I.language==='en'?'The system could not finish loading':'No se pudo terminar la carga';$('startupPhase').textContent=state.loadError||$('loadStatus').textContent;$('startupRetry').hidden=false;$('startupProgress').removeAttribute('value');return;}
+  if(failed){$('startupTitle').textContent=say('The system could not finish loading','No se pudo terminar la carga');$('startupPhase').textContent=state.loadError||$('loadStatus').textContent;$('startupRetry').hidden=false;$('startupProgress').removeAttribute('value');return;}
   $('startupProgress').value=100;$('startupScreen').hidden=true;
   for (const node of startupTargets) {
     const expandedRestore = inertRestores.find(([element]) => element === node);
@@ -170,25 +189,50 @@ function updateTransportProgress(event){
   if($('dataLoadProgress')){if(total)$('dataLoadProgress').value=Math.min(100,loaded/total*100);else $('dataLoadProgress').removeAttribute('value');}
   if(!$('startupScreen').hidden){$('startupBytes').textContent=$('loadingBytes').textContent;if(event.phase==='download'&&total)$('startupProgress').value=Math.min(100,loaded/total*100);else $('startupProgress').removeAttribute('value');}
 }
+// The selection for the SQL explorer. The four catalogues of North America go as rows. With large catalogues the panel sees
+// first how many rows there are, and `build` makes their tables when it asks for them.
 function getSQLContext(){
   if(!state.ready || !state.formValid)return {ready:false,key:'unavailable',records:[],catalogs:[],evidence:null,selectionLabel:t('sqlNotReady')};
   if(sqlContextCache)return sqlContextCache;
-  if(isLarge()&&state.filtered.length>SQL_ROWS)return {ready:false,key:'too-many',records:[],catalogs:[],evidence:null,selectionLabel:t('sqlTooMany',{n:fmt(state.filtered.length),most:fmt(SQL_ROWS)})};
-  if(isLarge()&&state.proof?.rows!==state.filtered)return {ready:false,key:'unavailable',records:[],catalogs:[],evidence:null,selectionLabel:t('sqlNotReady')};
-  const geography=isLarge()?{}:geographyEvidence(),evidence=queryOf();
-  // SQL can group by admin1_id even without an administrative filter. Retain the
-  // derivation's input hashes independently of the map-query predicate version.
-  if(geography.admin1)evidence.geography={...evidence.geography,admin1:geography.admin1};
-  const records=state.filtered.map((e,n)=>{
+  const rows=state.filtered,large=isLarge(),counts=partCounts();
+  const record=(e,n)=>{
     const p=packFor(e),c=p.catalog,kind=c.identifier_kind||p.manifest.identifier_kind||'source_event_id';
     const raw=Object.fromEntries(Object.entries(e).filter(([k])=>k.startsWith('raw_')||['source_record','source_row_sha256'].includes(k)));
     return {row_no:n+1,record_key:c.id+'~'+(e.source_event_id||e.id),catalogue_id:c.id,event_id:kind==='derived_row_key'?null:(e.source_event_id||e.id),time:e.time,year:e.year,latitude:e.latitude,longitude:e.longitude,mag:e.mag,mag_type:e.magType||null,depth_km:eventDepthKnown(e)?e.depth:null,country_id:e.country_id,admin1_id:e.admin1_id||null,provider:c.provider,location_source:e.locationSource??null,mag_source:e.magSource??null,place:e.place??null,identifier_kind:kind,original_fields:Object.keys(raw).length?JSON.stringify(raw):null,exact_group_key:e.exact_group_key??null,source_record_count:e.exact_member_count??1};
-  });
-  const catalogs=state.activePacks.map(p=>({catalogue_id:p.catalog.id,label:catalogLabel(p.catalog),provider:p.catalog.provider,snapshot:p.catalog.snapshot||p.manifest.snapshot_commit,source_hash:p.hashes.events,manifest_hash:p.hashes.manifest,identifier_kind:p.catalog.identifier_kind||p.manifest.identifier_kind||'source_event_id',depth_unit:p.catalog.depth_unit|| (p.catalog.provider==='usgs'?'km':null)}));
-  sqlContextCache={ready:true,key:'selection-'+sqlSelectionVersion,records,catalogs,evidence,exact_membership:groupingMembers(),selectionLabel:$('mapSelection').textContent};return sqlContextCache;
+  };
+  const catalogs=state.activePacks.filter(p=>!large||counts.has(p.catalog.id)).map(p=>({catalogue_id:p.catalog.id,label:catalogLabel(p.catalog),provider:p.catalog.provider,snapshot:p.catalog.snapshot||p.manifest.snapshot_commit,source_hash:p.hashes.events,manifest_hash:p.hashes.manifest,identifier_kind:p.catalog.identifier_kind||p.manifest.identifier_kind||'source_event_id',depth_unit:p.catalog.depth_unit|| (p.catalog.provider==='usgs'?'km':null)}));
+  const context={ready:true,key:'selection-'+sqlSelectionVersion,catalogs,get selectionLabel(){return $('mapSelection').textContent;}};
+  if(large)return sqlContextCache=Object.assign(context,{large,count:rows.length,
+    groups:()=>summaryForSelection().groups.map(({catalog_id,mag_type,n})=>({catalogue_id:catalog_id,mag_type,count:n})),
+    build:async alive=>{
+      await selectionProof();if(state.filtered!==rows)return null;
+      const evidence=queryOf();return {evidence,...await window.SeismicSQL.tablesOf(rows,e=>({...record(e,0),event_type:e.event_type||null}),alive)};
+    }});
+  const geography=geographyEvidence(),evidence=queryOf();
+  // SQL can group by admin1_id even without an administrative filter. Retain the
+  // derivation's input hashes independently of the map-query predicate version.
+  if(geography.admin1)evidence.geography={...evidence.geography,admin1:geography.admin1};
+  const types=()=>{
+    const found=new Map();
+    for(const e of rows){const catalogue_id=packFor(e).catalog.id,mag_type=e.magType||null,key=catalogue_id+'|'+mag_type;if(!found.has(key))found.set(key,{catalogue_id,mag_type,count:0});found.get(key).count++;}
+    return [...found.values()];
+  };
+  // The rows are made when a question needs them, in short pieces, so that the page answers meanwhile. They go to the worker and are not kept here.
+  return sqlContextCache=Object.assign(context,{evidence,count:rows.length,groups:types,build:async(alive=()=>true)=>{
+    const records=[];let since=Date.now();
+    for(const e of rows){
+      records.push(record(e,records.length));
+      if(records.length%1000===0&&Date.now()-since>25){await new Promise(resolve=>setTimeout(resolve));since=Date.now();if(!alive())return null;}
+    }
+    return {records,evidence,exact_membership:groupingMembers()};
+  }});
 }
 function ensureSQLPanel(){
-  if(!sqlPanel && window.SeismicSQLPanel && $('sqlWorkspace'))sqlPanel=window.SeismicSQLPanel.mount($('sqlWorkspace'),{getContext:getSQLContext,getLanguage:()=>I.language});
+  if(!sqlPanel && window.SeismicSQLPanel && $('sqlWorkspace'))sqlPanel=window.SeismicSQLPanel.mount($('sqlWorkspace'),{getContext:getSQLContext,getLanguage:()=>I.language,isVisible:()=>state.tab==='sql',
+    // Names for the codes that the tables have.
+    getName:(column,id)=>column==='country_id'?regionLabel(id):column==='admin1_id'?admin1Label(id):column==='catalogue_id'?catalogLabel(definitionOf(id)):catalogues().find(c=>c.provider===id)?.provider_name,
+    // Null when there is nothing to wait for: the large catalogues bring the states of their records.
+    loadStates:()=>isLarge()||state.admin1?null:ensureAdmin1()});
   return sqlPanel;
 }
 
@@ -196,68 +240,118 @@ function ensureSQLPanel(){
 
 let admin1Loading=null,tectonicLoading=null,pendingCountry='',comparisonPanel=null;
 let topPanel=null,recurrencePanel=null,quickPanel=null,helpPanel=null;
-async function loadRegionalData(id){
+// The data of one catalogue for the panels with their own filters. A large one is downloaded here when it is not in memory: `signal` stops it, and `onProgress(loaded, total)` follows it in bytes.
+async function loadRegionalData(id,{signal,onProgress}={}){
   if(!state.registry)throw Error(t('loading'));
-  const catalog=state.registry.catalogs.find(c=>c.id===id);
+  const catalog=catalogues().find(c=>c.id===id);
   if(!catalog)throw Error(t('invalidPackage'));
-  await ensureAdmin1();
-  const pack=await loadPackage(catalog);
-  if(!state.tectonics){tectonicLoading ||= Promise.all(['data/tectonic-plates.geojson','data/tectonic-plates-manifest.json'].map(fetchAsset));const [geo,manifest]=await tectonicLoading;state.tectonics=geo.data;state.tectonicManifest=manifest.data;state.tectonicHash=geo.hash;}
+  let pack=catalog.large ? state.cache.get(id) : null;
+  if(catalog.large && !pack){
+    const agreed=agreedDownload(catalog);if(agreed!==true && !(await agreed))throw new DOMException('Stopped','AbortError');
+    const timer=setInterval(()=>onProgress?.(downloadJobs.get(catalog.events_url)?.loaded || 0,catalog.bytes),150);
+    try{pack=await state.large.open(id,{signal});}finally{clearInterval(timer);}
+    state.cache.set(id,pack);releaseLarge(id);populateCatalogControls();renderWorldOffer();
+  }
+  if(!catalog.large){await ensureAdmin1();pack=await loadPackage(catalog);}
+  if(!state.tectonics){tectonicLoading ||= Promise.all(['data/tectonic-plates.geojson','data/tectonic-plates-manifest.json'].map(fetchAsset)).catch(error=>{tectonicLoading=null;throw error;});const [geo,manifest]=await tectonicLoading;state.tectonics=geo.data;state.tectonicManifest=manifest.data;state.tectonicHash=geo.hash;}
+  if(catalog.large){
+    const regions=await state.large.regions(),places=new Map([...regions.countries,...regions.states].map(place=>[place.id,place])),full=filters=>({...V.catalogDefaults(catalog),...filters});
+    const label=id=>{const own=places.get(id) || state.geography.regions.find(r=>r.id===id)?.label;return {en:own?.en || id,es:own?.es || id};},states=G.states(pack.events.parts);
+    return {large:true,catalog,pack,regions,hashes:{...pack.hashes,regions:state.large.manifest.regions.sha256},manifest:pack.manifest,tectonics:state.tectonics,tectonicHash:state.tectonicHash,
+      admin1:{regions:regions.states.filter(({id})=>states.has(id)).map(({id,country})=>({id,country_id:country,label:label(id),n:states.get(id)}))},
+      countries:[...G.countriesOf(pack.events.parts)].map(([id,n])=>({id,label:label(id),n})),magTypes:[...G.choices([pack]).counts.magType].map(([id,n])=>({id,n})),
+      counts:filters=>G.count([pack],full(filters)),rows:filters=>G.filter([pack],full(filters),'oldest'),
+      // The rows of a file follow the time and then the identifier, and so do the equal magnitudes here. A record without magnitude never enters.
+      top(filters,n){const {largest,NONE}=window.LargeCatalogueStore,[{index}]=G.partsOf([pack],full(filters));return largest(index,pack.magnitude,n).filter(i=>pack.magnitude[i]!==NONE).map(i=>pack.events[i]);}};
+  }
   return {...pack,tectonics:state.tectonics,tectonicHash:state.tectonicHash,hashes:{...pack.hashes,registry:state.registryHash},geography:state.geography,admin1:state.admin1,geometry:state.basemap,
     admin1Geometry:state.admin1Geometry,geographyEvidence:{...geographyEvidence(),selected_country:null,
       admin1:{index_path:'data/admin1-index.json',index_sha256:state.admin1Hash,geometry_sha256:state.admin1.geometry_sha256,selected_admin1:null}}};
 }
 function ensureHistoryPanel(mode){
   if(!window.SeismicHistoryExplorer)return null;
-  const options={mode,getLanguage:()=>I.language,getCatalogs:()=>state.registry?.catalogs||[],loadData:loadRegionalData,
-    onOpenRecord:async(event,catalogId)=>{await loadCatalog(catalogId,false);if(state.ready)detail(event.id);}};
+  const options={mode,getLanguage:()=>I.language,getCatalogs:()=>state.registry?.catalogs||[],getLarge:largeCatalogues,getFiles:()=>state.large,sizeNote,failureText,loadData:loadRegionalData,
+    // A large catalogue takes a moment to open: the page goes to Explore first, where it shows it.
+    onOpenRecord:async(event,catalogId)=>{if(definitionOf(catalogId)?.large)setTab('catalog');await loadCatalog(catalogId,false);if(state.ready&&state.catalog.id===catalogId)detail(event.id);}};
   if(mode==='top' && !topPanel)topPanel=window.SeismicHistoryExplorer.mount($('topWorkspace'),options);
+  // The figure of the article is the list as it opens, whatever the panel was showing.
+  if(mode==='top' && state.articleFigure)topPanel.restore();
   if(mode==='recurrence' && !recurrencePanel)recurrencePanel=window.SeismicHistoryExplorer.mount($('recurrenceWorkspace'),options);
   return mode==='top'?topPanel:recurrencePanel;
 }
+// How many records each option of the simple view has in a large catalogue, with the filters that it starts with.
+function quickTally({pack,catalog},filters){
+  const parts=G.partsOf([pack],{...V.catalogDefaults(catalog),...filters}),{index}=parts[0],type=pack.texts.magType,types=new Map();
+  if(type)window.SeismicLargeRows.tally(index,type.codes,type.list.length).forEach((n,k)=>{if(n)types.set(type.list[k]||'__missing__',n);});
+  const {NONE}=window.LargeCatalogueStore,without=index.reduce((n,i)=>n+(pack.magnitude[i]===NONE),0);
+  return {total:index.length,without,countries:G.countriesOf(parts),states:G.states(parts),types};
+}
 async function applyQuickSelection(selection){
   await ensureAdmin1();
-  const {catalog,country,admin1,yearFrom,yearTo,magMin,magType}=selection;
+  const {catalog,country,admin1,yearFrom,yearTo,magMin,magType}=selection,c=definitionOf(catalog),wanted={country,admin1,yearFrom,yearTo,magMin,magType};
+  const holds=filters=>state.ready&&state.formValid&&state.catalog.id===catalog&&Object.entries(filters).every(([key,v])=>String(state.applied[key])===String(v??''));
   state.quickAction=selection.action;
-  await loadCatalog(catalog,false,{country,admin1,yearFrom,yearTo,magMin,magType});
-  if(!state.ready||!state.formValid)throw Error(t('invalidFilters'));
-  if(Object.entries({country,admin1,yearFrom,yearTo,magMin,magType}).some(([key,v])=>String(state.applied[key])!==String(v??'')))throw Error(t('invalidFilters'));
+  // To open a large catalogue again takes a second or two, so one that already shows exactly this selection stays.
+  if(!c?.large||$('sort').value!=='recent'||!holds({...V.catalogDefaults(c),...wanted}))await loadCatalog(catalog,false,wanted);
+  if(!holds(wanted))throw Error(t('invalidFilters'));
   renderAnalysis();
   if(state.tab==='quick'){
     const mount=quickPanel?.getMapMount();if(mount && $('mapCard').parentElement!==mount)mount.append($('mapCard'));
-    requestAnimationFrame(()=>{state.map?.resize();drawMap();state.map?.fitRecords();});
+    // The map of a large catalogue opens as in Explore: with all its region, or with the records of the country.
+    // It goes to its records also before the new size: with the whole world in view, that starts a zoom of its own, which would end later and undo this one.
+    requestAnimationFrame(()=>{if(c?.large)state.map?.fitRecords();state.map?.resize();drawMap();if(c?.large&&!country)state.map?.reset();else state.map?.fitRecords();});
   }
-  const summary=summaryForSelection();
-  const distributions=(summary.groups||[]).map(g=>({catalog_id:g.catalog_id,mag_type:g.mag_type,svg:window.SeismicResearchCharts.svgHistogram(window.SeismicResearchCharts.distribution(state.filtered,{catalogId:g.catalog_id,magType:g.mag_type,catalogs:state.activePacks.map(p=>p.catalog)}),chartOptions('magnitudeDistribution'))}));
+  const rows=new WeakRef(state.filtered),summary=summaryForSelection(),catalogs=state.activePacks.map(p=>p.catalog);
+  // A chart is drawn when it is read: another language or theme draws it again from the same counts.
+  const distributions=(selection.action==='statistics'?summary.groups:[]).map(g=>{
+    const model=distributionOf({catalogId:g.catalog_id,magType:g.mag_type,catalogs});
+    return {catalog_id:g.catalog_id,mag_type:g.mag_type,get svg(){return window.SeismicResearchCharts.svgHistogram(model,chartOptions('magnitudeDistribution'));}};
+  });
   return {count:state.filtered.length,summary,distributions,selectionLabel:$('mapSelection').textContent,
-    reportHTML:selection.action==='report'?analysisReportHtml():null};
+    // The same words in another language, while the main program still has this selection. An answer that stays in this view does not keep its rows, which can be a million.
+    relabel:()=>state.filtered===rows.deref()?$('mapSelection').textContent:''};
 }
 function ensureQuickPanel(){
-  if(!quickPanel && window.SeismicQuickStart)quickPanel=window.SeismicQuickStart.mount($('quickWorkspace'),{
-    getLanguage:()=>I.language,getCatalogs:()=>state.registry?.catalogs||[],loadData:loadRegionalData,
+  if(!quickPanel && window.SeismicQuickStart)quickPanel=window.SeismicQuickStart.mount($('quickWorkspace'),{packageRows:PACKAGE_ROWS,
+    getLanguage:()=>I.language,getCatalogs:catalogues,sizeNote,countryName:regionLabel,magnitudes:c=>window.SeismicSourceWorkbench.magnitudes(c,I.language),failureText,
+    loadData:async(id,progress)=>{const data=await loadRegionalData(id,progress);return data.large?{...data,tally:filters=>quickTally(data,filters)}:data;},
     applySelection:applyQuickSelection,
-    showMap:mount=>{if(mount && $('mapCard').parentElement!==mount)mount.append($('mapCard'));requestAnimationFrame(()=>{state.map?.resize();drawMap();});},
-    onExport:async(format,selection)=>{
+    showMap:mount=>{if(state.tab!=='quick')return;if(mount && $('mapCard').parentElement!==mount)mount.append($('mapCard'));requestAnimationFrame(()=>{state.map?.resize();drawMap();});},
+    onExport:async(format,selection,say)=>{
+      // Only one CSV is written at a time: the one that Explore began ends first.
+      while(csvRunning)await new Promise(resolve=>setTimeout(resolve,50));
       await applyQuickSelection(selection);
-      if(format==='csv')exportCsv();else if(format==='json')exportAnalysisJson();
-      else if(format==='zip')await exportFullPackage();else if(format==='html')exportAnalysisReport();
-      else previewAnalysisReport();
+      // The exports tell how they go in other places of the page, so `say` repeats it in this view.
+      const told=$(format==='csv'?'actionStatus':format==='zip'?'packageStatus':'analysisExportStatus');told.textContent='';
+      const timer=setInterval(()=>say(told.textContent),200);
+      try{await ({csv:exportCsv,json:exportAnalysisJson,zip:exportFullPackage,html:exportAnalysisReport}[format]||previewAnalysisReport)();}finally{clearInterval(timer);}
+      return told.textContent;
     },openFull:async(action,selection)=>{if(selection)await applyQuickSelection(selection);setTab(action==='statistics'?'analysis':'catalog');}
   });
   return quickPanel;
 }
 function ensureHelpPanel(){
   if(!helpPanel && window.SeismicQuickStart)helpPanel=window.SeismicQuickStart.mountHelp($('helpWorkspace'),{
-    getLanguage:()=>I.language,version:'2026.12.23.1',onNavigate:name=>setTab(name)
+    getLanguage:()=>I.language,version:'2026.12.23.2',onNavigate:name=>setTab(name)
   });
   return helpPanel;
 }
 function ensureComparisonPanel(){
-  if(!comparisonPanel && window.SeismicCountryComparison)comparisonPanel=window.SeismicCountryComparison.mount($('comparisonWorkspace'),{autoLoad:false,getLanguage:()=>I.language,loadData:async()=>{const c=state.registry.catalogs.find(c=>c.id==='usgs-na-2020-2025');const p=await loadPackage(c);return {catalog:p.catalog,events:p.events,hashes:p.hashes,geographyEvidence:{...geographyEvidence(),selected_country:null}};}});
+  if(!comparisonPanel && window.SeismicCountryComparison)comparisonPanel=window.SeismicCountryComparison.mount($('comparisonWorkspace'),{
+    autoLoad:false,getLanguage:()=>I.language,getCatalogs:catalogues,sizeNote,failureText,
+    // Figure 7 of the article is the comparison of the start, whatever was compared before.
+    startsOver:()=>state.articleFigure==='7',
+    loadData:async(id,progress)=>{
+      const c=state.registry.catalogs.find(c=>c.id===id);
+      if(c){const p=await loadPackage(c);return {catalog:p.catalog,events:p.events,hashes:p.hashes,geographyEvidence:{...geographyEvidence(),selected_country:null}};}
+      const data=await loadRegionalData(id,progress),{regions}=state.large.manifest;
+      return {...data,geographyEvidence:{regions_path:'large-catalogues/data/'+regions.path,regions_sha256:regions.sha256,method:'Land polygons of Natural Earth. Events at sea have the country "outside".'}};
+    }
+  });
   return comparisonPanel;
 }
 const realCountry=id=>!!id && !['outside','boundary','invalid'].includes(id);
-function admin1Label(id){const own=isLarge()?placeNames().get(id):null;if(own)return own[I.language]||own.en;const r=state.admin1?.regions.find(r=>r.id===id);return r?.label?.[I.language]||r?.label?.en||({'admin1-outside':t('admin1Outside'),'admin1-boundary':t('admin1Boundary'),'admin1-invalid':t('admin1Invalid'),'admin1-unavailable':t('admin1UnavailableLabel')})[id]||id;}
+function admin1Label(id){const own=isLarge()?placeNames().get(id):state.admin1?.regions.find(r=>r.id===id)?.label;return own&&(I.nameOf(id,own.en,own.es)||own.en)||({'admin1-outside':t('admin1Outside'),'admin1-boundary':t('admin1Boundary'),'admin1-invalid':t('admin1Invalid'),'admin1-unavailable':t('admin1UnavailableLabel')})[id]||id;}
 function attachAdministrativeRows(pack){
   if(!state.admin1||pack.large)return;const index=state.admin1.catalogs[pack.catalog.id];
   if(!index || index.events_sha256!==pack.hashes.events || index.admin1_ids.length!==pack.events.length)throw Error(t('hashMismatch'));
@@ -343,21 +437,47 @@ function choices() {
     originSources: [...new Set(state.events.map(e => e.locationSource))].filter(Boolean),events: eventIDs,
     countries:state.geography?.regions.map(r=>r.id),admin1Regions:state.admin1?.regions};
 }
-function readFilters() {return Object.fromEntries(controls.map(k => [k, typeof V.defaults[k] === 'boolean' ? $(k).checked : $(k).value]));}
+// The places of the records are in English or in Spanish: a country or a state written in another language is looked for with its English name.
+// A text that already is the English name of a place stays as it is, and so does a name whose places have different ones.
+function searchWords(text) {
+  const ids=I.placesNamed(text);if(!ids.length)return text;
+  const known=new Map([...[...state.geography?.regions || [],...state.admin1?.regions || []].map(place=>[place.id,place.label]),...placeNames()]);
+  // The names of the states come after the page: the search is repeated with them.
+  if(!state.admin1 && state.ready && ids.some(id=>!known.has(id)))ensureAdmin1().then(()=>applyFilters()).catch(()=>{});
+  const typed=text.trim().toLowerCase(),names=new Set(ids.map(id=>known.get(id)?.en).filter(Boolean));
+  return names.size===1 && ![...known.values()].some(place=>place?.en.toLowerCase()===typed) ? [...names][0] : text;
+}
+function readFilters() {return Object.fromEntries(controls.map(k => [k, typeof V.defaults[k] === 'boolean' ? $(k).checked : k === 'search' ? searchWords($(k).value) : $(k).value]));}
 function writeFilters(filters) {for (const k of controls) if (typeof V.defaults[k] === 'boolean') $(k).checked = filters[k]; else $(k).value = filters[k] ?? '';}
 const MAP_TABS=['catalog','home','quick','sources','methods'];
 const APP_TABS=['home','catalog','sources','analysis','revisions','comparison','sql','methods','quick','top','recurrence','help','sequences','figures','large'];
+// Tabs that other files add. Each one leaves {id, title:{es,en}, mount(container, options)} in this list, and has its button, its section and its part of the address.
+const EXTRA_TABS=window.SeismicExtraTabs||[],extraPanels=new Map();
+for(const {id} of EXTRA_TABS){
+  const button=document.createElement('button'),section=document.createElement('section');button.id=id+'Tab';section.id=id+'Panel';section.hidden=true;
+  $('helpTab').before(button);$('helpPanel').before(section);APP_TABS.push(id);V.tabs.push(id);
+}
+function nameExtraTabs(){for(const {id,title} of EXTRA_TABS){$(id+'Tab').textContent=words(title);$(id+'Panel').setAttribute('aria-label',words(title));extraPanels.get(id)?.setLanguage();}}
+const tellExtraPanels=()=>extraPanels.forEach(panel=>panel.selectionChanged());
+const extraOptions={getLanguage:()=>I.language,getAddress:()=>viewURL(),changed:()=>syncURL(),open:id=>loadCatalog(id,false),edit:()=>setTab('catalog'),openRecord:id=>detail(id),download,getOutlines:()=>state.basemap,
+  getCatalogues:()=>(state.registry?.catalogs||[]).map(c=>({id:c.id,label:catalogLabel(c),records:c.event_count})),
+  getSelection:()=>({ready:state.ready&&state.formValid,invalid:state.ready&&!state.formValid,failed:Boolean(state.loadError),id:state.catalog?.id,key:JSON.stringify([state.catalog?.id,state.applied]),hashes:{...state.hashes},
+    text:state.ready?$('mapSelection').textContent:state.catalog?catalogLabel(state.catalog):'',filters:[...$('activeFilters').children].map(chip=>chip.firstChild.textContent),
+    rows:()=>{const chosen=new Set(state.filtered);return isLarge()?[]:analyticalRows().filter(row=>chosen.has(row));}})};
 let sequencePanel=null,sequenceMount=null,mainLoading=null,galleryPanel=null;
-state.sequenceState={view:'cases',case:'2017',lang:I.language};
+// The study of sequences has its texts in English and in Spanish.
+const studyLanguage=(lang=I.language)=>lang==='es'?'es':'en';
+state.sequenceState={view:'cases',case:'2017',lang:studyLanguage()};
 function isStudyLocation(href=location.href){const p=new URL(href).searchParams;return p.get('workspace')==='sequences'||p.get('tab')==='sequences';}
-function readStudyLocation(){return window.SeismicSequenceView.normalize({...Object.fromEntries(new URL(location.href).searchParams),view:new URL(location.href).searchParams.get('view')||'cases',lang:new URL(location.href).searchParams.get('lang')||I.language});}
-function studyURL(input=state.sequenceState){const url=new URL(location.href);url.search=window.SeismicSequenceView.query({...input,lang:I.language});url.searchParams.set('workspace','sequences');url.hash='';return url.href;}
+function readStudyLocation(){return window.SeismicSequenceView.normalize({...Object.fromEntries(new URL(location.href).searchParams),view:new URL(location.href).searchParams.get('view')||'cases',lang:studyLanguage(new URL(location.href).searchParams.get('lang')||I.language)});}
+function studyURL(input=state.sequenceState){const url=new URL(location.href);url.search=window.SeismicSequenceView.query({...input,lang:studyLanguage()});url.searchParams.set('lang',I.language);url.searchParams.set('workspace','sequences');url.hash='';return url.href;}
 function updateAppContext(){
   if(state.tab==='sequences')$('integrityStatus').textContent=t('studyScopeShort');
   else if(state.tab==='figures')$('integrityStatus').textContent=t('figuresScopeShort');
   else if(state.tab==='large')$('integrityStatus').textContent=t('largeScopeShort');
   else if(state.tab==='help')$('integrityStatus').textContent=t('helpAbout');
-  else $('integrityStatus').textContent=state.ready?state.activePacks.length===1?t('verifiedOne'):t('verifiedMemory',{n:fmt(state.activePacks.length)}):state.loadError?'':t('integrityLoading');
+  else if(['quick','top','recurrence','comparison'].includes(state.tab))$('integrityStatus').textContent=t('ownScopeShort');
+  else {const n=state.applied?.catalogs ? state.applied.catalogs.split(',').length : state.activePacks.length;$('integrityStatus').textContent=state.ready?n===1?t('verifiedOne'):t('verifiedMemory',{n:fmt(n)}):state.loadError?'':t('integrityLoading');}
   $('query').hidden=['sequences','figures'].includes(state.tab);
   if(state.tab==='sequences')$('share').disabled=!sequencePanel;
 }
@@ -365,14 +485,14 @@ async function ensureSequencePanel(){
   if(sequencePanel)return sequencePanel;
   if(!sequenceMount){
     const mount=$('sequenceWorkspace');
-    sequenceMount=window.SeismicSequenceWorkbench.mount(mount,{state:{...state.sequenceState,lang:I.language},getLanguage:()=>I.language,onStateChange:(next,meta={})=>{
+    sequenceMount=window.SeismicSequenceWorkbench.mount(mount,{state:{...state.sequenceState,lang:studyLanguage()},getLanguage:()=>studyLanguage(),onStateChange:(next,meta={})=>{
       if(meta.initial||state.restoring||state.routing){updateAppContext();return;}
       if(meta.push){state.navigationRequest=(state.navigationRequest||0)+1;state.locationRequest++;state.routing=null;}
-      state.sequenceState=window.SeismicSequenceView.normalize({...next,lang:I.language});
+      state.sequenceState=window.SeismicSequenceView.normalize({...next,lang:studyLanguage()});
       if(state.tab==='sequences'&&!state.restoring){const url=studyURL();if(url!==location.href)history[meta.push&&!meta.initial?'pushState':'replaceState'](null,'',url);}
       updateAppContext();
-    }}).then(async panel=>{sequencePanel=panel;await panel.setLanguage(I.language);panel.setVisible(state.tab==='sequences');updateAppContext();return panel;}).catch(error=>{
-      sequenceMount=null;const message=document.createElement('p');message.setAttribute('role','alert');message.textContent=(I.language==='en'?'Sequence view unavailable: ':'Vista de secuencias no disponible: ')+error.message;
+    }}).then(async panel=>{sequencePanel=panel;await panel.setLanguage(studyLanguage());panel.setVisible(state.tab==='sequences');updateAppContext();return panel;}).catch(error=>{
+      sequenceMount=null;const message=document.createElement('p');message.setAttribute('role','alert');message.textContent=say('Sequence view unavailable: ','Vista de secuencias no disponible: ')+error.message;
       const retry=document.createElement('button');retry.type='button';retry.textContent=t('retry');retry.addEventListener('click',()=>ensureSequencePanel());mount.replaceChildren(message,retry);return null;
     });
   }
@@ -405,7 +525,7 @@ document.addEventListener('keydown',event=>{
 function measureAppHeader(){document.documentElement.style.setProperty('--app-header-height',document.querySelector('header').getBoundingClientRect().height+'px');if(!$('startupScreen').hidden){$('appNavigation').inert=true;return;}if(window.innerWidth>1000)closeAppNavigation();else if(!document.body.classList.contains('nav-open'))$('appNavigation').inert=true;}
 if(window.ResizeObserver)new ResizeObserver(measureAppHeader).observe(document.querySelector('header'));window.addEventListener('resize',measureAppHeader);measureAppHeader();
 function navigationFailure(error){
-  $('appNoticeMessage').textContent=I.language==='en'?'This view could not be restored. Retry or choose another workspace.':'No se pudo restaurar esta vista. Reintenta o elige otra área de trabajo.';$('appNotice').hidden=false;
+  $('appNoticeMessage').textContent=say('This view could not be restored. Retry or choose another workspace.','No se pudo restaurar esta vista. Reintenta o elige otra área de trabajo.');$('appNotice').hidden=false;
   if(state.tab==='sequences'){sequencePanel?.destroy();sequencePanel=null;sequenceMount=null;$('sequenceWorkspace').replaceChildren();}
   console.warn('View restoration failed',error);
 }
@@ -418,10 +538,10 @@ async function navigateApplication(href,push=true){
   if ($('mapCard').dataset.articleMapFrame && state.expanded) setExpanded(false);
   clearArticleMapFrame();
   const resolved=window.SeismicArticleViews?.resolve(target.href);
-  if(resolved){state.articleFigure=resolved.profile.id;target.search=new URL(resolved.url).search;target.searchParams.set('figure',resolved.profile.id);window.SeismicPreferences?.set({theme:resolved.profile.theme,mode:resolved.profile.appearance});}
+  if(resolved){state.articleFigure=resolved.profile.id;target.search=new URL(resolved.url).search;target.searchParams.set('figure',resolved.profile.id);window.SeismicPreferences?.show({theme:resolved.profile.theme,mode:resolved.profile.appearance});}
   else {state.articleFigure='';delete document.body.dataset.articleFigure;delete document.body.dataset.articleStatus;}
   figureMode(Boolean(state.articleFigure));
-  history[push?'pushState':'replaceState'](null,'',target.href);
+  history[push?'pushState':'replaceState'](null,'',target.href);if(push)window.scrollTo?.({top:0,behavior:'auto'});
   const navigationHref=target.href;
   try{await restoreLocation();}catch(error){if(navigation===state.navigationRequest)navigationFailure(error);return;}
   if(navigation!==state.navigationRequest)return;
@@ -457,6 +577,7 @@ function viewURL(view=currentView()){
   const display=state.map?.getDisplayMode?.();if(display&&display!==usualDisplay())url.searchParams.set('display',display);else url.searchParams.delete('display');
   const pointColour=state.map?.getColorMode?.();if(['depth','warm'].includes(pointColour))url.searchParams.set('pointColor',pointColour);else url.searchParams.delete('pointColor');
   if(state.articleFigure)url.searchParams.set('figure',state.articleFigure);
+  for(const [key,text] of Object.entries(extraPanels.get(view.tab)?.query()||{}))url.searchParams.set(key,text);
   return url.href;
 }
 function setTab(name, persist = true) {
@@ -476,6 +597,7 @@ function setTab(name, persist = true) {
   if(name==='sequences')ensureSequencePanel();
   largePanel?.setVisible(name==='large');
   if(name==='large')ensureLargePanel();
+  for(const {id,mount} of EXTRA_TABS){if(id===name&&!extraPanels.has(id))extraPanels.set(id,mount($(id+'Panel'),extraOptions));extraPanels.get(id)?.setVisible(id===name);}
   if(name==='figures')ensureFigureGallery();
   const waiting=!state.ready&&state.registry&&!['sequences','figures','help','large'].includes(name);
   // A catalogue that is on its way stays: only the tab changes, and it shows the data when they arrive.
@@ -521,12 +643,12 @@ function kindFields() {
   if(c.id===WORLD)return {kindA:{label:null,values:null}};
   return Object.fromEntries(['kindA','kindB'].map((name,k)=>[name,c.entry.fields[k]]).filter(([name])=>c.kinds[name]));
 }
-const kindLabel=name=>kindFields()[name]?.label?.[I.language] || t('eventKind');
+const kindLabel=name=>{const label=kindFields()[name]?.label;return label && words(label) || t('eventKind');};
 function kindText(name,code) {
   if(!code)return t(state.catalog.usual?.[name] ? 'kindEveryEvent' : 'kindEvery');
   if(code==='__usual__')return t('kindUsual');
   const own=kindFields()[name]?.values?.find(item=>(item.code || '__missing__')===code);
-  return own?.label?.[I.language] || (code==='__missing__' ? t('kindEmpty') : code);
+  return own?.label && words(own.label) || (code==='__missing__' ? t('kindEmpty') : code);
 }
 // Records of the types that start hidden: all of them, or those of the catalogues of a joint view that are chosen.
 const hiddenKinds=filters=>state.activePacks.filter(p=>p.large && G.included(filters)(p.catalog.id)).reduce((n,p)=>n+p.entry.fields.flatMap(field=>field.values).reduce((sum,item)=>sum+(item.off ? item.events : 0),0),0);
@@ -549,7 +671,7 @@ function renderFilterNotes() {
   $('magnitudeNote').hidden=!without;$('magnitudeNote').textContent=without ? t('withoutMagnitudeNote',{n:fmt(without)}) : '';
   $('studyNote').hidden=!(large && !isJoint(state.catalog.id));if(!$('studyNote').hidden)$('studyLink').href=G.studyAddress(f,state.catalog)+'&lang='+I.language;
   const missing=large ? [['fieldType','magType'],['fieldAgency','locationSource'],['fieldError','horizontalError']].filter(([,name])=>!isGiven(name)).map(([key])=>t(key)) : [];
-  $('fieldNote').hidden=!missing.length;$('fieldNote').textContent=missing.length ? t('fieldsMissing',{list:missing.join(', ')}) : '';
+  $('fieldNote').hidden=!missing.length;$('fieldNote').textContent=missing.length ? t('fieldsMissing',{list:I.list(missing)}) : '';
   for(const id of ['exactCopies','unmOnly']){const label=$(id).closest?.('label');if(label)label.hidden=isLarge();}
   $('exactCopiesNotice').hidden=isLarge();
 }
@@ -568,7 +690,7 @@ function renderWorldOffer() {
   const box=$('worldOffer'),offered=largeCatalogues().length>0,failed=state.largeFailed===true;
   box.hidden=!(state.ready && state.catalog?.id==='all-catalogs' && offered || failed);if(box.hidden)return;
   box.querySelector?.('span')?.replaceChildren(t(failed ? 'largeListFailed' : 'worldOffer'));
-  $('addLarge').textContent=failed ? t('retry') : t('addLarge',{size:megabytes(missingBytes({id:WORLD}))});
+  $('addLarge').textContent=failed ? t('retry') : t('addLarge')+sizeNote({id:WORLD,large:true});
 }
 function populateCountries() {
   const selected=state.applied.country || $('country').value || '';
@@ -619,7 +741,7 @@ function populateCatalogControls() {
 function actionStatus(key) {state.action = key;$('actionStatus').textContent = key ? t(key) : '';}
 function showWarnings() {
   $('linkWarning').hidden = !state.invalidLink.length;
-  $('linkWarning').textContent = state.invalidLink.length ? t('invalidLink', {fields: state.invalidLink.join(', ')}) : '';
+  $('linkWarning').textContent = state.invalidLink.length ? t('invalidLink', {fields: I.list(state.invalidLink)}) : '';
 }
 function buttons() {
   $('loadStatus').classList?.toggle?.('is-error',!!state.loadError);
@@ -627,6 +749,7 @@ function buttons() {
   for(const id of ['quickTab','topTab','recurrenceTab'])$(id).disabled=!state.registry;
   if($('loadingProgress'))$('loadingProgress').hidden=['sequences','figures','help','large'].includes(state.tab)||state.ready || !!state.loadError;
   if(!state.ready || !state.formValid)sqlPanel?.invalidate();
+  if(!state.ready || !state.formValid)tellExtraPanels();
   for (const id of ['share', 'query', 'download', 'analysisRecordCsv', 'analysisQueryJson', 'analysisCsv', 'analysisJson', 'analysisReport','previewAnalysisReport','exportPackage','refreshInlineReport','workbenchCsv','workbenchJson','workbenchZip','workbenchReport','workbenchStats','workbenchSql','workbenchCompare']) $(id).disabled = !state.ready || !state.formValid;
   if(!state.ready || !state.formValid){$('inlineReportFrame').srcdoc='';$('printInlineReport').disabled=true;}
   // A new package resets its filters. Do not accept input that would be silently
@@ -641,11 +764,32 @@ function buttons() {
   updateAppContext();
   if(!state.ready || !state.formValid){$('queryFingerprint').textContent='—';$('geographyAccounting').textContent='—';fingerprintRows=null;fingerprintRequest++;}
 }
+// What is wrong with a filter, in the words of its box.
+function filterProblem(key,f) {
+  const within=(low,high)=>String(f[key] ?? '').trim()!=='' && Number(f[key])>=low && Number(f[key])<=high;
+  if(key==='yearFrom' || key==='yearTo')return within(1900,2026) && Number.isInteger(Number(f[key])) ? 'wrongYearOrder' : 'wrongYear';
+  if(key==='magMin' || key==='magMax')return within(-2,10) ? 'wrongMagnitudeOrder' : 'wrongMagnitude';
+  if(key==='depthMin' || key==='depthMax')return within(-100,1000) ? 'wrongDepthOrder' : 'wrongDepth';
+  if(key==='dateTo' && f.dateFrom && f.dateTo && f.dateTo<f.dateFrom)return 'wrongDayOrder';
+  return key==='dateFrom' || key==='dateTo' ? 'wrongDay' : key==='search' ? 'wrongSearch' : 'wrongChoice';
+}
+// Beside each box, and all together at the foot of the panel. A wrong first limit does not also blame the second.
+function showFilterErrors(errors=[],f={}) {
+  const first={yearTo:'yearFrom',magMax:'magMin',dateTo:'dateFrom',depthMin:'depthMax'},wrong=errors.filter(key=>!(errors.includes(first[key]) && filterProblem(key,f).endsWith('Order')));
+  state.wrong=[errors,f];
+  for(const key of controls) {
+    const box=$(key),label=box.closest?.('label'),bad=wrong.includes(key);
+    if(bad)box.setAttribute('aria-invalid','true');else box.removeAttribute?.('aria-invalid');
+    label?.querySelector?.('.field-error')?.remove?.();
+    if(bad && label?.append){const note=document.createElement('small');note.className='field-error';note.textContent=t(filterProblem(key,f));label.append(note);}
+  }
+  $('filterError').textContent=wrong.length ? [...wrong.map(key=>I.labelled(t(FILTER_NAMES[key] || key),t(filterProblem(key,f)))),t('invalidFilters')].join(' ') : '';
+}
 function applyFilters(persist = true) {
   if (!state.ready) return;
   const incoming=readFilters();if(!state.restoring && incoming.country!==state.applied.country){incoming.admin1='';$('admin1').value='';}
   const checked = V.validateFilters(incoming, choices()); state.formValid = checked.valid;buttons();
-  $('filterError').textContent = checked.valid ? '' : t('invalidFilters');
+  showFilterErrors(checked.errors,incoming);
   if (!checked.valid) return;
   const countryChanged=state.applied.country!==checked.filters.country;
   if(countryChanged && !state.restoring){checked.filters.admin1='';$('admin1').value='';}
@@ -670,8 +814,8 @@ function renderDetails() {
 }
 // The name of a large catalogue already has its years.
 function selectionTitle() {
-  const f=state.applied,period=periodText().both,years=isLarge() && catalogLabel(state.catalog).includes(period) ? '' : period+' · ';
-  return catalogLabel(state.catalog)+' · '+(f.country ? regionLabel(f.country) : t('allCountries'))+(f.admin1 ? ' · '+admin1Label(f.admin1) : '')+' · '+years+magnitudeText(f)+(f.exactCopies ? ' · '+selectionUnitLabel() : '');
+  const f=state.applied,name=selectionCatalogue(),period=periodText().both,years=isLarge() && name.includes(period) ? '' : period+' · ';
+  return name+' · '+(f.country ? regionLabel(f.country) : t('allCountries'))+(f.admin1 ? ' · '+admin1Label(f.admin1) : '')+' · '+years+magnitudeText(f)+(f.exactCopies ? ' · '+selectionUnitLabel() : '');
 }
 function render() {
   populateAdmin1();state.map?.setCountry?.(state.applied.country);if(isLarge())state.map?.setState?.(state.applied.admin1);syncAdminContext();
@@ -686,23 +830,25 @@ function render() {
   $('filterSummary').textContent = t(state.applied.exactCopies?'filterSummaryGroups':everyMagnitude(state.applied)?'filterSummaryEvery':'filterSummary', {n: fmt(rows.length), total: fmt(totalRows()), from: period.from, to: period.to, magnitudes: magnitudeText(state.applied)});
   $('mapSelection').textContent=selectionTitle();
   if(state.tab==='sources')renderSourceFocus();
-  if($('workbenchSelection'))$('workbenchSelection').textContent=fmt(rows.length)+' '+selectionUnitLabel();
-  renderFilterChips();renderFilterNotes();renderMembers();renderWorldOffer();drawMap();drawHistogram();renderTable();renderDetails();renderSearchSuggestions();
+  if($('workbenchSelection'))$('workbenchSelection').textContent=selectionCount(rows.length);
+  updateAppContext();renderFilterChips();renderFilterNotes();renderMembers();renderWorldOffer();drawMap();drawHistogram();renderTable();renderDetails();renderSearchSuggestions();
   if (state.tab === 'analysis') renderAnalysis();
+  tellExtraPanels();
   $('combinedNotice').hidden=!isJoint(state.catalog.id)||state.applied.exactCopies;
-  if(state.catalog.id===WORLD){const counts=partCounts();$('combinedNotice').textContent=t('worldHelp',{groups:state.activePacks.filter(p=>counts.has(p.catalog.id)).map(p=>catalogLabel(p.catalog)+': '+fmt(counts.get(p.catalog.id))).join(' · ')});}
+  if(state.catalog.id===WORLD){const counts=partCounts();$('combinedNotice').textContent=t('worldHelp',{groups:state.activePacks.filter(p=>counts.has(p.catalog.id)).map(p=>I.labelled(catalogLabel(p.catalog),fmt(counts.get(p.catalog.id)))).join(' · ')});}
   if(state.catalog.id==='all-catalogs'&&!state.applied.exactCopies){
-    const groups=state.activePacks.map(p=>catalogLabel(p.catalog)+': '+fmt(rows.filter(e=>e._catalog_id===p.catalog.id).length)).join(' · ');
+    const groups=state.activePacks.map(p=>I.labelled(catalogLabel(p.catalog),fmt(rows.filter(e=>e._catalog_id===p.catalog.id).length))).join(' · ');
     const ids=new Map();for(const e of rows)if(e.data_provider==='usgs')ids.set(e.source_event_id,(ids.get(e.source_event_id)||0)+1);
     $('combinedNotice').textContent=t('combinedHelp',{groups,shared:fmt([...ids.values()].filter(n=>n>1).length)});
   }
 }
+const FILTER_NAMES={dateFrom:'dateFrom',dateTo:'dateTo',depthMin:'minDepth',admin1:'admin1Filter',search:'search',yearFrom:'from',yearTo:'to',magMin:'magMin',magMax:'magMax',magType:'magType',originSource:'originSource',depthMax:'maxDepth',missingOnly:'missingOnly',unmOnly:'unmOnly',country:'countryFilter',exactCopies:'exactCopies'};
 function renderFilterChips() {
   const initial=V.catalogDefaults(state.catalog), active=controls.filter(key=>state.applied[key]!==initial[key]);
   $('activeFilters').hidden=!active.length;
-  const names={dateFrom:'dateFrom',dateTo:'dateTo',depthMin:'minDepth',admin1:'admin1Filter',search:'search',yearFrom:'from',yearTo:'to',magMin:'magMin',magMax:'magMax',magType:'magType',originSource:'originSource',depthMax:'maxDepth',missingOnly:'missingOnly',unmOnly:'unmOnly',country:'countryFilter',exactCopies:'exactCopies'};
+  const names=FILTER_NAMES;
   $('activeFilters').innerHTML=active.map(key=>{
-    const raw=state.applied[key], text=key==='catalogs' ? t('membersChip',{n:raw.split(',').length,total:state.catalog.members.length}) : key==='kindA' || key==='kindB' ? kindLabel(key)+': '+kindText(key,raw) : typeof V.defaults[key]==='boolean' ? t(names[key]) : t(names[key])+': '+(key==='country' ? regionLabel(raw) : key==='admin1' ? admin1Label(raw) : raw==='__missing__' ? t('notReported') : raw);
+    const raw=state.applied[key], text=key==='catalogs' ? t('membersChip',{n:raw.split(',').length,total:state.catalog.members.length}) : key==='kindA' || key==='kindB' ? I.labelled(kindLabel(key),kindText(key,raw)) : typeof V.defaults[key]==='boolean' ? t(names[key]) : I.labelled(t(names[key]),key==='country' ? regionLabel(raw) : key==='admin1' ? admin1Label(raw) : raw==='__missing__' ? t('notReported') : raw);
     return `<button type="button" data-remove-filter="${key}" aria-label="${esc(t('removeFilter',{filter:text}))}">${esc(text)}<span aria-hidden="true">×</span></button>`;
   }).join('');
 }
@@ -752,7 +898,7 @@ function appearanceChanged() {
 }
 function renderTable() {
   const start = state.page * state.size, rows = state.filtered.slice(start, start + state.size);
-  $('records').innerHTML = rows.length ? rows.map(e => `<tr class="${e.id===state.highlightedEvent ? 'record-selected' : ''}"><td>${esc(date(e.time))}</td><td><span class="mag">${e.mag === null ? esc(t('withoutMagnitude')) : value(e.mag, packFor(e)?.entry?.magnitude_decimals ?? 1)}</span><span class="type">${esc(e.magType || '?')}</span></td><td>${eventDepthKnown(e) ? value(e.depth, 1) : esc(e.raw_depth || t('notReported'))}</td><td>${esc(e.place)}<small>${esc(e.id)}</small><small>${esc(regionLabel(e.country_id))}</small></td><td>${esc(packFor(e)?.catalog.provider_name || state.catalog.provider_name)}<small>${esc(e.locationSource || t('notReported'))}</small>${e.shared_event_id ? '<small>'+esc(t('sharedUsgsId'))+'</small>' : ''}</td><td><div class="record-actions"><button data-event="${esc(e.id)}" aria-label="${esc(t('inspectId', {id: e.id}))}">${esc(t('inspect'))}</button><button data-locate-event="${esc(e.id)}" aria-label="${esc(t('locateId',{id:e.id}))}">${esc(t('seeOnMap'))}</button></div></td></tr>`).join('') : `<tr><td colspan="6">${esc(t('noRecords'))}</td></tr>`;
+  $('records').innerHTML = rows.length ? rows.map(e => `<tr class="${e.id===state.highlightedEvent ? 'record-selected' : ''}"><td>${esc(date(e.time))}</td><td><span class="mag">${e.mag === null ? esc(t('withoutMagnitude')) : value(e.mag, packFor(e)?.entry?.magnitude_decimals ?? 1)}</span><span class="type">${esc(e.magType || (e.mag===null ? '' : t('notReported')))}</span></td><td>${eventDepthKnown(e) ? value(e.depth, 1) : esc(e.raw_depth || t('notReported'))}</td><td>${esc(e.place)}<small>${esc(e.id)}</small><small>${esc(regionLabel(e.country_id))}</small></td><td>${esc(packFor(e)?.catalog.provider_name || state.catalog.provider_name)}<small>${esc(e.locationSource || t('notReported'))}</small>${e.shared_event_id ? '<small>'+esc(t('sharedUsgsId'))+'</small>' : ''}</td><td><div class="record-actions"><button data-event="${esc(e.id)}" aria-label="${esc(t('inspectId', {id: e.id}))}">${esc(t('inspect'))}</button><button data-locate-event="${esc(e.id)}" aria-label="${esc(t('locateId',{id:e.id}))}">${esc(t('seeOnMap'))}</button></div></td></tr>`).join('') : `<tr><td colspan="6">${esc(t('noRecords'))}</td></tr>`;
   $('pageLabel').textContent = rows.length ? t('page', {first: fmt(start + 1), last: fmt(start + rows.length), total: fmt(state.filtered.length)}) : t('zeroRecords');
   $('prev').disabled = state.page === 0;$('next').disabled = start + state.size >= state.filtered.length;
 }
@@ -765,7 +911,7 @@ function renderSearchSuggestions() {
   for(const event of state.filtered){
     if(!isLarge() && !normal(event.id+' '+event.place).includes(query))continue;
     const option=document.createElement('option');option.value=event.id;
-    option.label=event.place+' · '+(event.mag===null ? t('withoutMagnitude') : 'M '+value(event.mag,2))+' '+(event.magType || '?')+' · '+date(event.time);
+    option.label=event.place+' · '+(event.mag===null ? t('withoutMagnitude') : 'M '+value(event.mag,2)+(event.magType ? ' '+event.magType : ''))+' · '+date(event.time);
     $('searchSuggestions').append(option);if(++n===8)break;
   }
 }
@@ -805,7 +951,7 @@ function renderSourceFocus(){
     verified:id=>state.cache.has(id),extent:observedExtent};
   $('sourceAtlasFocus').innerHTML=W.focus(catalogues(),options);
   const s=!isJoint(state.catalog?.id)?W.identity(state.catalog?.id):null;
-  $('sourceTimeFocus').innerHTML=(s?`<span class="catalogue-key" style="--catalogue-color:${s.color}"><i class="source-swatch shape-${s.shape}" aria-hidden="true"></i><b>${s.code} ${esc(s.label)}</b></span> `:'')+esc($('mapSelection').textContent)+' · '+fmt(state.filtered.length)+' '+esc(selectionUnitLabel());
+  $('sourceTimeFocus').innerHTML=(s?`<span class="catalogue-key" style="--catalogue-color:${s.color}"><i class="source-swatch shape-${s.shape}" aria-hidden="true"></i><b>${s.code} ${esc(s.label)}</b></span> `:'')+esc($('mapSelection').textContent+' · '+selectionCount(state.filtered.length));
 }
 function sourceMapMount(){return $(state.sourceView==='time'?'sourceTimeMapMount':'sourceAtlasMapMount');}
 function setSourceView(view){
@@ -839,18 +985,26 @@ async function updateMapEvidence(){
   $('queryFingerprint').textContent=hash.slice(0,20)+'…';$('queryFingerprint').title=hash;
 }
 const hexadecimal=buffer=>Array.from(new Uint8Array(buffer),b=>b.toString(16).padStart(2,'0')).join('');
+const breathe=()=>new Promise(resolve=>setTimeout(resolve));
+// A country is only its land. Where the provider describes the place, its text also finds the earthquakes at sea. It is offered with what it gives, and only when that is more.
+async function offerSearch(name,rows) {
+  const button=$('searchCountry'),packs=state.selectionPacks,f={...state.applied,country:'',admin1:'',search:name},signature=JSON.stringify([packs.map(p=>p.catalog?.id),f]);
+  if(button.dataset.signature!==signature) {
+    button.hidden=true;button.dataset.signature='';if(state.applied.search || !G.ownWord(packs,name))return;
+    let n=0;for(const pack of packs) {await breathe();if(state.filtered!==rows)return;for(const part of G.partsOf([pack],f))n+=G.sizeOf(part);}
+    if(n<=rows.length)return;
+    button.dataset.signature=signature;button.dataset.n=n;button.dataset.text=name;
+  }
+  button.textContent=t('searchCountry',{name,n:fmt(Number(button.dataset.n))});button.hidden=false;
+}
 // The same evidence in the large catalogues, where the rows are identified by their numbers in the file.
 async function updateLargeEvidence(){
   const f=state.applied,rows=state.filtered,parts=f.country ? G.partsOf(state.selectionPacks,{...f,country:'',admin1:''}) : rows.parts;
   const outside=G.countriesOf(parts).get('outside') || 0,all=parts.reduce((n,part)=>n+G.sizeOf(part),0);
   $('geographyAccounting').textContent=f.country ? t('countryExcluded',{n:fmt(all-rows.length),outside:fmt(outside)}) : t('outsideIncluded',{n:fmt(outside)});
-  // A country is only its land. Where the provider describes the place, its text also finds the earthquakes at sea.
-  const named=realCountry(f.country) && outside ? placeNames().get(f.country)?.en : '',described=state.activePacks.some(p=>!p.large || p.references);
+  const named=realCountry(f.country) && outside ? placeNames().get(f.country)?.en : '';
   $('landNote').hidden=!named;
-  if(named) {
-    $('landNote').querySelector?.('span')?.replaceChildren(t('landNote',{n:fmt(outside)}));
-    const word=I.language==='es' && state.catalog.id===WORLD && f.country==='MEX' ? 'Mexico' : named;$('searchCountry').dataset.text=word;$('searchCountry').textContent=t('searchCountry',{name:word});$('searchCountry').hidden=!described;
-  }
+  if(named) {$('landNote').querySelector?.('span')?.replaceChildren(t('landNote',{n:fmt(outside)}));offerSearch(named,rows);}
   if(fingerprintRows===rows)return;
   fingerprintRows=rows;const request=++fingerprintRequest;$('queryFingerprint').textContent='…';
   const proof=await selectionProof();if(request!==fingerprintRequest)return;
@@ -897,20 +1051,25 @@ function selectedAnalysisGroup(summary) {
 function groupDescription(group) {
   return groupName(group)+' · '+(group.mag_type ?? t('unknownType'))+' · n = '+fmt(group.n);
 }
+// The figures of the article keep the axes with which they were printed.
+const roundAxes = () => !state.articleFigure;
 function chartOptions(kind) {
-  return {format:(n,dec=1)=>value(n,dec),colors:{ink:color('--ink','#183c39'),muted:color('--muted','#566b61'),
+  return {round:roundAxes(),format:(n,dec=1)=>value(n,dec),colors:{ink:color('--ink','#183c39'),muted:color('--muted','#566b61'),
     grid:color('--line','#d4dfd6'),accent:color('--green','#126a5b'),secondary:color('--point-deep','#bc5b1e'),paper:color('--paper','#fff')},
     labels:{title:t(kind),x:t(kind==='annualAnalysis' ? 'utcYear' : 'reportedM'),
-      y:kind==='scatterPlot'?t('depthKm'):selectionUnitLabel(),empty:t('noChartRecords'),density:t('densityCells'),records:selectionUnitLabel()}};
+      y:kind==='scatterPlot'?t('depthKm'):selectionUnitLabel(),empty:t('noChartRecords'),density:t('densityCells'),records:selectionUnitLabel(),count:selectionCount,
+      bins:say('M bins [lower, upper), width 0.2.','Intervalos de M [inferior, superior), de 0.2.'),everyPair:say('Every valid reported pair is plotted.','Se dibuja cada par válido reportado.')}};
 }
+// Without a summary the data are still coming, or a filter is wrong.
+const whyNoSummary=()=>t(state.ready && !state.formValid ? 'analysisInvalid' : 'analysisUnavailable');
 function renderExplorerInsights() {
   if(!$('miniGroupLabel'))return;
   const summary=summaryForSelection(), group=selectedAnalysisGroup(summary);
-  $('miniGroupLabel').textContent=group ? groupDescription(group) : t('analysisUnavailable');
+  $('miniGroupLabel').textContent=group ? groupDescription(group) : summary ? t('noRecords') : whyNoSummary();
   if($('miniScope'))$('miniScope').textContent=group ? t(group.mag_type==null ? 'miniUnknownScope' : 'miniKnownScope',{n:fmt(group.depth_km.n)}) : '';
   for(const [id,n] of [['miniMean',group?.magnitude.mean],['miniMedian',group?.magnitude.median],['miniDepth',group?.depth_km.mean]])
     $(id).textContent=Number.isFinite(n) ? value(n,2)+(id==='miniDepth' ? ' km' : '') : '—';
-  if($('homeSelectionSummary'))$('homeSelectionSummary').textContent=summary ? $('mapSelection').textContent+' · '+fmt(summary.record_count)+' '+selectionUnitLabel() : t('analysisUnavailable');
+  if($('homeSelectionSummary'))$('homeSelectionSummary').textContent=summary ? $('mapSelection').textContent+' · '+selectionCount(summary.record_count) : whyNoSummary();
   if($('homeAnnualChart') && window.SeismicResearchCharts)
     $('homeAnnualChart').innerHTML=window.SeismicResearchCharts.svgAnnual(summary?.annual_counts || [],chartOptions('annualAnalysis'));
 }
@@ -922,8 +1081,8 @@ function renderResearchCharts(summary) {
     const option=document.createElement('option');option.value=groupKey(entry);option.textContent=groupDescription(entry);selector.append(option);
   }
   selector.value=analysisGroupKey;selector.disabled=!group;
-  $('analysisGroupContext').textContent=group ? groupDescription(group) : state.ready ? t('noRecords') : '';
-  $('analysisGroupNote').textContent=t(group?.mag_type==null ? 'unknownGroupWarning' : 'visualGroupScope');
+  $('analysisGroupContext').textContent=group ? groupDescription(group) : summary ? t('noRecords') : '';
+  $('analysisGroupNote').textContent=group ? t(group.mag_type==null ? 'unknownGroupWarning' : 'visualGroupScope') : '';
   const set=(id,n,dec=3)=>{$(id).textContent=Number.isFinite(n) ? value(n,dec) : '—';};
   set('statMeanValue',group?.magnitude.mean);set('statMedianValue',group?.magnitude.median);set('statSdValue',group?.magnitude.sample_sd);
   $('statRangeValue').textContent=group?.magnitude.n ? value(group.magnitude.min,3)+' – '+value(group.magnitude.max,3) : '—';
@@ -942,7 +1101,7 @@ function renderAnalysis() {
   $('inlineReportFrame').srcdoc='';$('printInlineReport').disabled=true;
   const summary=summaryForSelection();
   if(!summary){
-    $('analysisSelection').textContent=t('analysisUnavailable');
+    $('analysisSelection').textContent=whyNoSummary();
     for(const id of ['analysisCount','analysisCatalogCount','analysisGroupCount','analysisYears'])$(id).textContent='—';
     for(const id of ['analysisGroupRows','analysisCorrelationRows','analysisAnnualRows','analysisHistogram'])$(id).innerHTML='';
     renderResearchCharts(null);
@@ -984,18 +1143,23 @@ function reportVisuals(report) {
   const model=distributionOf({catalogId:group?.catalog_id || '__empty__',magType:group?.mag_type,catalogs:state.activePacks.map(p=>p.catalog)},group ? state.filtered : []);
   const opts=kind=>({...chartOptions(kind),colors:{ink:'#183c39',muted:'#566b61',grid:'#d4dfd6',accent:'#126a5b',secondary:'#bc5b1e',paper:'#ffffff'}});
   const figure=(title,content)=>'<figure><figcaption>'+esc(t(title))+'</figcaption><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" role="img" aria-label="'+esc(t(title))+'">'+content+'</svg></figure>';
-  return '<style>.report-visuals{margin:28px 0;padding:24px;background:#f2f5f1;border:1px solid #d4dfd6;border-radius:12px}.report-chart-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.report-visuals figure{margin:0;padding:14px;background:white;border:1px solid #d4dfd6;border-radius:8px;break-inside:avoid}.report-visuals figcaption{font-size:14px;font-weight:700}.report-visuals svg{width:100%;height:auto}.report-annual{margin-top:18px}@media(max-width:700px){.report-chart-grid{grid-template-columns:1fr}}@media print{.report-visuals{padding:10px}.report-chart-grid{display:block}.report-visuals figure{margin:10px 0}}</style><section class="report-visuals"><h2>'+esc(t('visualResults'))+'</h2><p>'+esc(group ? groupDescription(group) : t('noRecords'))+'</p><p>'+esc(t(group?.mag_type==null ? 'unknownGroupWarning' : 'visualGroupScope'))+'</p><div class="report-chart-grid">'+figure('magnitudeDistribution',R.svgHistogram(model,opts('magnitudeDistribution')))+figure('scatterPlot',R.svgScatter(model,opts('scatterPlot')))+'</div><div class="report-annual">'+figure('annualAnalysis',R.svgAnnual(report.summary.annual_counts,opts('annualAnalysis')))+'</div><p>'+esc(t('annualAnalysisNote'))+'</p></section>';
+  return '<style>.report-visuals{margin:28px 0;padding:24px;background:#f2f5f1;border:1px solid #d4dfd6;border-radius:12px}.report-chart-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.report-chart-grid svg text{font-size:18px}.report-visuals figure{margin:0;padding:14px;background:white;border:1px solid #d4dfd6;border-radius:8px;break-inside:avoid}.report-visuals figcaption{font-size:14px;font-weight:700}.report-visuals svg{width:100%;height:auto}.report-annual{margin-top:18px}@media(max-width:1000px){.report-chart-grid{grid-template-columns:1fr}.report-visuals svg text{font-size:15px}}@media print{.report-chart-grid svg text{font-size:13px}.report-visuals{padding:10px}.report-chart-grid{display:block}.report-visuals figure{margin:10px 0}}</style><section class="report-visuals"><h2>'+esc(t('visualResults'))+'</h2><p>'+esc(group ? groupDescription(group) : t('noRecords'))+'</p><p>'+esc(t(group?.mag_type==null ? 'unknownGroupWarning' : 'visualGroupScope'))+'</p><div class="report-chart-grid">'+figure('magnitudeDistribution',R.svgHistogram(model,opts('magnitudeDistribution')))+figure('scatterPlot',R.svgScatter(model,opts('scatterPlot')))+'</div><div class="report-annual">'+figure('annualAnalysis',R.svgAnnual(report.summary.annual_counts,opts('annualAnalysis')))+'</div><p>'+esc(t('annualAnalysisNote'))+'</p></section>';
 }
 function analysisReportHtml(report=analysisDocument()){
   if(!report)return null;
   const summary=report.summary, heading=key=>esc(key==='sourceRows'?selectionUnitLabel():t(key));
   const table=(heads,rows)=>'<table><thead><tr>'+heads.map(h=>'<th>'+heading(h)+'</th>').join('')+'</tr></thead><tbody>'+rows+'</tbody></table>';
   const group=summary.groups.find(g=>g.catalog_id===report.display_group?.catalog_id && g.mag_type===report.display_group?.mag_type);
-  const summaryCards=group ? '<section class="report-metrics">'+[['sourceRows',fmt(group.n)],['statMean',value(group.magnitude.mean,3)],['statMedian',value(group.magnitude.median,3)],['statDepthMean',group.depth_km.n?value(group.depth_km.mean,2)+' km':'—']].map(([key,v])=>'<div><small>'+heading(key)+'</small><b>'+esc(v)+'</b></div>').join('')+'</section>' : '';
+  const groups=summary.groups.length,records=esc(selectionCount(summary.record_count));
+  const total='<p class="report-total"><b>'+records+'</b>'+(groups>1 ? ' '+esc(t('reportGroups',{n:fmt(groups),group:groupDescription(group)})) : '')+'</p>';
+  // The identifiers of a long selection would make this page weigh tens of megabytes.
+  const result=report.query.result,ids=result.ordered_event_ids?.length || 0,{ordered_event_ids,ordered_source_keys,...rest}=result;
+  const shown=ids>2000 ? {...report,query:{...report.query,result:{...rest,ordered_event_ids:'omitted here: '+ids+' identifiers, in the JSON of the query and of the analysis'}}} : report;
+  const summaryCards=total+(group ? '<section class="report-metrics">'+[['sourceRows',fmt(group.n)],['statMean',value(group.magnitude.mean,3)],['statMedian',value(group.magnitude.median,3)],['statDepthMean',group.depth_km.n?value(group.depth_km.mean,2)+' km':'—']].map(([key,v])=>'<div><small>'+heading(key)+'</small><b>'+esc(v)+'</b></div>').join('')+'</section>' : '');
   const inputs=state.activePacks.map(p=>`<tr><td>${esc(catalogLabel(p.catalog))}</td><td>${esc(p.hashes.events)}</td><td>${esc(p.hashes.manifest)}</td></tr>`).join('');
-  const credits=state.activePacks.filter(p=>p.large).map(p=>'<li><b>'+esc(catalogLabel(p.catalog))+'.</b> '+p.manifest.citation.map(esc).join(' ')+' '+esc(p.manifest.terms[I.language] || p.manifest.terms.en)+'</li>').join('');
-  const html='<!doctype html><html lang="'+I.language+'"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>'+heading('analysisHeading')+'</title><style>body{font:15px/1.55 system-ui,sans-serif;color:#182d3b;max-width:1100px;margin:36px auto;padding:0 20px}h1,h2{line-height:1.2}table{border-collapse:collapse;width:100%;margin:20px 0;font-size:12px}th,td{border:1px solid #ccd6d9;padding:9px;text-align:left;overflow-wrap:anywhere}th{background:#eef3f4}pre,code{white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px}button{padding:9px 15px}@media print{button{display:none}body{max-width:none;margin:0}thead{display:table-header-group}tr{break-inside:avoid}}</style><h1>'+heading('analysisHeading')+'</h1><p>'+esc($('analysisSelection').textContent)+'</p><p>'+esc(report.created_utc)+'</p><p>'+heading('analysisScope')+'</p><h2>'+heading('magnitudeStatistics')+'</h2>'+table(['dataCatalog','magType','sourceRows','statMean','statMedian','statMin','statMax','statSD','statDepthMean'],groupRows(summary))+'<h2>'+heading('correlationHeading')+'</h2><p>'+heading('correlationNote')+'</p>'+table(['dataCatalog','magType','pairedRecords','pearsonCoefficient','interpretation'],correlationRows(summary))+'<h2>'+heading('annualAnalysis')+'</h2><p>'+heading('annualAnalysisNote')+'</p>'+table(['utcYear','sourceRows'],summary.annual_counts.map(x=>'<tr><td>'+x.year+'</td><td>'+x.record_count+'</td></tr>').join(''))+'<h2>'+heading('filtersAndEvidence')+'</h2><pre>'+esc(JSON.stringify(state.applied,null,2))+'</pre>'+table(['dataCatalog','sourceHash','recordManifest'],inputs)+(credits ? '<h2>'+heading('citeAs')+'</h2><ul>'+credits+'</ul>' : '')+'<p>'+heading('analysisLimit')+'</p><details><summary>'+heading('analysisJson')+'</summary><pre>'+esc(JSON.stringify(report,null,2))+'</pre></details></html>';
-  const visuals=summaryCards+reportVisuals(report)+'<h2>';return html.replace('<h2>',()=>visuals).replace('</style>', 'body{font-family:Arial,Helvetica,sans-serif;margin:22px auto}h1{font-size:24px;margin:8px 0}body>p{font-size:12px;margin:6px 0}.report-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px 0}.report-metrics>div{padding:13px;border-top:3px solid #126a5b;background:#eef4f3}.report-metrics small{display:block;font-size:10px}.report-metrics b{display:block;font-size:24px;margin-top:5px}.report-visuals{margin:18px 0;padding:16px}.report-visuals h2{margin:0 0 10px}.report-visuals p{font-size:11px;margin:6px 0}.report-visuals figure{padding:10px}.report-visuals figcaption{font-size:12px}table{border-top:2px solid #183342;border-bottom:2px solid #183342}th,td{border:0;padding:10px}th{background:white;border-bottom:1px solid #183342}td{font-variant-numeric:tabular-nums}td:not(:first-child){text-align:right}thead{display:table-header-group}@media(max-width:700px){.report-visuals svg text{font-size:22px}.report-visuals .chart-density-note{display:none}}</style>');
+  const credits=state.activePacks.filter(p=>p.large).map(p=>'<li><b>'+esc(catalogLabel(p.catalog))+'.</b> '+p.manifest.citation.map(esc).join(' ')+' '+esc(words(p.manifest.terms))+'</li>').join('');
+  const html='<!doctype html><html lang="'+I.language+'"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>'+heading('analysisHeading')+'</title><style>body{font:15px/1.55 system-ui,sans-serif;color:#182d3b;max-width:1100px;margin:36px auto;padding:0 20px}h1,h2{line-height:1.2}table{border-collapse:collapse;width:100%;margin:20px 0;font-size:12px}th,td{border:1px solid #ccd6d9;padding:9px;text-align:left;overflow-wrap:anywhere}th{background:#eef3f4}pre,code{white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px}button{padding:9px 15px}@media print{button{display:none}body{max-width:none;margin:0}thead{display:table-header-group}tr{break-inside:avoid}}</style><h1>'+heading('analysisHeading')+'</h1><p>'+esc($('analysisSelection').textContent)+'</p><p>'+esc(report.created_utc)+'</p><p>'+heading('analysisScope')+'</p><h2>'+heading('magnitudeStatistics')+'</h2>'+table(['dataCatalog','magType','sourceRows','statMean','statMedian','statMin','statMax','statSD','statDepthMean'],groupRows(summary))+'<h2>'+heading('correlationHeading')+'</h2><p>'+heading('correlationNote')+'</p>'+table(['dataCatalog','magType','pairedRecords','pearsonCoefficient','interpretation'],correlationRows(summary))+'<h2>'+heading('annualAnalysis')+'</h2><p>'+heading('annualAnalysisNote')+'</p>'+table(['utcYear','sourceRows'],summary.annual_counts.map(x=>'<tr><td>'+x.year+'</td><td>'+x.record_count+'</td></tr>').join(''))+'<h2>'+heading('filtersAndEvidence')+'</h2><pre>'+esc(JSON.stringify(state.applied,null,2))+'</pre>'+table(['dataCatalog','sourceHash','recordManifest'],inputs)+(credits ? '<h2>'+heading('citeAs')+'</h2><ul>'+credits+'</ul>' : '')+'<p>'+heading('analysisLimit')+'</p><details><summary>'+heading('analysisJson')+'</summary><pre>'+esc(JSON.stringify(shown,null,2))+'</pre></details></html>';
+  const visuals=summaryCards+reportVisuals(report)+'<h2>';return html.replace('<h2>',()=>visuals).replace('</style>', 'body{font-family:Arial,Helvetica,sans-serif;margin:22px auto}h1{font-size:24px;margin:8px 0}body>p{font-size:12px;margin:6px 0}body>.report-total{font-size:15px;margin:18px 0 0}.report-total b{font-size:20px}.report-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px 0}.report-metrics>div{padding:13px;border-top:3px solid #126a5b;background:#eef4f3}.report-metrics small{display:block;font-size:12px}.report-metrics b{display:block;font-size:24px;margin-top:5px}.report-visuals{margin:18px 0;padding:16px}.report-visuals h2{margin:0 0 10px}.report-visuals p{font-size:11px;margin:6px 0}.report-visuals figure{padding:10px}.report-visuals figcaption{font-size:12px}table{border-top:2px solid #183342;border-bottom:2px solid #183342}th,td{border:0;padding:10px}th{background:white;border-bottom:1px solid #183342}td{font-variant-numeric:tabular-nums}td:not(:first-child){text-align:right}thead{display:table-header-group}@media(max-width:700px){.report-visuals svg text{font-size:22px}.report-visuals .chart-density-note{display:none}}</style>');
 }
 function exportAnalysisReport(){
   if(waitsForProof())return selectionProof().then(exportAnalysisReport);
@@ -1007,34 +1171,49 @@ function previewAnalysisReport(){
   const html=analysisReportHtml();if(html===null)return;
   $('reportPreviewFrame').srcdoc=html;$('reportPreview').showModal();
 }
+let packageRunning=false;
 async function exportFullPackage(){
+  if(packageRunning)return;
   if(waitsForProof())await selectionProof();
   const report=analysisDocument();if(!report)return;
   const prefix=state.catalog.id, entries=[],Z=window.SeismicExportPackage;
-  $('exportPackage').disabled=true;$('packageStatus').textContent=t('buildingPackage');
+  // A large package takes seconds: it is made in pieces, so that the page goes on answering.
+  const rows=state.filtered,packs=state.selectionPacks,fields=state.fields,step=20000,encoder=new TextEncoder();
+  const goOn=async part=>{if(rows.length<=step)return;tellDownload(t('packageProgress',{p:Math.round(part*100)}));await breathe();if(state.filtered!==rows || state.selectionPacks!==packs)throw Error(t('selectionChanged'));};
+  packageRunning=true;$('exportPackage').disabled=true;tellDownload(t('buildingPackage'));
   try{
-    const quote=v=>'"'+String(v===null||v===undefined?'':typeof v==='object'?JSON.stringify(v):v).replace(/"/g,'""')+'"';
     const tooMany=isLarge() && state.filtered.length>PACKAGE_ROWS;
     if($('includeCsv').checked){
-      if(isLarge()){if(!tooMany)entries.push({name:'records.csv',data:'\uFEFF'+state.fields.join(',')+G.csv(state.filtered,state.fields,0,state.filtered.length)});}
-      else entries.push({name:'records.csv',data:'\uFEFF'+[state.fields.join(','),...state.filtered.map(row=>state.fields.map(k=>quote(exportedValue(row,k))).join(','))].join('\r\n')});
+      if(!tooMany) {
+        const pieces=[encoder.encode('\uFEFF'+fields.join(','))];
+        for(let from=0;from<rows.length;from+=step) {
+          await goOn(.7*from/rows.length);
+          pieces.push(encoder.encode(csvRows(rows,fields,from,from+step)));
+        }
+        const whole=new Uint8Array(pieces.reduce((n,piece)=>n+piece.length,0));let at=0;for(const piece of pieces){whole.set(piece,at);at+=piece.length;}
+        entries.push({name:'records.csv',data:whole});
+      }
       const columns=[...window.SeismicAnalytics.csvFields,'count_unit'];
-      entries.push({name:'statistics.csv',data:'\uFEFF'+[columns.join(','),...window.SeismicAnalytics.csvRows(report.summary).map(row=>columns.map(k=>quote(k==='count_unit'?countUnit():row[k])).join(','))].join('\r\n')});
+      entries.push({name:'statistics.csv',data:'\uFEFF'+[columns.join(','),...window.SeismicAnalytics.csvRows(report.summary).map(row=>columns.map(k=>csvCell(k==='count_unit'?countUnit():row[k])).join(','))].join('\r\n')});
     }
+    await goOn(.75);
     if($('includeJson').checked){entries.push({name:'query.json',data:JSON.stringify(report.query,null,2)+'\n'},{name:'analysis.json',data:JSON.stringify(report,null,2)+'\n'});}
+    await goOn(.8);
     if($('includeHtml').checked)entries.push({name:'report.html',data:analysisReportHtml(report)});
-    if(!entries.length){$('packageStatus').textContent=t('choosePackageFormat');return;}
+    if(!entries.length){tellDownload(t('choosePackageFormat'));return;}
     entries.push(...exactSelectionExports());
     const manifest={schema:'seismic-export-package/1',created_utc:report.created_utc,count_unit:countUnit(),record_count:report.summary.record_count,query:report.query,display_group:report.display_group,zip_method:'stored (no compression)',files:[]};
     for(const entry of entries){
-      entry.data=new TextEncoder().encode(entry.data);
+      await goOn(.85);
+      if(typeof entry.data==='string')entry.data=encoder.encode(entry.data);
       const hash=await crypto.subtle.digest('SHA-256',entry.data);
       manifest.files.push({name:entry.name,bytes:entry.data.length,sha256:Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,'0')).join('')});
     }
     entries.push({name:'manifest.json',data:JSON.stringify(manifest,null,2)+'\n'});
-    download(Z.zipStored(entries),prefix+'_analysis_package.zip');$('packageStatus').textContent=t('packageSaved',{n:fmt(report.summary.record_count)})+(tooMany && $('includeCsv').checked ? ' '+t('packageTooLarge',{n:fmt(PACKAGE_ROWS)}) : '');
-  }catch(error){$('packageStatus').textContent=t('packageFailed')+' '+error.message;}
-  finally{$('exportPackage').disabled=!state.ready||!state.formValid;}
+    await goOn(.95);
+    download(Z.zipStored(entries),prefix+'_analysis_package.zip');tellDownload(tooMany && $('includeCsv').checked ? t('packageTooLarge',{n:fmt(PACKAGE_ROWS)}) : t('packageSaved',{n:fmt(report.summary.record_count)}));
+  }catch(error){tellDownload(t('packageFailed')+' '+error.message);}
+  finally{packageRunning=false;$('exportPackage').disabled=!state.ready||!state.formValid;}
 }
 for(const [id,tab] of [['welcomeExplore','catalog'],['welcomeSources','sources'],['stepSources','sources'],['stepExplore','catalog'],['stepAnalyze','analysis'],['stepExport','analysis'],['editAnalysisQuery','catalog']]) $(id).addEventListener('click',()=>{setTab(tab);if(id==='stepExport')$('deliverablesCard').scrollIntoView?.({block:'center'});});
 async function activateSourceCatalogue(id,tab='sources'){
@@ -1103,10 +1282,10 @@ function drawHistogram() {
   if (isLarge()) for (const {year,record_count} of G.annual(state.filtered,a,b)) counts.set(year,record_count);else for (const e of state.filtered) counts.set(e.year, (counts.get(e.year) || 0) + 1);
   const n = Math.max(1, b - a + 1), max = Math.max(1, ...counts.values()), bw = 250 / n;
   const grid=esc(color('--chart-grid','#ccd9d5')), axis=esc(color('--chart-axis','#546a76')), bar=esc(color('--chart-bar','#438d7c'));
-  let svg = `<title>${esc(t('annualAnalysis'))}</title><line x1="40" y1="125" x2="295" y2="125" stroke="${grid}"/><text x="2" y="17" font-size="10" fill="${axis}">${fmt(max)}</text><text x="24" y="128" font-size="10" fill="${axis}">0</text>`;
+  let svg = `<title>${esc(t('annualAnalysis'))}</title><line x1="40" y1="125" x2="295" y2="125" stroke="${grid}"/><text x="2" y="16" font-size="12" fill="${axis}">${fmt(max)}</text><text x="24" y="129" font-size="12" fill="${axis}">0</text>`;
   for (let year = a; year <= b; year++) {const count = counts.get(year) || 0, height = count / max * 105;svg += `<rect x="${40 + (year - a) * bw}" y="${125 - height}" width="${Math.max(.5, bw * .78)}" height="${height}" rx="1" fill="${bar}"><title>${year}: ${esc(t('recordsN', {n: fmt(count)}))}</title></rect>`;}
   const ticks = new Set([a,b]);if(n>3)ticks.add(a+Math.floor((n-1)/2));
-  for (const year of ticks) svg += `<text x="${40 + (year - a + .4) * bw}" y="148" text-anchor="${year===b && n>1 ? 'end' : 'middle'}" font-size="11" fill="${axis}">${year}</text>`;
+  for (const year of ticks) svg += `<text x="${40 + (year - a + .4) * bw}" y="148" text-anchor="${year===b && n>1 ? 'end' : 'middle'}" font-size="12" fill="${axis}">${year}</text>`;
   $('histogram').setAttribute('viewBox','0 0 300 160');
   $('histogram').innerHTML = svg;
 }
@@ -1132,7 +1311,7 @@ function detail(id, persist = true) {
   const rawFields = nativeSsn ? Object.entries(e).filter(([key])=>key.startsWith('raw_')) : [];
   const rawDetails = rawFields.length ? `<details><summary>${esc(t('sourceRawFields'))}</summary><dl>${rawFields.map(([key,v])=>`<dt>${esc(rawNames[key] ? t(rawNames[key]) : key)} <small>(${esc(key)})</small></dt><dd>${esc(v ?? t('notReported'))}</dd>`).join('')}</dl></details>` : '';
   const included=isLarge() ? state.filtered.includes(e) : state.filtered.some(row=>row.id===id);
-  const feature=`<section class="record-feature"><p class="record-topline">${esc(sourceCatalog.provider_name)} · ${esc(catalogLabel(sourceCatalog))}</p><p class="record-time">${esc(date(e.time))}</p><div class="record-metrics"><div><span>${esc(t('reportedMagnitude'))}</span><strong>${value(e.mag,2)} <small>${esc(e.magType || '?')}</small></strong></div><div><span>${esc(t('depthKm'))}</span><strong>${sourceDepth ? value(e.depth,3)+' km' : '—'}</strong></div><div><span>${esc(t('latLon'))}</span><strong>${value(e.latitude,4)}<br>${value(e.longitude,4)}</strong></div></div><p class="record-key">${esc(sourceId)}</p>${!sourceDepth ? `<p class="small">${esc(t('depthUnitUnknown'))}</p>` : ''}</section>`;
+  const feature=`<section class="record-feature"><p class="record-topline">${esc(sourceCatalog.provider_name)} · ${esc(catalogLabel(sourceCatalog))}</p><p class="record-time">${esc(date(e.time))}</p><div class="record-metrics"><div><span>${esc(t('reportedMagnitude'))}</span><strong>${value(e.mag,2)} <small>${esc(e.magType || t('notReported'))}</small></strong></div><div><span>${esc(t('depthKm'))}</span><strong>${sourceDepth ? value(e.depth,3)+' km' : '—'}</strong></div><div><span>${esc(t('latLon'))}</span><strong>${value(e.latitude,4)}<br>${value(e.longitude,4)}</strong></div></div><p class="record-key">${esc(sourceId)}</p>${!sourceDepth ? `<p class="small">${esc(t('depthUnitUnknown'))}</p>` : ''}</section>`;
   const exactGroup=state.applied.exactCopies?state.exactGrouping.groups.find(g=>g.representative_key===id):null;
   const memberEvidence=exactGroup?'<details open><summary>'+esc(t('exactMembers'))+'</summary><ul>'+exactGroup.members.map(m=>'<li>'+esc(m.record_key)+' · '+esc(m.source_file)+' · '+esc(m.source_file_sha256)+'</li>').join('')+'</ul></details>':'';
   $('detailContent').innerHTML = feature + `<p class="detail-actions"><button data-locate-event="${esc(id)}" ${included ? '' : 'disabled'}>${esc(t('seeOnMap'))}</button>${links}</p>` + memberEvidence + (!included ? `<p class="small">${esc(t('outsideFilters'))}</p>` : '') + '<details class="record-metadata"><summary>'+esc(t('recordEvidence'))+'</summary><dl>' + fields.map(([k,v]) => `<dt>${esc(t(k))}</dt><dd class="${k === 'rawHash' ? 'hash' : ''}">${esc(v || t('notReported'))}</dd>`).join('') + '</dl>' + rawDetails + '</details>' + `<p class="small">${esc(t(sourceDerived ? 'derivedKeyNote' : 'detailNote'))}</p>` + (nativeSsn ? `<p class="small">${esc(t('ssnStatusNote'))}</p>` : '');
@@ -1140,51 +1319,59 @@ function detail(id, persist = true) {
 }
 // The card of a record of a large catalogue: what its file gives, and nothing else.
 // A word of the provider, with its meaning in Spanish.
-const literalText=word=>I.language==='es' && I.spanishValues?.[word] || word;
+const literalText=I.literal;
 function detailOfLarge(e, persist = true) {
   const id=e.id,pack=packFor(e),{entry,catalog:c}=pack,W=window.SeismicSourceWorkbench,s=W.identity(c),included=state.filtered.includes(e);
   state.selectedEvent = id;state.highlightedEvent=id;$('detailTitle').textContent = e.place || e.source_event_id;state.map?.highlight?.(id);renderTable();
   const decimals=entry.magnitude_decimals,magnitude=e.mag===null ? t('withoutMagnitude') : value(e.mag,Math.max(2,decimals)),error=(name,key,unit)=>pack.numbers[name] ? [[t(key),e[name]===null ? '' : value(e[name],3)+unit]] : [];
   const given=(name,key)=>pack.texts[name] ? [[t(key),literalText(e[name])]] : [];
-  const kinds=entry.fields.filter(field=>field.name!=='magnitude_type').map((field)=>{const own=field.values.find(item=>(item.code || null)===e[field.name==='review_status' ? 'status' : field.name]);return [field.label[I.language] || field.label.en,own ? (own.label[I.language] || own.label.en) : literalText(e[field.name])];});
+  const kinds=entry.fields.filter(field=>field.name!=='magnitude_type').map((field)=>{const own=field.values.find(item=>(item.code || null)===e[field.name==='review_status' ? 'status' : field.name]);return [words(field.label),own ? words(own.label) : literalText(e[field.name])];});
   const fields=[[t('eventId'),e.source_event_id],...(isJoint(state.catalog.id) ? [[t('internalRecordKey'),id]] : []),[t('countryLocation'),regionLabel(e.country_id)+(realCountry(e.country_id) && e.admin1_id && !e.admin1_id.startsWith('admin1-') ? ' · '+admin1Label(e.admin1_id) : '')],[t('dataProvider'),c.provider_name],[t('dataCatalog'),catalogLabel(c)],[t('originTime'),date(e.time)],
-    [t('reportedMagnitude'),magnitude+(e.mag===null ? '' : ' '+(e.magType || t('unknownType')))],[t('latLon'),value(e.latitude,5)+' / '+value(e.longitude,5)],[t('depthKm'),value(e.depth,3)],...kinds,
+    [t('reportedMagnitude'),magnitude+(e.mag===null ? '' : ' '+(e.magType || t('notReported')))],[t('latLon'),value(e.latitude,5)+' / '+value(e.longitude,5)],[t('depthKm'),value(e.depth,3)],...kinds,
     ...given('net','network'),...given('locationSource','originAuthor'),...given('magSource','magAuthor'),...error('horizontalError','horizontalError',' km'),...error('depthError','depthError',' km'),...error('magError','magnitudeError',''),
     ...given('depth_type','depthType'),...given('evaluation_method','evaluationMethod'),...given('evaluation_status','evaluationStatus'),[t('sourceFile'),e.file]];
   const links=[e.event_url ? `<a target="_blank" rel="noopener" href="${esc(safeURL(e.event_url))}">${esc(t('eventPage'))}</a>` : '',`<a target="_blank" rel="noopener" href="${esc(safeURL(entry.source_page))}">${esc(t('providerPage'))}</a>`,`<a href="${esc(safeURL(c.manifest_url))}" download>${esc(t('recordManifest'))}</a>`].filter(Boolean).join(' · ');
-  const feature=`<section class="record-feature" style="--catalogue-color:${s.color}"><p class="record-topline"><i class="source-swatch shape-${s.shape}" aria-hidden="true"></i> ${esc(c.provider_name)} · ${esc(catalogLabel(c))}</p><p class="record-time">${esc(date(e.time))}</p><div class="record-metrics"><div><span>${esc(t('reportedMagnitude'))}</span><strong>${esc(magnitude)} <small>${esc(e.mag===null ? '' : e.magType || '?')}</small></strong></div><div><span>${esc(t('depthKm'))}</span><strong>${value(e.depth,3)} km</strong></div><div><span>${esc(t('latLon'))}</span><strong>${value(e.latitude,4)}<br>${value(e.longitude,4)}</strong></div></div><p class="record-key">${esc(e.source_event_id)}</p></section>`;
+  const feature=`<section class="record-feature" style="--catalogue-color:${s.color}"><p class="record-topline"><i class="source-swatch shape-${s.shape}" aria-hidden="true"></i> ${esc(c.provider_name)} · ${esc(catalogLabel(c))}</p><p class="record-time">${esc(date(e.time))}</p><div class="record-metrics"><div><span>${esc(t('reportedMagnitude'))}</span><strong>${esc(magnitude)} <small>${esc(e.mag===null ? '' : e.magType || t('notReported'))}</small></strong></div><div><span>${esc(t('depthKm'))}</span><strong>${value(e.depth,3)} km</strong></div><div><span>${esc(t('latLon'))}</span><strong>${value(e.latitude,4)}<br>${value(e.longitude,4)}</strong></div></div><p class="record-key">${esc(e.source_event_id)}</p></section>`;
   $('detailContent').innerHTML=feature+`<p class="detail-actions"><button data-locate-event="${esc(id)}" ${included ? '' : 'disabled'}>${esc(t('seeOnMap'))}</button>${links}</p>`+(included ? '' : `<p class="small">${esc(t('outsideFilters'))}</p>`)
     +'<details class="record-metadata"><summary>'+esc(t('recordEvidence'))+'</summary><dl>'+fields.map(([name,v])=>`<dt>${esc(name)}</dt><dd>${esc(v || t('notReported'))}</dd>`).join('')+`<dt>${esc(t('packedHash'))}</dt><dd class="hash">${esc(pack.hashes.events)}</dd></dl></details>`
-    +`<p class="small">${esc((pack.references ? '' : t('nearestTown')+' ')+t('largeDetailNote'))}</p><details><summary>${esc(t('citeAs'))} · ${esc(t('dataTerms'))}</summary><p class="small">${entry.citation.map(esc).join('<br>')}</p><p class="small">${esc(entry.terms[I.language] || entry.terms.en)}</p></details>`;
+    +`<p class="small">${esc((pack.references ? '' : t('nearestTown')+' ')+t('largeDetailNote'))}</p><details><summary>${esc(t('citeAs'))} · ${esc(t('dataTerms'))}</summary><p class="small">${entry.citation.map(esc).join('<br>')}</p><p class="small">${esc(words(entry.terms))}</p></details>`;
   if (!$('detail').open) $('detail').showModal();if (persist) syncURL();
 }
 function download(blob, name) {
   const url = URL.createObjectURL(blob), link = document.createElement('a');link.href = url;link.download = name;
   document.body.append(link);link.click();link.remove();setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
+// The message of a download is in the panel of the button that was pressed, and at the head of the page in the others.
+function tellDownload(text) {
+  const place={home:'workbenchStatus',analysis:'packageStatus'}[state.tab] || 'actionStatus';state.action='';
+  for(const id of ['workbenchStatus','packageStatus','actionStatus'])$(id).textContent=id===place ? text : '';
+}
+const csvCell=v=>'"' + String(v===null||v===undefined?'':typeof v==='object'?JSON.stringify(v):v).replace(/"/g, '""') + '"';
+// Some rows of the selection, each one after a line break.
+const csvRows=(rows,columns,from,to)=>isLarge() ? G.csv(rows,columns,from,to) : rows.slice(from,to).map(row=>'\r\n'+columns.map(k=>csvCell(exportedValue(row,k))).join(',')).join('');
 function exportCsv() {
   if (!state.ready || !state.formValid) return;
-  if (isLarge()) return exportLargeCsv();
+  if (isLarge() || state.filtered.length>20000) return exportLongCsv();
   const columns = state.fields;
-  const csv = [columns.join(','), ...state.filtered.map(e => columns.map(k => {const v=exportedValue(e,k);return '"' + String(v===null||v===undefined?'':typeof v==='object'?JSON.stringify(v):v).replace(/"/g, '""') + '"';}).join(','))].join('\r\n');
-  download(new Blob(['\uFEFF' + csv], {type:'text/csv;charset=utf-8'}), state.catalog.id + '_filtered_snapshot.csv');
+  download(new Blob(['\uFEFF' + columns.join(',') + csvRows(state.filtered,columns,0,state.filtered.length)], {type:'text/csv;charset=utf-8'}), state.catalog.id + '_filtered_snapshot.csv');
 }
 // A million rows would stop the page, so they are written in pieces, with the progress in view.
 let csvRunning=false;
-async function exportLargeCsv(){
+async function exportLongCsv(){
   if(csvRunning)return;csvRunning=true;
-  const rows=state.filtered,packs=state.selectionPacks,columns=state.fields,name=state.catalog.id+'_filtered_snapshot.csv',step=20000,pieces=['\uFEFF'+columns.join(',')];
-  state.action='';
+  const rows=state.filtered,packs=state.selectionPacks,grouped=state.applied.exactCopies,columns=state.fields,name=state.catalog.id+'_filtered_snapshot.csv',step=20000,pieces=['\uFEFF'+columns.join(',')];
   try {
     for(let from=0;from<rows.length;from+=step) {
-      $('actionStatus').textContent=t('preparingCsv',{p:Math.floor(from/rows.length*100)});
-      await new Promise(resolve=>setTimeout(resolve));
+      tellDownload(t('preparingCsv',{p:Math.floor(from/rows.length*100)}));
+      await breathe();
       // The names of the records depend on the view that is open.
-      if(state.selectionPacks!==packs){actionStatus('csvStopped');return;}
-      pieces.push(new Blob([G.csv(rows,columns,from,from+step)]));
+      if(state.selectionPacks!==packs || state.applied.exactCopies!==grouped){tellDownload(t('csvStopped'));return;}
+      pieces.push(new Blob([csvRows(rows,columns,from,from+step)]));
     }
-    download(new Blob(pieces,{type:'text/csv;charset=utf-8'}),name);$('actionStatus').textContent=t('csvSaved',{n:fmt(rows.length)});
-  } catch(error) {$('actionStatus').textContent=t('packageFailed')+' '+error.message;}
+    // Browsers cancel, without a message, the download of a file of several hundred megabytes made in the page: beyond a million records it goes compressed.
+    const whole=new Blob(pieces,{type:'text/csv;charset=utf-8'}),packed=rows.length>1e6 && typeof CompressionStream==='function';
+    download(packed ? await new Response(whole.stream().pipeThrough(new CompressionStream('gzip'))).blob() : whole,packed ? name+'.gz' : name);tellDownload(t(packed ? 'csvPacked' : 'csvSaved',{n:fmt(rows.length)}));
+  } catch(error) {tellDownload(t('packageFailed')+' '+error.message);}
   finally {csvRunning=false;}
 }
 function exportQuery() {
@@ -1206,30 +1393,42 @@ async function shareView() {
 function showRevisions() {
   const r = state.revisions;
   if (!r || r.available === false) {$('revisionScope').textContent = t('noRevisions');return;}
-  populate('revisionEvent', (r.events || []).map(e => e.id));
+  populate('revisionEvent', (r.events || []).map(e => e.id));namePilotEvents();
   if (r.events?.length) {$('revisionEvent').value = r.events.some(e=>e.id==='us2000ahv0') ? 'us2000ahv0' : r.events[0].id;renderRevision();}
+}
+// The events of the pilot by their date, magnitude and place in the records of the USGS, when these are here.
+function pilotName(id){
+  const e=state.cache.get(V.legacyCatalog)?.events.find(e=>e.id===id);
+  return e?date(e.time).slice(0,10)+' · M '+value(e.mag,1)+' · '+e.place+' · '+id:'';
+}
+function namePilotEvents(){
+  const menu=$('revisionEvent'),chosen=menu.value,named=[...menu.options||[]].map(option=>[option.value,pilotName(option.value)]);if(!named.length||named.some(([,name])=>!name))return;
+  menu.replaceChildren(...named.sort((a,b)=>a[1]<b[1]?-1:1).map(([id,name])=>{const option=document.createElement('option');option.value=id;option.textContent=name;return option;}));menu.value=chosen;
+  revisionStory?.refreshLanguage?.();
 }
 function renderRevision() {
   if (!state.revisions || state.revisions.available === false) {$('revisionScope').textContent = t('noRevisions');return;}
   $('revisionScope').textContent = t('revisionScope');
   const e = state.revisions.events.find(e => e.id === $('revisionEvent').value);if (!e) return;
   const rows = e.versions || [];
-  $('revisionEvidence').textContent = t('archivedHash') + ': ' + (e.raw_sha256 || t('notReported')) + ' · ' + t('retrieved') + ' ' + (e.retrieved_utc || t('unknown')) + ' · ' + t('liveQuery') + ': ' + (e.query_url || t('notReported'));
+  $('revisionEvidence').textContent = [I.labelled(t('archivedHash'),e.raw_sha256 || t('notReported')),t('retrieved') + ' ' + (e.retrieved_utc || t('unknown')),I.labelled(t('liveQuery'),e.query_url || t('notReported'))].join(' · ');
   $('revisionSummary').innerHTML = `<div><strong>${fmt(rows.length)}</strong><span>${esc(t('retainedVersions'))}</span></div><div><strong>${esc(e.id)}</strong><span>${esc(t('canonicalId'))}</span></div>`;
   $('revisionRows').innerHTML = rows.map(v => `<tr><td>${esc(date(v.update_time_utc || v.updateTime_utc))}</td><td>${value(v.magnitude)} ${esc(v.magnitude_type || '')}</td><td>${value(v.depth_km,3)}</td><td>${esc(v.origin_source || t('unknown'))}</td><td>${esc(v.magnitude_source || t('unknown'))}</td><td>${esc(v.status || t('unknown'))}</td></tr>`).join('');
   $('revisionNote').textContent = t('revisionNote');
   renderDiagnostics();ensureRevisionStory();
 }
 function diagnosticPalette(){return {ink:color('--ink','#183342'),muted:color('--muted','#506573'),grid:color('--line','#d5dfe4'),paper:color('--paper','#fff'),first:color('--diagnostic-first','#215b91'),second:color('--diagnostic-second','#aa551b')};}
-function diagnosticLabels(){return {depthTitle:t('depthPairTitle'),displacementTitle:t('displacementTitle'),earliestDepth:t('earliestDepth'),latestDepth:t('latestDepth'),displacement:t('displacementKm'),cohort:t('currentCohort'),median:t('statMedian'),magnitudeTitle:t('magnitudePairTitle'),earliestM:t('earliestMagnitude'),latestM:t('latestMagnitude'),threshold:t('threshold'),updateTime:t('updateTimestamp'),reportedM:t('reportedM'),depth:t('depthKm'),year:t('utcYear'),coverageTitle:t('coverageCountTitle'),maximumTitle:t('coverageMaximumTitle'),logRows:t('logAnnualRows'),maximum:t('annualMaximum'),gap:t('rawGap')};}
+function diagnosticLabels(){return {depthTitle:t('depthPairTitle'),displacementTitle:t('displacementTitle'),earliestDepth:t('earliestDepth'),latestDepth:t('latestDepth'),displacement:t('displacementKm'),cohort:t('currentCohort'),median:t('statMedian'),magnitudeTitle:t('magnitudePairTitle'),earliestM:t('earliestMagnitude'),latestM:t('latestMagnitude'),threshold:t('threshold'),updateTime:t('updateTimestamp'),reportedM:t('reportedM'),depth:t('depthKm'),year:t('utcYear'),coverageTitle:t('coverageCountTitle'),maximumTitle:t('coverageMaximumTitle'),logRows:t('logAnnualRows'),maximum:t('annualMaximum'),gap:t('rawGap'),
+  described:say('Observed retained values; no forecast.','Valores observados y conservados; sin pronóstico.'),coverageLimits:say('Counts of the preserved rows of the source. A year without rows is not a year without earthquakes. No completeness or forecast is claimed.','Conteos de las filas conservadas de la fuente. Un año sin filas no es un año sin sismos. No se afirma completitud ni pronóstico.'),
+  partialYear:say('partial year','año parcial'),maximumRows:say('rows with this magnitude: {n}','filas con esta magnitud: {n}'),series:{all:t('allDownloadRows'),numeric:t('numericMagnitudeRows'),map:'M ≥ 3.5',m5:'M ≥ 5'}};}
 function renderDiagnostics(){
   const D=window.SeismicDiagnostics;if(!D || !state.revisions?.events)return;
-  const metrics=D.endpoints(state.revisions),labels=diagnosticLabels(),colors=diagnosticPalette(),depth=D.depthPlots(metrics,labels,colors);
+  const metrics=D.endpoints(state.revisions),labels=diagnosticLabels(),colors=diagnosticPalette(),round={round:roundAxes()},depth=D.depthPlots(metrics,labels,colors,round);
   $('diagnosticScope').textContent=t('diagnosticCount',{n:fmt(metrics.length),versions:fmt(metrics.reduce((n,e)=>n+e.n,0))});
   $('diagnosticDepth').innerHTML=depth.depth;$('diagnosticDisplacement').innerHTML=depth.displacement;
-  $('diagnosticMagnitude').innerHTML=D.magnitudePlot(metrics,labels,colors);
+  $('diagnosticMagnitude').innerHTML=D.magnitudePlot(metrics,labels,colors,round);
   const event=state.revisions.events.find(e=>e.id===$('revisionEvent').value);if(!event)return;
-  const series=D.primary(event),types=[...new Set(series.map(v=>v.magnitude_type))],lineage=D.lineagePlots(event,labels,colors);
+  const series=D.primary(event),types=[...new Set(series.map(v=>v.magnitude_type))],lineage=D.lineagePlots(event,labels,colors,round);
   $('lineageSelectedLabel').textContent=event.id;
   $('lineageTypeNote').textContent=types.length!==1||!types[0] ? t('lineageMixedTypes') : t('lineageKnownType',{type:types[0],n:fmt(series.length)});
   $('lineageMagnitude').innerHTML=lineage.magnitude;$('lineageDepth').innerHTML=lineage.depth;
@@ -1242,7 +1441,7 @@ function renderCoverage(){
   }
   $('coverageError').textContent='';const rows=state.coverage.annual_bins.filter(row=>row.year>=from&&row.year<=to);
   $('coverageStats').textContent=t('coverageSummary',{from,to,n:fmt(rows.reduce((n,row)=>n+row.all,0)),gaps:fmt(rows.filter(row=>!row.all).length)});
-  const plots=D.coveragePlots({...state.coverage,annual_bins:rows},diagnosticLabels(),diagnosticPalette());
+  const plots=D.coveragePlots({...state.coverage,annual_bins:rows},diagnosticLabels(),diagnosticPalette(),{round:roundAxes()});
   $('coverageCounts').innerHTML=plots.counts;$('coverageMaximum').innerHTML=plots.maximum;
   $('coverageEvidence').textContent=state.coverage.source.path+' · SHA-256 '+state.coverage.source.sha256+' · JSON SHA-256 '+state.coverageHash;
 }
@@ -1272,18 +1471,19 @@ function describeDataset() {
   $('placeHeader').textContent = t(derivedKey() ? 'placeLocalKey' : 'placeId');
 }
 function changeLanguage(lang, persist = true) {
-  applyLanguage(lang);state.sequenceState={...state.sequenceState,lang:I.language};sequencePanel?.setLanguage(lang);largePanel?.setLanguage();galleryPanel?.render?.();updateAppContext();updateDisplayEvidence();revisionStory?.refreshLanguage?.();sqlPanel?.refreshLanguage();comparisonPanel?.refreshLanguage();topPanel?.refreshLanguage();recurrencePanel?.refreshLanguage();quickPanel?.refreshLanguage();helpPanel?.refreshLanguage();if($('tectonicToggle').checked)showTectonics();expandedLabel();populateCatalogControls();localizeFilterOptions();$('baseStatus').textContent = t(state.baseStatus);state.map?.languageChanged();
-  if (!state.ready) {describeDataset();$('loadStatus').textContent = state.loadError ? loadFailure() : loadingText(state.catalog);if(persist&&['sequences','figures','help','large'].includes(state.tab))syncURL();return;}
+  applyLanguage(lang);state.sequenceState={...state.sequenceState,lang:studyLanguage()};sequencePanel?.setLanguage(studyLanguage());largePanel?.setLanguage();galleryPanel?.render?.();updateAppContext();updateDisplayEvidence();revisionStory?.refreshLanguage?.();sqlPanel?.refreshLanguage();comparisonPanel?.refreshLanguage();topPanel?.refreshLanguage();recurrencePanel?.refreshLanguage();quickPanel?.refreshLanguage();helpPanel?.refreshLanguage();if($('tectonicToggle').checked)showTectonics();expandedLabel();populateCatalogControls();localizeFilterOptions();$('baseStatus').textContent = t(state.baseStatus);state.map?.languageChanged();
+  // A language chosen while the records come is kept when they are here, whatever the address says.
+  if (!state.ready) {if(persist)state.chosenLanguage={href:location.href,lang:I.language};describeDataset();$('loadStatus').textContent = state.loadError ? loadFailure() : loadingText(state.catalog);if(persist&&['sequences','figures','help','large'].includes(state.tab))syncURL();return;}
   describeDataset();showWarnings();render();renderRevision();renderCoverage();state.map?.languageChanged();
   updateAppContext();
   if (state.selectedEvent && $('detail').open) detail(state.selectedEvent, false);
-  $('filterError').textContent = state.formValid ? '' : t('invalidFilters');
+  if (!state.formValid && state.wrong) showFilterErrors(...state.wrong);
   if (state.action) $('actionStatus').textContent = t(state.action);if (persist) syncURL();
 }
 function restoreFromURL() {
   if (!state.ready) return;state.restoring = true;
-  const parsed = V.parseURL(location.href, choices()), view = parsed.view;state.invalidLink = parsed.invalid;
-  applyLanguage(view.lang);populateCatalogControls();populateFilters();populateAdmin1(view.filters);writeFilters(view.filters);$('sort').value = view.sort;
+  const parsed = V.parseURL(location.href, choices()), view = parsed.view, chosen = state.chosenLanguage;state.invalidLink = parsed.invalid;state.chosenLanguage = null;
+  applyLanguage(chosen?.href === location.href ? chosen.lang : view.lang);populateCatalogControls();populateFilters();populateAdmin1(view.filters);writeFilters(view.filters);$('sort').value = view.sort;
   if (!depthKnown() && Number(view.filters.depthMax) !== 1000) {view.filters.depthMax = 1000;$('depthMax').value = 1000;state.invalidLink.push('depth');}
   if (view.revision) $('revisionEvent').value = view.revision;
   applyFilters(false);renderRevision();describeDataset();showWarnings();actionStatus('');
@@ -1326,11 +1526,12 @@ $('addLarge').addEventListener('click',()=>{
   const usual=V.catalogDefaults(state.catalog),chosen=['yearFrom','yearTo','magMin','magMax','country'].filter(key=>state.applied[key]!==usual[key]);
   return loadCatalog(WORLD,false,Object.fromEntries(chosen.map(key=>[key,state.applied[key]])),true);
 });
-$('kindShow').addEventListener('click',()=>{$('kindA').value='';applyFilters();});
-$('searchCountry').addEventListener('click',()=>{$('search').value=$('searchCountry').dataset.text;$('country').value='';$('admin1').value='';applyFilters();});
+$('kindShow').addEventListener('click',()=>{$('kindA').value='';applyFilters();$('kindA').focus?.();});
+$('searchCountry').addEventListener('click',()=>{$('search').value=$('searchCountry').dataset.text;$('country').value='';$('admin1').value='';applyFilters();$('search').focus?.();});
 $('catalogMemberList').addEventListener('change',event=>{
   const inputs=[...$('catalogMemberList').querySelectorAll('input')],chosen=inputs.filter(input=>input.checked);
-  if(!chosen.length){event.target.checked=true;actionStatus('keepOneCatalog');return;}
+  $('membersNote').hidden=chosen.length>0;$('membersNote').textContent=chosen.length ? '' : t('keepOneCatalog');
+  if(!chosen.length){event.target.checked=true;return;}
   $('catalogs').value=chosen.length===inputs.length ? '' : chosen.map(input=>input.value).join(',');applyFilters();
 });
 $('providerSelect').addEventListener('change', () => selectDataSource($('providerSelect').value));
@@ -1341,7 +1542,12 @@ $('sort').addEventListener('change', () => applyFilters());
 $('prev').addEventListener('click', () => {state.page--;renderTable();});$('next').addEventListener('click', () => {state.page++;renderTable();});
 $('records').addEventListener('click', e => {const locate=e.target.closest('[data-locate-event]');if(locate){showOnMap(locate.dataset.locateEvent);return;}const button = e.target.closest('[data-event]');if (button) detail(button.dataset.event);});
 $('detailContent').addEventListener('click',event=>{const button=event.target.closest('[data-locate-event]');if(button)showOnMap(button.dataset.locateEvent);});
-$('activeFilters').addEventListener('click',event=>{const button=event.target.closest('[data-remove-filter]');if(button)removeFilter(button.dataset.removeFilter);});
+// The button that was pressed goes away with its filter: the keyboard stays with the next one.
+$('activeFilters').addEventListener('click',event=>{
+  const button=event.target.closest('[data-remove-filter]');if(!button)return;
+  const place=[...$('activeFilters').children].indexOf(button);removeFilter(button.dataset.removeFilter);
+  const left=[...$('activeFilters').children];(left[Math.min(Math.max(place,0),left.length-1)] || $('reset')).focus?.();
+});
 $('theme').addEventListener('change',()=>window.SeismicPreferences?.set({theme:$('theme').value}));
 $('appearance').addEventListener('change',()=>window.SeismicPreferences?.set({mode:$('appearance').value}));
 window.SeismicPreferences?.subscribe(appearanceChanged);appearanceChanged();
@@ -1360,7 +1566,13 @@ $('tectonicToggle').addEventListener('change',showTectonics);
 $('countryPromptCancel').addEventListener('click',()=>$('countryPrompt').close());
 $('countryPromptConfirm').addEventListener('click',()=>{$('countryPrompt').close();if(isLarge()&&!state.countryCounts?.has(pendingCountry)){const option=document.createElement('option');option.value=pendingCountry;option.textContent=regionLabel(pendingCountry)+' · 0';$('country').append(option);}$('country').value=pendingCountry;$('admin1').value='';applyFilters();setTab('catalog');state.map?.fitCountry?.(pendingCountry);});
 $('closeDetail').addEventListener('click', () => $('detail').close());
-$('detail').addEventListener('close', () => {if (!state.restoring && !$('detail').open) {state.selectedEvent = '';syncURL();}});
+$('detail').addEventListener('close', () => {
+  if (state.restoring || $('detail').open) return;
+  // The table may have been written again while the card was open, and the button that opened it with it.
+  const id=state.selectedEvent,nowhere=!document.activeElement || document.activeElement===document.body;
+  if(nowhere && id)[...($('records').querySelectorAll?.('[data-event]') || [])].find(button=>button.dataset.event===id)?.focus({preventScroll:true});
+  state.selectedEvent = '';syncURL();
+});
 $('download').addEventListener('click', exportCsv);$('query').addEventListener('click', exportQuery);$('share').addEventListener('click', shareView);
 $('revisionEvent').addEventListener('change', () => {renderRevision();syncURL();});
 $('language').addEventListener('change', () => changeLanguage($('language').value));
@@ -1388,7 +1600,7 @@ async function loadPackage(c) {
     const rows=events.data.rows.map((row,n)=>{const e=Object.fromEntries(events.data.fields.map((key,i)=>[key,row[i]]));e.year=Number(e.time.slice(0,4));e.country_id=index.country_ids[n];if(!firstOrigin||e.time<firstOrigin)firstOrigin=e.time;if(e.time>lastOrigin)lastOrigin=e.time;return e;});
     if(rows.some(e=>!Number.isFinite(e.latitude) || !Number.isFinite(e.longitude) || !Number.isFinite(e.mag) || !Number.isInteger(e.year) || !allowed.has(e.country_id)))throw Error(t('invalidPackage'));
     const pack={catalog:c,events:rows,fields:[...events.data.fields,'country_id'],manifest:manifest.data,hashes:{events:events.hash,manifest:manifest.hash},timeExtent:{first:firstOrigin,last:lastOrigin}};
-    attachAdministrativeRows(pack);state.cache.set(c.id,pack);return pack;
+    attachAdministrativeRows(pack);state.cache.set(c.id,pack);if(c.id===V.legacyCatalog)namePilotEvents();return pack;
   })();
   state.packageLoads.set(c.id,pending);
   try{return await pending;}finally{if(state.packageLoads.get(c.id)===pending)state.packageLoads.delete(c.id);}
@@ -1400,7 +1612,7 @@ function openLargeFiles() {
 }
 // On a phone, or when the browser asks to save data, a large download is announced first.
 function agreedDownload(c) {
-  const bytes=missingBytes(c),careful=window.matchMedia?.('(max-width: 760px)').matches || navigator.connection?.saveData;
+  const bytes=missingBytes(c),careful=narrow() || navigator.connection?.saveData;
   if(!careful || bytes<4e6)return true;
   $('largePromptText').textContent=t('largePromptText',{label:catalogLabel(c),size:megabytes(bytes)});$('largePrompt').returnValue='';$('largePrompt').showModal();
   return new Promise(resolve=>$('largePrompt').addEventListener('close',()=>resolve($('largePrompt').returnValue==='yes'),{once:true}));
@@ -1469,7 +1681,7 @@ async function loadCatalog(id, restore = false, preset = {}, flexible = false) {
       c.snapshot='sha256:'+Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,'0')).join('');
       pack.manifest.snapshot_commit=c.snapshot;state.composition=pack.stats;
     }
-    state.activePacks=active;
+    state.activePacks=active;releaseLarge();
     state.rawPack=pack;
     state.events = pack.events;state.fields = pack.fields;state.manifest = pack.manifest;state.hashes = {...pack.hashes, registry: state.registryHash};
     state.rawFields=pack.fields;
@@ -1499,7 +1711,7 @@ async function restoreLocation() {
   const current=()=>ticket===state.locationRequest&&href===location.href;
   try{
     if(isStudyLocation(href)){
-      const desired=readStudyLocation();state.sequenceState=desired;state.restoring=true;applyLanguage(desired.lang);setTab('sequences',false);
+      const desired=readStudyLocation();state.sequenceState=desired;state.restoring=true;applyLanguage(new URL(href).searchParams.get('lang')||desired.lang);setTab('sequences',false);
       const panel=await ensureSequencePanel();if(!current())return;
       if(panel)await panel.setState(desired);if(!current())return;state.sequenceState=panel?panel.getState():desired;return;
     }
@@ -1555,7 +1767,7 @@ async function initialize() {
 }
 let revisionStory=null;
 function ensureRevisionStory(){
-  if(!revisionStory && window.SeismicRevisionStory && state.revisions?.events)revisionStory=window.SeismicRevisionStory.mount($('revisionStoryWorkspace'),{data:state.revisions,getLanguage:()=>I.language,onEventSelect:id=>{$('revisionEvent').value=id;renderDiagnostics();}});
+  if(!revisionStory && window.SeismicRevisionStory && state.revisions?.events)revisionStory=window.SeismicRevisionStory.mount($('revisionStoryWorkspace'),{data:state.revisions,getLanguage:()=>I.language,eventName:pilotName,onEventSelect:id=>{$('revisionEvent').value=id;renderDiagnostics();}});
   return revisionStory;
 }
 function syncAdminContext(){
@@ -1566,37 +1778,38 @@ function syncAdminContext(){
 }
 let catalogueLegendRows=null,catalogueLegendCounts=new Map(),landScopeRows=null,landScopeSummary=null;
 function updateLandScopeNote(){
-  const box=$('mapScopeNote'),f=state.applied||{},en=I.language==='en';
-  box.hidden=!f.admin1||!realCountry(f.country);if(box.hidden)return;
+  const box=$('mapScopeNote'),f=state.applied||{};
+  box.hidden=!state.ready||!f.admin1||!realCountry(f.country);if(box.hidden)return;
   if(landScopeRows!==state.filtered){landScopeRows=state.filtered;const mags=(isLarge()?summaryForSelection().groups.map(g=>g.magnitude.max):state.filtered.map(e=>e.mag)).filter(Number.isFinite);
     const examples=state.catalog?.id==='ssn-mx-historical'&&f.admin1==='MEX-2729'?state.events.filter(e=>Number(e.time?.slice(0,4))>=Number(f.yearFrom)&&Number(e.time?.slice(0,4))<=Number(f.yearTo)&&e.mag>=7&&e.admin1_id!==f.admin1&&/\bGRO\b/.test(e.place||'')):[];
     landScopeSummary={maximum:mags.reduce((a,b)=>Math.max(a,b),-Infinity),examples};
   }
-  const d=landScopeSummary;box.textContent=en?'Land-polygon selection only · maximum reported M '+(Number.isFinite(d.maximum)?d.maximum.toFixed(1):'unavailable')+'. Offshore and other outside-polygon epicentres are excluded.':'Sólo polígono terrestre · M máxima reportada '+(Number.isFinite(d.maximum)?d.maximum.toFixed(1):'no disponible')+'. Se excluyen epicentros marinos y otros fuera del polígono.';
-  if(state.catalog?.id==='ssn-mx-historical'&&f.admin1==='MEX-2729'&&Number(f.yearFrom)===2000&&Number(f.yearTo)===2026){const base=state.events.filter(e=>e.admin1_id===f.admin1&&Number(e.time?.slice(0,4))>=2000&&Number(e.time?.slice(0,4))<=2026&&e.mag>=3.5),large=base.filter(e=>e.mag>=4.5);box.textContent+=(en?' Same land polygon and interval: ':' Mismo polígono terrestre y periodo: ')+fmt(base.length)+' (M ≥ 3.5); '+fmt(large.length)+' (M ≥ 4.5). '+(en?'Raising the magnitude threshold excludes smaller records, not years or locations.':'Elevar el umbral de magnitud excluye los registros menores, no años ni lugares.');}
-  if(d.examples.length)box.textContent+=(en?' SSN locality references to Guerrero outside this polygon: ':' Referencias de localidad SSN a Guerrero fuera de este polígono: ')+d.examples.slice(0,3).map(e=>e.time.slice(0,4)+' M '+e.mag.toFixed(1)).join('; ')+(en?'. These records remain in SSN.':'. Estos registros permanecen en el SSN.');
+  const d=landScopeSummary;box.textContent=say('Land-polygon selection only · maximum reported M {m}. Offshore and other outside-polygon epicentres are excluded.','Sólo polígono terrestre · M máxima reportada {m}. Se excluyen epicentros marinos y otros fuera del polígono.',{m:Number.isFinite(d.maximum)?d.maximum.toFixed(1):say('unavailable','no disponible')});
+  if(state.catalog?.id==='ssn-mx-historical'&&f.admin1==='MEX-2729'&&Number(f.yearFrom)===2000&&Number(f.yearTo)===2026){const base=state.events.filter(e=>e.admin1_id===f.admin1&&Number(e.time?.slice(0,4))>=2000&&Number(e.time?.slice(0,4))<=2026&&e.mag>=3.5),large=base.filter(e=>e.mag>=4.5);box.textContent+=' '+say('Same land polygon and interval: {n} (M ≥ 3.5); {large} (M ≥ 4.5). Raising the magnitude threshold excludes smaller records, not years or locations.','Mismo polígono terrestre y periodo: {n} (M ≥ 3.5); {large} (M ≥ 4.5). Elevar el umbral de magnitud excluye los registros menores, no años ni lugares.',{n:fmt(base.length),large:fmt(large.length)});}
+  if(d.examples.length)box.textContent+=' '+say('SSN locality references to Guerrero outside this polygon: {list}. These records remain in SSN.','Referencias de localidad SSN a Guerrero fuera de este polígono: {list}. Estos registros permanecen en el SSN.',{list:I.list(d.examples.slice(0,3).map(e=>e.time.slice(0,4)+' M '+e.mag.toFixed(1)))});
 }
 function updateDisplayEvidence(evidence){
   const heat=(evidence?.mode || state.map?.getDisplayMode?.())==='heat';
-  const en=I.language==='en',e=evidence||state.map?.getDisplayEvidence?.(),pointMode=state.map?.getColorMode?.()||'catalogue';
+  const e=evidence||state.map?.getDisplayEvidence?.(),pointMode=state.map?.getColorMode?.()||'catalogue';
   // The map of the world has a key of its own, and two more ways to draw. Where it draws no symbols, neither do the keys of symbols appear.
   const world=state.map?.getExtent?.()==='world',symbols=!world||e?.mode==='points';
   document.body.dataset.mapDisplay=heat?'heat':'points';document.body.dataset.mapExtent=world?'world':'region';
   for(const id of ['auto','density']){const option=$('mapDisplay').querySelector?.('option[value='+id+']');if(option)option.hidden=option.disabled=!world;}
   $('mapDisplay').value=world?state.map.getDisplayMode():heat?'heat':'points';$('heatLegend').hidden=!heat;$('mapPointLegend').hidden=world&&!symbols;
   $('magnitudeLabelNote').hidden=heat||world;
-  $('magnitudeLabelNote').textContent=en?'M = reported magnitude; '+(pointMode==='depth'?'symbol size follows M; colour encodes documented depth or its absence.':'colour shade and symbol size follow M.')+' Automatic M text labels are omitted consistently at every zoom. Inspect a point or table row for its exact value. Dense selections use smaller, translucent symbols; every selected row remains.':'M = magnitud reportada; '+(pointMode==='depth'?'el tamaño sigue M; el color indica profundidad documentada o su ausencia.':'el tono y tamaño siguen M.')+' Se omiten los rótulos automáticos de M en todos los acercamientos. Consulta el valor exacto en el punto o la tabla. Las selecciones densas usan símbolos menores y translúcidos; se conservan todas las filas.';
-  if(state.applied.exactCopies)$('magnitudeLabelNote').textContent+=en?' One representative is drawn per exact-copy group; every original member is retained.':' Se dibuja un representante por grupo exacto; se conserva cada miembro original.';
-  $('heatEvidence').textContent=(state.applied.exactCopies?(en?'One weight per visible exact-copy group':'Un peso por grupo exacto visible'):(en?'One weight per visible source row':'Un peso por fila visible'))+(en?' · 8 px cells · 32 px radius · scale relative to this viewport. Not energy, physical density or hazard.':' · celdas de 8 px · radio de 32 px · escala relativa a este encuadre. No es energía, densidad física ni amenaza.');
-  if(heat && e)$('heatEvidence').textContent+=' '+fmt(e.visible_rows||0)+(en?' visible of ':' visibles de ')+fmt(e.selected_rows||0)+(en?' selected.':' seleccionadas.');
-  $('largeMapKey').textContent=en?'Large map key':'Leyenda ampliada';
+  $('magnitudeLabelNote').textContent=(pointMode==='depth'?say('M = reported magnitude; symbol size follows M; colour encodes documented depth or its absence.','M = magnitud reportada; el tamaño sigue M; el color indica profundidad documentada o su ausencia.'):say('M = reported magnitude; colour shade and symbol size follow M.','M = magnitud reportada; el tono y tamaño siguen M.'))+' '+say('Automatic M text labels are omitted consistently at every zoom. Inspect a point or table row for its exact value. Dense selections use smaller, translucent symbols; every selected row remains.','Se omiten los rótulos automáticos de M en todos los acercamientos. Consulta el valor exacto en el punto o la tabla. Las selecciones densas usan símbolos menores y translúcidos; se conservan todas las filas.');
+  if(state.applied.exactCopies)$('magnitudeLabelNote').textContent+=' '+say('One representative is drawn per exact-copy group; every original member is retained.','Se dibuja un representante por grupo exacto; se conserva cada miembro original.');
+  $('heatEvidence').textContent=(state.applied.exactCopies?say('One weight per visible exact-copy group','Un peso por grupo exacto visible'):say('One weight per visible source row','Un peso por fila visible'))+' · '+say('8 px cells · 32 px radius · scale relative to this viewport. Not energy, physical density or hazard.','celdas de 8 px · radio de 32 px · escala relativa a este encuadre. No es energía, densidad física ni amenaza.');
+  if(heat && e)$('heatEvidence').textContent+=' '+say('{n} visible of {total} selected.','{n} visibles de {total} seleccionadas.',{n:fmt(e.visible_rows||0),total:fmt(e.selected_rows||0)});
+  $('largeMapKey').textContent=say('Large map key','Leyenda ampliada');
   updateLandScopeNote();
-  if(heat&&!world)$('heatEvidence').textContent+=en?' The heat ramp encodes concentration; superimposed symbols retain catalogue shape and magnitude shade; USGS Mexico is warm orange in this view.':' La escala de calor codifica concentración; los símbolos superpuestos conservan forma de catálogo y tono de magnitud; USGS México usa naranja cálido en esta vista.';
+  if(heat&&!world)$('heatEvidence').textContent+=' '+say('The heat ramp encodes concentration; superimposed symbols retain catalogue shape and magnitude shade; USGS Mexico is warm orange in this view.','La escala de calor codifica concentración; los símbolos superpuestos conservan forma de catálogo y tono de magnitud; USGS México usa naranja cálido en esta vista.');
   const sourceColors=heat||pointMode!=='depth';
-  const warmOption=$('mapPointColor').querySelector?.('option[value=warm]');if(warmOption)warmOption.textContent=en?'Warm catalogue colours':'Colores cálidos por catálogo';
+  const warmOption=$('mapPointColor').querySelector?.('option[value=warm]');if(warmOption)warmOption.textContent=say('Warm catalogue colours','Colores cálidos por catálogo');
   $('mapPointColor').value=heat?'catalogue':pointMode;$('mapPointColor').disabled=heat||!symbols;
   $('magnitudeToneLegend').hidden=!sourceColors;
-  $('magnitudeToneLegend').innerHTML='<strong>'+(en?'Reported magnitude · lighter → darker':'Magnitud reportada · claro → oscuro')+'</strong>'+['<3','3–<5','5–<7','≥7'].map((v,i)=>`<span><i style="background:${window.SeismicMapTools.magnitudeColor(state.activePacks.length===1?(heat?window.SeismicMapTools.heatSourceColor(window.SeismicSourceWorkbench.identity(state.activePacks[0].catalog.id)):window.SeismicMapTools.pointIdentity(window.SeismicSourceWorkbench.identity(state.activePacks[0].catalog.id),pointMode).color):(pointMode==='warm'?'#c04b12':'#64748b'),[1,4,6,8][i])}"></i>${esc(v)}</span>`).join('');
+  const darkTones=!heat&&window.SeismicMapTools.darkPage();
+  $('magnitudeToneLegend').innerHTML='<strong>'+(darkTones?say('Reported magnitude · darker → lighter','Magnitud reportada · oscuro → claro'):say('Reported magnitude · lighter → darker','Magnitud reportada · claro → oscuro'))+'</strong>'+['<3','3–<5','5–<7','≥7'].map((v,i)=>`<span><i style="background:${window.SeismicMapTools.magnitudeColor(state.activePacks.length===1?(heat?window.SeismicMapTools.heatSourceColor(window.SeismicSourceWorkbench.identity(state.activePacks[0].catalog.id)):window.SeismicMapTools.pointIdentity(window.SeismicSourceWorkbench.identity(state.activePacks[0].catalog.id),pointMode).color):(pointMode==='warm'?'#c04b12':'#64748b'),[1,4,6,8][i],darkTones)}"></i>${esc(v)}</span>`).join('');
   $('depthLegend').hidden=sourceColors||world||!depthKnown();$('catalogueLegend').hidden=!sourceColors;
   if(sourceColors&&window.SeismicSourceWorkbench){
     if(catalogueLegendRows!==state.filtered){catalogueLegendRows=state.filtered;catalogueLegendCounts=isLarge()?partCounts():new Map();if(!isLarge())for(const row of state.filtered){const id=row._catalog_id||state.catalog?.id;catalogueLegendCounts.set(id,(catalogueLegendCounts.get(id)||0)+1);}}
@@ -1637,7 +1850,7 @@ const requestedArticleView=window.SeismicArticleViews?.resolve(location.href);
 if(requestedArticleView){
   state.articleFigure=requestedArticleView.profile.id;figureMode(true);
   history.replaceState(null,'',requestedArticleView.url);
-  window.SeismicPreferences?.set({theme:requestedArticleView.profile.theme,mode:requestedArticleView.profile.appearance});
+  window.SeismicPreferences?.show({theme:requestedArticleView.profile.theme,mode:requestedArticleView.profile.appearance});
 }
 function leaveArticlePreset(){
   if(!state.articleFigure||document.body.dataset.articleStatus!=='ready')return;

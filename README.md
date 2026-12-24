@@ -75,7 +75,7 @@ human author approval. Access to the package is established by the actual public
 repository commit. This package is outside the Pages artifact.
 
 The [browser-local explorer](system/README.md) provides a geographic map, English
-by default with Spanish available,
+by default with Spanish and French in the menu of its header,
 text search, catalogue and provider selectors, filters, source records, CSV export,
 shareable views and downloadable local-query specifications with input hashes
 and result IDs. Unversioned entry opens the four catalogues of North America on Home; the
@@ -101,7 +101,9 @@ Five larger public catalogues, with 488,813 to 1,811,362 events each, are in the
 menus: ComCat worldwide, two relocated catalogues of southern California, the QTM
 catalogue and GeoNet for New Zealand. Each one is downloaded when it is chosen, alone or in
 the joint view of all nine catalogues, which has 4,613,668 records. The map, the filters,
-the statistics and the exports work in the browser. The workspace **Large catalogues**
+the statistics, the exports and the SQL explorer work with any of these selections; the
+Top 10, the historical proximity and Simple view, with each of the nine; the comparison
+of countries, with two of them. Everything is computed in the browser. The workspace **Large catalogues**
 studies one of them at a time, with drawn areas and known sequences. See
 [what the page contains and its terms](docs/CATALOGS.md#large-catalogues).
 
@@ -131,12 +133,14 @@ bounded network/server retries and verified uncompressed fallback support loadin
 integrity failures stop the load. An optional read-only SQL workspace uses
 locally bundled sql.js 1.13.0 (SQLite/WebAssembly) in a Web Worker. It constructs
 temporary in-memory tables from the current verified selection; no SQL server,
-legacy SQL import, Docker or persistent database is required. Returned rows are
+legacy SQL import, Docker or persistent database is required. Up to 300,000 rows are
+prepared by themselves; more, up to 2,000,000 (500,000 on a phone), when asked. Returned rows are
 capped at 5,000 with explicit truncation; CSV contains values and JSON additionally
 retains the statement and input evidence.
 
 Country comparison applies common UTC years, reported-magnitude threshold and
-exact type to one USGS North America catalogue. The default 2020–2025, M ≥ 4.5,
+exact type to one catalogue: USGS North America 2020–2025, with which it opens, or
+world ComCat 1980–2025. The default 2020–2025, M ≥ 4.5,
 `mww` comparison contains 15 Canadian and 53 Mexican land-class records. Counts,
 summaries and annual bins retain selected IDs and hashes; they are not national
 hazard or completeness-adjusted occurrence rates. Optional PB2002 plates provide
@@ -169,8 +173,11 @@ node tests/test_catalog_frontend.cjs
 node tests/test_system_labels.cjs
 node tests/test_asset_loader.cjs
 node tests/test_sql_explorer.cjs
+node tests/test_sql_tables.cjs
 node tests/test_country_comparison.cjs
+node tests/test_history_explorer.cjs
 node tests/test_large_catalogues.cjs
+node --expose-internals tests/test_languages.cjs
 python -m http.server 8787 --bind 127.0.0.1 --directory system/dist
 ```
 

@@ -80,7 +80,7 @@ class CatalogueLinkTests(unittest.TestCase):
         tools.write_text("const url=new URL('https://nominatim.openstreetmap.org/reverse');"
                          "url.search=new URLSearchParams({format:'jsonv2',lat:String(p.lat),"
                          "lon:String(((p.lng+180)%360+360)%360-180),zoom:'10',"
-                         "'accept-language':en()?'en':'es'});", encoding="utf-8")
+                         "'accept-language':page()?.packs?.[getLanguage()]?.tag||(getLanguage()==='es'?'es':'en')});", encoding="utf-8")
         with patch.object(check_links, "source_paths", return_value=[tools]):
             external, _, templates, _, _ = check_links.collect_links("artifact")
         self.assertNotIn("https://nominatim.openstreetmap.org/reverse", external)
@@ -89,6 +89,13 @@ class CatalogueLinkTests(unittest.TestCase):
         self.assertEqual(templates[0]["required_parameters"], ["format", "lat", "lon", "zoom"])
         self.assertIn("does not verify service availability", templates[0]["status"])
         self.urlopen.assert_not_called()
+
+    def test_the_reverse_lookup_of_the_packaged_map_is_recognized(self):
+        name = "system/dist/map-tools.js"
+        text = (Path(__file__).resolve().parents[1] / name).read_text(encoding="utf-8")
+        found = [check_links.is_reverse_geocoder_template(name, text, match)
+                 for match in check_links.URL.finditer(text) if "nominatim" in match.group()]
+        self.assertEqual(found, [True])
 
     def test_reverse_template_does_not_exempt_literal_links_other_paths_or_missing_parameters(self):
         base = "https://nominatim.openstreetmap.org/reverse"

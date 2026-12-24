@@ -1,5 +1,8 @@
 (function(root){
   'use strict';
+  // A text in the language of the page: English, Spanish or another one of i18n.js.
+  const words=(table,lang)=>root.SeismicI18n?.words?.(table,lang)??(table[lang]||table.en),labelled=(label,value)=>root.SeismicI18n?.labelled?.(label,value)??label+': '+value;
+  const both=lang=>(en,es,values={})=>words({en,es},lang).replace(/\{(\w+)\}/g,(_,key)=>String(values[key]));
   const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   // Catalogue identities, not provider identities: the two USGS packages retain
   // distinct symbols even though they share a distributor and some event IDs.
@@ -33,40 +36,40 @@
   const swatch=s=>`<i class="source-swatch shape-${escape(s.shape)}" aria-hidden="true"></i>`;
   const distributors={usgs:'USGS ComCat',ssn:'SSN / UNAM',nrcan:'NRCan / GSC',scedc:'SCEDC / Caltech',geonet:'GeoNet'};
   // The reported magnitudes that a catalogue has: from its first one in the large catalogues, whose files have no fixed threshold.
-  const magnitudes=(c,lang)=>c.large?(([low,high])=>`M ${low} ${lang==='es'?'a':'to'} ${high}`)(c.entry.magnitude.map(m=>new Intl.NumberFormat(lang,{minimumFractionDigits:1,maximumFractionDigits:1}).format(m))):`M ≥ ${new Intl.NumberFormat(lang).format(c.minimum_magnitude)}`;
+  const magnitudes=(c,lang)=>c.large?(([low,high])=>`M ${low} ${words({en:'to',es:'a'},lang)} ${high}`)(c.entry.magnitude.map(m=>new Intl.NumberFormat(lang,{minimumFractionDigits:1,maximumFractionDigits:1}).format(m))):`M ≥ ${new Intl.NumberFormat(lang).format(c.minimum_magnitude)}`;
   const largeProfiles={
     'comcat-global':{
-      tag:['WORLD CATALOGUE · M ≥ 4','CATÁLOGO MUNDIAL · M ≥ 4'],
-      purpose:['Study the seismicity of any region of the world since 1980 with one distributor.','Estudia la sismicidad de cualquier región del mundo desde 1980 con un solo distribuidor.'],
-      science:['Literal reported magnitude types, the network of each location and depth in km.','Tipos de magnitud reportados literales, la red de cada localización y profundidad en km.'],
-      limit:['Many networks with different detection limits: numbers of records do not compare regions or periods by themselves.','Muchas redes con límites de detección distintos: los conteos por sí solos no comparan regiones ni periodos.']},
+      tag:{en:'WORLD CATALOGUE · M ≥ 4',es:'CATÁLOGO MUNDIAL · M ≥ 4'},
+      purpose:{en:'Study the seismicity of any region of the world since 1980 with one distributor.',es:'Estudia la sismicidad de cualquier región del mundo desde 1980 con un solo distribuidor.'},
+      science:{en:'Literal reported magnitude types, the network of each location and depth in km.',es:'Tipos de magnitud reportados literales, la red de cada localización y profundidad en km.'},
+      limit:{en:'Many networks with different detection limits: numbers of records do not compare regions or periods by themselves.',es:'Muchas redes con límites de detección distintos: los conteos por sí solos no comparan regiones ni periodos.'}},
     'scsn-hs2011':{
-      tag:['RELOCATED EVENTS · 1981–2011','EVENTOS RELOCALIZADOS · 1981–2011'],
-      purpose:['Examine faults of southern California with precise relative positions, in the version of 2011.','Examina fallas del sur de California con posiciones relativas precisas, en la versión de 2011.'],
-      science:['Depth in km, location method and position errors. The file does not give the type of magnitude.','Profundidad en km, método de localización y errores de posición. El archivo no da el tipo de magnitud.'],
-      limit:['Of its 502,962 records, 488,850 have their identifier in the version to 2025 too: do not add both.','De sus 502,962 registros, 488,850 tienen su identificador también en la versión a 2025: no deben sumarse.']},
+      tag:{en:'RELOCATED EVENTS · 1981–2011',es:'EVENTOS RELOCALIZADOS · 1981–2011'},
+      purpose:{en:'Examine faults of southern California with precise relative positions, in the version of 2011.',es:'Examina fallas del sur de California con posiciones relativas precisas, en la versión de 2011.'},
+      science:{en:'Depth in km, location method and position errors. The file does not give the type of magnitude.',es:'Profundidad en km, método de localización y errores de posición. El archivo no da el tipo de magnitud.'},
+      limit:{en:'Of its 502,962 records, 488,850 have their identifier in the version to 2025 too: do not add both.',es:'De sus 502,962 registros, 488,850 tienen su identificador también en la versión a 2025: no deben sumarse.'}},
     'scsn-gc2025':{
-      tag:['RELOCATED EVENTS · 1981–2025','EVENTOS RELOCALIZADOS · 1981–2025'],
-      purpose:['Examine 45 years of southern California with precise relative positions.','Examina 45 años del sur de California con posiciones relativas precisas.'],
-      science:['Depth in km, location method, type of event and of magnitude, and position errors.','Profundidad en km, método de localización, tipo de evento y de magnitud, y errores de posición.'],
-      limit:['The errors of the events located with GrowClust are relative to their cluster.','Los errores de los eventos localizados con GrowClust son relativos a su grupo.']},
+      tag:{en:'RELOCATED EVENTS · 1981–2025',es:'EVENTOS RELOCALIZADOS · 1981–2025'},
+      purpose:{en:'Examine 45 years of southern California with precise relative positions.',es:'Examina 45 años del sur de California con posiciones relativas precisas.'},
+      science:{en:'Depth in km, location method, type of event and of magnitude, and position errors.',es:'Profundidad en km, método de localización, tipo de evento y de magnitud, y errores de posición.'},
+      limit:{en:'The errors of the events located with GrowClust are relative to their cluster.',es:'Los errores de los eventos localizados con GrowClust son relativos a su grupo.'}},
     'scedc-qtm':{
-      tag:['SMALLEST EVENTS · 2008–2017','EVENTOS MÁS PEQUEÑOS · 2008–2017'],
-      purpose:['Look at the smallest earthquakes of southern California, found by comparing recordings with templates.','Observa los sismos más pequeños del sur de California, hallados al comparar los registros con plantillas.'],
-      science:['Depth in km, relocated or not, and how each event was detected. The file does not give the type of magnitude.','Profundidad en km, relocalizado o no, y cómo se detectó cada evento. El archivo no da el tipo de magnitud.'],
-      limit:['Its authors estimate about 5 % of false detections at the threshold of this file.','Sus autores estiman cerca de un 5 % de detecciones falsas con el umbral de este archivo.']},
+      tag:{en:'SMALLEST EVENTS · 2008–2017',es:'EVENTOS MÁS PEQUEÑOS · 2008–2017'},
+      purpose:{en:'Look at the smallest earthquakes of southern California, found by comparing recordings with templates.',es:'Observa los sismos más pequeños del sur de California, hallados al comparar los registros con plantillas.'},
+      science:{en:'Depth in km, relocated or not, and how each event was detected. The file does not give the type of magnitude.',es:'Profundidad en km, relocalizado o no, y cómo se detectó cada evento. El archivo no da el tipo de magnitud.'},
+      limit:{en:'Its authors estimate about 5 % of false detections at the threshold of this file.',es:'Sus autores estiman cerca de un 5 % de detecciones falsas con el umbral de este archivo.'}},
     'geonet-nz':{
-      tag:['NATIONAL CATALOGUE · 1987–2025','CATÁLOGO NACIONAL · 1987–2025'],
-      purpose:['Study the seismicity of New Zealand with the records of its national network.','Estudia la sismicidad de Nueva Zelanda con los registros de su red nacional.'],
-      science:['Depth in km, type of magnitude and type of event. Quarry blasts and other types start hidden.','Profundidad en km, tipo de magnitud y tipo de evento. Las voladuras de cantera y otros tipos empiezan ocultos.'],
-      limit:['The change of processing system in 2012 caused steps in the magnitudes.','El cambio de sistema de procesamiento en 2012 causó escalones en las magnitudes.']}
+      tag:{en:'NATIONAL CATALOGUE · 1987–2025',es:'CATÁLOGO NACIONAL · 1987–2025'},
+      purpose:{en:'Study the seismicity of New Zealand with the records of its national network.',es:'Estudia la sismicidad de Nueva Zelanda con los registros de su red nacional.'},
+      science:{en:'Depth in km, type of magnitude and type of event. Quarry blasts and other types start hidden.',es:'Profundidad en km, tipo de magnitud y tipo de evento. Las voladuras de cantera y otros tipos empiezan ocultos.'},
+      limit:{en:'The change of processing system in 2012 caused steps in the magnitudes.',es:'El cambio de sistema de procesamiento en 2012 causó escalones en las magnitudes.'}}
   };
   function profile(c,lang='en'){
-    const es=lang==='es',pair=(en,sp)=>es?sp:en;
-    if(c.large){const own=largeProfiles[c.id]||{tag:[c.id,c.id],purpose:['',''],science:['',''],limit:['','']},k=es?1:0;return {
-      tag:own.tag[k],purpose:own.purpose[k],science:own.science[k],
+    const pair=both(lang);
+    if(c.large){const none={en:'',es:''},own=largeProfiles[c.id]||{tag:{en:c.id,es:c.id},purpose:none,science:none,limit:none};return {
+      tag:words(own.tag,lang),purpose:words(own.purpose,lang),science:words(own.science,lang),
       adapter:pair('Provider identifier retained · columns packed from the original files, derived again and compared in every publication','Identificador del proveedor conservado · columnas empaquetadas de los archivos originales, que se derivan de nuevo y se comparan en cada publicación'),
-      limit:own.limit[k],abbr:identity(c).label};}
+      limit:words(own.limit,lang),abbr:identity(c).label};}
     if(c.id==='usgs-na-2020-2025')return {
       tag:pair('COMMON COMPARISON WINDOW','VENTANA COMÚN DE COMPARACIÓN'),
       purpose:pair('Compare countries within one distributor and the same 2020–2025 window.','Compara países con un distribuidor y la misma ventana 2020–2025.'),
@@ -78,7 +81,7 @@
       purpose:pair('Explore the Mexico-region snapshot and inspect retained product revisions separately.','Explora la instantánea regional de México y consulta por separado las revisiones conservadas.'),
       science:pair('Reported origins, magnitude types and uncertainties retain their source semantics.','Orígenes, tipos de magnitud e incertidumbres mantienen su significado de origen.'),
       adapter:pair('ComCat ID retained · exact ID overlap flagged against USGS North America','ID ComCat conservado · coincidencia exacta marcada frente a USGS Norteamérica'),
-      limit:pair('The two USGS packages can share events; overlap flags retain both source rows.','Los dos paquetes USGS pueden compartir eventos; las marcas conservan ambas filas.'),abbr:'USGS · MX'};
+      limit:pair('The catalogues of the USGS can share events; overlap flags retain every source row.','Los catálogos del USGS pueden compartir eventos; las marcas conservan todas las filas.'),abbr:'USGS · MX'};
     if(c.provider==='ssn')return {
       tag:pair('DIRECT NATIONAL OBSERVATIONS','OBSERVACIONES NACIONALES DIRECTAS'),
       purpose:pair('Examine SSN/UNAM records through 6 November 2026, including offshore observations.','Examina registros SSN/UNAM hasta el 6 de noviembre de 2026, incluidos los de mar adentro.'),
@@ -93,31 +96,31 @@
       limit:pair('Source depth unit is undocumented: excluded from km summaries and depth filters.','Unidad de profundidad no documentada: se excluye de resúmenes y filtros en km.'),abbr:'NRCan · CA'};
   }
   function cards(catalogs,{lang='en',verified=()=>false,active=''}={}){
-    const es=lang==='es',text=(en,sp)=>es?sp:en,n=x=>new Intl.NumberFormat(lang).format(x),e=escape;
-    return catalogs.map(c=>{const p=profile(c,lang),label=c.label?.[lang]||c.label?.en||c.id,s=identity(c),selected=isSelected(c,active);
+    const text=both(lang),n=x=>new Intl.NumberFormat(lang).format(x),e=escape;
+    return catalogs.map(c=>{const p=profile(c,lang),label=c.label&&words(c.label,lang)||c.id,s=identity(c),selected=isSelected(c,active);
       const left=(c.years[0]-1900)/126*100,width=Math.max(1,(c.years[1]-c.years[0])/126*100);
       const distributor=distributors[c.provider]||c.provider_name;
       const files=c.large?`<a href="${e(c.entry.source_page)}" target="_blank" rel="noopener noreferrer">${text('Provider','Proveedor')} ↗</a><a href="${e(c.manifest_url)}" download>${text('Manifest','Manifiesto')}</a>`:`<a href="${e(c.events_url)}" download>JSON</a><a href="${e(c.manifest_url)}" download>${text('Manifest','Manifiesto')}</a>`;
-      const credit=c.large?`<p>${text('Cite as','Cítese como')}: ${c.entry.citation.map(e).join(' ')}</p>`:'';
+      const credit=c.large?`<p>${labelled(text('Cite as','Cítese como'),c.entry.citation.map(e).join(' '))}</p>`:'';
       return `<article class="source-card source-contract${selected?' is-active':''}" data-source-card="${e(c.id)}" style="--catalogue-color:${s.color}"><header><span class="source-number">${swatch(s)}${e(s.code)}</span><div><span class="source-provider">${e(distributor)}</span><h3><button type="button" class="source-select-title" data-source-catalog="${e(c.id)}">${e(p.abbr)} ↗</button></h3></div><span class="source-record-total">${n(c.event_count)}<small>${text('source rows','filas de origen')}</small></span></header><p class="source-map-identity">${swatch(s)}${text('Map symbol','Símbolo en el mapa')} · ${e(s.code)}${selected?' · '+text('Active selection','Selección activa'):''}</p><p class="source-role">${e(p.tag)}</p><p class="source-purpose">${e(p.purpose)}</p><div class="source-times"><b>${c.years[0]}–${c.years[1]}</b><span>${e(magnitudes(c,lang))}</span></div><div class="source-timeline" aria-label="${e(label)}"><i style="left:${left}%;width:${width}%"></i></div><div class="source-time-axis"><span>1900</span><span>2026</span></div><dl><div><dt>${text('Seismological use','Uso sismológico')}</dt><dd>${e(p.science)}</dd></div><div><dt>${text('Computational contract','Contrato computacional')}</dt><dd>${e(p.adapter)}</dd></div></dl><p class="source-caution">${e(p.limit)}</p><div class="source-card-controls"><button data-source-catalog="${e(c.id)}">${text('Explore records','Explorar registros')} ↗</button>${files}</div><details class="source-proof"><summary>${verified(c.id)?'✓ '+text('SHA-256 verified in this session','SHA-256 verificado en esta sesión'):text('Preserved package · SHA-256','Paquete conservado · SHA-256')}</summary><code class="hash">${e(c.sha256)}</code><p>${e(label)}</p>${credit}</details></article>`;
     }).join('');
   }
   // A joint view has the four catalogues of North America, or all of them.
   const isSelected=(c,active)=>active===c.id||active==='world-catalogs'||active==='all-catalogs'&&!c.large;
   function inputs(catalogs,lang='en',active=''){
-    return catalogs.map(c=>{const p=profile(c,lang),s=identity(c);return `<button type="button" class="workbench-source ${isSelected(c,active)?'is-active':''}" data-workbench-catalog="${escape(c.id)}" style="--catalogue-color:${s.color}"><span class="workbench-source-name">${swatch(s)}<span class="source-code">${s.code}</span>${escape(p.abbr)}</span><b>${new Intl.NumberFormat(lang).format(c.event_count)}</b><small>${c.years[0]}–${c.years[1]} · ${escape(magnitudes(c,lang))}</small></button>`;}).join('');
+    return catalogs.map(c=>{const p=profile(c,lang),s=identity(c);return `<button type="button" class="workbench-source ${isSelected(c,active)?'is-active':''}" data-workbench-catalog="${escape(c.id)}" aria-pressed="${isSelected(c,active)}" style="--catalogue-color:${s.color}"><span class="workbench-source-name">${swatch(s)}<span class="source-code">${s.code}</span>${escape(p.abbr)}</span><b>${new Intl.NumberFormat(lang).format(c.event_count)}</b><small>${c.years[0]}–${c.years[1]} · ${escape(magnitudes(c,lang))}</small></button>`;}).join('');
   }
   function focus(catalogs,{lang='en',active='',selectedRows=0,selectionLabel='',extent=()=>null,verified=()=>false}={}){
-    const es=lang==='es',t=(en,sp)=>es?sp:en,n=v=>new Intl.NumberFormat(lang).format(v),e=escape;
+    const t=both(lang),n=v=>new Intl.NumberFormat(lang).format(v),e=escape;
     const c=catalogs.find(c=>c.id===active),members=catalogs.filter(c=>isSelected(c,active)),many=members.some(c=>c.large);
-    const count=(k,capital)=>{const word=(es?{3:'tres',4:'cuatro',5:'cinco',9:'nueve'}:{3:'three',4:'four',5:'five',9:'nine'})[k]||String(k);return capital?word[0].toUpperCase()+word.slice(1):word;};
+    const count=(k,capital)=>{const word={3:t('three','tres'),4:t('four','cuatro'),5:t('five','cinco'),9:t('nine','nueve')}[k]||String(k);return capital?word[0].toUpperCase()+word.slice(1):word;};
     const total=count(members.length,true),providers=count(new Set(members.map(c=>c.provider)).size);
-    if(!c)return `<div class="source-focus-heading"><p class="eyebrow">${t('SOURCE IDENTITY','IDENTIDAD DE ORIGEN')}</p><h3>${t(`${total} catalogues, ${providers} distributors`,`${total} catálogos, ${providers} distribuidores`)}</h3></div><div class="source-focus-count"><strong>${n(selectedRows)}</strong><span>${t('selected source rows','filas de origen seleccionadas')}</span></div><div class="source-focus-combined">${members.map(c=>{const s=identity(c);return `<span style="--catalogue-color:${s.color}">${swatch(s)}<b>${s.code} ${e(s.label)}</b><small>${n(c.event_count)}</small></span>`;}).join('')}</div><p>${many?t('Each catalogue keeps its original identifiers, period and reported values. The same earthquake can be in several of them: 97 % of the records of the 2011 catalogue of California have their identifier in the 2025 one, and 62 % of those of USGS Mexico in the global one.','Cada catálogo conserva sus identificadores, periodo y valores reportados. Un mismo sismo puede estar en varios: el 97 % de los registros del catálogo de California de 2011 tiene su identificador en el de 2025, y el 62 % de los de USGS México en el global.'):t('Each package keeps its original identifiers, period, reported values and input hashes. Exact USGS ID overlaps retain both source rows.','Cada paquete conserva sus identificadores, periodo, valores reportados y hashes. Las coincidencias exactas de ID USGS retienen ambas filas de origen.')}</p><p class="source-focus-limit">${t('Overlaying records does not create independent physical earthquakes or a homogenized magnitude scale.','Superponer registros no crea sismos físicos independientes ni una escala de magnitud homogénea.')}</p>`;
+    if(!c)return `<div class="source-focus-heading"><div><p class="eyebrow">${t('SOURCE IDENTITY','IDENTIDAD DE ORIGEN')}</p><h3>${t('{total} catalogues, {providers} distributors','{total} catálogos, {providers} distribuidores',{total,providers})}</h3></div></div><div class="source-focus-count"><strong>${n(selectedRows)}</strong><span>${t('selected source rows','filas de origen seleccionadas')}</span></div><div class="source-focus-combined">${members.map(c=>{const s=identity(c);return `<span style="--catalogue-color:${s.color}">${swatch(s)}<b>${s.code} ${e(s.label)}</b><small>${n(c.event_count)}</small></span>`;}).join('')}</div><p>${many?t('Each catalogue keeps its original identifiers, period and reported values. The same earthquake can be in several of them: 97 % of the records of the 2011 catalogue of California have their identifier in the 2025 one, and 62 % of those of USGS Mexico in the global one.','Cada catálogo conserva sus identificadores, periodo y valores reportados. Un mismo sismo puede estar en varios: el 97 % de los registros del catálogo de California de 2011 tiene su identificador en el de 2025, y el 62 % de los de USGS México en el global.'):t('Each package keeps its original identifiers, period, reported values and input hashes. Exact USGS ID overlaps retain both source rows.','Cada paquete conserva sus identificadores, periodo, valores reportados y hashes. Las coincidencias exactas de ID USGS retienen ambas filas de origen.')}</p><p class="source-focus-limit">${t('Overlaying records does not create independent physical earthquakes or a homogenized magnitude scale.','Superponer registros no crea sismos físicos independientes ni una escala de magnitud homogénea.')}</p>`;
     const s=identity(c),p=profile(c,lang),time=extent(c.id),dates=time?.first&&time?.last?`${time.first} → ${time.last}`:t('Select this source to inspect its observed interval.','Selecciona esta fuente para consultar su intervalo observado.');
     const idLabel=c.large?t('Original identifier of the provider retained','Identificador original del proveedor conservado'):c.identifier_kind==='derived_row_key'?t('Derived row key; no official event ID supplied','Clave de fila derivada; sin ID oficial suministrado'):t('Original ComCat event identifier retained','Identificador original de evento ComCat conservado');
     const magLabel=c.magnitude_type_status==='not_provided_in_source'?t('Type unreported; not converted to Mw','Tipo no reportado; sin conversión a Mw'):t('Literal reported types retained; no conversion','Tipos reportados literales; sin conversión');
     const depthLabel=c.provider==='usgs'||c.depth_unit==='km'?t('Documented kilometres','Kilómetros documentados'):t('Raw value only; unit undocumented','Sólo valor crudo; unidad no documentada');
-    return `<div class="source-focus-heading" style="--catalogue-color:${s.color}"><span class="source-focus-symbol">${swatch(s)}</span><div><p class="eyebrow">${t('ACTIVE CATALOGUE','CATÁLOGO ACTIVO')} · ${s.code}</p><h3>${e(s.label)}</h3><p>${e(c.provider_name)}</p></div></div><div class="source-focus-count"><strong>${n(selectedRows)}</strong><span>${t('selected of','seleccionadas de')} ${n(c.event_count)} ${t('source rows','filas de origen')}</span></div><p class="source-focus-selection">${e(selectionLabel)}</p><dl class="source-focus-fields"><div><dt>${t('Coverage','Cobertura')}</dt><dd>${e(c.label?.[lang]||c.label?.en||c.id)} · ${e(magnitudes(c,lang))}</dd></div><div><dt>${t('Record identity','Identidad de fila')}</dt><dd>${idLabel}</dd></div><div><dt>${t('Magnitude type','Tipo de magnitud')}</dt><dd>${magLabel}</dd></div><div><dt>${t('Depth','Profundidad')}</dt><dd>${depthLabel}</dd></div></dl><p class="source-focus-limit">${e(p.limit)}</p><details class="source-focus-proof"><summary>${t('UTC interval and source evidence','Intervalo UTC y evidencia de origen')}</summary><p>${e(dates)}</p><p>${verified(c.id)?'✓ '+t('Package SHA-256 verified in this session','SHA-256 del paquete verificado en esta sesión'):t('Preserved source hash','Hash de origen conservado')}</p><code>${e(c.sha256)}</code>${c.large?`<p>${e(c.entry.note[lang]||c.entry.note.en)}</p><p><b>${t('Cite as','Cítese como')}</b> ${c.entry.citation.map(e).join(' ')}</p><p><b>${t('Terms','Condiciones')}</b> ${e(c.entry.terms[lang]||c.entry.terms.en)}</p><div><a href="${e(c.entry.source_page)}" target="_blank" rel="noopener noreferrer">${t('Provider','Proveedor')} ↗</a>`:`<div><a href="${e(c.events_url)}" download>JSON</a>`}<a href="${e(c.manifest_url)}" download>${t('Manifest','Manifiesto')}</a></div></details>`;
+    return `<div class="source-focus-heading" style="--catalogue-color:${s.color}"><span class="source-focus-symbol">${swatch(s)}</span><div><p class="eyebrow">${t('ACTIVE CATALOGUE','CATÁLOGO ACTIVO')} · ${s.code}</p><h3>${e(s.label)}</h3><p>${e(c.provider_name)}</p></div></div><div class="source-focus-count"><strong>${n(selectedRows)}</strong><span>${t('selected of {n} source rows','seleccionadas de {n} filas de origen',{n:n(c.event_count)})}</span></div><p class="source-focus-selection">${e(selectionLabel)}</p><dl class="source-focus-fields"><div><dt>${t('Coverage','Cobertura')}</dt><dd>${e(c.label&&words(c.label,lang)||c.id)} · ${e(magnitudes(c,lang))}</dd></div><div><dt>${t('Record identity','Identidad de fila')}</dt><dd>${idLabel}</dd></div><div><dt>${t('Magnitude type','Tipo de magnitud')}</dt><dd>${magLabel}</dd></div><div><dt>${t('Depth','Profundidad')}</dt><dd>${depthLabel}</dd></div></dl><p class="source-focus-limit">${e(p.limit)}</p><details class="source-focus-proof"><summary>${t('UTC interval and source evidence','Intervalo UTC y evidencia de origen')}</summary><p>${e(dates)}</p><p>${verified(c.id)?'✓ '+t('Package SHA-256 verified in this session','SHA-256 del paquete verificado en esta sesión'):t('Preserved source hash','Hash de origen conservado')}</p><code>${e(c.sha256)}</code>${c.large?`<p>${e(c.entry.note[lang]||c.entry.note.en)}</p><p><b>${t('Cite as','Cítese como')}</b> ${c.entry.citation.map(e).join(' ')}</p><p><b>${t('Terms','Condiciones')}</b> ${e(c.entry.terms[lang]||c.entry.terms.en)}</p><div><a href="${e(c.entry.source_page)}" target="_blank" rel="noopener noreferrer">${t('Provider','Proveedor')} ↗</a>`:`<div><a href="${e(c.events_url)}" download>JSON</a>`}<a href="${e(c.manifest_url)}" download>${t('Manifest','Manifiesto')}</a></div></details>`;
   }
   function intervalPosition(range){
     const start=Date.UTC(1900,0,1),end=Date.UTC(2027,0,1),first=Date.parse(range?.first),last=Date.parse(range?.last);
@@ -126,7 +129,7 @@
     return {left:left*100,width:(right-left)*100,first:range.first,last:range.last};
   }
   function timeline(catalogs,{lang='en',active='',extent=()=>null}={}){
-    const es=lang==='es',t=(en,sp)=>es?sp:en,n=v=>new Intl.NumberFormat(lang).format(v),e=escape;
+    const t=both(lang),n=v=>new Intl.NumberFormat(lang).format(v),e=escape;
     const axis=[1900,1920,1940,1960,1980,2000,2026].map(year=>`<span style="left:${(Date.UTC(year,0,1)-Date.UTC(1900,0,1))/(Date.UTC(2027,0,1)-Date.UTC(1900,0,1))*100}%">${year}</span>`).join('');
     return `<div class="source-tracks-axis">${axis}</div>`+catalogs.map(c=>{const s=identity(c),range=intervalPosition(extent(c.id)),selected=isSelected(c,active);
       const actual=range?`${range.first.replace('T',' ').replace('Z',' UTC')} → ${range.last.replace('T',' ').replace('Z',' UTC')}`:t('Observed interval available after verified loading','Intervalo observado disponible tras carga verificada');

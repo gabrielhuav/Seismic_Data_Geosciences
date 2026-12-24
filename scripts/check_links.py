@@ -29,7 +29,8 @@ REVERSE_GEOCODER_PARAMS = re.compile(r"""
     \s*lat\s*:\s*String\(\s*p\.lat\s*\)\s*,
     \s*lon\s*:\s*String\(\s*\(\(\s*p\.lng\s*\+\s*180\s*\)\s*%\s*360\s*\+\s*360\s*\)\s*%\s*360\s*-\s*180\s*\)\s*,
     \s*zoom\s*:\s*['"]10['"]\s*,
-    \s*['"]accept-language['"]\s*:\s*en\(\)\s*\?\s*['"]en['"]\s*:\s*['"]es['"]\s*\}\s*\)
+    \s*['"]accept-language['"]\s*:\s*(?:page\(\)\?\.packs\?\.\[getLanguage\(\)\]\?\.tag\s*\|\|\s*)?
+    \(?\s*(?:en\(\)\s*\?\s*['"]en['"]\s*:\s*['"]es['"]|getLanguage\(\)\s*===\s*['"]es['"]\s*\?\s*['"]es['"]\s*:\s*['"]en['"])\s*\)?\s*\}\s*\)
 """, re.X)
 CSS_URL = re.compile(r"url\(\s*['\"]?([^)'\"\s]+)", re.I)
 LOCAL_JSON = re.compile(r"['\"]((?:data|vendor)/[^'\"\s$]+)['\"]")

@@ -10,9 +10,11 @@ evidence that this subsequent revision has been deployed.
 ## Simplified access and historical tools
 
 **Simple view** starts with three large task buttons: historical map, descriptive
-statistics and personal report. Each opens a short form for a single catalogue,
-its complete footprint or a Mexico/Canada/USA land class, and an optional state or
-province with recorded rows. Years and minimum reported magnitude can be adjusted;
+statistics and personal report. Each opens a short form for one of the nine catalogues,
+its complete footprint or one of the countries with records, and an optional state or
+province with recorded rows. Every option of a menu says how many records it has in the
+whole catalogue. A large catalogue is downloaded when it is chosen, with its progress and
+a button to stop, and a failed or stopped download goes back to the previous catalogue. Years and minimum reported magnitude can be adjusted;
 the literal magnitude type is optional. When all types are selected, statistics
 remain separated by catalogue and exact type, with an explicit unknown-type group.
 The form shows the source's actual coverage; SSN 2026 is a partial year.
@@ -29,13 +31,21 @@ The report path reuses existing record CSV, analysis/query-evidence JSON, ZIP,
 downloadable HTML and printable report-preview actions. PDF is produced by the
 browser print dialog from that report; no server-side or autonomous PDF generator
 is implied. Exports reapply the stored selection and reject unavailable or invalid
-data. None of the four input packages is rewritten.
+data. No input package is rewritten.
 
 **Historical Top 10** automatically loads all four preserved catalogues and
 displays a result from their full footprint, including archived offshore rows.
-Country/state are the two simple controls; changes recompute automatically.
-Catalogue, literal magnitude type and UTC years remain in a closed advanced
+Catalogue, country and state are the simple controls; changes recompute automatically.
+Literal magnitude type and UTC years remain in a closed advanced
 panel. A load failure offers retry and does not silently rank a partial set.
+
+Any one of the nine catalogues can be ranked alone. A large one is downloaded when it is
+chosen. Its map is the whole world and joins both sides of the 180° meridian; its result has the
+schema `seismic-large-reported-top10/1` and says how many records the criteria leave out:
+those without magnitude and those of other types, such as quarry blasts. There is no
+joint list of the nine, because it would repeat the same earthquake with several
+magnitudes; the ten largest of the nine are those of world ComCat, which a button opens.
+**Open record** shows a record of a large catalogue in Explore.
 
 The result orders reported numerical magnitudes, not a homogeneous Mw scale or
 the strongest earthquakes ever. Every row displays source and exact type, with
@@ -55,7 +65,7 @@ reverse chronology or create false update ties. Alternatives are also
 exported as provenance rows. SSN/NRCan and possible observations
 of one physical event across agencies are not reconciled and can occupy multiple
 ranks. Coverage remains archive-specific; footprint cannot restore unarchived
-events such as Alaska1964. Advanced single-source/type selection remains available.
+events such as the 1964 Alaska earthquake. Advanced single-source/type selection remains available.
 
 **Historical proximity** identifies direct pairs of large reported epicentres in
 one catalogue and exact type, with default M >= 7 and distance <= 100 km. It uses
@@ -67,7 +77,9 @@ Every unordered pair of distinct source keys is
 evaluated. There are no transitive clusters: A close to B and B close to C does
 not imply A close to C. The initial SSN-footprint view keeps its missing magnitude
 type explicit. Other catalogues, periods, countries and recorded subdivisions
-remain selectable, including honest empty outcomes.
+remain selectable, including honest empty outcomes. The five large catalogues are
+consulted one at a time, with all their magnitude types unless one is chosen, and the page
+says plainly when they have too few records of M >= 7.
 
 An optional country/subdivision context adds unassigned or offshore rows within
 100 km of the selected generalized land boundary. The minimum distance is to
@@ -88,10 +100,10 @@ records are retained without an independence claim. SSN/NRCan derived row keys d
 not become official physical-event IDs. A zero-pair result does not establish
 safety. Unapplied criteria disable downloads of stale results.
 
-**Help and about** provides interface version `2026.11.10`, the human authors,
-academic contact `ghurtadoa@ipn.mx`, repository/issue links, twelve searchable
-ES/EN questions and answers, and licence information. Code is MIT-licensed;
-SSN/UNAM, NRCan, USGS and third-party component/data rights remain separate. The
+**Help and about** provides the interface version, the human authors,
+academic contact `ghurtadoa@ipn.mx`, repository/issue links, fifteen searchable
+questions and answers in each language, and licence information. Code is MIT-licensed;
+SSN/UNAM, NRCan, USGS, SCEDC, GeoNet and third-party component/data rights remain separate. The
 interface version is distinct from each frozen catalogue's observation dates.
 The local files `quick-start.js` and `history-explorer.js` implement these views
 without Docker, a backend database or a new remote data service. Local code and
@@ -107,7 +119,7 @@ filters, map extent, source values or result ordering.
 
 Home explains the source → query → analysis → export workflow and the actual static
 architecture. It identifies navigable historical snapshots rather than a real-time
-event feed. Sources lists the four packaged catalogues from three distributors,
+event feed. Sources lists the packaged catalogues, nine from five distributors,
 their counts, year coverage, reported-magnitude selection, key/unit semantics,
 package/manifest download links and package SHA-256. Selecting a row loads that
 catalogue into the existing map and record table. Its integration explanation
@@ -137,8 +149,29 @@ forecasts are implemented in this revision.
 Scientific exports are disabled while source bytes are loading or predicates are
 invalid. In that state the analysis view clears stale values. Language, theme and
 appearance changes relabel/redraw the view without changing the selected records.
-The Spanish page writes numbers as in Mexico, 4,613,668 and 7.2; `preferences.js`
-asks for that format wherever a module asks for `es`.
+
+### Languages
+
+The page opens in English. The menu of its header changes it to Spanish or to
+French, and the address keeps the choice (`lang=es`, `lang=fr`); an unknown language
+gives English. The Spanish page writes numbers as in Mexico, 4,613,668 and 7.2. The
+French page writes a thin space between thousands and keeps the decimal point of the
+source data, 4 613 668 and 7.2, because source values, SQL and CSV stand beside
+computed ones. `preferences.js` gives both formats wherever a module asks for `es` or
+`fr`.
+
+English and Spanish are side by side in the code. A further language is one file, such
+as `system/dist/lang/fr.js`: the messages by their key and the other texts by their
+English words. What a language does not have is shown in English, and
+`tests/test_languages.cjs` stops the publication when any text of the page or of its
+data is missing. The names of countries and subdivisions come from Natural Earth
+(`scripts/build_place_names.py`) and are read only in that language.
+
+A language never changes the selected records. The descriptions of places are those of
+each provider, in its own language; when a country or a state is looked for by its
+French name, the query and its address keep the English one. The study of sequences
+has its texts in English and in Spanish. The French texts were translated with AI
+assistance and a native speaker has not reviewed them yet: corrections are welcome.
 
 The frontend checks exercise navigation/query preservation, source inventory,
 real-data summary agreement, matching report/query IDs and input hashes, CSV/JSON/
@@ -491,7 +524,9 @@ map/DOM stubs and make no network requests; remote imagery availability is check
 separately in the real browser. Contrast
 checks cover principal text pairs at 4.5:1 and focus/marker pairs at 3:1; these
 checks do not constitute a full accessibility conformance audit. The label check
-covers both interface languages and referenced HTML identifiers.
+covers English and Spanish and the referenced HTML identifiers;
+`node --expose-internals tests/test_languages.cjs` reads every text of the modules and
+of their data and looks for it in each further language.
 
 Composition tests additionally verify collision-free qualified keys, unchanged
 source fields, per-source hashes, source-row order, explicit nulls and exact
@@ -504,8 +539,10 @@ Final visual review and manuscript screenshots use the completed interface in a
 real browser. The historical water and public-works projects were inspected as
 interaction references and remain unchanged.
 
-The two new local suites cover simplified-form validation, available regional
-choices, source coverage and help content, plus Top 10 ordering, literal-type and
+The suites of these views cover simplified-form validation, available regional
+choices, source coverage and help content, the menus and the lists of the large
+catalogues against plain loops over their rows, their downloads (progress, stop,
+failure, late answers), plus Top 10 ordering, literal-type and
 unknown-depth preservation, direct-pair selection, geodesic edge cases, contextual
 offshore inclusion, antimeridian display copies and complete CSV/JSON evidence.
 The maintained Python oracle `scripts/audit_historical_views.py` independently
@@ -530,7 +567,8 @@ visual or physical-device testing.
 ## Candidate 2026.11.11.1
 
 Home and Atlas provide taller real maps. Hue and shape continue to identify the
-source; within a hue, reported-M lightness bands are <3, 3–<5, 5–<7 and ≥7.
+source; within a hue, reported-M lightness bands are <3, 3–<5, 5–<7 and ≥7. The
+larger magnitudes have the darker tones, or the lighter ones when the page is dark.
 The <3 band is currently unoccupied because the retained packages start at 3.5;
 the display never invents small earthquakes or magnitude-scale equivalence.
 Descriptive cards, the 0.2-M histogram and annual counts share the same engine.
@@ -544,7 +582,8 @@ Top 10 offsets only overlapping rank labels, with leader lines to the original
 epicentres; source coordinates and exports remain unchanged.
 
 A coordinate panel shows latitude/longitude and approximate Natural Earth land
-context. Locality lookup is an explicit, cached Nominatim request, limited to one
+context. On small screens it appears when a point of the map is touched and leaves when
+the map moves. Locality lookup is an explicit, cached Nominatim request, limited to one
 request per 1.1 seconds, without mousemove requests or background scans. It sends
 the selected map point, not device geolocation. OSM returns approximate mapped
 localities, not guaranteed exact addresses. The external service did not respond

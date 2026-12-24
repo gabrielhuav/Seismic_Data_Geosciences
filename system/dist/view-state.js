@@ -16,7 +16,7 @@
   const extraKeys = {dateFrom: 'dfrom', dateTo: 'dto', depthMin: 'dmin', kindA: 'ka', kindB: 'kb', catalogs: 'in'};
   const worldCatalog = 'world-catalogs';
   const tabs = ['home', 'catalog', 'sources', 'analysis', 'comparison', 'revisions', 'sql', 'methods','quick','top','recurrence','help','sequences','figures','large'];
-  const sorts = ['recent', 'oldest', 'mag'];
+  const sorts = ['recent', 'oldest', 'mag'], languages = ['en', 'es', 'fr'];
   const defaultCatalog = 'usgs-na-2020-2025', legacyCatalog = 'usgs-mx-historical';
   const bases = ['local', 'osm', 'osm-hot', 'usgs-topo', 'nasa-blue-marble'];
   const unmSourceCodes = Object.freeze(['unm', 'us_unm']);
@@ -140,7 +140,7 @@
     if (!checked.valid) invalid.push(...checked.errors);
     const view = {filters: checked.valid ? checked.filters : initial, lang: 'en', tab: 'catalog', sort: 'recent', revision: '', event: '', map: null, catalog, base: 'local'};
     if (!params.size) view.tab = 'home';
-    for (const [key, allowed] of [['lang', ['es', 'en']], ['tab', tabs], ['sort', sorts]]) {
+    for (const [key, allowed] of [['lang', languages], ['tab', tabs], ['sort', sorts]]) {
       if (params.has(key)) {
         if (allowed.includes(params.get(key))) view[key] = params.get(key); else invalid.push(key);
       }
@@ -171,7 +171,7 @@
   // `view.world` is a selection with events of the large catalogues, and `view.definition` the entry of its catalogue.
   function serialize(view, base) {
     const checked = validateFilters(view.filters, {catalog: view.definition || (view.filters.unmOnly ? null : {})}), {world = false} = view;
-    if (!checked.valid || !tabs.includes(view.tab) || !sorts.includes(view.sort) || !['es', 'en'].includes(view.lang)) throw Error('Invalid view');
+    if (!checked.valid || !tabs.includes(view.tab) || !sorts.includes(view.sort) || !languages.includes(view.lang)) throw Error('Invalid view');
     if (checked.filters.unmOnly && (view.catalog || legacyCatalog) !== legacyCatalog) throw Error('UNM attribution requires the Mexico catalogue');
     if (checked.filters.admin1 && !world && (!validHash(view.admin1Geography) || !validHash(view.geography))) throw Error('Admin-1 views require country and subdivision index hashes');
     const url = new URL(base); url.search = ''; url.hash = '';

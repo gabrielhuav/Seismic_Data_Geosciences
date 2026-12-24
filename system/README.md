@@ -114,7 +114,8 @@ radius without relocating either source's observations. Historical `?figure=`
 routes keep their original IDs and numbering.
 
 Unversioned entry opens Home with all four catalogues and their 287,936 source
-rows on the map, with English as the default and Spanish available. The eight
+rows on the map, with English as the default and Spanish and French available.
+The eight
 baseline workspaces connect Home, Catalogue, Sources, Analysis, Revisions,
 Evidence/methods, SQL and country comparison. Home is a working source-to-output
 pipeline: four input buttons and an explicit combined choice control the live
@@ -133,29 +134,36 @@ conversion or cross-provider event reconciliation is inferred.
 Four local access tools extend the eight baseline workspaces; Sequences, Article
 figures and Large catalogues complete the fifteen-area application. **Simple
 view** offers three large task buttons: historical map, descriptive statistics
-and personal report. A short source/place form narrows the catalogue footprint
-to an optional Mexico/Canada/USA land class and recorded state/province; years,
-minimum reported M and exact type are adjustable. The form reuses the ordinary
+and personal report. A short form takes one of the nine catalogues, its whole area or
+one of the countries with records, and a recorded state/province; years,
+minimum reported M and exact type are adjustable. A large catalogue is downloaded
+when it is chosen, with its progress and a way to stop. The form reuses the ordinary
 loader/filter engine, shared map, descriptive summaries and existing record CSV,
 analysis/query-evidence JSON, ZIP and HTML report actions. PDF comes from the
 browser print/save dialogue. The full workspace retains the applied selection.
 Unknown types remain separate, and SSN's 2026 coverage is visibly partial.
 
-**Historical Top 10** ranks at most ten available source records in one catalogue,
-literal magnitude-type group, UTC-year interval and region. `NA` means the union
+**Historical Top 10** ranks at most ten available source records. It opens with the
+four catalogues of North America together, and any one of the nine can be chosen, with
+its magnitude types, a UTC-year interval and a region. `NA` means the union
 of Mexico/Canada/USA land classes; country, recorded first-order unit and complete
 catalogue footprint are distinct choices. The footprint may include offshore and
-other land classes. Sorting uses reported M descending, UTC time ascending and
+other land classes. There is no joint list of the nine, which would repeat the same
+earthquake with several magnitudes; the ten largest of the nine are those of world ComCat. Sorting uses reported M descending, UTC time ascending and
 source key ascending, with no expansion for ties at the tenth value. Numbered
 Leaflet markers, ranking, table and CSV/JSON evidence preserve the same records.
 This is a ranking within the selected archive, not the strongest earthquakes ever:
 USGS North America covers only 2020–2025, NRCan 1985–2019, the frozen Mexico snapshot
-has its nominal 1900–2026 window, and direct SSN ends on 6 November 2026.
+has its nominal 1900–2026 window, and direct SSN ends on 6 November 2026. The five
+large ones begin between 1980 and 2008. In them, the records without magnitude and those
+of other types, such as quarry blasts, are left out, and the page says how many.
 
 **Historical proximity** displays direct pairs of reported M >= 7 epicentres
 within a chosen 25/50/100/200 km radius (default 100 km), from one catalogue and
 literal type. Inclusive haversine distance uses spherical radius 6,371.0088 km.
-The default SSN-footprint view expressly retains its unknown magnitude type.
+The default SSN-footprint view expressly retains its unknown magnitude type. The
+large catalogues are consulted one at a time, and the page says so when their records of
+M >= 7 are too few to say anything.
 Links do not form transitive clusters or verified repeating earthquakes. Optional
 country/state context includes unassigned/offshore rows within 100 km of finite
 great-circle boundary segments in generalized Natural Earth geometry. It retains
@@ -166,8 +174,8 @@ No recurrence rate, hazard, risk, earthquake probability or forecast is estimate
 zero pairs do not establish safety. Maps preserve source coordinates and unwrap
 only display copies at the antimeridian. **Fit records** restores their extent.
 
-**Help and about** supplies interface version `2026.12.23.1`, fifteen searchable
-ES/EN questions, human authors, academic correspondence at `ghurtadoa@ipn.mx`,
+**Help and about** supplies interface version `2026.12.23.2`, fifteen searchable
+questions in each language, human authors, academic correspondence at `ghurtadoa@ipn.mx`,
 repository/issue links and licence information. The repository code is MIT;
 SSN/UNAM, NRCan, USGS and third-party data/component terms remain distinct.
 These additions use local `quick-start.js` and `history-explorer.js`, without
@@ -203,12 +211,14 @@ node tests/test_catalog_frontend.cjs
 node tests/test_asset_loader.cjs
 node tests/test_sql_explorer.cjs
 node tests/test_sql_guided.cjs
+node tests/test_sql_tables.cjs
 node tests/test_country_comparison.cjs
 node tests/test_revision_story.cjs
 node tests/test_source_workbench.cjs
 node tests/test_quick_start.cjs
 node tests/test_history_explorer.cjs
 node tests/test_large_catalogues.cjs
+node --expose-internals tests/test_languages.cjs
 python -m http.server 8787 --bind 127.0.0.1 --directory system/dist
 ```
 
@@ -273,7 +283,11 @@ filter excludes them.
 SQL creates `records` and `catalogs` from the current verified map selection in
 an isolated Web Worker using bundled sql.js 1.13.0. It preserves source row keys,
 exact magnitude types, nullable documented-kilometre depths, geographic classes
-and available raw fields. One read-only SELECT/WITH statement is allowed;
+and available raw fields. With a large catalogue it also has the type of the event and
+the way it was detected, where the provider gives them, and no text of the place where it
+gives none. Selections of up to 300,000 rows are prepared by themselves; larger ones,
+up to 2,000,000 rows (500,000 on a phone), when the reader asks for it.
+One read-only SELECT/WITH statement is allowed;
 query-only mode, cancellation and a worker timeout add execution controls.
 Results have an explicit 5,000-row cap and 50-row display pages. CSV exports
 returned values; JSON also preserves SQL, filters, hashes, selection keys and
@@ -292,8 +306,9 @@ years, not an absence of physical events. The exact result table, advanced SQL
 editor and complete schema remain expandable. Guided and advanced execution use
 the same Worker, result cap, cancellation, timeout and downloads.
 
-Country comparison reads the fixed USGS North America 2020–2025 package without
-changing the map query. CAN/MEX/USA selections share UTC years, threshold and
+Country comparison reads one catalogue without changing the map query: the fixed USGS
+North America 2020–2025 package, with which it opens, or world ComCat 1980–2025, with all
+its countries. The two selections share UTC years, threshold and
 one exact magnitude type. The default 2020–2025, M ≥ 4.5, `mww` selection gives
 15 Canadian and 53 Mexican land-class rows. Two country panels expose counts,
 observed ranges, medians and descriptive statistics with valid measurement

@@ -5,6 +5,7 @@
   const S = root.LargeCatalogueStore, G = root.SeismicGlobe, L = root.L;
   const CELL = 2, MANY = 20000, SLOW = 50, REACH = 14, HEAT = 8, LARGEST = 24;   // pixels, but for MANY circles and SLOW milliseconds
   const BARS = {first: -3, count: 130};   // bars of 0.1 of magnitude from -3 to 10: they give the order and the size of the circles
+  const page = () => globalThis.SeismicI18n;   // the texts of the page, when there is one
   const COPY = {
     en: {inView: '{n} records in view', beyond: '{n} records beyond {limit}° of latitude are counted, but not drawn', none: 'Record without magnitude', plates: 'Plate boundaries (PB2002)', perCell: 'Records per square of about {km} km', narrower: ', narrower towards the poles', counts: 'Every record in view is counted.', symbols: 'Every record in view is counted; of those at the same half pixel, the largest is drawn.',
       depth: 'Depth, km', unknownDepth: 'Depth without a documented unit', magnitude: 'Reported magnitude', size: 'Size', tones: 'Lighter to darker: M < 3, 3 to 5, 5 to 7, 7 or more', density: 'Density of records', loading: 'Loading the outlines of the countries…', failed: 'The outlines of the countries could not be loaded. The records are complete.'},
@@ -37,10 +38,10 @@
     });
   }
 
-  function create({map, files, panes, styleOf, shapes = {}, tone, colour: css, getLanguage, onDraw = () => {}, onPlaces = () => {}}) {
+  function create({map, files, panes, styleOf, shapes = {}, tone, colour: css, getLanguage, towns = [], onDraw = () => {}, onPlaces = () => {}}) {
     let layers = [], total = 0, active = false, queued = 0, cost = 0, display = 'auto', colour = 'catalogue', base = 'local';
     let land = null, countries = null, outlines = [], coasts = [], states = null, plates = [], plateShapes = [], country = '', state = '', chosen = null, hovered = null, strongest = 5.5, deep = [], beyond = 0, order = null, view = {circles: false, inView: 0}, drawnKey = '';
-    const room = {}, small = document.createElement('canvas'), t = (key, values = {}) => COPY[getLanguage() === 'en' ? 'en' : 'es'][key].replace(/\{(\w+)\}/g, (_, name) => values[name]);
+    const room = {}, small = document.createElement('canvas'), t = (key, values = {}) => (page()?.words?.(COPY, getLanguage()) ?? COPY[getLanguage()] ?? COPY.en)[key].replace(/\{(\w+)\}/g, (_, name) => values[name]);
     const plain = (value, most = 0) => value.toLocaleString(getLanguage(), {maximumFractionDigits: most}), number = value => plain(value);
     /* Three canvases: the ground, the events, and the names with the outlines and the ring of what is chosen. */
     const [ground, events, top] = ['ground', 'events', 'top'].map(name => {
@@ -67,8 +68,13 @@
       coasts = regions.countries.map(item => G.linesOf(rings[item.outline].rings));
       countries = new Map(regions.countries.map((item, k) => [item.id, k]));
     }
-    let reading = null, failed = false;
-    const ready = () => reading ||= readLand().then(() => { failed = false; paint(); onPlaces(); }, error => { reading = null; failed = true; paint(); throw error; });
+    let reading = null, failed = false, tries = 0;
+    /* Without its outlines the map says so and asks for them again by itself, four times. */
+    const ready = () => reading ||= readLand().then(() => { failed = false; tries = 0; paint(); onPlaces(); }, error => {
+      reading = null; failed = true; paint();
+      if (tries++ < 4) setTimeout(() => ready().catch(() => {}), 4000 * tries);
+      throw error;
+    });
     /* The states of one country. The last country asked for is the one shown. */
     async function setCountry(id) {
       country = id || '';
@@ -177,7 +183,7 @@
       const list = [t('inView', {n: number(view.inView)}), view.circles ? t('symbols') : display === 'heat' ? '' : t('counts')];
       if (beyond) list.push(t('beyond', {n: number(beyond), limit: plain(G.EDGE, 2)}));
       if (view.hollow) list.push('<svg width="14" height="10" aria-hidden="true"><circle cx="6" cy="5" r="2.4" fill="none" stroke="currentColor"/></svg> ' + t('none'));
-      if (plates.length) list.push('<svg width="26" height="10" aria-hidden="true"><path d="M0 5H24" stroke="currentColor" stroke-dasharray="5 3" fill="none"/></svg> ' + t('plates'));
+      if (plates.length) list.push('<svg width="26" height="10" aria-hidden="true"><path d="M0 5H24" stroke="var(--map-plates)" stroke-width="1.7" fill="none"/></svg> ' + t('plates'));
       if (failed) list.push(t('failed'));
       key = (total ? key : '') + `<ul class="world-map-notes">${list.filter(Boolean).map(item => `<li>${item}</li>`).join('')}</ul>`;
       onDraw({evidence: evidence(at), key: key === drawnKey ? null : key, milliseconds: cost});
@@ -232,7 +238,7 @@
         const bar = Math.floor((k - 1) / shades), shade = (k - 1) % shades;
         return {r: radius(BARS.first + bar / 10), inside: fillOf(bar, shade), edge: paper, shape: order.byDepth ? null : shapes[styleOf(layers[shade].id, colour).shape] || null};
       };
-      order.shown = shown;
+      Object.assign(order, {shown, near: null});   // the pointer looks among the symbols of this drawing
       const drawn = {hollow: starts[1] > 0, inView, symbols: shown.length};
       const X = value => G.pixelX(layers[G.layerOf(value)].x[G.rowOf(value)], at), Y = value => layers[G.layerOf(value)].y[G.rowOf(value)] * at.scale - at.top;
       if (shown.length <= MANY) {
@@ -292,7 +298,7 @@
     }
     /* Names of the plates, the towns of a region and the countries, in this order; one that would cover another is left out. */
     function drawNames(ctx, at) {
-      const taken = [], spanish = getLanguage() !== 'en', zoom = map.getZoom();
+      const taken = [], language = getLanguage(), zoom = map.getZoom(), nameOf = (id, en, es) => page()?.nameOf?.(id, en, es, language) ?? (language === 'es' ? es : en);
       const write = (text, x, y, {font = '600 11px', dot = false, colour = css('--map-label')} = {}) => {
         ctx.font = font + ' Inter, "Segoe UI", Arial, sans-serif';
         const width = ctx.measureText(text).width, left = dot ? x + 6 : x - width / 2;
@@ -307,14 +313,15 @@
       const turns = (longitude, latitude, draw) => { const x = G.worldX(longitude) * at.scale - at.left, y = S.worldY(latitude) * at.scale - at.top, world = G.WORLD * at.scale; for (let px = x + Math.ceil(-x / world) * world; px < at.width; px += world) draw(px, y); };
       if (plates.length && zoom >= 2) for (const plate of plateShapes) {
         const spot = inside(plate, at);
-        if (spot) write((spanish ? PLATES[plate.code] : plate.name) || plate.name, ...spot, {font: '700 11px', colour: css('--map-plates')});
+        if (spot) write(page()?.words?.({en: plate.name, es: PLATES[plate.code] || plate.name}, language) ?? plate.name, ...spot, {font: '700 11px', colour: css('--map-plates')});
       }
-      if (zoom >= 5) for (const {towns} of layers) for (const town of towns) turns(town.longitude, town.latitude, (x, y) => write(town.name, x, y, {dot: true}));
+      if (zoom >= 5) for (const list of [towns, ...layers.map(layer => layer.towns)]) for (const town of list) turns(town.longitude, town.latitude, (x, y) => write(town.name, x, y, {dot: true}));
+      /* On the largest piece of the state: the middle of Tokyo and its islands is in the open sea. */
       if (states && zoom >= 4) states.features.forEach((feature, k) => {
-        const [left, top, right, bottom] = G.boxOf(states.shapes[k]), name = (spanish ? feature.properties.label_es : feature.properties.label_en) || feature.properties.source_name;
+        const [left, top, right, bottom] = G.boxOf(states.shapes[k], -Infinity), own = feature.properties, name = nameOf(own.admin1_id, own.label_en, own.label_es) || own.source_name;
         if (name && (right - left) * at.scale > 60) turns((left + right) / 2 * 360 / G.WORLD - 180, latitudeAt((top + bottom) / 2), (x, y) => write(name, x, y, {font: '500 10px'}));
       });
-      for (const item of [...land?.countries || []].sort((a, b) => a.zoom - b.zoom)) if (zoom >= item.zoom) turns(...item.label, (x, y) => write(spanish ? item.es : item.en, x, y));
+      for (const item of [...land?.countries || []].sort((a, b) => a.zoom - b.zoom)) if (zoom >= item.zoom) turns(...item.label, (x, y) => write(nameOf(item.id, item.en, item.es), x, y));
     }
     const latitudeAt = y => map.unproject([0, y], 0).lat;
     /* A place in view inside a plate, far from its edges: the best of a grid. */
@@ -331,7 +338,7 @@
     function densityKey(most) {
       const cosine = latitude => Math.cos(latitude * Math.PI / 180), bounds = map.getBounds(), centre = cosine(map.getCenter().lat), narrower = Math.min(cosine(bounds.getSouth()), cosine(bounds.getNorth())) < .8 * centre;
       const km = CELL * 40075 * centre / (G.WORLD * 2 ** map.getZoom()), stops = S.colours(css('--map-density')).map(rgb), ticks = [];
-      for (let v = 1; v < most; v *= 10) { const p = Math.log(v) / Math.log(most); ticks.push([p, p < .85 ? number(v) : '']); }
+      for (let v = 1; v < most; v *= 10) { const p = Math.log(v) / Math.log(most); ticks.push([p, p * 320 + number(v).length * 3.7 + 10 < 320 - number(most).length * 7.4 ? number(v) : '']); }   // a scale of 320 px, with figures of 7.4
       ticks.push([1, number(most)]);
       return ramp(t('perCell', {km: plain(Number(km.toPrecision(2)), 4)}) + (narrower ? t('narrower') : ''), `linear-gradient(to right, ${stops})`, ticks);
     }

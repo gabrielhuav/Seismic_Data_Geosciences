@@ -68,4 +68,10 @@ const codeOf = promise => promise.then(() => 'opened', error => typeof error.cod
     assert.deepEqual((await files.states('nowhere')).features, []);
     pass('outlines of the world and of the states of a country');
   }
+  {
+    const own = server(), files = make(own), first = await files.open(KEY), before = own.asked.length, opening = files.open(KEY); files.forget(KEY); assert.equal(await opening, first);
+    files.forget(KEY); const next = files.open(KEY); files.forget(KEY); assert.equal(await files.open(KEY), await next, 'what is being opened stays'); assert.notEqual(await next, first); assert.equal((await next).events.length, entry.events);
+    assert.equal(own.asked.length - before, 3, 'its three files are asked for again, and the regions are not');
+    pass('a catalogue leaves the memory and opens again');
+  }
 })().catch(error => { console.error(error); process.exitCode = 1; });

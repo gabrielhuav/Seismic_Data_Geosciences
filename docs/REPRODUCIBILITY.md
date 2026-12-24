@@ -163,7 +163,7 @@ The frozen CSV input is versioned in `data/source_manifest.json`; `--download` o
 ## Simplified access and historical tools in the local revision
 
 `quick-start.js` and `history-explorer.js`, with their local styles, add no data
-acquisition or catalogue. Their inputs are the same four hash-verified packages:
+acquisition or catalogue. They open with the same four hash-verified packages:
 
 | Package | Archived coverage | Selected source rows |
 | --- | --- | ---: |
@@ -171,6 +171,10 @@ acquisition or catalogue. Their inputs are the same four hash-verified packages:
 | `usgs-mx-historical` | Mexico-region frozen paper snapshot, nominal 1900–2026 window | 24,994 |
 | `nrcan-ca-historical` | Canada and surroundings, observed 1985–2019 | 6,613 |
 | `ssn-mx-historical` | Direct SSN, observed 1900–6 November 2026; partial 2026 | 242,288 |
+
+Each of the five [large catalogues](CATALOGS.md#large-catalogues) can also be chosen in Simple
+view, in the Top 10 and in the historical proximity. It is then read from its own verified
+files, those of the workspace **Large catalogues**, and never mixed with another one.
 
 These windows are not completeness guarantees. In particular, the North American
 package is a six-calendar-year archive, not a complete twentieth-century record
@@ -180,7 +184,7 @@ magnitude type is inferred.
 
 Simple view validates a source-specific selection and delegates its execution to
 the existing catalogue loader and filter engine. A complete-footprint selection
-includes unassigned/offshore rows; a country and optional recorded subdivision
+includes unassigned/offshore rows, which can also be chosen alone; a country and optional recorded subdivision
 apply the same existing terrestrial classes. The same filtered records feed the
 shared map, `SeismicAnalytics`, and the existing CSV, analysis/query JSON, ZIP and
 HTML report builders. An optional literal-type choice narrows the selection;
@@ -189,9 +193,9 @@ PDF option is the browser print/save dialogue, not a new PDF backend. Moving to
 the full workspace keeps the applied source and predicates. Draft criteria must
 be submitted before replacing the result or generating an export.
 
-The Top 10 interface now loads all four available catalogues automatically,
-starts with their full archived footprint and recomputes after country/state
-changes. Source catalogue, literal type and inclusive UTC years are advanced
+The Top 10 interface loads the four catalogues of North America automatically,
+starts with their full archived footprint and recomputes after catalogue, country or state
+changes. Literal type and inclusive UTC years are advanced
 options. No update button is needed. A failed package prevents a partial result
 from being presented as a complete four-catalogue result; verified session data
 are reused without modifying source arrays.
@@ -224,7 +228,7 @@ selection has 23,391 candidates; advanced SSN/unknown-type selection retains the
 original 21,167. These counts do not establish independent physical earthquakes.
 Available periods differ: North America 2020–2025, Mexico-region USGS and direct
 SSN 1900–2026 partial, NRCan 1985–2019. Full footprint retains archived offshore
-rows but cannot add missing historical events such as Alaska1964.
+rows but cannot add missing historical events such as the 1964 Alaska earthquake.
 
 The retained `catalogs.json.selection_rule` text describes the legacy
 single-catalogue mode and is outdated as a description of current operation;
@@ -235,6 +239,15 @@ are preserved, rather than rewriting scientific provenance for that old label.
 Preserving those input bytes does not freeze the interface: the current code
 loads four datasets, and combined results enumerate their four input evidences.
 The legacy text is not a second operational selection contract.
+
+`SeismicHistoryExplorer.computeLargeTop(data, filters)` emits
+`seismic-large-reported-top10/1` for one large catalogue: the same order and the same
+17 columns, without grouped alternatives. Its field `left_out` counts what the criteria
+leave out, `other_event_types` and `without_magnitude`. The place is the text of the
+provider; SCEDC and GeoNet give none, and it is then empty in the files, while the page shows
+the nearest town of its own list and says so. `computeRecurrence` adds `left_out` for
+these catalogues too. `tests/test_history_explorer.cjs` compares the lists, counts and pairs
+with plain loops over the columns and with answers counted in the files of the providers.
 
 The compatible `SeismicHistoryExplorer.computeTop(data, filters)` still emits
 `seismic-historical-top10/1`. It accepts a single catalogue, inclusive UTC-year
@@ -279,13 +292,13 @@ exports. Changing draft criteria invalidates downloads until recalculation.
 No recurrence rate, repeating rupture, fault mechanism, hazard, exposure, seismic
 risk or earthquake probability is produced; an empty result does not mean safety.
 
-Help/about in `quick-start.js` separates interface version `2026.11.10` from source
-observation dates, provides twelve searchable ES/EN questions, human author and
+Help/about in `quick-start.js` separates the interface version from source
+observation dates, provides fifteen searchable questions in each language, human author and
 academic contact information, and distinguishes the MIT code licence from data
 and component licences. It introduces no external analytical service, Docker
 container or database backend.
 
-Run the two new local JavaScript suites from the repository root:
+Run their JavaScript suites from the repository root:
 
 ```text
 node tests/test_quick_start.cjs
@@ -462,7 +475,9 @@ used when DecompressionStream is unavailable or a gzip companion returns
 404/415. Invalid lengths, hashes or decompression fail explicitly; integrity
 errors do not trigger a silent fallback. A transport manifest fixes expected
 bytes, not the authenticity of its host. Loaded packages are cached in session
-memory. No service worker or persistent offline cache is claimed.
+memory; in a window up to 760 px wide, a large catalogue that the view no longer shows is
+let go and opens again from the cache of the browser. No service worker or persistent
+offline cache is claimed.
 
 ```text
 python scripts/build_transport_assets.py --verify-only
@@ -559,6 +574,12 @@ There is no Docker, backend SQL service or persistent application database.
 The first SQL execution creates the Worker and builds in-memory `records` and
 `catalogs` from the current verified selection, not an imported SQL dump.
 
+Any selection of the nine catalogues can be queried. Up to 300,000 rows are prepared by
+themselves; larger selections wait for a button, up to 2,000,000 rows on a computer and
+500,000 on a phone. The rows of the large catalogues travel to the Worker as columns, in
+the order of the selection, and two nullable columns are added to `records`: `event_type`
+and `detection`. A place that the provider does not give is `NULL`.
+
 The interface opens with guided questions: summarize one exact catalogue/type
 group, follow its annual counts, group it by country/subdivision, or inspect its
 source records. Entering the SQL workspace can run the default summary; Worker
@@ -603,17 +624,20 @@ do not establish arbitrary-query performance or immunity to all resource limits.
 ```text
 node tests/test_sql_explorer.cjs
 node tests/test_sql_guided.cjs
+node tests/test_sql_tables.cjs
 python -m unittest discover -s tests -p test_sql_oracle.py
 ```
 
 ## Common-filter country comparison
 
-`country-comparison.js` reads only the fixed USGS North America 2020–2025
-catalogue. It does not change map filters or compare the longer SSN/NRCan
-windows as interchangeable populations. Two distinct CAN/MEX/USA land classes
+`country-comparison.js` reads one of two catalogues of the USGS, never both: the fixed
+North America 2020–2025, with which it opens, or world ComCat 1980–2025, with all its
+countries. It does not change map filters or compare the longer SSN/NRCan
+windows as interchangeable populations. Two distinct land classes
 share UTC start/end years, a reported magnitude threshold and one exact known
 magnitude type. The default 2020–2025, M ≥ 4.5, `mww` selection yields 15 Canadian
-and 53 Mexican records.
+and 53 Mexican records. World ComCat opens with Mexico and Chile, 1980–2025, M ≥ 5, `mb`:
+118 and 499 records.
 
 Two country panels present count, observed range, median, magnitude mean/sample
 standard deviation and documented-kilometre depth mean with its valid count.

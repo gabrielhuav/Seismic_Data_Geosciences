@@ -80,7 +80,9 @@
       await pause();
       return R.open(entry, manifest, {data, ids, more, places}, names_of_regions, {manifest: hash});
     }, options);
-    return Object.freeze({manifest, catalogues: manifest.catalogues.map(entry => R.definition(entry, manifest)), download, unpack, bytes, json, once, regions, world, states, columns, identifiers, open});
+    /* Lets a catalogue go from the memory. It can be opened again at any moment, and the browser keeps its files for that. */
+    const forget = key => { for (const name of [key, key + ' columns', key + ' ids']) if (!jobs.has(name)) kept.delete(name); };
+    return Object.freeze({manifest, catalogues: manifest.catalogues.map(entry => R.definition(entry, manifest)), download, unpack, bytes, json, once, regions, world, states, columns, identifiers, open, forget});
   }
   return Object.freeze({create, failure, hex, text});
 });

@@ -69,7 +69,18 @@ const random = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483
   world.show(parts); world.setDisplay('points'); filled.clear(); world.draw(); for (const [id, colour] of Object.entries(own)) assert.ok(filled.has(colour), id); Object.assign(at, {zoom: 5, left: 256 * 32 * 141.5 / 360 + 256 * 16 - 450, top: 0}); at.top = S.worldY(38.3) * 32 - 270; world.draw();
   const tohoku = world.choose(comcat.events[strong.index[strong.index.findIndex(i => comcat.magnitude[i] === 91000)]].id), near = world.nearest({x: tohoku.latlng.x, y: tohoku.latlng.y});
   assert.equal(tohoku.event.mag, 9.1); assert.equal(near.event.mag, 9.1); assert.equal(world.nearest({x: 5, y: 5}, true)?.event.mag !== 9.1, true);
-  pass('density above 20,000 records in view, a colour for each catalogue, and the record under the pointer');
+  /* After a movement of the map the pointer finds the symbols of the new drawing. */
+  const places = [[5, 141.5, 38.3], [5, -178.5, -20], [5, 172.5, -41.5], [6, -72, -33]];
+  let found = 0;
+  const before = {...at};
+  for (const [zoom, lng, lat] of places) {
+    const scale = 2 ** zoom; Object.assign(at, {zoom, left: 256 * scale * (lng + 180) / 360 - 450, top: S.worldY(lat) * scale - 270}); world.draw();
+    for (let k = 0; k < 40; k++) { const point = {x: 100 + 700 * random(), y: 100 + 340 * random()}, moving = world.nearest(point, true); if (!moving) continue; found++; assert.ok(Math.hypot(moving.latlng.x - point.x, moving.latlng.y - point.y) < 40, `${zoom} ${lng} ${lat}`); }
+    const sure = layers.flatMap((layer, k) => [...layer.rows].slice(0, 4000).map(row => ({layer: k, row, x: layer.x[row] * scale - at.left, y: layer.y[row] * scale - at.top}))).filter(p => p.x > 20 && p.x < 880 && p.y > 20 && p.y < 520).slice(0, 30);
+    assert.ok(sure.length > 3); for (const p of sure) assert.ok(world.nearest(p, true), `a symbol at ${Math.round(p.x)}, ${Math.round(p.y)} of ${lng}, ${lat}`);
+  }
+  assert.ok(found > 10); Object.assign(at, before); world.draw();
+  pass('density above 20,000 records in view, a colour for each catalogue, and the record under the pointer, also after a movement');
 
   drawn.length = 0; world.draw(); assert.ok(drawn.includes('Japan')); words.language = 'es'; drawn.length = 0; world.draw(); assert.ok(drawn.includes('Japón')); assert.ok(key.includes('registros a la vista'));
   await world.setCountry('JPN'); assert.equal(world.placeAt({lat: 35.69, lng: 139.69}).country.id, 'JPN'); assert.equal(world.placeAt({lat: 35.69, lng: 139.69}).state.label_en, 'Tokyo'); assert.equal(world.placeAt({lat: 0, lng: -30}), null); assert.ok(world.countryBounds('JPN')); assert.equal(world.countryBounds('nowhere'), null);

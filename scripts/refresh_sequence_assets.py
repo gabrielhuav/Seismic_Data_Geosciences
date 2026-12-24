@@ -1,8 +1,9 @@
-"""Refresh or check the cache keys of the two workspaces that load their files on demand.
+"""Refresh or check the cache keys of the workspaces and languages that load their files on demand.
 
 The graph is acyclic: component bytes -> ASSETS of the loader -> loader bytes ->
 application HTML. The loader of the large catalogues also names the manifest of its
-data. Scientific input manifests and source observations are untouched.
+data, and that of a language its names of places. Scientific input manifests and
+source observations are untouched.
 """
 from __future__ import annotations
 
@@ -14,7 +15,8 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "system/dist"
-LOADERS = "sequence-workbench.js", "large-catalogues/workbench.js"
+# Each area of the page in a folder of its own has its loader there.
+LOADERS = "sequence-workbench.js", "sql-explorer.js", "lang/fr.js", *sorted(path.relative_to(DIST).as_posix() for path in DIST.glob("*/workbench.js"))
 
 
 def digest(data: bytes) -> str:
@@ -87,7 +89,7 @@ def main() -> int:
         if stale:
             print("Stale cache keys: " + ", ".join(path.relative_to(ROOT).as_posix() for path in stale))
             return 1
-        print("PASS: dependencies of both loaders, compatibility entry and all application-owned JS/CSS cache keys; vendor references unchanged")
+        print("PASS: dependencies of the loaders, compatibility entry and all application-owned JS/CSS cache keys; vendor references unchanged")
         return 0
     for path in stale:
         path.write_bytes(planned[path])

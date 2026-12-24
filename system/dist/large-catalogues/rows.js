@@ -108,7 +108,9 @@
   }
 
   /* The other catalogues have no description. The page gives the nearest of the towns that the manifest lists for the region. */
-  const POINTS = {en: ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'], es: ['N', 'NE', 'E', 'SE', 'S', 'SO', 'O', 'NO']};
+  const POINTS = {en: ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'], es: ['N', 'NE', 'E', 'SE', 'S', 'SO', 'O', 'NO'], fr: ['N', 'NE', 'E', 'SE', 'S', 'SO', 'O', 'NO']};
+  const FROM = {en: (km, point, town) => `${km} km ${point} of ${town}`, es: (km, point, town) => `${km} km al ${point} de ${town}`, 
+    fr: (km, point, town) => `${km} km ${/^[EO]$/.test(point) ? 'à l’' : 'au '}${point} ${/^[AEIOU]/.test(town) ? 'd’' : 'de '}${town}`};
   function towns(pack) {
     pack.towns ||= pack.entry.places.map(({name, latitude, longitude}) => {
       const a = latitude * RADIANS, b = longitude * RADIANS;
@@ -126,8 +128,8 @@
     const scale = pack.entry.position_scale, town = towns(pack)[nearest(pack, i)], a = pack.latitude[i] / scale * RADIANS, b = pack.longitude[i] / scale * RADIANS;
     const chord = Math.hypot(Math.cos(a) * Math.cos(b) - town.x, Math.cos(a) * Math.sin(b) - town.y, Math.sin(a) - town.z), km = Math.round(2 * EARTH * Math.asin(Math.min(1, chord / 2)));
     const bearing = Math.atan2(Math.sin(b - town.b) * Math.cos(a), Math.cos(town.a) * Math.sin(a) - Math.sin(town.a) * Math.cos(a) * Math.cos(b - town.b)) / RADIANS;
-    const point = POINTS[language === 'es' ? 'es' : 'en'][Math.round((bearing + 360) % 360 / 45) % 8];
-    return km ? `${km} km ${language === 'es' ? 'al ' + point + ' de' : point + ' of'} ${town.name}` : town.name;
+    const own = FROM[language] ? language : 'en', point = POINTS[own][Math.round((bearing + 360) % 360 / 45) % 8];
+    return km ? FROM[own](km, point, town.name) : town.name;
   }
   function placeOf(pack, i, language) {
     if (!pack.references) return near(pack, i, language);
