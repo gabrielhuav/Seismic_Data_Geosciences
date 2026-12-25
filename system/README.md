@@ -174,8 +174,8 @@ No recurrence rate, hazard, risk, earthquake probability or forecast is estimate
 zero pairs do not establish safety. Maps preserve source coordinates and unwrap
 only display copies at the antimeridian. **Fit records** restores their extent.
 
-**Help and about** supplies interface version `2026.12.23.2`, fifteen searchable
-questions in each language, human authors, academic correspondence at `ghurtadoa@ipn.mx`,
+**Help and about** supplies interface version `2026.12.24.1`, fifteen searchable
+questions in each language, human authors, academic correspondence at `gabrielhurtadoaviles@gmail.com`,
 repository/issue links and licence information. The repository code is MIT;
 SSN/UNAM, NRCan, USGS and third-party data/component terms remain distinct.
 These additions use local `quick-start.js` and `history-explorer.js`, without
