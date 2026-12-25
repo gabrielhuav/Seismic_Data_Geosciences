@@ -95,7 +95,7 @@ publishers, and the MIT licence of the repository does not cover them. The other
 | 83 | Richards-Dinger K, Stein RS, Toda S (2010) Decay of aftershock density with distance does not indicate triggering by dynamic stress. Nature 467(7315):583–586. https://doi.org/10.1038/nature09402 | Not here: only by the link |
 | 84 | Bayliss K, Naylor M, Main IG (2019) Probabilistic identification of earthquake clusters using rescaled nearest neighbour distance networks. Geophys J Int 217(1):487–503. https://doi.org/10.1093/gji/ggz034 | Not here: only by the link |
 | 85 | Hainzl S, Christophersen A, Enescu B (2008) Impact of earthquake rupture extensions on parameter estimations of point-process models. Bull Seismol Soc Am 98(4):2066–2072. https://doi.org/10.1785/0120070256 | Not here: only by the link |
-| 86 | Villa Vargas JM, Hurtado Avilés G (2026) Earthquake sequence observatory reproducibility data. Version 2026.11.19-r3. Zenodo. Dataset. https://doi.org/10.5281/zenodo.24361244 | Data, no PDF |
+| 86 | Villa Vargas JM, Hurtado-Aviles EA, Hurtado Avilés G (2026) Earthquake sequence observatory reproducibility data. Version 2026.11.19-r3. Zenodo. Dataset. https://doi.org/10.5281/zenodo.24361244 | Data, no PDF |
 
 ## Cited only in the online resources
 

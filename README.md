@@ -3,7 +3,7 @@
 Independent research workspace for a seismic-data article intended for
 [Computers & Geosciences](https://www.sciencedirect.com/journal/computers-and-geosciences).
 
-Authors: José Manuel Villa Vargas; Gabriel Hurtado Avilés (corresponding author).
+Authors: José Manuel Villa Vargas; Eric Abraham Hurtado-Aviles; Gabriel Hurtado Avilés (corresponding author).
 
 The observatory is one browser application for exploring preserved earthquake
 catalogues, tracing source records and comparing operational earthquake families.
