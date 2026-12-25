@@ -101,7 +101,7 @@ not become official physical-event IDs. A zero-pair result does not establish
 safety. Unapplied criteria disable downloads of stale results.
 
 **Help and about** provides the interface version, the human authors,
-academic contact `gabrielhurtadoaviles@gmail.com`, repository/issue links, fifteen searchable
+academic contact `ghurtadoa@ipn.mx`, repository/issue links, fifteen searchable
 questions and answers in each language, and licence information. Code is MIT-licensed;
 SSN/UNAM, NRCan, USGS, SCEDC, GeoNet and third-party component/data rights remain separate. The
 interface version is distinct from each frozen catalogue's observation dates.
