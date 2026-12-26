@@ -1,0 +1,2604 @@
+[
+ {
+  "id": "A01",
+  "file": "python/exact_parent/arithmetic.py",
+  "what": "distance table without deflation",
+  "noticed": true,
+  "by": "test_table",
+  "seconds": 37
+ },
+ {
+  "id": "A02",
+  "file": "python/exact_parent/arithmetic.py",
+  "what": "distance table inflated by 2^-40",
+  "noticed": true,
+  "by": "test_table",
+  "seconds": 37
+ },
+ {
+  "id": "A03",
+  "file": "python/exact_parent/arithmetic.py",
+  "what": "cell: index one too low",
+  "noticed": true,
+  "by": "test_table_never_exceeds_the_factor",
+  "seconds": 265
+ },
+ {
+  "id": "A04",
+  "file": "python/exact_parent/arithmetic.py",
+  "what": "cell: index one too high",
+  "noticed": true,
+  "by": "test_floor_and_threshold_of_each_group",
+  "seconds": 27
+ },
+ {
+  "id": "A05",
+  "file": "python/exact_parent/arithmetic.py",
+  "what": "spatial_factor: arcsine without min(1, .)",
+  "noticed": true,
+  "by": "test_arcsine_argument_above_one",
+  "seconds": 28
+ },
+ {
+  "id": "A06",
+  "file": "python/exact_parent/arithmetic.py",
+  "what": "lower_table: no running maximum",
+  "harmless": "the power is already monotone on the grid of the table, which another test checks",
+  "noticed": false,
+  "by": null,
+  "seconds": 267
+ },
+ {
+  "id": "A07",
+  "file": "python/exact_parent/arithmetic.py",
+  "what": "positions: longitudes -180 and 180 are different meridians",
+  "noticed": true,
+  "by": "test_one_antimeridian",
+  "seconds": 36
+ },
+ {
+  "id": "A08",
+  "file": "python/exact_parent/arithmetic.py",
+  "what": "positions: depth added to the radius instead of subtracted",
+  "noticed": true,
+  "by": "test_hypocentral_distance_is_a_straight_line",
+  "seconds": 36
+ },
+ {
+  "id": "A09",
+  "file": "python/exact_parent/arithmetic.py",
+  "what": "positions: depth taken in metres",
+  "noticed": true,
+  "by": "test_hypocentral_distance_is_a_straight_line",
+  "seconds": 39
+ },
+ {
+  "id": "A10",
+  "file": "python/exact_parent/arithmetic.py",
+  "what": "positions: latitude and longitude swapped",
+  "noticed": true,
+  "by": "test_formula_with_other_settings_lag_and_distance",
+  "seconds": 39
+ },
+ {
+  "id": "A11",
+  "file": "python/exact_parent/arithmetic.py",
+  "what": "magnitude_weight: w truncated to an integer",
+  "noticed": true,
+  "by": "test_formula_with_other_settings_lag_and_distance",
+  "seconds": 40
+ },
+ {
+  "id": "A12",
+  "file": "python/exact_parent/arithmetic.py",
+  "what": "spatial_factor: the floor is added in quadrature instead of being a minimum",
+  "noticed": true,
+  "by": "test_formula_with_other_settings_lag_and_distance",
+  "seconds": 41
+ },
+ {
+  "id": "A13",
+  "file": "python/exact_parent/arithmetic.py",
+  "what": "spatial_factor: the arc is used for hypocentral distances too",
+  "noticed": true,
+  "by": "test_hypocentral_distance_is_a_straight_line",
+  "seconds": 39
+ },
+ {
+  "id": "A14",
+  "file": "python/exact_parent/arithmetic.py",
+  "what": "radius 6371 km",
+  "noticed": true,
+  "by": "test_formula_with_other_settings_lag_and_distance",
+  "seconds": 39
+ },
+ {
+  "id": "A15",
+  "file": "python/exact_parent/arithmetic.py",
+  "what": "table: cell 0 holds the factor of its upper edge instead of 0",
+  "noticed": true,
+  "by": "test_one_epicentre_split_by_magnitude",
+  "seconds": 237
+ },
+ {
+  "id": "A16",
+  "file": "python/exact_parent/arithmetic.py",
+  "what": "cell and table with 5 bits instead of 6 (coarser)",
+  "harmless": "only the work changes",
+  "noticed": false,
+  "by": null,
+  "seconds": 264
+ },
+ {
+  "id": "B01",
+  "file": "python/exact_parent/clusters.py",
+  "what": "depths: the first link does not count",
+  "noticed": true,
+  "by": "test_families_types_and_audit_counts",
+  "seconds": 183
+ },
+ {
+  "id": "B02",
+  "file": "experiments/published_counts.py",
+  "what": "analyse: upper edge of a magnitude class included",
+  "noticed": true,
+  "by": "test_analyse",
+  "seconds": 29
+ },
+ {
+  "id": "B03",
+  "file": "experiments/published_counts.py",
+  "what": "analyse: strong children counted over all links",
+  "noticed": true,
+  "by": "test_analyse",
+  "seconds": 29
+ },
+ {
+  "id": "B04",
+  "file": "experiments/published_counts.py",
+  "what": "analyse: families of more than 10 instead of at least 10",
+  "noticed": true,
+  "by": "test_analyse",
+  "seconds": 29
+ },
+ {
+  "id": "B05",
+  "file": "experiments/published_counts.py",
+  "what": "analyse: foreshocks of a sequence counts aftershocks",
+  "noticed": true,
+  "by": "test_analyse",
+  "seconds": 36
+ },
+ {
+  "id": "B06",
+  "file": "experiments/published_counts.py",
+  "what": "analyse: the largest event of the window instead of the nearest one",
+  "noticed": true,
+  "by": "test_the_nearest_of_the_similar_events",
+  "seconds": 155
+ },
+ {
+  "id": "B07",
+  "file": "experiments/published_counts.py",
+  "what": "analyse: childless in families with the first events",
+  "noticed": true,
+  "by": "test_analyse",
+  "seconds": 71
+ },
+ {
+  "id": "C01",
+  "file": "python/exact_parent/clusters.py",
+  "what": "a link at the threshold is strong (<=)",
+  "noticed": true,
+  "by": "test_strong_links",
+  "seconds": 24
+ },
+ {
+  "id": "C02",
+  "file": "python/exact_parent/clusters.py",
+  "what": "strong and weak links exchanged",
+  "noticed": true,
+  "by": "test_counts",
+  "seconds": 2
+ },
+ {
+  "id": "C03",
+  "file": "python/exact_parent/clusters.py",
+  "what": "mainshock: last event of largest magnitude",
+  "noticed": true,
+  "by": "test_families_types_and_audit_counts",
+  "seconds": 208
+ },
+ {
+  "id": "C04",
+  "file": "python/exact_parent/clusters.py",
+  "what": "mainshock: smallest magnitude",
+  "noticed": true,
+  "by": "test_counts",
+  "seconds": 2
+ },
+ {
+  "id": "C05",
+  "file": "python/exact_parent/clusters.py",
+  "what": "families: only one step towards the root",
+  "noticed": true,
+  "by": "test_analyse",
+  "seconds": 29
+ },
+ {
+  "id": "C06",
+  "file": "python/exact_parent/clusters.py",
+  "what": "two_normals: non-finite values not removed",
+  "noticed": true,
+  "by": "test_floor_and_threshold_of_each_group",
+  "seconds": 82
+ },
+ {
+  "id": "C07",
+  "file": "python/exact_parent/clusters.py",
+  "what": "two_normals: stops at 1e-6 of the log-likelihood",
+  "noticed": true,
+  "by": "test_the_best_start_is_kept",
+  "seconds": 22
+ },
+ {
+  "id": "C08",
+  "file": "python/exact_parent/clusters.py",
+  "what": "two_normals: crossing with the weights of the components",
+  "noticed": true,
+  "by": "test_mixture_crossing",
+  "seconds": 209
+ },
+ {
+  "id": "C09",
+  "file": "python/exact_parent/clusters.py",
+  "what": "summary: the number of strong links counts the weak ones",
+  "noticed": true,
+  "by": "test_strong_links",
+  "seconds": 26
+ },
+ {
+  "id": "C10",
+  "file": "python/exact_parent/clusters.py",
+  "what": "two_normals: a crossing is returned although the densities do not cross between the means",
+  "noticed": true,
+  "by": "test_no_crossing",
+  "seconds": 24
+ },
+ {
+  "id": "C11",
+  "file": "python/exact_parent/clusters.py",
+  "what": "event types: mainshock counted as foreshock (<=)",
+  "noticed": true,
+  "by": "test_counts",
+  "seconds": 2
+ },
+ {
+  "id": "C12",
+  "file": "python/exact_parent/clusters.py",
+  "what": "summary: number of events wrong by one",
+  "noticed": true,
+  "by": "test_strong_links",
+  "seconds": 26
+ },
+ {
+  "id": "C13",
+  "file": "python/exact_parent/clusters.py",
+  "what": "two_normals: only the first start",
+  "noticed": true,
+  "by": "test_the_best_start_is_kept",
+  "seconds": 24
+ },
+ {
+  "id": "C14",
+  "file": "python/exact_parent/clusters.py",
+  "what": "two_normals: the poorest start is kept",
+  "noticed": true,
+  "by": "test_the_best_start_is_kept",
+  "seconds": 24
+ },
+ {
+  "id": "C15",
+  "file": "python/exact_parent/clusters.py",
+  "what": "leaf depth: every event counted, not the childless ones",
+  "noticed": true,
+  "by": "test_families_types_and_audit_counts",
+  "seconds": 372
+ },
+ {
+  "id": "D01",
+  "file": "experiments/audit.py",
+  "what": "strong links changed: strong in the rule instead of in the exact result",
+  "noticed": true,
+  "by": "test_families_types_and_audit_counts",
+  "seconds": 188
+ },
+ {
+  "id": "D02",
+  "file": "experiments/audit.py",
+  "what": "families broken: size of the family not compared",
+  "noticed": true,
+  "by": "test_families_types_and_audit_counts",
+  "seconds": 190
+ },
+ {
+  "id": "D03",
+  "file": "experiments/audit.py",
+  "what": "mainshock changed: clustered in the rule instead of in the exact result",
+  "noticed": true,
+  "by": "test_counts",
+  "seconds": 2
+ },
+ {
+  "id": "D04",
+  "file": "experiments/audit.py",
+  "what": "clustered_events counts singles",
+  "noticed": true,
+  "by": "test_counts",
+  "seconds": 1
+ },
+ {
+  "id": "D05",
+  "file": "experiments/audit.py",
+  "what": "left_without_parent counts events that keep a parent",
+  "noticed": true,
+  "by": "test_counts",
+  "seconds": 2
+ },
+ {
+  "id": "D06",
+  "file": "experiments/audit.py",
+  "what": "type_table transposed",
+  "noticed": true,
+  "by": "test_counts",
+  "seconds": 1
+ },
+ {
+  "id": "D07",
+  "file": "experiments/audit.py",
+  "what": "shape: lag of the lost parents in seconds times 1000 / 86400",
+  "noticed": true,
+  "by": "test_counts",
+  "seconds": 1
+ },
+ {
+  "id": "D08",
+  "file": "experiments/audit.py",
+  "what": "shape: distance without the cosine of the latitudes",
+  "noticed": true,
+  "by": "test_counts",
+  "seconds": 1
+ },
+ {
+  "id": "D09",
+  "file": "experiments/audit.py",
+  "what": "main: the restrictions are run without the floor of 10 m and the conventions with it",
+  "noticed": true,
+  "by": "test_floor_and_threshold_of_each_group",
+  "seconds": 21
+ },
+ {
+  "id": "D10",
+  "file": "experiments/audit.py",
+  "what": "changed_eta counts equal values",
+  "noticed": true,
+  "by": "test_counts",
+  "seconds": 1
+ },
+ {
+  "id": "D11",
+  "file": "experiments/audit.py",
+  "what": "changed parents counted also for events without an exact parent",
+  "noticed": true,
+  "by": "test_counts",
+  "seconds": 1
+ },
+ {
+  "id": "D12",
+  "file": "experiments/audit.py",
+  "what": "threshold fitted to the result with the floor of the group",
+  "noticed": true,
+  "by": "test_floor_and_threshold_of_each_group",
+  "seconds": 21
+ },
+ {
+  "id": "D13",
+  "file": "experiments/audit.py",
+  "what": "refitted: both sides with the threshold of the rule",
+  "noticed": true,
+  "by": "test_floor_and_threshold_of_each_group",
+  "seconds": 21
+ },
+ {
+  "id": "D14",
+  "file": "experiments/audit.py",
+  "what": "magnitude cut above the value instead of from it",
+  "noticed": true,
+  "by": "test_magnitude_cut",
+  "seconds": 24
+ },
+ {
+  "id": "D15",
+  "file": "experiments/audit.py",
+  "what": "families broken counts singles too",
+  "noticed": true,
+  "by": "test_families_types_and_audit_counts",
+  "seconds": 467
+ },
+ {
+  "id": "D16",
+  "file": "experiments/audit.py",
+  "what": "leaf depth of the large families read at the first event of the exact family",
+  "noticed": true,
+  "by": "test_families_types_and_audit_counts",
+  "seconds": 826
+ },
+ {
+  "id": "D17",
+  "file": "experiments/audit.py",
+  "what": "strong links lost and gained exchanged",
+  "noticed": true,
+  "by": "test_families_types_and_audit_counts",
+  "seconds": 942
+ },
+ {
+  "id": "E01",
+  "file": "experiments/common.py",
+  "what": "a suspended measurement is accepted",
+  "noticed": true,
+  "by": "test_what_is_measured_again_and_what_is_kept",
+  "seconds": 2
+ },
+ {
+  "id": "E02",
+  "file": "experiments/common.py",
+  "what": "a disturbed measurement is accepted",
+  "noticed": true,
+  "by": "test_what_is_measured_again_and_what_is_kept",
+  "seconds": 2
+ },
+ {
+  "id": "E03",
+  "file": "experiments/execute.py",
+  "what": "a result without a reference is accepted",
+  "noticed": true,
+  "by": "test_the_plan_stops",
+  "seconds": 7
+ },
+ {
+  "id": "E04",
+  "file": "experiments/execute.py",
+  "what": "the last run is kept instead of the least disturbed one",
+  "noticed": true,
+  "by": "test_what_is_measured_again_and_what_is_kept",
+  "seconds": 3
+ },
+ {
+  "id": "E05",
+  "file": "experiments/execute.py",
+  "what": "a disturbed run is not made again",
+  "noticed": true,
+  "by": "test_what_is_measured_again_and_what_is_kept",
+  "seconds": 3
+ },
+ {
+  "id": "E06",
+  "file": "experiments/execute.py",
+  "what": "references are measured last",
+  "noticed": true,
+  "by": "test_order_and_failures",
+  "seconds": 2
+ },
+ {
+  "id": "E07",
+  "file": "experiments/execute.py",
+  "what": "a finished cell is measured again",
+  "noticed": true,
+  "by": "test_order_and_failures",
+  "seconds": 2
+ },
+ {
+  "id": "E08",
+  "file": "experiments/execute.py",
+  "what": "a plan with failures ends as if it had none",
+  "noticed": true,
+  "by": "test_order_and_failures",
+  "seconds": 2
+ },
+ {
+  "id": "E09",
+  "file": "experiments/cell.py",
+  "what": "different parents are not counted",
+  "noticed": true,
+  "by": "test_differences_from_the_reference_are_counted",
+  "seconds": 157
+ },
+ {
+  "id": "E10",
+  "file": "experiments/cell.py",
+  "what": "eta is compared with itself",
+  "noticed": true,
+  "by": "test_differences_from_the_reference_are_counted",
+  "seconds": 156
+ },
+ {
+  "id": "E11",
+  "file": "experiments/cell.py",
+  "what": "the reference does not depend on the weight",
+  "noticed": true,
+  "by": "test_differences_from_the_reference_are_counted",
+  "seconds": 175
+ },
+ {
+  "id": "E12",
+  "file": "experiments/cell.py",
+  "what": "sampled queries are compared with the first events",
+  "noticed": true,
+  "by": "test_differences_from_the_reference_are_counted",
+  "seconds": 158
+ },
+ {
+  "id": "E13",
+  "file": "experiments/common.py",
+  "what": "a tick of the clock counts as a suspension",
+  "noticed": true,
+  "by": "test_watch",
+  "seconds": 7
+ },
+ {
+  "id": "E14",
+  "file": "experiments/execute.py",
+  "what": "a run that differs is deleted before the plan stops",
+  "noticed": true,
+  "by": "test_a_run_that_differs_stays_on_disk",
+  "seconds": 2
+ },
+ {
+  "id": "E15",
+  "file": "experiments/cell.py",
+  "what": "memory taken after the search counts too",
+  "noticed": true,
+  "by": "test_memory_until_the_search_ends",
+  "seconds": 69
+ },
+ {
+  "id": "E16",
+  "file": "experiments/cell.py",
+  "what": "only the memory of the first half of the search counts",
+  "noticed": true,
+  "by": "test_memory_until_the_search_ends",
+  "seconds": 71
+ },
+ {
+  "id": "E17",
+  "file": "experiments/cell.py",
+  "what": "a peak between two readings is not seen",
+  "noticed": true,
+  "by": "test_a_peak_between_two_readings",
+  "seconds": 3
+ },
+ {
+  "id": "E18",
+  "file": "experiments/cell.py",
+  "what": "the largest memory of before the search counts",
+  "noticed": true,
+  "by": "test_a_peak_between_two_readings",
+  "seconds": 3
+ },
+ {
+  "id": "E19",
+  "file": "experiments/javascript.py",
+  "what": "a finished measurement is made again",
+  "noticed": true,
+  "by": "test_what_is_finished_is_kept_and_compared",
+  "seconds": 3
+ },
+ {
+  "id": "E20",
+  "file": "experiments/javascript.py",
+  "what": "the hash of a finished measurement is not compared",
+  "noticed": true,
+  "by": "test_what_is_finished_is_kept_and_compared",
+  "seconds": 3
+ },
+ {
+  "id": "G01",
+  "file": "experiments/tune.py",
+  "what": "arithmetic mean of the ratios",
+  "noticed": true,
+  "by": "test_ranking",
+  "seconds": 6
+ },
+ {
+  "id": "G02",
+  "file": "experiments/tune.py",
+  "what": "costs not divided by the smallest one of the cell",
+  "noticed": true,
+  "by": "test_ranking",
+  "seconds": 7
+ },
+ {
+  "id": "G03",
+  "file": "experiments/tune.py",
+  "what": "main design: ten per cent forgotten",
+  "noticed": true,
+  "by": "test_main_design",
+  "seconds": 7
+ },
+ {
+  "id": "G04",
+  "file": "experiments/tune.py",
+  "what": "main design: the number of parameters does not count",
+  "noticed": true,
+  "by": "test_main_design",
+  "seconds": 7
+ },
+ {
+  "id": "G05",
+  "file": "experiments/tune.py",
+  "what": "the smallest value of a grid is not an edge",
+  "noticed": true,
+  "by": "test_edges",
+  "seconds": 7
+ },
+ {
+  "id": "G06",
+  "file": "experiments/tune.py",
+  "what": "--only: the other designs of the file are lost",
+  "noticed": true,
+  "by": "test_the_whole_script",
+  "seconds": 7
+ },
+ {
+  "id": "G07",
+  "file": "experiments/tune.py",
+  "what": "--only: a file from other catalogues is accepted",
+  "noticed": true,
+  "by": "test_the_whole_script",
+  "seconds": 7
+ },
+ {
+  "id": "G08",
+  "file": "experiments/tune.py",
+  "what": "a disturbed design is not tuned again",
+  "noticed": true,
+  "by": "test_the_whole_script",
+  "seconds": 7
+ },
+ {
+  "id": "G09",
+  "file": "experiments/tune.py",
+  "what": "main design chosen with the last weight tuned",
+  "noticed": true,
+  "by": "test_the_whole_script",
+  "seconds": 7
+ },
+ {
+  "id": "G10",
+  "file": "experiments/tune.py",
+  "what": "stage 2 keeps the order of stage 1",
+  "noticed": true,
+  "by": "test_ranking_and_choice_use_the_measured_costs",
+  "seconds": 7
+ },
+ {
+  "id": "G11",
+  "file": "experiments/plans.py",
+  "what": "with w = 0 the designs run with the parameters of w = 1",
+  "noticed": true,
+  "by": "test_every_planned_cell_has_a_reference",
+  "seconds": 2
+ },
+ {
+  "id": "G12",
+  "file": "experiments/plans.py",
+  "what": "with w = 0 the main design does not run with the defaults of the library",
+  "noticed": true,
+  "by": "test_each_weight_has_its_parameters",
+  "seconds": 7
+ },
+ {
+  "id": "G13",
+  "file": "experiments/tune.py",
+  "what": "--only: a file from other code is accepted",
+  "noticed": true,
+  "by": "test_the_whole_script",
+  "seconds": 7
+ },
+ {
+  "id": "H01",
+  "file": "experiments/card.py",
+  "what": "zeros are all listed",
+  "harmless": "a list of more than four zeros goes to the scan, which gives the same result",
+  "noticed": false,
+  "by": null,
+  "seconds": 42
+ },
+ {
+  "id": "H02",
+  "file": "experiments/card.py",
+  "what": "no floor in single precision",
+  "harmless": "the bound is lower, so more pairs are evaluated",
+  "noticed": false,
+  "by": null,
+  "seconds": 43
+ },
+ {
+  "id": "H03",
+  "file": "experiments/card.py",
+  "what": "the limit is not lowered at once",
+  "harmless": "more pairs are evaluated",
+  "noticed": false,
+  "by": null,
+  "seconds": 72
+ },
+ {
+  "id": "H04",
+  "file": "experiments/card.py",
+  "what": "one bit more in the units",
+  "harmless": "more pairs are evaluated",
+  "noticed": false,
+  "by": null,
+  "seconds": 43
+ },
+ {
+  "id": "J01",
+  "file": "js/exact-parent.js",
+  "what": "distance table without deflation",
+  "noticed": true,
+  "by": "nal/modules/run_main:170:5)\n    at node:internal/main/run_main_module:36:49 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: '=='\n}\n\nNode.js v22.12.0",
+  "seconds": 0
+ },
+ {
+  "id": "J02",
+  "file": "js/exact-parent.js",
+  "what": "cell: index one too low (looser table)",
+  "noticed": true,
+  "by": "nal/modules/run_main:170:5)\n    at node:internal/main/run_main_module:36:49 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: '=='\n}\n\nNode.js v22.12.0",
+  "seconds": 0
+ },
+ {
+  "id": "J03",
+  "file": "js/exact-parent.js",
+  "what": "cell: index one too high",
+  "noticed": true,
+  "by": "l/modules/run_main:170:5)\n    at node:internal/main/run_main_module:36:49 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: 1,\n  expected: 0,\n  operator: 'strictEqual'\n}\n\nNode.js v22.12.0",
+  "seconds": 0
+ },
+ {
+  "id": "J04",
+  "file": "js/exact-parent.js",
+  "what": "prepare: latitude and longitude swapped",
+  "noticed": true,
+  "by": "al/modules/run_main:170:5)\n    at node:internal/main/run_main_module:36:49 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: '=='\n}\n\nNode.js v22.12.0",
+  "seconds": 0
+ },
+ {
+  "id": "J05",
+  "file": "js/exact-parent.js",
+  "what": "prepare: weight 10^(+w m)",
+  "noticed": true,
+  "by": "al/modules/run_main:170:5)\n    at node:internal/main/run_main_module:36:49 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: '=='\n}\n\nNode.js v22.12.0",
+  "seconds": 0
+ },
+ {
+  "id": "J06",
+  "file": "js/exact-parent.js",
+  "what": "prepare: longitudes -180 and 180 are different meridians",
+  "noticed": true,
+  "by": "70:5)\n    at node:internal/main/run_main_module:36:49 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: 7.909630395635662e-22,\n  expected: 0,\n  operator: 'strictEqual'\n}\n\nNode.js v22.12.0",
+  "seconds": 0
+ },
+ {
+  "id": "J07",
+  "file": "js/exact-parent.js",
+  "what": "radius 6371 km",
+  "noticed": true,
+  "by": "al/modules/run_main:170:5)\n    at node:internal/main/run_main_module:36:49 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: '=='\n}\n\nNode.js v22.12.0",
+  "seconds": 0
+ },
+ {
+  "id": "J08",
+  "file": "js/exact-parent.js",
+  "what": "log10EtaYearsKm: kilometres without the exponent",
+  "noticed": true,
+  "by": "al/modules/run_main:170:5)\n    at node:internal/main/run_main_module:36:49 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: '=='\n}\n\nNode.js v22.12.0",
+  "seconds": 0
+ },
+ {
+  "id": "J09",
+  "file": "js/exact-parent.js",
+  "what": "eta not multiplied by the tick",
+  "noticed": true,
+  "by": "al/modules/run_main:170:5)\n    at node:internal/main/run_main_module:36:49 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: '=='\n}\n\nNode.js v22.12.0",
+  "seconds": 0
+ },
+ {
+  "id": "J10",
+  "file": "js/exact-parent.js",
+  "what": "spatialFactor: chord instead of arc",
+  "noticed": true,
+  "by": "al/modules/run_main:170:5)\n    at node:internal/main/run_main_module:36:49 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: '=='\n}\n\nNode.js v22.12.0",
+  "seconds": 0
+ },
+ {
+  "id": "J11",
+  "file": "js/exact-parent.js",
+  "what": "insert: merged pair keeps the older time",
+  "noticed": true,
+  "by": "   -1,  0,  1,  0,  0,  3,  0,  0,  7,\n     7,  7,  7,  7,  7,  7,  7,  7, 16,\n     7, 18, 19, 19, 21, 21, 21, 21,  7,\n     7, 27, 27, 21, 21, 25\n  ],\n  operator: 'deepStrictEqual'\n}\n\nNode.js v22.12.0",
+  "seconds": 0
+ },
+ {
+  "id": "J12",
+  "file": "js/exact-parent.js",
+  "what": "insert: weight of the new event overwrites the smaller one",
+  "noticed": true,
+  "by": "   -1,  0,  1,  0,  0,  3,  0,  0,  7,\n     7,  7,  7,  7, 11,  9,  7,  7, 16,\n     7, 18, 19, 17, 21, 19, 21, 21,  7,\n     7, 27, 27, 21, 21, 25\n  ],\n  operator: 'deepStrictEqual'\n}\n\nNode.js v22.12.0",
+  "seconds": 0
+ },
+ {
+  "id": "J13",
+  "file": "js/exact-parent.js",
+  "what": "insert: equal weights are kept",
+  "harmless": "only the work changes",
+  "noticed": false,
+  "by": null,
+  "seconds": 3
+ },
+ {
+  "id": "J14",
+  "file": "js/exact-parent.js",
+  "what": "lower: far side in x taken from the near side",
+  "noticed": true,
+  "by": "   -1,  0,  1,  0,  0,  3,  0,  0,  7,\n     7,  7,  7,  7, 11,  9,  7,  7, 16,\n     7, 18, 19, 17, 21, 19, 21, 21,  7,\n     7, 27, 27, 21, 21, 25\n  ],\n  operator: 'deepStrictEqual'\n}\n\nNode.js v22.12.0",
+  "seconds": 0
+ },
+ {
+  "id": "J15",
+  "file": "js/exact-parent.js",
+  "what": "lower: far side in z taken from y",
+  "noticed": true,
+  "by": "   -1,  0,  1,  0,  0,  3,  0,  0,  7,\n     7,  7,  7,  7, 11,  9,  7,  7, 16,\n     7, 18, 19, 17, 21, 19, 21, 21,  7,\n     7, 27, 27, 21, 21, 25\n  ],\n  operator: 'deepStrictEqual'\n}\n\nNode.js v22.12.0",
+  "seconds": 0
+ },
+ {
+  "id": "J16",
+  "file": "js/exact-parent.js",
+  "what": "build: oldest event of a node is its first in tree order",
+  "noticed": true,
+  "by": "/modules/run_main:170:5)\n    at node:internal/main/run_main_module:36:49 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: 1,\n  expected: 0,\n  operator: 'strictEqual'\n}\n\nNode.js v22.12.0",
+  "seconds": 0
+ },
+ {
+  "id": "J17",
+  "file": "js/exact-parent.js",
+  "what": "activation: simultaneous events admitted",
+  "noticed": true,
+  "by": "n/run_main_module:36:49 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: Int32Array(2) [ -1, 0 ],\n  expected: Int32Array(2) [ -1, -1 ],\n  operator: 'deepStrictEqual'\n}\n\nNode.js v22.12.0",
+  "seconds": 0
+ },
+ {
+  "id": "J18",
+  "file": "js/exact-parent.js",
+  "what": "leaf: no tie rule on the bound",
+  "noticed": true,
+  "by": "/modules/run_main:170:5)\n    at node:internal/main/run_main_module:36:49 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: 1,\n  expected: 0,\n  operator: 'strictEqual'\n}\n\nNode.js v22.12.0",
+  "seconds": 0
+ },
+ {
+  "id": "J19",
+  "file": "js/exact-parent.js",
+  "what": "leaf: no tie rule on equal values",
+  "noticed": true,
+  "by": "l/modules/run_main:170:5)\n    at node:internal/main/run_main_module:36:49 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: 1,\n  expected: 0,\n  operator: 'strictEqual'\n}\n\nNode.js v22.12.0",
+  "seconds": 0
+ },
+ {
+  "id": "J20",
+  "file": "js/exact-parent.js",
+  "what": "node: no tie rule when the second child is stacked",
+  "noticed": true,
+  "by": "/modules/run_main:170:5)\n    at node:internal/main/run_main_module:36:49 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: 1,\n  expected: 0,\n  operator: 'strictEqual'\n}\n\nNode.js v22.12.0",
+  "seconds": 0
+ },
+ {
+  "id": "J21",
+  "file": "js/exact-parent.js",
+  "what": "node: no tie rule when the first child is entered",
+  "noticed": true,
+  "by": "/modules/run_main:170:5)\n    at node:internal/main/run_main_module:36:49 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: 1,\n  expected: 0,\n  operator: 'strictEqual'\n}\n\nNode.js v22.12.0",
+  "seconds": 0
+ },
+ {
+  "id": "J22",
+  "file": "js/exact-parent.js",
+  "what": "stack: no tie rule",
+  "noticed": true,
+  "by": "/modules/run_main:170:5)\n    at node:internal/main/run_main_module:36:49 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: 1,\n  expected: 0,\n  operator: 'strictEqual'\n}\n\nNode.js v22.12.0",
+  "seconds": 0
+ },
+ {
+  "id": "J23",
+  "file": "js/exact-parent.js",
+  "what": "definition: last of equals",
+  "noticed": true,
+  "by": "l/modules/run_main:170:5)\n    at node:internal/main/run_main_module:36:49 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: 1,\n  expected: 0,\n  operator: 'strictEqual'\n}\n\nNode.js v22.12.0",
+  "seconds": 0
+ },
+ {
+  "id": "J24",
+  "file": "js/exact-parent.js",
+  "what": "parent of a node computed as k >> 1",
+  "noticed": true,
+  "by": "   -1,  0,  1,  0,  0,  3,  0,  0,  7,\n     7,  7,  7,  7, 11,  9,  7,  7, 16,\n     7, 18, 19, 17, 21, 19, 21, 21,  7,\n     7, 27, 27, 21, 21, 25\n  ],\n  operator: 'deepStrictEqual'\n}\n\nNode.js v22.12.0",
+  "seconds": 0
+ },
+ {
+  "id": "J25",
+  "file": "js/exact-parent.js",
+  "what": "children not ordered by their bound",
+  "harmless": "only the work changes",
+  "noticed": false,
+  "by": null,
+  "seconds": 3
+ },
+ {
+  "id": "J26",
+  "file": "js/exact-parent.js",
+  "what": "the counter of pairs leaves out the events that are skipped",
+  "noticed": true,
+  "by": "dules/run_main:170:5)\n    at node:internal/main/run_main_module:36:49 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: 97,\n  expected: 1225,\n  operator: 'strictEqual'\n}\n\nNode.js v22.12.0",
+  "seconds": 0
+ },
+ {
+  "id": "J27",
+  "file": "js/exact-parent.js",
+  "what": "latitudes and longitudes not checked",
+  "noticed": true,
+  "by": "\n    at node:internal/main/run_main_module:36:49 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: undefined,\n  expected: [Function: RangeError],\n  operator: 'throws'\n}\n\nNode.js v22.12.0",
+  "seconds": 0
+ },
+ {
+  "id": "J28",
+  "file": "js/exact-parent.js",
+  "what": "the floor is ignored",
+  "noticed": true,
+  "by": "al/modules/run_main:170:5)\n    at node:internal/main/run_main_module:36:49 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: '=='\n}\n\nNode.js v22.12.0",
+  "seconds": 0
+ },
+ {
+  "id": "J29",
+  "file": "js/exact-parent.js",
+  "what": "lowerTable: cell 0 without the floor",
+  "noticed": true,
+  "by": "/modules/run_main:170:5)\n    at node:internal/main/run_main_module:36:49 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: 1,\n  expected: 0,\n  operator: 'strictEqual'\n}\n\nNode.js v22.12.0",
+  "seconds": 0
+ },
+ {
+  "id": "K01",
+  "file": "experiments/card.py",
+  "what": "coordinates without the slack",
+  "noticed": true,
+  "by": "test_adverse_catalogues",
+  "seconds": 7
+ },
+ {
+  "id": "K02",
+  "file": "experiments/card.py",
+  "what": "time of the event not lowered",
+  "noticed": true,
+  "by": "test_adverse_catalogues",
+  "seconds": 15
+ },
+ {
+  "id": "K03",
+  "file": "experiments/card.py",
+  "what": "no margin",
+  "noticed": true,
+  "by": "test_worst_roundings",
+  "seconds": 49
+ },
+ {
+  "id": "K04",
+  "file": "experiments/card.py",
+  "what": "margin reversed",
+  "noticed": true,
+  "by": "test_adverse_catalogues",
+  "seconds": 5
+ },
+ {
+  "id": "K05",
+  "file": "experiments/card.py",
+  "what": "only the smallest value of the card is listed",
+  "noticed": true,
+  "by": "test_nearly_equal_values",
+  "seconds": 48
+ },
+ {
+  "id": "K06",
+  "file": "experiments/card.py",
+  "what": "equal values: the last event",
+  "noticed": true,
+  "by": "test_more_equal_pairs_than_the_list_holds",
+  "seconds": 43
+ },
+ {
+  "id": "K07",
+  "file": "experiments/card.py",
+  "what": "blocks from the oldest",
+  "noticed": true,
+  "by": "test_adverse_catalogues",
+  "seconds": 8
+ },
+ {
+  "id": "K08",
+  "file": "experiments/card.py",
+  "what": "the block of the event itself is not searched",
+  "noticed": true,
+  "by": "test_adverse_catalogues",
+  "seconds": 4
+ },
+ {
+  "id": "K09",
+  "file": "experiments/card.py",
+  "what": "simultaneous events are candidates",
+  "noticed": true,
+  "by": "test_adverse_catalogues",
+  "seconds": 4
+ },
+ {
+  "id": "K10",
+  "file": "experiments/card.py",
+  "what": "no second search",
+  "noticed": true,
+  "by": "test_more_equal_pairs_than_the_list_holds",
+  "seconds": 48
+ },
+ {
+  "id": "K11",
+  "file": "experiments/card.py",
+  "what": "times from another origin",
+  "noticed": true,
+  "by": "test_adverse_catalogues",
+  "seconds": 6
+ },
+ {
+  "id": "K12",
+  "file": "experiments/card.py",
+  "what": "nearest pairs treated like the others",
+  "noticed": true,
+  "by": "test_adverse_catalogues",
+  "seconds": 4
+ },
+ {
+  "id": "K13",
+  "file": "experiments/card.py",
+  "what": "half of d too large",
+  "noticed": true,
+  "by": "test_adverse_catalogues",
+  "seconds": 4
+ },
+ {
+  "id": "K14",
+  "file": "experiments/card.py",
+  "what": "last events forgotten",
+  "noticed": true,
+  "by": "test_command",
+  "seconds": 12
+ },
+ {
+  "id": "K15",
+  "file": "experiments/card.py",
+  "what": "floor too large",
+  "noticed": true,
+  "by": "test_adverse_catalogues",
+  "seconds": 6
+ },
+ {
+  "id": "K16",
+  "file": "experiments/card.py",
+  "what": "sources of the first of the four events only",
+  "noticed": true,
+  "by": "test_adverse_catalogues",
+  "seconds": 5
+ },
+ {
+  "id": "K17",
+  "file": "experiments/card.py",
+  "what": "oldest source of a block forgotten",
+  "noticed": true,
+  "by": "test_adverse_catalogues",
+  "seconds": 5
+ },
+ {
+  "id": "K18",
+  "file": "experiments/card.py",
+  "what": "no refusal",
+  "noticed": true,
+  "by": "test_empty_and_refused",
+  "seconds": 14
+ },
+ {
+  "id": "K19",
+  "file": "experiments/card.py",
+  "what": "double precision wrong in the sixth figure",
+  "noticed": true,
+  "by": "test_adverse_catalogues",
+  "seconds": 10
+ },
+ {
+  "id": "K20",
+  "file": "experiments/card.py",
+  "what": "list not reset",
+  "noticed": true,
+  "by": "test_command",
+  "seconds": 23
+ },
+ {
+  "id": "K21",
+  "file": "experiments/card.py",
+  "what": "no comparison with the reference",
+  "noticed": true,
+  "by": "test_command",
+  "seconds": 14
+ },
+ {
+  "id": "K22",
+  "file": "experiments/card.py",
+  "what": "a quarter of the slack of the coordinates",
+  "noticed": true,
+  "by": "test_worst_roundings",
+  "seconds": 14
+ },
+ {
+  "id": "L1",
+  "file": "python/exact_parent/tree.py",
+  "what": "arrange: own weight instead of the smallest one so far",
+  "noticed": true,
+  "by": "test_floor_and_threshold_of_each_group",
+  "seconds": 140
+ },
+ {
+  "id": "L10",
+  "file": "python/exact_parent/tree.py",
+  "what": "read_backwards: never stops",
+  "noticed": true,
+  "by": "test_every_way_to_leave_an_event",
+  "seconds": 115
+ },
+ {
+  "id": "L3",
+  "file": "python/exact_parent/tree.py",
+  "what": "read_backwards: the oldest event is not read",
+  "noticed": true,
+  "by": "test_floor_and_threshold_of_each_group",
+  "seconds": 135
+ },
+ {
+  "id": "L4",
+  "file": "python/exact_parent/tree.py",
+  "what": "read_backwards: stop at equality",
+  "noticed": true,
+  "by": "test_a_bound_equal_to_the_value",
+  "seconds": 501
+ },
+ {
+  "id": "L5",
+  "file": "python/exact_parent/tree.py",
+  "what": "read_backwards: skip at equality",
+  "noticed": true,
+  "by": "test_a_bound_equal_to_the_value",
+  "seconds": 483
+ },
+ {
+  "id": "L6",
+  "file": "python/exact_parent/tree.py",
+  "what": "read_backwards: stop with the own weight",
+  "noticed": true,
+  "by": "test_floor_and_threshold_of_each_group",
+  "seconds": 469
+ },
+ {
+  "id": "L7",
+  "file": "python/exact_parent/tree.py",
+  "what": "search: factor of the other child",
+  "noticed": true,
+  "by": "test_floor_and_threshold_of_each_group",
+  "seconds": 145
+ },
+ {
+  "id": "L8",
+  "file": "python/exact_parent/tree.py",
+  "what": "search: factor not restored from the stack",
+  "noticed": true,
+  "by": "test_floor_and_threshold_of_each_group",
+  "seconds": 95
+ },
+ {
+  "id": "L9",
+  "file": "python/exact_parent/tree.py",
+  "what": "search: factor of the root too large",
+  "noticed": true,
+  "by": "test_every_method_equals_the_definition",
+  "seconds": 363
+ },
+ {
+  "id": "M01",
+  "file": "experiments/summarise.py",
+  "what": "slope from 10 000 events",
+  "noticed": true,
+  "by": "test_slope_and_crossover",
+  "seconds": 5
+ },
+ {
+  "id": "M02",
+  "file": "experiments/summarise.py",
+  "what": "crossover: smallest size at which the tree wins, whatever happens later",
+  "noticed": true,
+  "by": "test_slope_and_crossover",
+  "seconds": 5
+ },
+ {
+  "id": "M03",
+  "file": "experiments/summarise.py",
+  "what": "with_differences ignores differences of eta",
+  "noticed": true,
+  "by": "test_differences_and_load_are_the_largest_of_the_repetitions",
+  "seconds": 5
+ },
+ {
+  "id": "M04",
+  "file": "experiments/summarise.py",
+  "what": "different_parents: smallest value over the repetitions",
+  "noticed": true,
+  "by": "test_differences_and_load_are_the_largest_of_the_repetitions",
+  "seconds": 5
+ },
+ {
+  "id": "M05",
+  "file": "experiments/summarise.py",
+  "what": "the complete catalogue does not end the series",
+  "noticed": true,
+  "by": "test_the_complete_catalogue_ends_the_series",
+  "seconds": 5
+ },
+ {
+  "id": "M06",
+  "file": "experiments/summarise.py",
+  "what": "ratios are inverted",
+  "noticed": true,
+  "by": "test_differences_and_load_are_the_largest_of_the_repetitions",
+  "seconds": 5
+ },
+ {
+  "id": "M07",
+  "file": "experiments/summarise.py",
+  "what": "problem without the metric (d, w, r_min)",
+  "noticed": true,
+  "by": "test_differences_and_load_are_the_largest_of_the_repetitions",
+  "seconds": 5
+ },
+ {
+  "id": "M08",
+  "file": "experiments/summarise.py",
+  "what": "others_percent: smallest value over the repetitions",
+  "noticed": true,
+  "by": "test_differences_and_load_are_the_largest_of_the_repetitions",
+  "seconds": 5
+ },
+ {
+  "id": "M09",
+  "file": "experiments/summarise.py",
+  "what": "repetitions with other code accepted",
+  "noticed": true,
+  "by": "test_repetitions_of_one_cell_and_one_code",
+  "seconds": 6
+ },
+ {
+  "id": "M10",
+  "file": "experiments/summarise.py",
+  "what": "repetitions of other cells accepted",
+  "noticed": true,
+  "by": "test_repetitions_of_one_cell_and_one_code",
+  "seconds": 6
+ },
+ {
+  "id": "M11",
+  "file": "experiments/summarise.py",
+  "what": "sampled queries not scaled",
+  "noticed": true,
+  "by": "test_medians_ranges_and_scaled_time",
+  "seconds": 6
+ },
+ {
+  "id": "M12",
+  "file": "experiments/summarise.py",
+  "what": "the series of the forest always ends with the one with maxima",
+  "noticed": true,
+  "by": "test_the_complete_catalogue_ends_the_series",
+  "seconds": 41
+ },
+ {
+  "id": "M13",
+  "file": "experiments/summarise.py",
+  "what": "measurements that stay disturbed are not listed",
+  "noticed": true,
+  "by": "test_differences_and_load_are_the_largest_of_the_repetitions",
+  "seconds": 6
+ },
+ {
+  "id": "M14",
+  "file": "experiments/summarise.py",
+  "what": "the scaled time mixes the medians of different runs",
+  "noticed": true,
+  "by": "test_medians_ranges_and_scaled_time",
+  "seconds": 7
+ },
+ {
+  "id": "M15",
+  "file": "experiments/summarise.py",
+  "what": "samples of queries enter the series",
+  "noticed": true,
+  "by": "test_slope_and_crossover",
+  "seconds": 7
+ },
+ {
+  "id": "M16",
+  "file": "experiments/summarise.py",
+  "what": "the load of runs shorter than a second counts",
+  "noticed": true,
+  "by": "test_the_load_counts_from_one_second_on",
+  "seconds": 7
+ },
+ {
+  "id": "M17",
+  "file": "experiments/summarise.py",
+  "what": "the suspension of the first repetition only",
+  "noticed": true,
+  "by": "test_differences_and_load_are_the_largest_of_the_repetitions",
+  "seconds": 7
+ },
+ {
+  "id": "N01",
+  "file": "experiments/decide.py",
+  "what": "strips: more than twice instead of at least twice",
+  "noticed": true,
+  "by": "test_costs",
+  "seconds": 2
+ },
+ {
+  "id": "N02",
+  "file": "experiments/decide.py",
+  "what": "strips: three of five suffice",
+  "noticed": true,
+  "by": "test_costs",
+  "seconds": 2
+ },
+ {
+  "id": "N03",
+  "file": "experiments/decide.py",
+  "what": "scan: any instead of all",
+  "noticed": true,
+  "by": "test_costs",
+  "seconds": 2
+ },
+ {
+  "id": "N04",
+  "file": "experiments/decide.py",
+  "what": "frontier: the better of the two ratios instead of both",
+  "noticed": true,
+  "by": "test_frontier",
+  "seconds": 2
+ },
+ {
+  "id": "N05",
+  "file": "experiments/decide.py",
+  "what": "close to linear up to a slope of 2",
+  "noticed": true,
+  "by": "test_every_rule_can_fail",
+  "seconds": 4
+ },
+ {
+  "id": "N06",
+  "file": "experiments/decide.py",
+  "what": "harmless: one of the conditions suffices",
+  "noticed": true,
+  "by": "test_harmless_needs_every_measure_in_every_run",
+  "seconds": 2
+ },
+ {
+  "id": "N07",
+  "file": "experiments/decide.py",
+  "what": "convention needed: one region suffices",
+  "noticed": true,
+  "by": "test_convention_needed_in_two_regions",
+  "seconds": 2
+ },
+ {
+  "id": "N08",
+  "file": "experiments/decide.py",
+  "what": "gate: one of the conditions suffices",
+  "noticed": true,
+  "by": "test_every_rule_can_fail",
+  "seconds": 2
+ },
+ {
+  "id": "N09",
+  "file": "experiments/decide.py",
+  "what": "Q1: unstable results do not count",
+  "noticed": true,
+  "by": "test_exact",
+  "seconds": 2
+ },
+ {
+  "id": "N10",
+  "file": "experiments/decide.py",
+  "what": "Q1: differences do not count",
+  "noticed": true,
+  "by": "test_exact",
+  "seconds": 2
+ },
+ {
+  "id": "N11",
+  "file": "experiments/decide.py",
+  "what": "convention needed: strong links instead of types",
+  "noticed": true,
+  "by": "test_convention_needed_in_two_regions",
+  "seconds": 2
+ },
+ {
+  "id": "N12",
+  "file": "experiments/decide.py",
+  "what": "geometric mean without the last catalogue",
+  "noticed": true,
+  "by": "test_the_mean_uses_the_five_catalogues",
+  "seconds": 5
+ },
+ {
+  "id": "N13",
+  "file": "experiments/decide.py",
+  "what": "main design compared with the slowest",
+  "noticed": true,
+  "by": "test_times_closer_than_ten_per_cent",
+  "seconds": 2
+ },
+ {
+  "id": "N14",
+  "file": "experiments/decide.py",
+  "what": "Q1: missing cells do not count",
+  "noticed": true,
+  "by": "test_exact",
+  "seconds": 2
+ },
+ {
+  "id": "N15",
+  "file": "experiments/decide.py",
+  "what": "Q1: cells never compared do not count",
+  "noticed": true,
+  "by": "test_exact",
+  "seconds": 2
+ },
+ {
+  "id": "N16",
+  "file": "experiments/decide.py",
+  "what": "Q1: results of another configuration do not count",
+  "noticed": true,
+  "by": "test_exact",
+  "seconds": 2
+ },
+ {
+  "id": "N17",
+  "file": "experiments/decide.py",
+  "what": "ten per cent forgotten",
+  "noticed": true,
+  "by": "test_times_closer_than_ten_per_cent",
+  "seconds": 2
+ },
+ {
+  "id": "N18",
+  "file": "experiments/decide.py",
+  "what": "harmless in one run suffices",
+  "noticed": true,
+  "by": "test_harmless_needs_every_measure_in_every_run",
+  "seconds": 2
+ },
+ {
+  "id": "N19",
+  "file": "experiments/decide.py",
+  "what": "convention needed: one run suffices",
+  "noticed": true,
+  "by": "test_convention_needed_in_two_regions",
+  "seconds": 2
+ },
+ {
+  "id": "N20",
+  "file": "experiments/decide.py",
+  "what": "convention needed: the coarse ones count",
+  "noticed": true,
+  "by": "test_convention_needed_in_two_regions",
+  "seconds": 2
+ },
+ {
+  "id": "N21",
+  "file": "experiments/decide.py",
+  "what": "harmless: broken families not looked at",
+  "noticed": true,
+  "by": "test_harmless_needs_every_measure_in_every_run",
+  "seconds": 2
+ },
+ {
+  "id": "N22",
+  "file": "experiments/decide.py",
+  "what": "a missing audit is not noticed",
+  "noticed": true,
+  "by": "test_a_missing_audit_stops",
+  "seconds": 2
+ },
+ {
+  "id": "N23",
+  "file": "experiments/decide.py",
+  "what": "measurements that stay disturbed are not reported",
+  "noticed": true,
+  "by": "test_every_rule_can_fail",
+  "seconds": 3
+ },
+ {
+  "id": "N24",
+  "file": "experiments/decide.py",
+  "what": "cells outside the plans are not noticed",
+  "noticed": true,
+  "by": "test_exact",
+  "seconds": 2
+ },
+ {
+  "id": "N25",
+  "file": "experiments/decide.py",
+  "what": "a repetition more than planned is accepted",
+  "noticed": true,
+  "by": "test_exact",
+  "seconds": 2
+ },
+ {
+  "id": "N26",
+  "file": "experiments/decide.py",
+  "what": "a missing time does not stop the decisions with a message",
+  "noticed": true,
+  "by": "test_a_missing_time_stops_after_naming_it",
+  "seconds": 3
+ },
+ {
+  "id": "N27",
+  "file": "experiments/decide.py",
+  "what": "gate: the results of Q1 outside the plans may be missing",
+  "noticed": true,
+  "by": "test_every_rule_can_fail",
+  "seconds": 4
+ },
+ {
+  "id": "P01",
+  "file": "python/exact_parent/api.py",
+  "what": "_ticks: origin not subtracted",
+  "harmless": "the times of a catalogue, in microseconds since 1970, are below 2^53, where the subtraction is exact",
+  "noticed": false,
+  "by": null,
+  "seconds": 111
+ },
+ {
+  "id": "P02",
+  "file": "python/exact_parent/api.py",
+  "what": "_ticks: no check of the time span (2^53 ticks)",
+  "noticed": true,
+  "by": "test_rejected",
+  "seconds": 32
+ },
+ {
+  "id": "P03",
+  "file": "python/exact_parent/api.py",
+  "what": "_located: no check of the longitudes",
+  "noticed": true,
+  "by": "test_rejected",
+  "seconds": 32
+ },
+ {
+  "id": "P04",
+  "file": "python/exact_parent/api.py",
+  "what": "prepare: equal times refused",
+  "noticed": true,
+  "by": "test_guard_of_the_filter",
+  "seconds": 32
+ },
+ {
+  "id": "P05",
+  "file": "python/exact_parent/api.py",
+  "what": "self_queries: simultaneous events admitted (every previous row)",
+  "noticed": true,
+  "by": "test_order_of_equals",
+  "seconds": 36
+ },
+ {
+  "id": "P06",
+  "file": "python/exact_parent/api.py",
+  "what": "queries: events at the time of the query admitted (right instead of left)",
+  "noticed": true,
+  "by": "test_queries_equal_to_the_catalogue",
+  "seconds": 33
+ },
+ {
+  "id": "P07",
+  "file": "python/exact_parent/api.py",
+  "what": "tree_search: state never rebuilt between chunks",
+  "harmless": "only the work changes",
+  "noticed": false,
+  "by": null,
+  "seconds": 110
+ },
+ {
+  "id": "P08",
+  "file": "python/exact_parent/api.py",
+  "what": "tree_search: one event too many in the rebuilt state",
+  "noticed": true,
+  "by": "test_every_method_equals_the_definition",
+  "seconds": 52
+ },
+ {
+  "id": "P09",
+  "file": "python/exact_parent/api.py",
+  "what": "find_parents: lag_s not converted to seconds",
+  "noticed": true,
+  "by": "test_formula_with_other_settings_lag_and_distance",
+  "seconds": 34
+ },
+ {
+  "id": "P10",
+  "file": "python/exact_parent/api.py",
+  "what": "find_parents: distance_m is half of the arc",
+  "noticed": true,
+  "by": "test_formula_with_other_settings_lag_and_distance",
+  "seconds": 34
+ },
+ {
+  "id": "P11",
+  "file": "python/exact_parent/api.py",
+  "what": "log10_eta_years_km: kilometres without the exponent d",
+  "noticed": true,
+  "by": "test_units",
+  "seconds": 34
+ },
+ {
+  "id": "P12",
+  "file": "python/exact_parent/api.py",
+  "what": "log10_eta_years_km: year of 365 days",
+  "noticed": true,
+  "by": "test_units",
+  "seconds": 35
+ },
+ {
+  "id": "P13",
+  "file": "python/exact_parent/api.py",
+  "what": "run_threads: an error in a thread is swallowed",
+  "noticed": true,
+  "by": "test_an_error_in_a_thread_is_raised",
+  "seconds": 32
+ },
+ {
+  "id": "P14",
+  "file": "python/exact_parent/api.py",
+  "what": "queries: visited in the order given, not by time",
+  "noticed": true,
+  "by": "test_other_queries_and_exclusion",
+  "seconds": 62
+ },
+ {
+  "id": "P15",
+  "file": "python/exact_parent/api.py",
+  "what": "queries: their depth is ignored",
+  "noticed": true,
+  "by": "test_queries_equal_to_the_catalogue",
+  "seconds": 39
+ },
+ {
+  "id": "P16",
+  "file": "python/exact_parent/api.py",
+  "what": "find_parents: eta not converted to seconds",
+  "noticed": true,
+  "by": "test_floor_and_threshold_of_each_group",
+  "seconds": 34
+ },
+ {
+  "id": "P17",
+  "file": "python/exact_parent/api.py",
+  "what": "find_parents: distance_m without the floor",
+  "noticed": true,
+  "by": "test_formula_with_other_settings_lag_and_distance",
+  "seconds": 39
+ },
+ {
+  "id": "P18",
+  "file": "python/exact_parent/api.py",
+  "what": "_checked: lengths of the columns not compared",
+  "noticed": true,
+  "by": "test_rejected",
+  "seconds": 22
+ },
+ {
+  "id": "P19",
+  "file": "python/exact_parent/api.py",
+  "what": "prepare: weights that underflow are accepted",
+  "noticed": true,
+  "by": "test_rejected",
+  "seconds": 231
+ },
+ {
+  "id": "P20",
+  "file": "python/exact_parent/api.py",
+  "what": "find_parents: chunk boundaries repeat one query",
+  "harmless": "only the work changes",
+  "noticed": false,
+  "by": null,
+  "seconds": 112
+ },
+ {
+  "id": "P21",
+  "file": "python/exact_parent/api.py",
+  "what": "a negative block of events is accepted",
+  "noticed": true,
+  "by": "test_rejected",
+  "seconds": 220
+ },
+ {
+  "id": "R01",
+  "file": "python/baselines/rules.py",
+  "what": "previous rows: one fewer",
+  "noticed": true,
+  "by": "test_previous_rows",
+  "seconds": 195
+ },
+ {
+  "id": "R02",
+  "file": "python/baselines/rules.py",
+  "what": "distance limit from the half chord",
+  "noticed": true,
+  "by": "test_both_sides_of_every_rule",
+  "seconds": 199
+ },
+ {
+  "id": "R03",
+  "file": "python/baselines/rules.py",
+  "what": "days limit: 'right' instead of 'left'",
+  "noticed": true,
+  "by": "test_both_sides_of_every_rule",
+  "seconds": 198
+ },
+ {
+  "id": "R04",
+  "file": "python/baselines/rules.py",
+  "what": "added second: simultaneous events still excluded",
+  "noticed": true,
+  "by": "test_rules_match_a_plain_loop",
+  "seconds": 239
+ },
+ {
+  "id": "R05",
+  "file": "python/baselines/rules.py",
+  "what": "conventions: their floor is ignored",
+  "noticed": true,
+  "by": "test_floor_and_threshold_of_each_group",
+  "seconds": 25
+ },
+ {
+  "id": "R06",
+  "file": "python/baselines/rules.py",
+  "what": "constant of the convention 'floor 1 m' is 10 m",
+  "noticed": true,
+  "by": "test_least_distances",
+  "seconds": 191
+ },
+ {
+  "id": "R07",
+  "file": "python/baselines/rules.py",
+  "what": "constant of the rule '500 km' is 50 km",
+  "noticed": true,
+  "by": "test_both_sides_of_every_rule",
+  "seconds": 189
+ },
+ {
+  "id": "R08",
+  "file": "python/baselines/rules.py",
+  "what": "magnitude rule: the event must be at least as large as its parent",
+  "noticed": true,
+  "by": "test_both_sides_of_every_rule",
+  "seconds": 181
+ },
+ {
+  "id": "R09",
+  "file": "python/baselines/rules.py",
+  "what": "distance limit: admits exactly the limit",
+  "harmless": "it matters only for two events at exactly the limit",
+  "noticed": false,
+  "by": null,
+  "seconds": 112
+ },
+ {
+  "id": "R10",
+  "file": "python/baselines/rules.py",
+  "what": "convention 'latest' runs as 'oldest'",
+  "noticed": true,
+  "by": "test_order_of_equals",
+  "seconds": 197
+ },
+ {
+  "id": "R11",
+  "file": "python/baselines/rules.py",
+  "what": "constant of the rule '20 years' uses years of 365.25 days",
+  "noticed": true,
+  "by": "test_both_sides_of_every_rule",
+  "seconds": 204
+ },
+ {
+  "id": "R12",
+  "file": "python/baselines/rules.py",
+  "what": "constant of the rule 'travel time' is 60 km/s",
+  "noticed": true,
+  "by": "test_both_sides_of_every_rule",
+  "seconds": 209
+ },
+ {
+  "id": "S01",
+  "file": "python/exact_parent/scan.py",
+  "what": "filter without guard",
+  "noticed": true,
+  "by": "test_guard_of_the_filter",
+  "seconds": 34
+ },
+ {
+  "id": "S02",
+  "file": "python/exact_parent/scan.py",
+  "what": "guard of the filter smaller than the error it must cover (600 < 700)",
+  "noticed": true,
+  "by": "test_guard_of_the_filter",
+  "seconds": 34
+ },
+ {
+  "id": "S03",
+  "file": "python/exact_parent/scan.py",
+  "what": "filter_limit: exponent offset without the distance term",
+  "noticed": true,
+  "by": "test_floor_and_threshold_of_each_group",
+  "seconds": 30
+ },
+ {
+  "id": "S04",
+  "file": "python/exact_parent/scan.py",
+  "what": "filter_block: subnormal floats are not evaluated exactly",
+  "noticed": true,
+  "by": "test_values_below_the_normal_floats",
+  "seconds": 35
+ },
+ {
+  "id": "S05",
+  "file": "python/exact_parent/scan.py",
+  "what": "filter_block: only the distance is tested for zero or subnormal floats",
+  "noticed": true,
+  "by": "test_values_below_the_normal_floats",
+  "seconds": 34
+ },
+ {
+  "id": "S06",
+  "file": "python/exact_parent/scan.py",
+  "what": "scan: a block is skipped although it holds values that must always be evaluated",
+  "noticed": true,
+  "by": "test_every_method_equals_the_definition",
+  "seconds": 64
+ },
+ {
+  "id": "S07",
+  "file": "python/exact_parent/scan.py",
+  "what": "scan: candidates of eta 0 are not always evaluated",
+  "noticed": true,
+  "by": "test_order_of_equals",
+  "seconds": 39
+ },
+ {
+  "id": "S08",
+  "file": "python/exact_parent/scan.py",
+  "what": "scan: candidates of a block in ascending order",
+  "noticed": true,
+  "by": "test_guard_of_the_filter",
+  "seconds": 34
+ },
+ {
+  "id": "S09",
+  "file": "python/exact_parent/scan.py",
+  "what": "scan: last candidate of the block is lost",
+  "noticed": true,
+  "by": "test_floor_and_threshold_of_each_group",
+  "seconds": 29
+ },
+ {
+  "id": "S10",
+  "file": "python/exact_parent/scan.py",
+  "what": "scan: first admissible candidate is lost",
+  "noticed": true,
+  "by": "test_floor_and_threshold_of_each_group",
+  "seconds": 29
+ },
+ {
+  "id": "S11",
+  "file": "python/exact_parent/scan.py",
+  "what": "rule: coincident candidates admitted by 'skipped' (< instead of <=)",
+  "noticed": true,
+  "by": "test_both_sides_of_every_rule",
+  "seconds": 37
+ },
+ {
+  "id": "S12",
+  "file": "python/exact_parent/scan.py",
+  "what": "rule: a parent as large as the event is refused (>= instead of >)",
+  "noticed": true,
+  "by": "test_both_sides_of_every_rule",
+  "seconds": 37
+ },
+ {
+  "id": "S13",
+  "file": "python/exact_parent/scan.py",
+  "what": "definition: last of equals instead of first",
+  "noticed": true,
+  "by": "test_equal_positive_eta",
+  "seconds": 40
+ },
+ {
+  "id": "S14",
+  "file": "python/exact_parent/scan.py",
+  "what": "scan: blocks counted from the first query of the tile",
+  "noticed": true,
+  "by": "test_floor_and_threshold_of_each_group",
+  "seconds": 29
+ },
+ {
+  "id": "S15",
+  "file": "python/exact_parent/scan.py",
+  "what": "horizon rule: parent index read without the block offset",
+  "noticed": true,
+  "by": "test_more_live_events_than_one_block",
+  "seconds": 37
+ },
+ {
+  "id": "S16",
+  "file": "python/exact_parent/scan.py",
+  "what": "horizon rule: only the 512 oldest live events are looked at",
+  "noticed": true,
+  "by": "test_more_live_events_than_one_block",
+  "seconds": 37
+ },
+ {
+  "id": "S17",
+  "file": "python/exact_parent/scan.py",
+  "what": "horizon rule: expired events never leave the list",
+  "noticed": true,
+  "by": "test_rules_match_a_plain_loop",
+  "seconds": 69
+ },
+ {
+  "id": "S18",
+  "file": "python/exact_parent/scan.py",
+  "what": "scan: the counter of pairs counts whole blocks",
+  "noticed": true,
+  "by": "test_pairs",
+  "seconds": 32
+ },
+ {
+  "id": "S19",
+  "file": "python/exact_parent/scan.py",
+  "what": "rule: 'latest' is ignored",
+  "noticed": true,
+  "by": "test_order_of_equals",
+  "seconds": 228
+ },
+ {
+  "id": "S20",
+  "file": "python/exact_parent/scan.py",
+  "what": "rule: speed compared with the chord instead of the arc",
+  "noticed": true,
+  "by": "test_both_sides_of_every_rule",
+  "seconds": 36
+ },
+ {
+  "id": "S21",
+  "file": "python/exact_parent/scan.py",
+  "what": "scan: no tie rule on equal values",
+  "noticed": true,
+  "by": "test_guard_of_the_filter",
+  "seconds": 29
+ },
+ {
+  "id": "S22",
+  "file": "python/exact_parent/scan.py",
+  "what": "horizon rule: no tie rule on equal values",
+  "noticed": true,
+  "by": "test_order_of_equals",
+  "seconds": 198
+ },
+ {
+  "id": "S23",
+  "file": "python/exact_parent/scan.py",
+  "what": "horizon rule: an event that expires exactly at the time of the event is refused",
+  "noticed": true,
+  "by": "test_both_sides_of_every_rule",
+  "seconds": 198
+ },
+ {
+  "id": "S24",
+  "file": "python/exact_parent/scan.py",
+  "what": "scan: limits of the previous tile are kept",
+  "noticed": true,
+  "by": "test_floor_and_threshold_of_each_group",
+  "seconds": 22
+ },
+ {
+  "id": "T01",
+  "file": "python/exact_parent/tree.py",
+  "what": "_place: index no longer breaks ties of the value (coincident points not split by age)",
+  "harmless": "with the tie rules of the search the first event wins whatever the order of coincident events in the tree",
+  "noticed": false,
+  "by": null,
+  "seconds": 259
+ },
+ {
+  "id": "T02",
+  "file": "python/exact_parent/tree.py",
+  "what": "build: oldest of a node = its first event in tree order instead of the smallest index",
+  "noticed": true,
+  "by": "test_a_bound_equal_to_the_value",
+  "seconds": 25
+ },
+ {
+  "id": "T03",
+  "file": "python/exact_parent/tree.py",
+  "what": "build: 'elif' when updating the upper side of the box",
+  "noticed": true,
+  "by": "test_every_method_equals_the_definition",
+  "seconds": 184
+ },
+ {
+  "id": "T04",
+  "file": "python/exact_parent/tree.py",
+  "what": "insert: equal weights are kept instead of replaced (> instead of >=)",
+  "noticed": true,
+  "by": "test_without_magnitudes_a_node_keeps_one_pair",
+  "seconds": 20
+ },
+ {
+  "id": "T05",
+  "file": "python/exact_parent/tree.py",
+  "what": "insert: merged pair keeps the older time (wrong corner)",
+  "noticed": true,
+  "by": "test_floor_and_threshold_of_each_group",
+  "seconds": 19
+ },
+ {
+  "id": "T06",
+  "file": "python/exact_parent/tree.py",
+  "what": "insert: merged pair keeps the larger weight (wrong corner)",
+  "noticed": true,
+  "by": "test_floor_and_threshold_of_each_group",
+  "seconds": 20
+ },
+ {
+  "id": "T07",
+  "file": "python/exact_parent/tree.py",
+  "what": "insert: when the newest pair is merged with the last one, the weight of the new event overwrites the smaller one",
+  "noticed": true,
+  "by": "test_every_method_equals_the_definition",
+  "seconds": 187
+ },
+ {
+  "id": "T08",
+  "file": "python/exact_parent/tree.py",
+  "what": "insert: merges the pair with the largest loss",
+  "harmless": "only the work changes",
+  "noticed": false,
+  "by": null,
+  "seconds": 258
+ },
+ {
+  "id": "T09",
+  "file": "python/exact_parent/tree.py",
+  "what": "activate_prefix: children merged with < instead of <= at equal times",
+  "harmless": "only the work changes",
+  "noticed": false,
+  "by": null,
+  "seconds": 258
+ },
+ {
+  "id": "T10",
+  "file": "python/exact_parent/tree.py",
+  "what": "activate_prefix: children merged without looking at the times",
+  "noticed": true,
+  "by": "test_every_method_equals_the_definition",
+  "seconds": 197
+ },
+ {
+  "id": "T11",
+  "file": "python/exact_parent/tree.py",
+  "what": "activate_prefix: event s itself is activated (<= s)",
+  "noticed": true,
+  "by": "test_every_method_equals_the_definition",
+  "seconds": 197
+ },
+ {
+  "id": "T12",
+  "file": "python/exact_parent/tree.py",
+  "what": "box_gap: far side in x taken from the near side",
+  "noticed": true,
+  "by": "test_floor_and_threshold_of_each_group",
+  "seconds": 20
+ },
+ {
+  "id": "T13",
+  "file": "python/exact_parent/tree.py",
+  "what": "box_gap: z compared with the upper side of y",
+  "noticed": true,
+  "by": "test_floor_and_threshold_of_each_group",
+  "seconds": 21
+ },
+ {
+  "id": "T14",
+  "file": "python/exact_parent/tree.py",
+  "what": "box_gap: the gap in z is left out (looser bound)",
+  "harmless": "only the work changes",
+  "noticed": false,
+  "by": null,
+  "seconds": 258
+ },
+ {
+  "id": "T15",
+  "file": "python/exact_parent/tree.py",
+  "what": "time_magnitude_bound: the oldest pair of the frontier is not looked at",
+  "noticed": true,
+  "by": "test_floor_and_threshold_of_each_group",
+  "seconds": 22
+ },
+ {
+  "id": "T16",
+  "file": "python/exact_parent/tree.py",
+  "what": "ablation, space and time: oldest pair instead of the latest time",
+  "noticed": true,
+  "by": "test_poorer_bounds_are_exact_too",
+  "seconds": 221
+ },
+ {
+  "id": "T17",
+  "file": "python/exact_parent/tree.py",
+  "what": "ablation, space and magnitude: smallest magnitude of the frontier instead of the largest",
+  "noticed": true,
+  "by": "test_poorer_bounds_are_poorer",
+  "seconds": 24
+ },
+ {
+  "id": "T18",
+  "file": "python/exact_parent/tree.py",
+  "what": "ablation: the poorer bounds of space-time and space-magnitude silently use the whole frontier",
+  "noticed": true,
+  "by": "test_poorer_bounds_are_poorer",
+  "seconds": 22
+ },
+ {
+  "id": "T19",
+  "file": "python/exact_parent/tree.py",
+  "what": "search: the query itself or a simultaneous event is activated (<=)",
+  "noticed": true,
+  "by": "test_floor_and_threshold_of_each_group",
+  "seconds": 20
+ },
+ {
+  "id": "T20",
+  "file": "python/exact_parent/tree.py",
+  "what": "read_backwards: 'exclude' is ignored",
+  "noticed": true,
+  "by": "test_every_way_to_leave_an_event",
+  "seconds": 27
+ },
+ {
+  "id": "T21",
+  "file": "python/exact_parent/tree.py",
+  "what": "search: no tie rule on the bound of a candidate",
+  "noticed": true,
+  "by": "test_a_bound_equal_to_the_value",
+  "seconds": 27
+ },
+ {
+  "id": "T22",
+  "file": "python/exact_parent/tree.py",
+  "what": "search: no tie rule on equal values",
+  "noticed": true,
+  "by": "test_a_bound_equal_to_the_value",
+  "seconds": 27
+ },
+ {
+  "id": "T23",
+  "file": "python/exact_parent/tree.py",
+  "what": "search: no tie rule when the second child is stacked",
+  "noticed": true,
+  "by": "test_a_bound_equal_to_the_value",
+  "seconds": 27
+ },
+ {
+  "id": "T24",
+  "file": "python/exact_parent/tree.py",
+  "what": "search: no tie rule when the first child is entered",
+  "noticed": true,
+  "by": "test_a_bound_equal_to_the_value",
+  "seconds": 27
+ },
+ {
+  "id": "T25",
+  "file": "python/exact_parent/tree.py",
+  "what": "search: no tie rule when a node is taken from the stack",
+  "noticed": true,
+  "by": "test_a_bound_equal_to_the_value",
+  "seconds": 27
+ },
+ {
+  "id": "T26",
+  "file": "python/exact_parent/tree.py",
+  "what": "search: tie rule looks at the oldest event of the other child",
+  "noticed": true,
+  "by": "test_a_bound_equal_to_the_value",
+  "seconds": 27
+ },
+ {
+  "id": "T27",
+  "file": "python/exact_parent/tree.py",
+  "what": "search: children not ordered by their bound",
+  "noticed": true,
+  "by": "test_poorer_bounds_are_poorer",
+  "seconds": 21
+ },
+ {
+  "id": "T28",
+  "file": "python/exact_parent/tree.py",
+  "what": "search: parent of a node computed as k >> 1",
+  "noticed": true,
+  "by": "test_floor_and_threshold_of_each_group",
+  "seconds": 19
+ },
+ {
+  "id": "T29",
+  "file": "python/exact_parent/tree.py",
+  "what": "search: time of the event in tree order instead of catalogue order",
+  "noticed": true,
+  "by": "test_floor_and_threshold_of_each_group",
+  "seconds": 19
+ },
+ {
+  "id": "T30",
+  "file": "python/exact_parent/tree.py",
+  "what": "the counter of pairs leaves out the events that are skipped",
+  "noticed": true,
+  "by": "test_poorer_bounds_are_poorer",
+  "seconds": 22
+ },
+ {
+  "id": "T31",
+  "file": "python/exact_parent/tree.py",
+  "what": "build: the middle is rounded down",
+  "harmless": "only the work changes",
+  "noticed": false,
+  "by": null,
+  "seconds": 257
+ },
+ {
+  "id": "T32",
+  "file": "python/exact_parent/tree.py",
+  "what": "build: events of a leaf not sorted by age",
+  "noticed": true,
+  "by": "test_floor_and_threshold_of_each_group",
+  "seconds": 23
+ },
+ {
+  "id": "T33",
+  "file": "python/exact_parent/tree.py",
+  "what": "insert: no protection when the new event and the next pair are simultaneous",
+  "noticed": true,
+  "by": "test_every_method_equals_the_definition",
+  "seconds": 233
+ },
+ {
+  "id": "T34",
+  "file": "python/exact_parent/tree.py",
+  "what": "search: every tie rule on bounds removed at once (candidate, both children, stack)",
+  "noticed": true,
+  "by": "test_a_bound_equal_to_the_value",
+  "seconds": 30
+ },
+ {
+  "id": "T35",
+  "file": "python/exact_parent/tree.py",
+  "what": "search and _place: every tie rule on bounds removed and coincident points not split by age",
+  "noticed": true,
+  "by": "test_a_bound_equal_to_the_value",
+  "seconds": 26
+ },
+ {
+  "id": "U01",
+  "file": "python/baselines/structures.py",
+  "what": "strips_build: northern edge from the last but one event",
+  "noticed": true,
+  "by": "test_edges_of_the_strips",
+  "seconds": 43
+ },
+ {
+  "id": "U02",
+  "file": "python/baselines/structures.py",
+  "what": "strips: edge distance without the allowance for rounding",
+  "noticed": true,
+  "by": "test_edges_of_the_strips",
+  "seconds": 34
+ },
+ {
+  "id": "U03",
+  "file": "python/baselines/structures.py",
+  "what": "strips as published run with the running maximum (the option is ignored)",
+  "noticed": true,
+  "by": "test_edges_of_the_strips",
+  "seconds": 33
+ },
+ {
+  "id": "U06",
+  "file": "python/baselines/structures.py",
+  "what": "strips: distance to the strip below measured to its southern edge",
+  "noticed": true,
+  "by": "test_every_method_equals_the_definition",
+  "seconds": 198
+ },
+ {
+  "id": "U07",
+  "file": "python/baselines/structures.py",
+  "what": "strips: the search ends when one side is finished",
+  "noticed": true,
+  "by": "test_every_method_equals_the_definition",
+  "seconds": 196
+ },
+ {
+  "id": "U08",
+  "file": "python/baselines/structures.py",
+  "what": "strips improved: stop outwards at equality",
+  "noticed": true,
+  "by": "test_every_method_equals_the_definition",
+  "seconds": 193
+ },
+ {
+  "id": "U09",
+  "file": "python/baselines/structures.py",
+  "what": "strips: start of a chunk without the offset of the strip",
+  "noticed": true,
+  "by": "test_equal_positive_eta",
+  "seconds": 41
+ },
+ {
+  "id": "U11",
+  "file": "python/baselines/structures.py",
+  "what": "forest: the tail loses its last event",
+  "noticed": true,
+  "by": "test_every_method_equals_the_definition",
+  "seconds": 196
+ },
+ {
+  "id": "U12",
+  "file": "python/baselines/structures.py",
+  "what": "forest: tie rule uses the oldest event of a node of another tree",
+  "noticed": true,
+  "by": "test_every_method_equals_the_definition",
+  "seconds": 198
+ },
+ {
+  "id": "U13",
+  "file": "python/baselines/structures.py",
+  "what": "forest: root skipped at equality",
+  "noticed": true,
+  "by": "test_every_method_equals_the_definition",
+  "seconds": 196
+ },
+ {
+  "id": "U14",
+  "file": "python/baselines/structures.py",
+  "what": "forest_build: children merged without looking at the times",
+  "noticed": true,
+  "by": "test_every_method_equals_the_definition",
+  "seconds": 214
+ },
+ {
+  "id": "U15",
+  "file": "python/baselines/structures.py",
+  "what": "bands: band skipped at equality",
+  "noticed": true,
+  "by": "test_every_method_equals_the_definition",
+  "seconds": 208
+ },
+ {
+  "id": "U16",
+  "file": "python/baselines/structures.py",
+  "what": "bands: index inside the band returned instead of the catalogue index",
+  "noticed": true,
+  "by": "test_every_method_equals_the_definition",
+  "seconds": 214
+ },
+ {
+  "id": "U17",
+  "file": "python/baselines/structures.py",
+  "what": "space-time: largest lag of a node instead of the smallest",
+  "noticed": true,
+  "by": "test_every_method_equals_the_definition",
+  "seconds": 219
+ },
+ {
+  "id": "U18",
+  "file": "python/baselines/structures.py",
+  "what": "space-time: event s itself is a candidate (<= s)",
+  "noticed": true,
+  "by": "test_equal_positive_eta",
+  "seconds": 210
+ },
+ {
+  "id": "U19",
+  "file": "python/baselines/structures.py",
+  "what": "space-time: smallest lag taken from the first event",
+  "noticed": true,
+  "by": "test_every_method_equals_the_definition",
+  "seconds": 218
+ },
+ {
+  "id": "U21",
+  "file": "python/baselines/structures.py",
+  "what": "space-time: oldest event of a node ignored at equality",
+  "noticed": true,
+  "by": "test_one_epicentre_split_by_magnitude",
+  "seconds": 205
+ },
+ {
+  "id": "U25",
+  "file": "python/baselines/structures.py",
+  "what": "_descend: no tie rule when a node is taken from the stack",
+  "noticed": true,
+  "by": "test_every_method_equals_the_definition",
+  "seconds": 177
+ },
+ {
+  "id": "U26",
+  "file": "python/baselines/structures.py",
+  "what": "_descend: no tie rule when the first child is entered",
+  "noticed": true,
+  "by": "test_every_method_equals_the_definition",
+  "seconds": 175
+ },
+ {
+  "id": "U27",
+  "file": "python/baselines/structures.py",
+  "what": "space-time: no tie rule when a node is taken from the stack",
+  "noticed": true,
+  "by": "test_one_epicentre_split_by_magnitude",
+  "seconds": 171
+ },
+ {
+  "id": "U28",
+  "file": "python/exact_parent/tree.py",
+  "what": "arrange: smallest weight without the event itself",
+  "noticed": true,
+  "by": "test_floor_and_threshold_of_each_group",
+  "seconds": 18
+ },
+ {
+  "id": "U29",
+  "file": "python/baselines/structures.py",
+  "what": "bands: parent of a node without the offset of the band",
+  "noticed": true,
+  "by": "no end after 1500 s",
+  "seconds": 1518
+ },
+ {
+  "id": "U30",
+  "file": "python/baselines/structures.py",
+  "what": "forest: smallest blocks visited last (order of visits)",
+  "harmless": "only the work changes",
+  "noticed": false,
+  "by": null,
+  "seconds": 259
+ },
+ {
+  "id": "U31",
+  "file": "python/baselines/structures.py",
+  "what": "strips: the pointer stops one event too early",
+  "noticed": true,
+  "by": "test_every_method_equals_the_definition",
+  "seconds": 175
+ },
+ {
+  "id": "U32",
+  "file": "python/baselines/structures.py",
+  "what": "strips: time of the first event of a strip in place of the last earlier one, at the start of a chunk",
+  "noticed": true,
+  "by": "test_every_method_equals_the_definition",
+  "seconds": 181
+ },
+ {
+  "id": "U33",
+  "file": "python/baselines/structures.py",
+  "what": "strips: own weight of the last earlier event in place of the smallest of the strip, when the pointer moves",
+  "noticed": true,
+  "by": "test_every_method_equals_the_definition",
+  "seconds": 196
+ },
+ {
+  "id": "U34",
+  "file": "python/baselines/structures.py",
+  "what": "strips: strip left out at equality",
+  "noticed": true,
+  "by": "test_every_method_equals_the_definition",
+  "seconds": 195
+ },
+ {
+  "id": "U35",
+  "file": "python/baselines/structures.py",
+  "what": "forest: the blocks built follow one another, not the even ones",
+  "noticed": true,
+  "by": "test_every_method_equals_the_definition",
+  "seconds": 194
+ },
+ {
+  "id": "U36",
+  "file": "python/baselines/structures.py",
+  "what": "space-time: a leaf whose last event is simultaneous with the query is read whole",
+  "noticed": true,
+  "by": "test_equal_positive_eta",
+  "seconds": 184
+ },
+ {
+  "id": "U37",
+  "file": "python/baselines/structures.py",
+  "what": "space-time: limit of the reading without the start of the leaf",
+  "noticed": true,
+  "by": "test_every_method_equals_the_definition",
+  "seconds": 221
+ },
+ {
+  "id": "U38",
+  "file": "python/baselines/run.py",
+  "what": "the rivals accept an empty catalogue",
+  "noticed": true,
+  "by": "test_rejected",
+  "seconds": 47
+ },
+ {
+  "id": "Z01",
+  "file": "experiments/freeze.py",
+  "what": "an entry in section 10 breaks the seal",
+  "noticed": true,
+  "by": "test_only_section_10_may_grow",
+  "seconds": 7
+ },
+ {
+  "id": "Z02",
+  "file": "experiments/freeze.py",
+  "what": "the seal ignores the protocol above section 10",
+  "noticed": true,
+  "by": "test_only_section_10_may_grow",
+  "seconds": 6
+ },
+ {
+  "id": "Z03",
+  "file": "experiments/freeze.py",
+  "what": "a tuning of other code is sealed",
+  "noticed": true,
+  "by": "test_only_a_tuning_of_the_present_code_is_sealed",
+  "seconds": 11
+ },
+ {
+  "id": "Z04",
+  "file": "experiments/freeze.py",
+  "what": "a tuning that does not say its code is sealed",
+  "noticed": true,
+  "by": "test_only_a_tuning_of_the_present_code_is_sealed",
+  "seconds": 9
+ }
+]

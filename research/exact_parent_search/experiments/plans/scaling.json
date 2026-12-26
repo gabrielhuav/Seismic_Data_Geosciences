@@ -1,0 +1,1820 @@
+[
+ {
+  "id": "scedc-qtm.n1000.scan-12",
+  "cell": {
+   "catalogue": "scedc-qtm",
+   "thin": 1000,
+   "method": "scan",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "threads": 12
+   }
+  },
+  "repetitions": 3,
+  "reference": true
+ },
+ {
+  "id": "scedc-qtm.n1000.tree-1",
+  "cell": {
+   "catalogue": "scedc-qtm",
+   "thin": 1000,
+   "method": "index",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "scedc-qtm.n1000.tree-12",
+  "cell": {
+   "catalogue": "scedc-qtm",
+   "thin": 1000,
+   "method": "index",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 12
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "scedc-qtm.n1000.forest-1",
+  "cell": {
+   "catalogue": "scedc-qtm",
+   "thin": 1000,
+   "method": "forest",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "base": 128,
+    "leaf": 32,
+    "cap": 2,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "scedc-qtm.n1000.strips-1",
+  "cell": {
+   "catalogue": "scedc-qtm",
+   "thin": 1000,
+   "method": "strips",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "factor": 1.0,
+    "running": false,
+    "stop_outward": false,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "scedc-qtm.n1000.scan-1",
+  "cell": {
+   "catalogue": "scedc-qtm",
+   "thin": 1000,
+   "method": "scan",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "scedc-qtm.n3000.scan-12",
+  "cell": {
+   "catalogue": "scedc-qtm",
+   "thin": 3000,
+   "method": "scan",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "threads": 12
+   }
+  },
+  "repetitions": 3,
+  "reference": true
+ },
+ {
+  "id": "scedc-qtm.n3000.tree-1",
+  "cell": {
+   "catalogue": "scedc-qtm",
+   "thin": 3000,
+   "method": "index",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "scedc-qtm.n3000.tree-12",
+  "cell": {
+   "catalogue": "scedc-qtm",
+   "thin": 3000,
+   "method": "index",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 12
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "scedc-qtm.n3000.forest-1",
+  "cell": {
+   "catalogue": "scedc-qtm",
+   "thin": 3000,
+   "method": "forest",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "base": 128,
+    "leaf": 32,
+    "cap": 2,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "scedc-qtm.n3000.strips-1",
+  "cell": {
+   "catalogue": "scedc-qtm",
+   "thin": 3000,
+   "method": "strips",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "factor": 1.0,
+    "running": false,
+    "stop_outward": false,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "scedc-qtm.n3000.scan-1",
+  "cell": {
+   "catalogue": "scedc-qtm",
+   "thin": 3000,
+   "method": "scan",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "scedc-qtm.n10000.scan-12",
+  "cell": {
+   "catalogue": "scedc-qtm",
+   "thin": 10000,
+   "method": "scan",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "threads": 12
+   }
+  },
+  "repetitions": 3,
+  "reference": true
+ },
+ {
+  "id": "scedc-qtm.n10000.tree-1",
+  "cell": {
+   "catalogue": "scedc-qtm",
+   "thin": 10000,
+   "method": "index",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "scedc-qtm.n10000.tree-12",
+  "cell": {
+   "catalogue": "scedc-qtm",
+   "thin": 10000,
+   "method": "index",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 12
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "scedc-qtm.n10000.forest-1",
+  "cell": {
+   "catalogue": "scedc-qtm",
+   "thin": 10000,
+   "method": "forest",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "base": 128,
+    "leaf": 32,
+    "cap": 2,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "scedc-qtm.n10000.strips-1",
+  "cell": {
+   "catalogue": "scedc-qtm",
+   "thin": 10000,
+   "method": "strips",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "factor": 1.0,
+    "running": false,
+    "stop_outward": false,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "scedc-qtm.n10000.scan-1",
+  "cell": {
+   "catalogue": "scedc-qtm",
+   "thin": 10000,
+   "method": "scan",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "scedc-qtm.n30000.scan-12",
+  "cell": {
+   "catalogue": "scedc-qtm",
+   "thin": 30000,
+   "method": "scan",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "threads": 12
+   }
+  },
+  "repetitions": 3,
+  "reference": true
+ },
+ {
+  "id": "scedc-qtm.n30000.tree-1",
+  "cell": {
+   "catalogue": "scedc-qtm",
+   "thin": 30000,
+   "method": "index",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "scedc-qtm.n30000.tree-12",
+  "cell": {
+   "catalogue": "scedc-qtm",
+   "thin": 30000,
+   "method": "index",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 12
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "scedc-qtm.n30000.forest-1",
+  "cell": {
+   "catalogue": "scedc-qtm",
+   "thin": 30000,
+   "method": "forest",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "base": 128,
+    "leaf": 32,
+    "cap": 2,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "scedc-qtm.n30000.strips-1",
+  "cell": {
+   "catalogue": "scedc-qtm",
+   "thin": 30000,
+   "method": "strips",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "factor": 1.0,
+    "running": false,
+    "stop_outward": false,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "scedc-qtm.n30000.scan-1",
+  "cell": {
+   "catalogue": "scedc-qtm",
+   "thin": 30000,
+   "method": "scan",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "scedc-qtm.n100000.scan-12",
+  "cell": {
+   "catalogue": "scedc-qtm",
+   "thin": 100000,
+   "method": "scan",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "threads": 12
+   }
+  },
+  "repetitions": 3,
+  "reference": true
+ },
+ {
+  "id": "scedc-qtm.n100000.tree-1",
+  "cell": {
+   "catalogue": "scedc-qtm",
+   "thin": 100000,
+   "method": "index",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "scedc-qtm.n100000.tree-12",
+  "cell": {
+   "catalogue": "scedc-qtm",
+   "thin": 100000,
+   "method": "index",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 12
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "scedc-qtm.n100000.forest-1",
+  "cell": {
+   "catalogue": "scedc-qtm",
+   "thin": 100000,
+   "method": "forest",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "base": 128,
+    "leaf": 32,
+    "cap": 2,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "scedc-qtm.n100000.strips-1",
+  "cell": {
+   "catalogue": "scedc-qtm",
+   "thin": 100000,
+   "method": "strips",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "factor": 1.0,
+    "running": false,
+    "stop_outward": false,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "scedc-qtm.n100000.scan-1",
+  "cell": {
+   "catalogue": "scedc-qtm",
+   "thin": 100000,
+   "method": "scan",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "scedc-qtm.n300000.scan-12",
+  "cell": {
+   "catalogue": "scedc-qtm",
+   "thin": 300000,
+   "method": "scan",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "threads": 12
+   }
+  },
+  "repetitions": 3,
+  "reference": true
+ },
+ {
+  "id": "scedc-qtm.n300000.tree-1",
+  "cell": {
+   "catalogue": "scedc-qtm",
+   "thin": 300000,
+   "method": "index",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "scedc-qtm.n300000.tree-12",
+  "cell": {
+   "catalogue": "scedc-qtm",
+   "thin": 300000,
+   "method": "index",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 12
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "scedc-qtm.n300000.forest-1",
+  "cell": {
+   "catalogue": "scedc-qtm",
+   "thin": 300000,
+   "method": "forest",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "base": 128,
+    "leaf": 32,
+    "cap": 2,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "scedc-qtm.n300000.strips-1",
+  "cell": {
+   "catalogue": "scedc-qtm",
+   "thin": 300000,
+   "method": "strips",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "factor": 1.0,
+    "running": false,
+    "stop_outward": false,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "scedc-qtm.n1000000.scan-12",
+  "cell": {
+   "catalogue": "scedc-qtm",
+   "thin": 1000000,
+   "method": "scan",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "threads": 12
+   }
+  },
+  "repetitions": 1,
+  "reference": true
+ },
+ {
+  "id": "scedc-qtm.n1000000.tree-1",
+  "cell": {
+   "catalogue": "scedc-qtm",
+   "thin": 1000000,
+   "method": "index",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "scedc-qtm.n1000000.tree-12",
+  "cell": {
+   "catalogue": "scedc-qtm",
+   "thin": 1000000,
+   "method": "index",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 12
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "scedc-qtm.n1000000.forest-1",
+  "cell": {
+   "catalogue": "scedc-qtm",
+   "thin": 1000000,
+   "method": "forest",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "base": 128,
+    "leaf": 32,
+    "cap": 2,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "scedc-qtm.n1000000.strips-1",
+  "cell": {
+   "catalogue": "scedc-qtm",
+   "thin": 1000000,
+   "method": "strips",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "factor": 1.0,
+    "running": false,
+    "stop_outward": false,
+    "threads": 1
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "geonet-nz.n1000.scan-12",
+  "cell": {
+   "catalogue": "geonet-nz",
+   "thin": 1000,
+   "method": "scan",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "threads": 12
+   }
+  },
+  "repetitions": 3,
+  "reference": true
+ },
+ {
+  "id": "geonet-nz.n1000.tree-1",
+  "cell": {
+   "catalogue": "geonet-nz",
+   "thin": 1000,
+   "method": "index",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "geonet-nz.n1000.tree-12",
+  "cell": {
+   "catalogue": "geonet-nz",
+   "thin": 1000,
+   "method": "index",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 12
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "geonet-nz.n1000.forest-1",
+  "cell": {
+   "catalogue": "geonet-nz",
+   "thin": 1000,
+   "method": "forest",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "base": 128,
+    "leaf": 32,
+    "cap": 2,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "geonet-nz.n1000.strips-1",
+  "cell": {
+   "catalogue": "geonet-nz",
+   "thin": 1000,
+   "method": "strips",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "factor": 1.0,
+    "running": false,
+    "stop_outward": false,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "geonet-nz.n1000.scan-1",
+  "cell": {
+   "catalogue": "geonet-nz",
+   "thin": 1000,
+   "method": "scan",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "geonet-nz.n3000.scan-12",
+  "cell": {
+   "catalogue": "geonet-nz",
+   "thin": 3000,
+   "method": "scan",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "threads": 12
+   }
+  },
+  "repetitions": 3,
+  "reference": true
+ },
+ {
+  "id": "geonet-nz.n3000.tree-1",
+  "cell": {
+   "catalogue": "geonet-nz",
+   "thin": 3000,
+   "method": "index",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "geonet-nz.n3000.tree-12",
+  "cell": {
+   "catalogue": "geonet-nz",
+   "thin": 3000,
+   "method": "index",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 12
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "geonet-nz.n3000.forest-1",
+  "cell": {
+   "catalogue": "geonet-nz",
+   "thin": 3000,
+   "method": "forest",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "base": 128,
+    "leaf": 32,
+    "cap": 2,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "geonet-nz.n3000.strips-1",
+  "cell": {
+   "catalogue": "geonet-nz",
+   "thin": 3000,
+   "method": "strips",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "factor": 1.0,
+    "running": false,
+    "stop_outward": false,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "geonet-nz.n3000.scan-1",
+  "cell": {
+   "catalogue": "geonet-nz",
+   "thin": 3000,
+   "method": "scan",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "geonet-nz.n10000.scan-12",
+  "cell": {
+   "catalogue": "geonet-nz",
+   "thin": 10000,
+   "method": "scan",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "threads": 12
+   }
+  },
+  "repetitions": 3,
+  "reference": true
+ },
+ {
+  "id": "geonet-nz.n10000.tree-1",
+  "cell": {
+   "catalogue": "geonet-nz",
+   "thin": 10000,
+   "method": "index",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "geonet-nz.n10000.tree-12",
+  "cell": {
+   "catalogue": "geonet-nz",
+   "thin": 10000,
+   "method": "index",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 12
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "geonet-nz.n10000.forest-1",
+  "cell": {
+   "catalogue": "geonet-nz",
+   "thin": 10000,
+   "method": "forest",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "base": 128,
+    "leaf": 32,
+    "cap": 2,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "geonet-nz.n10000.strips-1",
+  "cell": {
+   "catalogue": "geonet-nz",
+   "thin": 10000,
+   "method": "strips",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "factor": 1.0,
+    "running": false,
+    "stop_outward": false,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "geonet-nz.n10000.scan-1",
+  "cell": {
+   "catalogue": "geonet-nz",
+   "thin": 10000,
+   "method": "scan",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "geonet-nz.n30000.scan-12",
+  "cell": {
+   "catalogue": "geonet-nz",
+   "thin": 30000,
+   "method": "scan",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "threads": 12
+   }
+  },
+  "repetitions": 3,
+  "reference": true
+ },
+ {
+  "id": "geonet-nz.n30000.tree-1",
+  "cell": {
+   "catalogue": "geonet-nz",
+   "thin": 30000,
+   "method": "index",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "geonet-nz.n30000.tree-12",
+  "cell": {
+   "catalogue": "geonet-nz",
+   "thin": 30000,
+   "method": "index",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 12
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "geonet-nz.n30000.forest-1",
+  "cell": {
+   "catalogue": "geonet-nz",
+   "thin": 30000,
+   "method": "forest",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "base": 128,
+    "leaf": 32,
+    "cap": 2,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "geonet-nz.n30000.strips-1",
+  "cell": {
+   "catalogue": "geonet-nz",
+   "thin": 30000,
+   "method": "strips",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "factor": 1.0,
+    "running": false,
+    "stop_outward": false,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "geonet-nz.n30000.scan-1",
+  "cell": {
+   "catalogue": "geonet-nz",
+   "thin": 30000,
+   "method": "scan",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "geonet-nz.n100000.scan-12",
+  "cell": {
+   "catalogue": "geonet-nz",
+   "thin": 100000,
+   "method": "scan",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "threads": 12
+   }
+  },
+  "repetitions": 3,
+  "reference": true
+ },
+ {
+  "id": "geonet-nz.n100000.tree-1",
+  "cell": {
+   "catalogue": "geonet-nz",
+   "thin": 100000,
+   "method": "index",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "geonet-nz.n100000.tree-12",
+  "cell": {
+   "catalogue": "geonet-nz",
+   "thin": 100000,
+   "method": "index",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 12
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "geonet-nz.n100000.forest-1",
+  "cell": {
+   "catalogue": "geonet-nz",
+   "thin": 100000,
+   "method": "forest",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "base": 128,
+    "leaf": 32,
+    "cap": 2,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "geonet-nz.n100000.strips-1",
+  "cell": {
+   "catalogue": "geonet-nz",
+   "thin": 100000,
+   "method": "strips",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "factor": 1.0,
+    "running": false,
+    "stop_outward": false,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "geonet-nz.n100000.scan-1",
+  "cell": {
+   "catalogue": "geonet-nz",
+   "thin": 100000,
+   "method": "scan",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "geonet-nz.n300000.scan-12",
+  "cell": {
+   "catalogue": "geonet-nz",
+   "thin": 300000,
+   "method": "scan",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "threads": 12
+   }
+  },
+  "repetitions": 3,
+  "reference": true
+ },
+ {
+  "id": "geonet-nz.n300000.tree-1",
+  "cell": {
+   "catalogue": "geonet-nz",
+   "thin": 300000,
+   "method": "index",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "geonet-nz.n300000.tree-12",
+  "cell": {
+   "catalogue": "geonet-nz",
+   "thin": 300000,
+   "method": "index",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 12
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "geonet-nz.n300000.forest-1",
+  "cell": {
+   "catalogue": "geonet-nz",
+   "thin": 300000,
+   "method": "forest",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "base": 128,
+    "leaf": 32,
+    "cap": 2,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "geonet-nz.n300000.strips-1",
+  "cell": {
+   "catalogue": "geonet-nz",
+   "thin": 300000,
+   "method": "strips",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "factor": 1.0,
+    "running": false,
+    "stop_outward": false,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "etas.n100000.tree-1",
+  "cell": {
+   "catalogue": "etas-b1.0-100000",
+   "method": "index",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": true
+ },
+ {
+  "id": "etas.n100000.scan-sample",
+  "cell": {
+   "catalogue": "etas-b1.0-100000",
+   "targets": 20000,
+   "method": "scan",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "threads": 12
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "etas.n100000.tree-12",
+  "cell": {
+   "catalogue": "etas-b1.0-100000",
+   "method": "index",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 12
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "etas.n100000.forest-1",
+  "cell": {
+   "catalogue": "etas-b1.0-100000",
+   "method": "forest",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "base": 128,
+    "leaf": 32,
+    "cap": 2,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "etas.n100000.strips-1",
+  "cell": {
+   "catalogue": "etas-b1.0-100000",
+   "method": "strips",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "factor": 1.0,
+    "running": false,
+    "stop_outward": false,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "etas.n300000.tree-1",
+  "cell": {
+   "catalogue": "etas-b1.0-300000",
+   "method": "index",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": true
+ },
+ {
+  "id": "etas.n300000.scan-sample",
+  "cell": {
+   "catalogue": "etas-b1.0-300000",
+   "targets": 20000,
+   "method": "scan",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "threads": 12
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "etas.n300000.tree-12",
+  "cell": {
+   "catalogue": "etas-b1.0-300000",
+   "method": "index",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 12
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "etas.n300000.forest-1",
+  "cell": {
+   "catalogue": "etas-b1.0-300000",
+   "method": "forest",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "base": 128,
+    "leaf": 32,
+    "cap": 2,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "etas.n300000.strips-1",
+  "cell": {
+   "catalogue": "etas-b1.0-300000",
+   "method": "strips",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "factor": 1.0,
+    "running": false,
+    "stop_outward": false,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "etas.n1000000.tree-1",
+  "cell": {
+   "catalogue": "etas-b1.0-1000000",
+   "method": "index",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": true
+ },
+ {
+  "id": "etas.n1000000.scan-sample",
+  "cell": {
+   "catalogue": "etas-b1.0-1000000",
+   "targets": 20000,
+   "method": "scan",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "threads": 12
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "etas.n1000000.tree-12",
+  "cell": {
+   "catalogue": "etas-b1.0-1000000",
+   "method": "index",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 12
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "etas.n1000000.forest-1",
+  "cell": {
+   "catalogue": "etas-b1.0-1000000",
+   "method": "forest",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "base": 128,
+    "leaf": 32,
+    "cap": 2,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "etas.n1000000.strips-1",
+  "cell": {
+   "catalogue": "etas-b1.0-1000000",
+   "method": "strips",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "factor": 1.0,
+    "running": false,
+    "stop_outward": false,
+    "threads": 1
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "etas.n3000000.tree-1",
+  "cell": {
+   "catalogue": "etas-b1.0-3000000",
+   "method": "index",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": true
+ },
+ {
+  "id": "etas.n3000000.scan-sample",
+  "cell": {
+   "catalogue": "etas-b1.0-3000000",
+   "targets": 20000,
+   "method": "scan",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "threads": 12
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "etas.n3000000.tree-12",
+  "cell": {
+   "catalogue": "etas-b1.0-3000000",
+   "method": "index",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 12
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "etas.n3000000.forest-1",
+  "cell": {
+   "catalogue": "etas-b1.0-3000000",
+   "method": "forest",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "base": 128,
+    "leaf": 32,
+    "cap": 2,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "etas.n3000000.strips-1",
+  "cell": {
+   "catalogue": "etas-b1.0-3000000",
+   "method": "strips",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "factor": 1.0,
+    "running": false,
+    "stop_outward": false,
+    "threads": 1
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "etas.n10000000.tree-1",
+  "cell": {
+   "catalogue": "etas-b1.0-10000000",
+   "method": "index",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": true
+ },
+ {
+  "id": "etas.n10000000.scan-sample",
+  "cell": {
+   "catalogue": "etas-b1.0-10000000",
+   "targets": 20000,
+   "method": "scan",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "threads": 12
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "etas.n10000000.tree-12",
+  "cell": {
+   "catalogue": "etas-b1.0-10000000",
+   "method": "index",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 12
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "scsn-gc2025.threads1.tree",
+  "cell": {
+   "catalogue": "scsn-gc2025",
+   "method": "index",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "scsn-gc2025.threads2.tree",
+  "cell": {
+   "catalogue": "scsn-gc2025",
+   "method": "index",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 2
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "scsn-gc2025.threads3.tree",
+  "cell": {
+   "catalogue": "scsn-gc2025",
+   "method": "index",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 3
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "scsn-gc2025.threads4.tree",
+  "cell": {
+   "catalogue": "scsn-gc2025",
+   "method": "index",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 4
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "scsn-gc2025.threads6.tree",
+  "cell": {
+   "catalogue": "scsn-gc2025",
+   "method": "index",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 6
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "scsn-gc2025.threads12.tree",
+  "cell": {
+   "catalogue": "scsn-gc2025",
+   "method": "index",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 12
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "scedc-qtm.threads1.tree",
+  "cell": {
+   "catalogue": "scedc-qtm",
+   "method": "index",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "scedc-qtm.threads2.tree",
+  "cell": {
+   "catalogue": "scedc-qtm",
+   "method": "index",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 2
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "scedc-qtm.threads3.tree",
+  "cell": {
+   "catalogue": "scedc-qtm",
+   "method": "index",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 3
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "scedc-qtm.threads4.tree",
+  "cell": {
+   "catalogue": "scedc-qtm",
+   "method": "index",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 4
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "scedc-qtm.threads6.tree",
+  "cell": {
+   "catalogue": "scedc-qtm",
+   "method": "index",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 6
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "scedc-qtm.threads12.tree",
+  "cell": {
+   "catalogue": "scedc-qtm",
+   "method": "index",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 12
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ }
+]

@@ -1,0 +1,2949 @@
+[
+ {
+  "id": "scsn-hs2011.w1.scan-12",
+  "cell": {
+   "catalogue": "scsn-hs2011",
+   "method": "scan",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "threads": 12
+   }
+  },
+  "repetitions": 3,
+  "reference": true
+ },
+ {
+  "id": "scsn-hs2011.w1.tree-frontier",
+  "cell": {
+   "catalogue": "scsn-hs2011",
+   "method": "index",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "scsn-hs2011.w1.magnitude-bands",
+  "cell": {
+   "catalogue": "scsn-hs2011",
+   "method": "bands",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "width": 2.0,
+    "leaf": 128,
+    "cap": 1,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "scsn-hs2011.w1.forest-frontier",
+  "cell": {
+   "catalogue": "scsn-hs2011",
+   "method": "forest",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "base": 128,
+    "leaf": 32,
+    "cap": 2,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "scsn-hs2011.w1.forest-maxima",
+  "cell": {
+   "catalogue": "scsn-hs2011",
+   "method": "forest",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "base": 128,
+    "leaf": 32,
+    "cap": 1,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "scsn-hs2011.w1.tree-maxima",
+  "cell": {
+   "catalogue": "scsn-hs2011",
+   "method": "index",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 512,
+    "cap": 1,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "scsn-hs2011.w1.strips-improved",
+  "cell": {
+   "catalogue": "scsn-hs2011",
+   "method": "strips",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "factor": 1.0,
+    "running": true,
+    "stop_outward": false,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "scsn-hs2011.w1.strips-as-published",
+  "cell": {
+   "catalogue": "scsn-hs2011",
+   "method": "strips",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "factor": 1.0,
+    "running": false,
+    "stop_outward": false,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "scsn-hs2011.w1.space-time-tree",
+  "cell": {
+   "catalogue": "scsn-hs2011",
+   "targets": 20000,
+   "method": "spacetime",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 64,
+    "time_scale": 1.0,
+    "magnitude_scale": 0.0,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "scsn-hs2011.w1.tree-frontier-12",
+  "cell": {
+   "catalogue": "scsn-hs2011",
+   "method": "index",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 12
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "scsn-hs2011.w1.forest-frontier-12",
+  "cell": {
+   "catalogue": "scsn-hs2011",
+   "method": "forest",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "base": 128,
+    "leaf": 32,
+    "cap": 2,
+    "threads": 12
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "scsn-hs2011.w1.strips-as-published-12",
+  "cell": {
+   "catalogue": "scsn-hs2011",
+   "method": "strips",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "factor": 1.0,
+    "running": false,
+    "stop_outward": false,
+    "threads": 12
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "scsn-hs2011.w0.scan-12",
+  "cell": {
+   "catalogue": "scsn-hs2011",
+   "method": "scan",
+   "options": {
+    "w": 0.0,
+    "r_min": 10.0,
+    "threads": 12
+   }
+  },
+  "repetitions": 1,
+  "reference": true
+ },
+ {
+  "id": "scsn-hs2011.w0.tree-maxima",
+  "cell": {
+   "catalogue": "scsn-hs2011",
+   "method": "index",
+   "options": {
+    "w": 0.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 1,
+    "threads": 1
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "scsn-hs2011.w0.tree-frontier",
+  "cell": {
+   "catalogue": "scsn-hs2011",
+   "method": "index",
+   "options": {
+    "w": 0.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 1
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "scsn-hs2011.w0.strips-improved",
+  "cell": {
+   "catalogue": "scsn-hs2011",
+   "method": "strips",
+   "options": {
+    "w": 0.0,
+    "r_min": 10.0,
+    "factor": 1.0,
+    "running": true,
+    "stop_outward": true,
+    "threads": 1
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "scsn-hs2011.w0.forest-maxima",
+  "cell": {
+   "catalogue": "scsn-hs2011",
+   "method": "forest",
+   "options": {
+    "w": 0.0,
+    "r_min": 10.0,
+    "base": 128,
+    "leaf": 32,
+    "cap": 1,
+    "threads": 1
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "scsn-hs2011.w0.strips-as-published",
+  "cell": {
+   "catalogue": "scsn-hs2011",
+   "method": "strips",
+   "options": {
+    "w": 0.0,
+    "r_min": 10.0,
+    "factor": 1.0,
+    "running": false,
+    "stop_outward": false,
+    "threads": 1
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "scsn-hs2011.w0.space-time-tree",
+  "cell": {
+   "catalogue": "scsn-hs2011",
+   "targets": 20000,
+   "method": "spacetime",
+   "options": {
+    "w": 0.0,
+    "r_min": 10.0,
+    "leaf": 256,
+    "time_scale": 0.1,
+    "magnitude_scale": 0.0,
+    "threads": 1
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "scsn-hs2011.w0.tree-frontier-12",
+  "cell": {
+   "catalogue": "scsn-hs2011",
+   "method": "index",
+   "options": {
+    "w": 0.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 12
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "scsn-hs2011.w0.forest-maxima-12",
+  "cell": {
+   "catalogue": "scsn-hs2011",
+   "method": "forest",
+   "options": {
+    "w": 0.0,
+    "r_min": 10.0,
+    "base": 128,
+    "leaf": 32,
+    "cap": 1,
+    "threads": 12
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "scsn-hs2011.w0.strips-as-published-12",
+  "cell": {
+   "catalogue": "scsn-hs2011",
+   "method": "strips",
+   "options": {
+    "w": 0.0,
+    "r_min": 10.0,
+    "factor": 1.0,
+    "running": false,
+    "stop_outward": false,
+    "threads": 12
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "scsn-hs2011.w1.scan-1",
+  "cell": {
+   "catalogue": "scsn-hs2011",
+   "method": "scan",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "threads": 1
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "scsn-hs2011.memory.tree-frontier-1",
+  "cell": {
+   "catalogue": "scsn-hs2011",
+   "memory": true,
+   "method": "index",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 1
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "scsn-hs2011.memory.tree-frontier-12",
+  "cell": {
+   "catalogue": "scsn-hs2011",
+   "memory": true,
+   "method": "index",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 12
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "scsn-hs2011.memory.tree-maxima-1",
+  "cell": {
+   "catalogue": "scsn-hs2011",
+   "memory": true,
+   "method": "index",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 512,
+    "cap": 1,
+    "threads": 1
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "scsn-hs2011.memory.forest-frontier-1",
+  "cell": {
+   "catalogue": "scsn-hs2011",
+   "memory": true,
+   "method": "forest",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "base": 128,
+    "leaf": 32,
+    "cap": 2,
+    "threads": 1
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "scsn-hs2011.memory.forest-maxima-1",
+  "cell": {
+   "catalogue": "scsn-hs2011",
+   "memory": true,
+   "method": "forest",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "base": 128,
+    "leaf": 32,
+    "cap": 1,
+    "threads": 1
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "scsn-hs2011.memory.strips-as-published-1",
+  "cell": {
+   "catalogue": "scsn-hs2011",
+   "memory": true,
+   "method": "strips",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "factor": 1.0,
+    "running": false,
+    "stop_outward": false,
+    "threads": 1
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "scsn-hs2011.memory.magnitude-bands-1",
+  "cell": {
+   "catalogue": "scsn-hs2011",
+   "memory": true,
+   "method": "bands",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "width": 2.0,
+    "leaf": 128,
+    "cap": 1,
+    "threads": 1
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "scsn-hs2011.memory.space-time-tree-1",
+  "cell": {
+   "catalogue": "scsn-hs2011",
+   "memory": true,
+   "targets": 20000,
+   "method": "spacetime",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 64,
+    "time_scale": 1.0,
+    "magnitude_scale": 0.0,
+    "threads": 1
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "scsn-hs2011.wb.scan-12",
+  "cell": {
+   "catalogue": "scsn-hs2011",
+   "method": "scan",
+   "options": {
+    "w": 0.79,
+    "r_min": 10.0,
+    "threads": 12
+   }
+  },
+  "repetitions": 1,
+  "reference": true
+ },
+ {
+  "id": "scsn-hs2011.wb.tree-frontier",
+  "cell": {
+   "catalogue": "scsn-hs2011",
+   "method": "index",
+   "options": {
+    "w": 0.79,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 1
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "scsn-hs2011.wb.tree-maxima",
+  "cell": {
+   "catalogue": "scsn-hs2011",
+   "method": "index",
+   "options": {
+    "w": 0.79,
+    "r_min": 10.0,
+    "leaf": 512,
+    "cap": 1,
+    "threads": 1
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "scsn-hs2011.wb.strips-as-published",
+  "cell": {
+   "catalogue": "scsn-hs2011",
+   "method": "strips",
+   "options": {
+    "w": 0.79,
+    "r_min": 10.0,
+    "factor": 1.0,
+    "running": false,
+    "stop_outward": false,
+    "threads": 1
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "scsn-gc2025.w1.scan-12",
+  "cell": {
+   "catalogue": "scsn-gc2025",
+   "method": "scan",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "threads": 12
+   }
+  },
+  "repetitions": 3,
+  "reference": true
+ },
+ {
+  "id": "scsn-gc2025.w1.tree-frontier",
+  "cell": {
+   "catalogue": "scsn-gc2025",
+   "method": "index",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "scsn-gc2025.w1.magnitude-bands",
+  "cell": {
+   "catalogue": "scsn-gc2025",
+   "method": "bands",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "width": 2.0,
+    "leaf": 128,
+    "cap": 1,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "scsn-gc2025.w1.forest-frontier",
+  "cell": {
+   "catalogue": "scsn-gc2025",
+   "method": "forest",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "base": 128,
+    "leaf": 32,
+    "cap": 2,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "scsn-gc2025.w1.forest-maxima",
+  "cell": {
+   "catalogue": "scsn-gc2025",
+   "method": "forest",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "base": 128,
+    "leaf": 32,
+    "cap": 1,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "scsn-gc2025.w1.tree-maxima",
+  "cell": {
+   "catalogue": "scsn-gc2025",
+   "method": "index",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 512,
+    "cap": 1,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "scsn-gc2025.w1.strips-improved",
+  "cell": {
+   "catalogue": "scsn-gc2025",
+   "method": "strips",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "factor": 1.0,
+    "running": true,
+    "stop_outward": false,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "scsn-gc2025.w1.strips-as-published",
+  "cell": {
+   "catalogue": "scsn-gc2025",
+   "method": "strips",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "factor": 1.0,
+    "running": false,
+    "stop_outward": false,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "scsn-gc2025.w1.space-time-tree",
+  "cell": {
+   "catalogue": "scsn-gc2025",
+   "targets": 20000,
+   "method": "spacetime",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 64,
+    "time_scale": 1.0,
+    "magnitude_scale": 0.0,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "scsn-gc2025.w1.tree-frontier-12",
+  "cell": {
+   "catalogue": "scsn-gc2025",
+   "method": "index",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 12
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "scsn-gc2025.w1.forest-frontier-12",
+  "cell": {
+   "catalogue": "scsn-gc2025",
+   "method": "forest",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "base": 128,
+    "leaf": 32,
+    "cap": 2,
+    "threads": 12
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "scsn-gc2025.w1.strips-as-published-12",
+  "cell": {
+   "catalogue": "scsn-gc2025",
+   "method": "strips",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "factor": 1.0,
+    "running": false,
+    "stop_outward": false,
+    "threads": 12
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "scsn-gc2025.w0.scan-12",
+  "cell": {
+   "catalogue": "scsn-gc2025",
+   "method": "scan",
+   "options": {
+    "w": 0.0,
+    "r_min": 10.0,
+    "threads": 12
+   }
+  },
+  "repetitions": 1,
+  "reference": true
+ },
+ {
+  "id": "scsn-gc2025.w0.tree-maxima",
+  "cell": {
+   "catalogue": "scsn-gc2025",
+   "method": "index",
+   "options": {
+    "w": 0.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 1,
+    "threads": 1
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "scsn-gc2025.w0.tree-frontier",
+  "cell": {
+   "catalogue": "scsn-gc2025",
+   "method": "index",
+   "options": {
+    "w": 0.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 1
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "scsn-gc2025.w0.strips-improved",
+  "cell": {
+   "catalogue": "scsn-gc2025",
+   "method": "strips",
+   "options": {
+    "w": 0.0,
+    "r_min": 10.0,
+    "factor": 1.0,
+    "running": true,
+    "stop_outward": true,
+    "threads": 1
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "scsn-gc2025.w0.forest-maxima",
+  "cell": {
+   "catalogue": "scsn-gc2025",
+   "method": "forest",
+   "options": {
+    "w": 0.0,
+    "r_min": 10.0,
+    "base": 128,
+    "leaf": 32,
+    "cap": 1,
+    "threads": 1
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "scsn-gc2025.w0.strips-as-published",
+  "cell": {
+   "catalogue": "scsn-gc2025",
+   "method": "strips",
+   "options": {
+    "w": 0.0,
+    "r_min": 10.0,
+    "factor": 1.0,
+    "running": false,
+    "stop_outward": false,
+    "threads": 1
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "scsn-gc2025.w0.space-time-tree",
+  "cell": {
+   "catalogue": "scsn-gc2025",
+   "targets": 20000,
+   "method": "spacetime",
+   "options": {
+    "w": 0.0,
+    "r_min": 10.0,
+    "leaf": 256,
+    "time_scale": 0.1,
+    "magnitude_scale": 0.0,
+    "threads": 1
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "scsn-gc2025.w0.tree-frontier-12",
+  "cell": {
+   "catalogue": "scsn-gc2025",
+   "method": "index",
+   "options": {
+    "w": 0.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 12
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "scsn-gc2025.w0.forest-maxima-12",
+  "cell": {
+   "catalogue": "scsn-gc2025",
+   "method": "forest",
+   "options": {
+    "w": 0.0,
+    "r_min": 10.0,
+    "base": 128,
+    "leaf": 32,
+    "cap": 1,
+    "threads": 12
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "scsn-gc2025.w0.strips-as-published-12",
+  "cell": {
+   "catalogue": "scsn-gc2025",
+   "method": "strips",
+   "options": {
+    "w": 0.0,
+    "r_min": 10.0,
+    "factor": 1.0,
+    "running": false,
+    "stop_outward": false,
+    "threads": 12
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "scsn-gc2025.w1.scan-1",
+  "cell": {
+   "catalogue": "scsn-gc2025",
+   "method": "scan",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "threads": 1
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "scsn-gc2025.memory.tree-frontier-1",
+  "cell": {
+   "catalogue": "scsn-gc2025",
+   "memory": true,
+   "method": "index",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 1
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "scsn-gc2025.memory.tree-frontier-12",
+  "cell": {
+   "catalogue": "scsn-gc2025",
+   "memory": true,
+   "method": "index",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 12
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "scsn-gc2025.memory.tree-maxima-1",
+  "cell": {
+   "catalogue": "scsn-gc2025",
+   "memory": true,
+   "method": "index",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 512,
+    "cap": 1,
+    "threads": 1
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "scsn-gc2025.memory.forest-frontier-1",
+  "cell": {
+   "catalogue": "scsn-gc2025",
+   "memory": true,
+   "method": "forest",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "base": 128,
+    "leaf": 32,
+    "cap": 2,
+    "threads": 1
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "scsn-gc2025.memory.forest-maxima-1",
+  "cell": {
+   "catalogue": "scsn-gc2025",
+   "memory": true,
+   "method": "forest",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "base": 128,
+    "leaf": 32,
+    "cap": 1,
+    "threads": 1
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "scsn-gc2025.memory.strips-as-published-1",
+  "cell": {
+   "catalogue": "scsn-gc2025",
+   "memory": true,
+   "method": "strips",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "factor": 1.0,
+    "running": false,
+    "stop_outward": false,
+    "threads": 1
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "scsn-gc2025.memory.magnitude-bands-1",
+  "cell": {
+   "catalogue": "scsn-gc2025",
+   "memory": true,
+   "method": "bands",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "width": 2.0,
+    "leaf": 128,
+    "cap": 1,
+    "threads": 1
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "scsn-gc2025.memory.space-time-tree-1",
+  "cell": {
+   "catalogue": "scsn-gc2025",
+   "memory": true,
+   "targets": 20000,
+   "method": "spacetime",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 64,
+    "time_scale": 1.0,
+    "magnitude_scale": 0.0,
+    "threads": 1
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "scsn-gc2025.wb.scan-12",
+  "cell": {
+   "catalogue": "scsn-gc2025",
+   "method": "scan",
+   "options": {
+    "w": 0.83,
+    "r_min": 10.0,
+    "threads": 12
+   }
+  },
+  "repetitions": 1,
+  "reference": true
+ },
+ {
+  "id": "scsn-gc2025.wb.tree-frontier",
+  "cell": {
+   "catalogue": "scsn-gc2025",
+   "method": "index",
+   "options": {
+    "w": 0.83,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 1
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "scsn-gc2025.wb.tree-maxima",
+  "cell": {
+   "catalogue": "scsn-gc2025",
+   "method": "index",
+   "options": {
+    "w": 0.83,
+    "r_min": 10.0,
+    "leaf": 512,
+    "cap": 1,
+    "threads": 1
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "scsn-gc2025.wb.strips-as-published",
+  "cell": {
+   "catalogue": "scsn-gc2025",
+   "method": "strips",
+   "options": {
+    "w": 0.83,
+    "r_min": 10.0,
+    "factor": 1.0,
+    "running": false,
+    "stop_outward": false,
+    "threads": 1
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "comcat-global.w1.scan-12",
+  "cell": {
+   "catalogue": "comcat-global",
+   "method": "scan",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "threads": 12
+   }
+  },
+  "repetitions": 3,
+  "reference": true
+ },
+ {
+  "id": "comcat-global.w1.tree-frontier",
+  "cell": {
+   "catalogue": "comcat-global",
+   "method": "index",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "comcat-global.w1.magnitude-bands",
+  "cell": {
+   "catalogue": "comcat-global",
+   "method": "bands",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "width": 2.0,
+    "leaf": 128,
+    "cap": 1,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "comcat-global.w1.forest-frontier",
+  "cell": {
+   "catalogue": "comcat-global",
+   "method": "forest",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "base": 128,
+    "leaf": 32,
+    "cap": 2,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "comcat-global.w1.forest-maxima",
+  "cell": {
+   "catalogue": "comcat-global",
+   "method": "forest",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "base": 128,
+    "leaf": 32,
+    "cap": 1,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "comcat-global.w1.tree-maxima",
+  "cell": {
+   "catalogue": "comcat-global",
+   "method": "index",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 512,
+    "cap": 1,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "comcat-global.w1.strips-improved",
+  "cell": {
+   "catalogue": "comcat-global",
+   "method": "strips",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "factor": 1.0,
+    "running": true,
+    "stop_outward": false,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "comcat-global.w1.strips-as-published",
+  "cell": {
+   "catalogue": "comcat-global",
+   "method": "strips",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "factor": 1.0,
+    "running": false,
+    "stop_outward": false,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "comcat-global.w1.space-time-tree",
+  "cell": {
+   "catalogue": "comcat-global",
+   "targets": 20000,
+   "method": "spacetime",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 64,
+    "time_scale": 1.0,
+    "magnitude_scale": 0.0,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "comcat-global.w1.tree-frontier-12",
+  "cell": {
+   "catalogue": "comcat-global",
+   "method": "index",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 12
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "comcat-global.w1.forest-frontier-12",
+  "cell": {
+   "catalogue": "comcat-global",
+   "method": "forest",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "base": 128,
+    "leaf": 32,
+    "cap": 2,
+    "threads": 12
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "comcat-global.w1.strips-as-published-12",
+  "cell": {
+   "catalogue": "comcat-global",
+   "method": "strips",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "factor": 1.0,
+    "running": false,
+    "stop_outward": false,
+    "threads": 12
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "comcat-global.w0.scan-12",
+  "cell": {
+   "catalogue": "comcat-global",
+   "method": "scan",
+   "options": {
+    "w": 0.0,
+    "r_min": 10.0,
+    "threads": 12
+   }
+  },
+  "repetitions": 1,
+  "reference": true
+ },
+ {
+  "id": "comcat-global.w0.tree-maxima",
+  "cell": {
+   "catalogue": "comcat-global",
+   "method": "index",
+   "options": {
+    "w": 0.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 1,
+    "threads": 1
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "comcat-global.w0.tree-frontier",
+  "cell": {
+   "catalogue": "comcat-global",
+   "method": "index",
+   "options": {
+    "w": 0.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 1
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "comcat-global.w0.strips-improved",
+  "cell": {
+   "catalogue": "comcat-global",
+   "method": "strips",
+   "options": {
+    "w": 0.0,
+    "r_min": 10.0,
+    "factor": 1.0,
+    "running": true,
+    "stop_outward": true,
+    "threads": 1
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "comcat-global.w0.forest-maxima",
+  "cell": {
+   "catalogue": "comcat-global",
+   "method": "forest",
+   "options": {
+    "w": 0.0,
+    "r_min": 10.0,
+    "base": 128,
+    "leaf": 32,
+    "cap": 1,
+    "threads": 1
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "comcat-global.w0.strips-as-published",
+  "cell": {
+   "catalogue": "comcat-global",
+   "method": "strips",
+   "options": {
+    "w": 0.0,
+    "r_min": 10.0,
+    "factor": 1.0,
+    "running": false,
+    "stop_outward": false,
+    "threads": 1
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "comcat-global.w0.space-time-tree",
+  "cell": {
+   "catalogue": "comcat-global",
+   "targets": 20000,
+   "method": "spacetime",
+   "options": {
+    "w": 0.0,
+    "r_min": 10.0,
+    "leaf": 256,
+    "time_scale": 0.1,
+    "magnitude_scale": 0.0,
+    "threads": 1
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "comcat-global.w0.tree-frontier-12",
+  "cell": {
+   "catalogue": "comcat-global",
+   "method": "index",
+   "options": {
+    "w": 0.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 12
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "comcat-global.w0.forest-maxima-12",
+  "cell": {
+   "catalogue": "comcat-global",
+   "method": "forest",
+   "options": {
+    "w": 0.0,
+    "r_min": 10.0,
+    "base": 128,
+    "leaf": 32,
+    "cap": 1,
+    "threads": 12
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "comcat-global.w0.strips-as-published-12",
+  "cell": {
+   "catalogue": "comcat-global",
+   "method": "strips",
+   "options": {
+    "w": 0.0,
+    "r_min": 10.0,
+    "factor": 1.0,
+    "running": false,
+    "stop_outward": false,
+    "threads": 12
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "comcat-global.w1.scan-1",
+  "cell": {
+   "catalogue": "comcat-global",
+   "method": "scan",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "threads": 1
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "comcat-global.memory.tree-frontier-1",
+  "cell": {
+   "catalogue": "comcat-global",
+   "memory": true,
+   "method": "index",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 1
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "comcat-global.memory.tree-frontier-12",
+  "cell": {
+   "catalogue": "comcat-global",
+   "memory": true,
+   "method": "index",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 12
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "comcat-global.memory.tree-maxima-1",
+  "cell": {
+   "catalogue": "comcat-global",
+   "memory": true,
+   "method": "index",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 512,
+    "cap": 1,
+    "threads": 1
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "comcat-global.memory.forest-frontier-1",
+  "cell": {
+   "catalogue": "comcat-global",
+   "memory": true,
+   "method": "forest",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "base": 128,
+    "leaf": 32,
+    "cap": 2,
+    "threads": 1
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "comcat-global.memory.forest-maxima-1",
+  "cell": {
+   "catalogue": "comcat-global",
+   "memory": true,
+   "method": "forest",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "base": 128,
+    "leaf": 32,
+    "cap": 1,
+    "threads": 1
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "comcat-global.memory.strips-as-published-1",
+  "cell": {
+   "catalogue": "comcat-global",
+   "memory": true,
+   "method": "strips",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "factor": 1.0,
+    "running": false,
+    "stop_outward": false,
+    "threads": 1
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "comcat-global.memory.magnitude-bands-1",
+  "cell": {
+   "catalogue": "comcat-global",
+   "memory": true,
+   "method": "bands",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "width": 2.0,
+    "leaf": 128,
+    "cap": 1,
+    "threads": 1
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "comcat-global.memory.space-time-tree-1",
+  "cell": {
+   "catalogue": "comcat-global",
+   "memory": true,
+   "targets": 20000,
+   "method": "spacetime",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 64,
+    "time_scale": 1.0,
+    "magnitude_scale": 0.0,
+    "threads": 1
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "comcat-global.wb.scan-12",
+  "cell": {
+   "catalogue": "comcat-global",
+   "method": "scan",
+   "options": {
+    "w": 1.08,
+    "r_min": 10.0,
+    "threads": 12
+   }
+  },
+  "repetitions": 1,
+  "reference": true
+ },
+ {
+  "id": "comcat-global.wb.tree-frontier",
+  "cell": {
+   "catalogue": "comcat-global",
+   "method": "index",
+   "options": {
+    "w": 1.08,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 1
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "comcat-global.wb.tree-maxima",
+  "cell": {
+   "catalogue": "comcat-global",
+   "method": "index",
+   "options": {
+    "w": 1.08,
+    "r_min": 10.0,
+    "leaf": 512,
+    "cap": 1,
+    "threads": 1
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "comcat-global.wb.strips-as-published",
+  "cell": {
+   "catalogue": "comcat-global",
+   "method": "strips",
+   "options": {
+    "w": 1.08,
+    "r_min": 10.0,
+    "factor": 1.0,
+    "running": false,
+    "stop_outward": false,
+    "threads": 1
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "geonet-nz.w1.scan-12",
+  "cell": {
+   "catalogue": "geonet-nz",
+   "method": "scan",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "threads": 12
+   }
+  },
+  "repetitions": 3,
+  "reference": true
+ },
+ {
+  "id": "geonet-nz.w1.tree-frontier",
+  "cell": {
+   "catalogue": "geonet-nz",
+   "method": "index",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "geonet-nz.w1.magnitude-bands",
+  "cell": {
+   "catalogue": "geonet-nz",
+   "method": "bands",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "width": 2.0,
+    "leaf": 128,
+    "cap": 1,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "geonet-nz.w1.forest-frontier",
+  "cell": {
+   "catalogue": "geonet-nz",
+   "method": "forest",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "base": 128,
+    "leaf": 32,
+    "cap": 2,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "geonet-nz.w1.forest-maxima",
+  "cell": {
+   "catalogue": "geonet-nz",
+   "method": "forest",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "base": 128,
+    "leaf": 32,
+    "cap": 1,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "geonet-nz.w1.tree-maxima",
+  "cell": {
+   "catalogue": "geonet-nz",
+   "method": "index",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 512,
+    "cap": 1,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "geonet-nz.w1.strips-improved",
+  "cell": {
+   "catalogue": "geonet-nz",
+   "method": "strips",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "factor": 1.0,
+    "running": true,
+    "stop_outward": false,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "geonet-nz.w1.strips-as-published",
+  "cell": {
+   "catalogue": "geonet-nz",
+   "method": "strips",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "factor": 1.0,
+    "running": false,
+    "stop_outward": false,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "geonet-nz.w1.space-time-tree",
+  "cell": {
+   "catalogue": "geonet-nz",
+   "targets": 20000,
+   "method": "spacetime",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 64,
+    "time_scale": 1.0,
+    "magnitude_scale": 0.0,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "geonet-nz.w1.tree-frontier-12",
+  "cell": {
+   "catalogue": "geonet-nz",
+   "method": "index",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 12
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "geonet-nz.w1.forest-frontier-12",
+  "cell": {
+   "catalogue": "geonet-nz",
+   "method": "forest",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "base": 128,
+    "leaf": 32,
+    "cap": 2,
+    "threads": 12
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "geonet-nz.w1.strips-as-published-12",
+  "cell": {
+   "catalogue": "geonet-nz",
+   "method": "strips",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "factor": 1.0,
+    "running": false,
+    "stop_outward": false,
+    "threads": 12
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "geonet-nz.w0.scan-12",
+  "cell": {
+   "catalogue": "geonet-nz",
+   "method": "scan",
+   "options": {
+    "w": 0.0,
+    "r_min": 10.0,
+    "threads": 12
+   }
+  },
+  "repetitions": 1,
+  "reference": true
+ },
+ {
+  "id": "geonet-nz.w0.tree-maxima",
+  "cell": {
+   "catalogue": "geonet-nz",
+   "method": "index",
+   "options": {
+    "w": 0.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 1,
+    "threads": 1
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "geonet-nz.w0.tree-frontier",
+  "cell": {
+   "catalogue": "geonet-nz",
+   "method": "index",
+   "options": {
+    "w": 0.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 1
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "geonet-nz.w0.strips-improved",
+  "cell": {
+   "catalogue": "geonet-nz",
+   "method": "strips",
+   "options": {
+    "w": 0.0,
+    "r_min": 10.0,
+    "factor": 1.0,
+    "running": true,
+    "stop_outward": true,
+    "threads": 1
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "geonet-nz.w0.forest-maxima",
+  "cell": {
+   "catalogue": "geonet-nz",
+   "method": "forest",
+   "options": {
+    "w": 0.0,
+    "r_min": 10.0,
+    "base": 128,
+    "leaf": 32,
+    "cap": 1,
+    "threads": 1
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "geonet-nz.w0.strips-as-published",
+  "cell": {
+   "catalogue": "geonet-nz",
+   "method": "strips",
+   "options": {
+    "w": 0.0,
+    "r_min": 10.0,
+    "factor": 1.0,
+    "running": false,
+    "stop_outward": false,
+    "threads": 1
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "geonet-nz.w0.space-time-tree",
+  "cell": {
+   "catalogue": "geonet-nz",
+   "targets": 20000,
+   "method": "spacetime",
+   "options": {
+    "w": 0.0,
+    "r_min": 10.0,
+    "leaf": 256,
+    "time_scale": 0.1,
+    "magnitude_scale": 0.0,
+    "threads": 1
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "geonet-nz.w0.tree-frontier-12",
+  "cell": {
+   "catalogue": "geonet-nz",
+   "method": "index",
+   "options": {
+    "w": 0.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 12
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "geonet-nz.w0.forest-maxima-12",
+  "cell": {
+   "catalogue": "geonet-nz",
+   "method": "forest",
+   "options": {
+    "w": 0.0,
+    "r_min": 10.0,
+    "base": 128,
+    "leaf": 32,
+    "cap": 1,
+    "threads": 12
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "geonet-nz.w0.strips-as-published-12",
+  "cell": {
+   "catalogue": "geonet-nz",
+   "method": "strips",
+   "options": {
+    "w": 0.0,
+    "r_min": 10.0,
+    "factor": 1.0,
+    "running": false,
+    "stop_outward": false,
+    "threads": 12
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "geonet-nz.w1.scan-1",
+  "cell": {
+   "catalogue": "geonet-nz",
+   "method": "scan",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "threads": 1
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "geonet-nz.memory.tree-frontier-1",
+  "cell": {
+   "catalogue": "geonet-nz",
+   "memory": true,
+   "method": "index",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 1
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "geonet-nz.memory.tree-frontier-12",
+  "cell": {
+   "catalogue": "geonet-nz",
+   "memory": true,
+   "method": "index",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 12
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "geonet-nz.memory.tree-maxima-1",
+  "cell": {
+   "catalogue": "geonet-nz",
+   "memory": true,
+   "method": "index",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 512,
+    "cap": 1,
+    "threads": 1
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "geonet-nz.memory.forest-frontier-1",
+  "cell": {
+   "catalogue": "geonet-nz",
+   "memory": true,
+   "method": "forest",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "base": 128,
+    "leaf": 32,
+    "cap": 2,
+    "threads": 1
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "geonet-nz.memory.forest-maxima-1",
+  "cell": {
+   "catalogue": "geonet-nz",
+   "memory": true,
+   "method": "forest",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "base": 128,
+    "leaf": 32,
+    "cap": 1,
+    "threads": 1
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "geonet-nz.memory.strips-as-published-1",
+  "cell": {
+   "catalogue": "geonet-nz",
+   "memory": true,
+   "method": "strips",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "factor": 1.0,
+    "running": false,
+    "stop_outward": false,
+    "threads": 1
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "geonet-nz.memory.magnitude-bands-1",
+  "cell": {
+   "catalogue": "geonet-nz",
+   "memory": true,
+   "method": "bands",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "width": 2.0,
+    "leaf": 128,
+    "cap": 1,
+    "threads": 1
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "geonet-nz.memory.space-time-tree-1",
+  "cell": {
+   "catalogue": "geonet-nz",
+   "memory": true,
+   "targets": 20000,
+   "method": "spacetime",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 64,
+    "time_scale": 1.0,
+    "magnitude_scale": 0.0,
+    "threads": 1
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "geonet-nz.wb.scan-12",
+  "cell": {
+   "catalogue": "geonet-nz",
+   "method": "scan",
+   "options": {
+    "w": 0.71,
+    "r_min": 10.0,
+    "threads": 12
+   }
+  },
+  "repetitions": 1,
+  "reference": true
+ },
+ {
+  "id": "geonet-nz.wb.tree-frontier",
+  "cell": {
+   "catalogue": "geonet-nz",
+   "method": "index",
+   "options": {
+    "w": 0.71,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 1
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "geonet-nz.wb.tree-maxima",
+  "cell": {
+   "catalogue": "geonet-nz",
+   "method": "index",
+   "options": {
+    "w": 0.71,
+    "r_min": 10.0,
+    "leaf": 512,
+    "cap": 1,
+    "threads": 1
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "geonet-nz.wb.strips-as-published",
+  "cell": {
+   "catalogue": "geonet-nz",
+   "method": "strips",
+   "options": {
+    "w": 0.71,
+    "r_min": 10.0,
+    "factor": 1.0,
+    "running": false,
+    "stop_outward": false,
+    "threads": 1
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "scedc-qtm.w1.scan-12",
+  "cell": {
+   "catalogue": "scedc-qtm",
+   "method": "scan",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "threads": 12
+   }
+  },
+  "repetitions": 3,
+  "reference": true
+ },
+ {
+  "id": "scedc-qtm.w1.tree-frontier",
+  "cell": {
+   "catalogue": "scedc-qtm",
+   "method": "index",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "scedc-qtm.w1.magnitude-bands",
+  "cell": {
+   "catalogue": "scedc-qtm",
+   "method": "bands",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "width": 2.0,
+    "leaf": 128,
+    "cap": 1,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "scedc-qtm.w1.forest-frontier",
+  "cell": {
+   "catalogue": "scedc-qtm",
+   "method": "forest",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "base": 128,
+    "leaf": 32,
+    "cap": 2,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "scedc-qtm.w1.forest-maxima",
+  "cell": {
+   "catalogue": "scedc-qtm",
+   "method": "forest",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "base": 128,
+    "leaf": 32,
+    "cap": 1,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "scedc-qtm.w1.tree-maxima",
+  "cell": {
+   "catalogue": "scedc-qtm",
+   "method": "index",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 512,
+    "cap": 1,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "scedc-qtm.w1.strips-improved",
+  "cell": {
+   "catalogue": "scedc-qtm",
+   "method": "strips",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "factor": 1.0,
+    "running": true,
+    "stop_outward": false,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "scedc-qtm.w1.strips-as-published",
+  "cell": {
+   "catalogue": "scedc-qtm",
+   "method": "strips",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "factor": 1.0,
+    "running": false,
+    "stop_outward": false,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "scedc-qtm.w1.space-time-tree",
+  "cell": {
+   "catalogue": "scedc-qtm",
+   "targets": 20000,
+   "method": "spacetime",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 64,
+    "time_scale": 1.0,
+    "magnitude_scale": 0.0,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "scedc-qtm.w1.tree-frontier-12",
+  "cell": {
+   "catalogue": "scedc-qtm",
+   "method": "index",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 12
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "scedc-qtm.w1.forest-frontier-12",
+  "cell": {
+   "catalogue": "scedc-qtm",
+   "method": "forest",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "base": 128,
+    "leaf": 32,
+    "cap": 2,
+    "threads": 12
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "scedc-qtm.w1.strips-as-published-12",
+  "cell": {
+   "catalogue": "scedc-qtm",
+   "method": "strips",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "factor": 1.0,
+    "running": false,
+    "stop_outward": false,
+    "threads": 12
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "scedc-qtm.w0.scan-12",
+  "cell": {
+   "catalogue": "scedc-qtm",
+   "method": "scan",
+   "options": {
+    "w": 0.0,
+    "r_min": 10.0,
+    "threads": 12
+   }
+  },
+  "repetitions": 1,
+  "reference": true
+ },
+ {
+  "id": "scedc-qtm.w0.tree-maxima",
+  "cell": {
+   "catalogue": "scedc-qtm",
+   "method": "index",
+   "options": {
+    "w": 0.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 1,
+    "threads": 1
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "scedc-qtm.w0.tree-frontier",
+  "cell": {
+   "catalogue": "scedc-qtm",
+   "method": "index",
+   "options": {
+    "w": 0.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 1
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "scedc-qtm.w0.strips-improved",
+  "cell": {
+   "catalogue": "scedc-qtm",
+   "method": "strips",
+   "options": {
+    "w": 0.0,
+    "r_min": 10.0,
+    "factor": 1.0,
+    "running": true,
+    "stop_outward": true,
+    "threads": 1
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "scedc-qtm.w0.forest-maxima",
+  "cell": {
+   "catalogue": "scedc-qtm",
+   "method": "forest",
+   "options": {
+    "w": 0.0,
+    "r_min": 10.0,
+    "base": 128,
+    "leaf": 32,
+    "cap": 1,
+    "threads": 1
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "scedc-qtm.w0.strips-as-published",
+  "cell": {
+   "catalogue": "scedc-qtm",
+   "method": "strips",
+   "options": {
+    "w": 0.0,
+    "r_min": 10.0,
+    "factor": 1.0,
+    "running": false,
+    "stop_outward": false,
+    "threads": 1
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "scedc-qtm.w0.space-time-tree",
+  "cell": {
+   "catalogue": "scedc-qtm",
+   "targets": 20000,
+   "method": "spacetime",
+   "options": {
+    "w": 0.0,
+    "r_min": 10.0,
+    "leaf": 256,
+    "time_scale": 0.1,
+    "magnitude_scale": 0.0,
+    "threads": 1
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "scedc-qtm.w0.tree-frontier-12",
+  "cell": {
+   "catalogue": "scedc-qtm",
+   "method": "index",
+   "options": {
+    "w": 0.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 12
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "scedc-qtm.w0.forest-maxima-12",
+  "cell": {
+   "catalogue": "scedc-qtm",
+   "method": "forest",
+   "options": {
+    "w": 0.0,
+    "r_min": 10.0,
+    "base": 128,
+    "leaf": 32,
+    "cap": 1,
+    "threads": 12
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "scedc-qtm.w0.strips-as-published-12",
+  "cell": {
+   "catalogue": "scedc-qtm",
+   "method": "strips",
+   "options": {
+    "w": 0.0,
+    "r_min": 10.0,
+    "factor": 1.0,
+    "running": false,
+    "stop_outward": false,
+    "threads": 12
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "scedc-qtm.w1.scan-1",
+  "cell": {
+   "catalogue": "scedc-qtm",
+   "method": "scan",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "threads": 1
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "scedc-qtm.memory.tree-frontier-1",
+  "cell": {
+   "catalogue": "scedc-qtm",
+   "memory": true,
+   "method": "index",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 1
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "scedc-qtm.memory.tree-frontier-12",
+  "cell": {
+   "catalogue": "scedc-qtm",
+   "memory": true,
+   "method": "index",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 12
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "scedc-qtm.memory.tree-maxima-1",
+  "cell": {
+   "catalogue": "scedc-qtm",
+   "memory": true,
+   "method": "index",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 512,
+    "cap": 1,
+    "threads": 1
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "scedc-qtm.memory.forest-frontier-1",
+  "cell": {
+   "catalogue": "scedc-qtm",
+   "memory": true,
+   "method": "forest",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "base": 128,
+    "leaf": 32,
+    "cap": 2,
+    "threads": 1
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "scedc-qtm.memory.forest-maxima-1",
+  "cell": {
+   "catalogue": "scedc-qtm",
+   "memory": true,
+   "method": "forest",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "base": 128,
+    "leaf": 32,
+    "cap": 1,
+    "threads": 1
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "scedc-qtm.memory.strips-as-published-1",
+  "cell": {
+   "catalogue": "scedc-qtm",
+   "memory": true,
+   "method": "strips",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "factor": 1.0,
+    "running": false,
+    "stop_outward": false,
+    "threads": 1
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "scedc-qtm.memory.magnitude-bands-1",
+  "cell": {
+   "catalogue": "scedc-qtm",
+   "memory": true,
+   "method": "bands",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "width": 2.0,
+    "leaf": 128,
+    "cap": 1,
+    "threads": 1
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "scedc-qtm.memory.space-time-tree-1",
+  "cell": {
+   "catalogue": "scedc-qtm",
+   "memory": true,
+   "targets": 20000,
+   "method": "spacetime",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 64,
+    "time_scale": 1.0,
+    "magnitude_scale": 0.0,
+    "threads": 1
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "scedc-qtm.wb.scan-12",
+  "cell": {
+   "catalogue": "scedc-qtm",
+   "method": "scan",
+   "options": {
+    "w": 0.73,
+    "r_min": 10.0,
+    "threads": 12
+   }
+  },
+  "repetitions": 1,
+  "reference": true
+ },
+ {
+  "id": "scedc-qtm.wb.tree-frontier",
+  "cell": {
+   "catalogue": "scedc-qtm",
+   "method": "index",
+   "options": {
+    "w": 0.73,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 1
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "scedc-qtm.wb.tree-maxima",
+  "cell": {
+   "catalogue": "scedc-qtm",
+   "method": "index",
+   "options": {
+    "w": 0.73,
+    "r_min": 10.0,
+    "leaf": 512,
+    "cap": 1,
+    "threads": 1
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "scedc-qtm.wb.strips-as-published",
+  "cell": {
+   "catalogue": "scedc-qtm",
+   "method": "strips",
+   "options": {
+    "w": 0.73,
+    "r_min": 10.0,
+    "factor": 1.0,
+    "running": false,
+    "stop_outward": false,
+    "threads": 1
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "comcat-global.d1.3.scan-12",
+  "cell": {
+   "catalogue": "comcat-global",
+   "method": "scan",
+   "options": {
+    "w": 1.0,
+    "d": 1.3,
+    "r_min": 10.0,
+    "threads": 12
+   }
+  },
+  "repetitions": 1,
+  "reference": true
+ },
+ {
+  "id": "comcat-global.d1.3.tree",
+  "cell": {
+   "catalogue": "comcat-global",
+   "method": "index",
+   "options": {
+    "w": 1.0,
+    "d": 1.3,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ }
+]

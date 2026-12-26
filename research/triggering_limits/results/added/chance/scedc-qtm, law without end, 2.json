@@ -1,0 +1,83 @@
+{
+ "catalogue": "scedc-qtm",
+ "world": "law without end",
+ "seed": [
+  2026,
+  12,
+  23,
+  2,
+  0,
+  2
+ ],
+ "events": 54985,
+ "true_background_share": 0.2941347640265527,
+ "complete": {
+  "pairs": 1511647620.0,
+  "log_likelihood": -291270.07029776496,
+  "expected": 37028.29190877769,
+  "turns": 26,
+  "passes": 133,
+  "seconds": 9.276773100020364,
+  "converged": true,
+  "last": [
+   5.910584847779177e-06,
+   9.322268470820316e-07,
+   2.876100930010713e-07
+  ],
+  "law": {
+   "k0": 22.712126598916452,
+   "alpha": 0.9749370480655193,
+   "c": 0.0015504454321270352,
+   "p": 1.0549902016087673,
+   "D": 0.045874105128337,
+   "gamma": 0.7619775199990849,
+   "q": 0.36982705744395955
+  },
+  "background_share": 0.32657468828518527,
+  "events_where_the_background_vanishes": 0,
+  "at_the_edge_of_the_box": [],
+  "error_percent": 11.028932389543765
+ },
+ "limits": {
+  "100 km, matched": {
+   "change_percent": 0.9807876495056878,
+   "same_origin": 0.9973811039374375,
+   "sound": true,
+   "gain": -99.7363641950069
+  },
+  "300 days, matched": {
+   "change_percent": 13.169723648033704,
+   "same_origin": 0.9770482858961534,
+   "sound": true,
+   "gain": -903.2537800251739
+  },
+  "1000 days, matched": {
+   "change_percent": 3.994359449783391,
+   "same_origin": 0.993852868964263,
+   "sound": true,
+   "gain": -141.06213456741534
+  },
+  "300 days, whole": {
+   "change_percent": 21.01562174488294,
+   "same_origin": 0.9575520596526326,
+   "sound": true
+  }
+ },
+ "utc": "2026-12-24T04:19:37Z",
+ "environment": {
+  "python": "3.10.11",
+  "numpy": "1.24.3",
+  "scipy": "1.11.2",
+  "numba": "0.57.1",
+  "torch": "2.0.1+cu118",
+  "card": "NVIDIA GeForce RTX 2060 SUPER, 621.47"
+ },
+ "sources": {
+  "python/card.py": "9057fab6f2187340a1e8222a34948d3cacd96eae04398f3c7a928f1d345e6ad7",
+  "python/model.py": "2d5f2590c2cdbfb4a85d19957e9d433ec220c0cedc5aaea61285c68e4c8d6aec",
+  "experiments/common.py": "0be054b348c2da5e8878c86276aee9d34d6526336523088d5e34ac31abc26fa0",
+  "experiments/decide.py": "e391454d431f00ee7f02605b000b98d8f9f1dd0c22c7197b584cbcf6750ab890",
+  "experiments/freeze.py": "1211a9337228fbe338cc006ec680ecb054f440b70f568ab64c1ec13883721edf",
+  "experiments/run.py": "b408da6735f2aed6d4ec7616af092435a3966108136bd950442371ee0cf2f334"
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "limit": "300 days, whole",
+ "pairs": 62562608.0,
+ "log_likelihood": null,
+ "expected": 31515.80401812809,
+ "turns": 12,
+ "passes": 77,
+ "seconds": 4.291573700029403,
+ "converged": true,
+ "last": [
+  2.654699133186611e-06,
+  7.393460510614526e-07,
+  6.130730686589377e-07
+ ],
+ "law": {
+  "k0": 5.606994633237311,
+  "alpha": 1.1725938916766319,
+  "c": 0.01314117337898672,
+  "p": 1.1874025742160383,
+  "D": 0.09884823288862335,
+  "gamma": 0.7789442511383382,
+  "q": 0.4114703469682226
+ },
+ "background_share": 0.2943170376013682,
+ "events_where_the_background_vanishes": 0,
+ "at_the_edge_of_the_box": [],
+ "change_percent": 40.74715303097107,
+ "same_origin": 0.9077474249888043,
+ "mean_difference": 0.08522297645902263,
+ "background_ratio_quantiles_5_50_95": [
+  1.0866429303970144,
+  1.9523532750720465,
+  23.151541740299105
+ ],
+ "lost_percent_by_magnitude_of_the_source": {
+  "below 5": 13.695841305717703,
+  "5 to 6": 13.98403802015763,
+  "6 to 7": 14.846671379831589,
+  "7 or more": 13.416809453781287
+ },
+ "lost_percent": 13.710473482664698,
+ "lost_percent_by_its_own_law": 7.375187146894913,
+ "predicted_change_percent": 51.85522142641958,
+ "restored_change_percent": 40.747121791602424,
+ "change_with_the_same_shapes_percent": 32.33462541110852,
+ "utc": "2026-12-23T11:30:11Z",
+ "environment": {
+  "python": "3.10.11",
+  "numpy": "1.24.3",
+  "scipy": "1.11.2",
+  "numba": "0.57.1",
+  "torch": "2.0.1+cu118",
+  "card": "NVIDIA GeForce RTX 2060 SUPER, 621.47"
+ },
+ "sources": {
+  "python/card.py": "9057fab6f2187340a1e8222a34948d3cacd96eae04398f3c7a928f1d345e6ad7",
+  "python/model.py": "2d5f2590c2cdbfb4a85d19957e9d433ec220c0cedc5aaea61285c68e4c8d6aec",
+  "experiments/common.py": "0be054b348c2da5e8878c86276aee9d34d6526336523088d5e34ac31abc26fa0",
+  "experiments/decide.py": "e391454d431f00ee7f02605b000b98d8f9f1dd0c22c7197b584cbcf6750ab890",
+  "experiments/freeze.py": "1211a9337228fbe338cc006ec680ecb054f440b70f568ab64c1ec13883721edf",
+  "experiments/run.py": "b408da6735f2aed6d4ec7616af092435a3966108136bd950442371ee0cf2f334"
+ }
+}

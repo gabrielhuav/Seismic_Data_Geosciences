@@ -1,0 +1,266 @@
+{
+ "catalogue": "geonet-nz",
+ "label": "observed, external",
+ "events": 49399,
+ "min_magnitude": 3.5,
+ "metric": {
+  "d": 1.6,
+  "w": 1.0
+ },
+ "types": [
+  "single",
+  "foreshock",
+  "mainshock",
+  "aftershock"
+ ],
+ "large_family": 10,
+ "groups": {
+  "restrictions": {
+   "floor_m": 10.0,
+   "zero_eta": 0,
+   "exact": {
+    "mixture": {
+     "threshold_log10": -5.3436252344609745,
+     "events": 49399,
+     "strong_links": 17238,
+     "singles": 29595,
+     "families": 2566,
+     "foreshocks": 1686,
+     "aftershocks": 15552,
+     "largest_family": 2345
+    }
+   },
+   "equal_mainshocks": {
+    "mixture": {
+     "families": 2566,
+     "families_with_equal_largest": 10,
+     "types_changed": 24,
+     "foreshocks": [
+      1686,
+      1700
+     ],
+     "aftershocks": [
+      15552,
+      15538
+     ]
+    }
+   },
+   "rules": {
+    "horizon": {
+     "linked_events": 49398,
+     "changed_parents": 1639,
+     "changed_eta": 1639,
+     "left_without_parent": 0,
+     "at_thresholds": {
+      "mixture": {
+       "exact": {
+        "threshold_log10": -5.3436252344609745,
+        "events": 49399,
+        "strong_links": 17238,
+        "singles": 29595,
+        "families": 2566,
+        "foreshocks": 1686,
+        "aftershocks": 15552,
+        "largest_family": 2345
+       },
+       "rule": {
+        "threshold_log10": -5.3436252344609745,
+        "events": 49399,
+        "strong_links": 17178,
+        "singles": 29683,
+        "families": 2538,
+        "foreshocks": 1673,
+        "aftershocks": 15505,
+        "largest_family": 2341
+       },
+       "strong_links_changed": 66,
+       "strong_links_lost": 60,
+       "strong_links_gained": 0,
+       "types_changed": 108,
+       "types_changed_in_one_family": 4,
+       "clustered_events": 19804,
+       "mainshock_changed": 83,
+       "families_broken": 61,
+       "large_families": 121,
+       "leaf_depth_changed": 1,
+       "mainshocks_by_magnitude": [
+        [
+         9620,
+         9636,
+         16
+        ],
+        [
+         822,
+         822,
+         0
+        ],
+        [
+         64,
+         64,
+         0
+        ]
+       ],
+       "type_table": [
+        [
+         29594,
+         0,
+         1,
+         0
+        ],
+        [
+         13,
+         1667,
+         4,
+         2
+        ],
+        [
+         38,
+         1,
+         2527,
+         0
+        ],
+        [
+         38,
+         5,
+         6,
+         15503
+        ]
+       ]
+      }
+     },
+     "source": "t_i <= t_j + 50 s 10^(1.4 m_j): Bountzis et al. (2026), SBI-ETAS",
+     "definition": false,
+     "own_mixture": {
+      "crossing": null
+     },
+     "pairs": 93112593,
+     "seconds": 0.156,
+     "changed_links": {
+      "distance_km": [
+       0.0775,
+       0.2338,
+       0.4811,
+       0.942,
+       2.2353
+      ],
+      "lag_days": [
+       99.4,
+       340.0915,
+       945.2512,
+       2509.3283,
+       6830.7062
+      ],
+      "parent_magnitude": [
+       3.54,
+       3.71,
+       3.94,
+       4.24,
+       4.7
+      ],
+      "quantiles": [
+       0.05,
+       0.25,
+       0.5,
+       0.75,
+       0.95
+      ]
+     },
+     "changed_strong_links": {
+      "distance_km": [
+       0.0003,
+       0.0223,
+       0.0657,
+       0.1059,
+       0.1506
+      ],
+      "lag_days": [
+       106.223,
+       290.8676,
+       611.536,
+       1833.8694,
+       4762.4437
+      ],
+      "parent_magnitude": [
+       3.54,
+       3.7,
+       3.92,
+       4.17,
+       4.56
+      ],
+      "quantiles": [
+       0.05,
+       0.25,
+       0.5,
+       0.75,
+       0.95
+      ]
+     }
+    }
+   }
+  }
+ },
+ "environment": {
+  "python": "3.10.11",
+  "numpy": "1.24.3",
+  "numba": "0.57.1",
+  "llvm": "14.0.6",
+  "system": "Windows-10-10.0.26100-SP0, build 26300",
+  "processor": "AMD Ryzen 5 5600G with Radeon Graphics",
+  "cores": 6,
+  "threads": 12,
+  "memory_gib": 31.9
+ },
+ "sources": {
+  "experiments/audit.py": "41f31c81a8270755a33228d8cee0710fe5dd1527505d33746c74f8762138798f",
+  "experiments/browser.html": "d0dc262af1bbf1fd03b430e6245d21604c801547812378a5f1a6a25046896a44",
+  "experiments/card.py": "a1bd37e6e2b299493b613a2c7810576ffffaca1aaba4751e9427f9ed7f6df5f4",
+  "experiments/cell.cjs": "cfd05f9478e10844ba007d551510a9bf5635fe9e5ea246629293cf32d0539420",
+  "experiments/cell.py": "88309fb52d224c8d95a649222936f2823e484819ade6e3b0629c69dabf2ac318",
+  "experiments/common.py": "d80a1d03270f61485b7535a86b4c594b5667fd033829bc4d3417b5d4e7a97439",
+  "experiments/decide.py": "9ba625af4b2b00e9d06118bf18e160932cc1ca3b879c87857eabb5b8dce9b670",
+  "experiments/execute.py": "55c85669e9afd53892cba3dda9a0abdf2d9e66b3191bf45ca8ffe4b2796705a4",
+  "experiments/figures.py": "70571ece89b9403ff98ddf690fc4cc2c48c283cb41720d6535d25a1df1b0b836",
+  "experiments/freeze.py": "03e30103126f4f9b2aa13c3aa083a0f48af4b6b99659bbfe1092d67f732b32c0",
+  "experiments/javascript.py": "94af228d2b4a104b5160145643eebdf5e6d38fa2974e257a69f3b7652ec3f22d",
+  "experiments/library-errors.cjs": "a87e00230b2d854dd33eaa27ce57f51fb9475b70a5153de1745aa314f6695bb8",
+  "experiments/library_errors.py": "1c1dd0f725bc32127e1fbc0d6e7efee20e9c6725792a0c00b33a5300b9e53565",
+  "experiments/measure.js": "1394d876247fa0ce379b9b0fab84d84ae8a7162b26e78b30113652ed248390b0",
+  "experiments/object_code.py": "b20e51cf1be2b1576ef47d4e46088f4b6840e28b7727de25bf9d4a10f2519873",
+  "experiments/plans.py": "206c845af303547f87af1145c3ec10ef674b78bf565e41cefda54c1aac78e829",
+  "experiments/published_counts.py": "14bc74a34a027c68b2cd5f9c2cac2fdef38000072445ca5726f9f869541a8adb",
+  "experiments/published_engines.cjs": "e8a9d4729c50df38200a95d15e53fe44a0789e7c007c456e1b2d55b65d6d5d4b",
+  "experiments/published_engines.py": "58daae95aa703012916d5f9966efa14c2442539a3fd5dd1b8a3faebb22605ad2",
+  "experiments/repeated.py": "cf4ad2fd5884c52752e713c03d2ac639341684598aa5accb5d8f52e2f1f8aca6",
+  "experiments/summarise.py": "0fe8e7df32d54b65bc4bccf44ec0d1075cedf384e586647cc63fceb993c2c459",
+  "experiments/synthetic.py": "7406534056de91bd24a2122f71c2a70968fce6246721159f3fa3daff6609304a",
+  "experiments/tune.py": "67648fe5eacdba30dfac9d17438d34eaf747acc59d3b330a8db3564d9e5b9164",
+  "js/exact-parent.js": "bab0566ef0fec1399c811429573e8bbcee2fcb19e5aa202411a149a6bb410b93",
+  "python/baselines/__init__.py": "52241d12068323d70eadc41fd52181defaa02c6a50fb91d0e253e3b3ff695a28",
+  "python/baselines/rules.py": "d5979c573ede4eb4e9184aca2f279252a13a745b455038848c4d75a8858822b6",
+  "python/baselines/run.py": "02a0ae8a5da0ace7218c836cd1a68c8d00e36a5cb8e966abc5706a3ecb4465dc",
+  "python/baselines/structures.py": "3616f1f38308a5bf20f03a4a8a94eb214dd06702d202e8ded22dbdd65111c328",
+  "python/exact_parent/__init__.py": "34192a3300e769637c9d153586064b5796818657e735b706d26bf31e82ba5e48",
+  "python/exact_parent/api.py": "9b674e6e2fa05c3d49b525e32fba02bd58837e5dffd89ca53ab23378b95eefca",
+  "python/exact_parent/arithmetic.py": "6d2f14200750a66ad1c543dfa6feff2ea7908599bcde16112ec575794cc9d96e",
+  "python/exact_parent/clusters.py": "8b8e1a11001e6679e7d70c9f22e0f006337dead7bc3cf3f74ada0a1a3cad9433",
+  "python/exact_parent/scan.py": "2d96da4c3ebf18e87ac401f63f4f1d12e46e9439fc42e9f982c8e5aaaa1b114a",
+  "python/exact_parent/tree.py": "871990738cdd8c3b493dce9788d393716359b3fc7114a0691565bb3e19a98d6a"
+ },
+ "utc": "2026-12-24T21:58:34Z",
+ "mixture": {
+  "mean": [
+   -7.194799159836399,
+   -4.217378100051079
+  ],
+  "sigma": [
+   1.492474814665295,
+   0.6205928701296844
+  ],
+  "weight": [
+   0.3576045101609015,
+   0.642395489839098
+  ],
+  "steps": 98,
+  "crossing": -5.3436252344609745
+ }
+}

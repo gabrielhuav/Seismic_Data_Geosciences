@@ -1,0 +1,31 @@
+{
+ "seals": [
+  {
+   "utc": "2026-12-23T11:18:58Z",
+   "environment": {
+    "python": "3.10.11",
+    "numpy": "1.24.3",
+    "scipy": "1.11.2",
+    "numba": "0.57.1",
+    "torch": "2.0.1+cu118",
+    "card": "NVIDIA GeForce RTX 2060 SUPER, 621.47"
+   },
+   "sha256": {
+    "PROTOCOL.md": "71f38d6c0ba8d3db60142107cddfa30fef51056b349a90391429daaa762fb0bd",
+    "python/card.py": "9057fab6f2187340a1e8222a34948d3cacd96eae04398f3c7a928f1d345e6ad7",
+    "python/model.py": "2d5f2590c2cdbfb4a85d19957e9d433ec220c0cedc5aaea61285c68e4c8d6aec",
+    "experiments/common.py": "0be054b348c2da5e8878c86276aee9d34d6526336523088d5e34ac31abc26fa0",
+    "experiments/decide.py": "e391454d431f00ee7f02605b000b98d8f9f1dd0c22c7197b584cbcf6750ab890",
+    "experiments/freeze.py": "1211a9337228fbe338cc006ec680ecb054f440b70f568ab64c1ec13883721edf",
+    "experiments/run.py": "b408da6735f2aed6d4ec7616af092435a3966108136bd950442371ee0cf2f334",
+    "tests/test_experiments.py": "64b443fe53f8859ef6e49b38830dc35c9bd059689d83b3a38a3f8982bc211291",
+    "tests/test_model.py": "cdb858cb35badef0720cb5968a75cecfb1556bde40af114339a36240abbe5c45",
+    "scsn-hs2011.npz": "2ef42b52c6029dfc4619561627c2e1214499bb9f5be2b4f3e7a0c73d5e2dc9ab",
+    "scsn-gc2025.npz": "0214e47a1bada5b9d417460b39c54920fd899d5e403edaaeb9f8725e9ddb422c",
+    "scedc-qtm.npz": "a346842333e29b1a6d3ed1321819b5421a81484b1f950766bd5bfdb16cff72f5",
+    "comcat-global.npz": "a6777f0725d0c87ace0417b6fbd7b3b40d97d420a8733daea4a9c7405b3c2595",
+    "geonet-nz.npz": "81302d27f163a8bddfa1f91d4c5b469ee00c5bc5e0b943b7b3bf7657e006e5e6"
+   }
+  }
+ ]
+}

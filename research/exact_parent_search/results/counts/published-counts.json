@@ -1,0 +1,1420 @@
+{
+ "label": "observed, external",
+ "published": {
+  "m2": {
+   "events": 111981,
+   "single": 34836,
+   "mainshock": 6557,
+   "aftershock": 62441,
+   "foreshock": 8147,
+   "classes": [
+    [
+     32376,
+     4392,
+     55682,
+     7426
+    ],
+    [
+     2379,
+     1794,
+     6115,
+     671
+    ],
+    [
+     80,
+     312,
+     596,
+     47
+    ],
+    [
+     1,
+     48,
+     47,
+     2
+    ],
+    [
+     0,
+     11,
+     1,
+     1
+    ]
+   ],
+   "childless_all_links": 0.663,
+   "childless_strong_links": 0.761,
+   "childless_in_families": 0.713,
+   "families_of_10_below_7": 489
+  },
+  "m4": {
+   "events": 1146,
+   "single": 373,
+   "families": 89,
+   "in_families": 773,
+   "strong_links": 685,
+   "weak_links": 461,
+   "largest_family": 166
+  }
+ },
+ "type_order": [
+  "single",
+  "mainshock",
+  "aftershock",
+  "foreshock"
+ ],
+ "class_edges": [
+  [
+   2,
+   3
+  ],
+  [
+   3,
+   4
+  ],
+  [
+   4,
+   5
+  ],
+  [
+   5,
+   6
+  ],
+  [
+   6,
+   10
+  ]
+ ],
+ "runs": [
+  {
+   "cutoff": 2,
+   "floor_m": 0.0,
+   "summary": {
+    "threshold_log10": -5.0,
+    "events": 111981,
+    "strong_links": 70623,
+    "singles": 34806,
+    "families": 6552,
+    "foreshocks": 8142,
+    "aftershocks": 62481,
+    "largest_family": 14657
+   },
+   "zero_eta": 39,
+   "classes": [
+    [
+     32352,
+     4387,
+     55714,
+     7423
+    ],
+    [
+     2373,
+     1794,
+     6123,
+     669
+    ],
+    [
+     80,
+     312,
+     596,
+     47
+    ],
+    [
+     1,
+     48,
+     47,
+     2
+    ],
+    [
+     0,
+     11,
+     1,
+     1
+    ]
+   ],
+   "childless_all_links": 0.6664255543351104,
+   "childless_strong_links": 0.7619953384949233,
+   "childless_in_families": 0.715390170341107,
+   "families_of_10_below_7": 488,
+   "sequences": {
+    "Landers": {
+     "event": {
+      "latitude": 34.20183,
+      "longitude": -116.435,
+      "magnitude": 7.3
+     },
+     "is_mainshock": true,
+     "events": 14657,
+     "leaves": 10376,
+     "mean_leaf_depth": 10.59348496530455,
+     "foreshocks": 23,
+     "aftershocks": 14633,
+     "comparison": {
+      "events": {
+       "published": 14622,
+       "computed": 14657,
+       "equal": false
+      },
+      "leaves": {
+       "published": 10311,
+       "computed": 10376,
+       "equal": false
+      },
+      "mean_leaf_depth": {
+       "published": 11.6,
+       "computed": 10.59348496530455,
+       "equal": false
+      }
+     }
+    },
+    "Hector Mine": {
+     "event": {
+      "latitude": 34.5945,
+      "longitude": -116.27133,
+      "magnitude": 7.1
+     },
+     "is_mainshock": true,
+     "events": 5695,
+     "leaves": 4657,
+     "mean_leaf_depth": 6.0826712475842815,
+     "foreshocks": 10,
+     "aftershocks": 5684,
+     "comparison": {
+      "events": {
+       "published": 5689,
+       "computed": 5695,
+       "equal": false
+      },
+      "leaves": {
+       "published": 4630,
+       "computed": 4657,
+       "equal": false
+      },
+      "mean_leaf_depth": {
+       "published": 6.0,
+       "computed": 6.0826712475842815,
+       "equal": false
+      }
+     }
+    },
+    "El Mayor-Cucapah": {
+     "event": {
+      "latitude": 32.26433,
+      "longitude": -115.2945,
+      "magnitude": 7.2
+     },
+     "is_mainshock": true,
+     "events": 7494,
+     "leaves": 5735,
+     "mean_leaf_depth": 9.15640802092415,
+     "foreshocks": 21,
+     "aftershocks": 7472,
+     "comparison": {
+      "events": {
+       "published": 7495,
+       "computed": 7494,
+       "equal": false
+      },
+      "leaves": {
+       "published": 5724,
+       "computed": 5735,
+       "equal": false
+      },
+      "mean_leaf_depth": {
+       "published": 9.2,
+       "computed": 9.15640802092415,
+       "equal": true
+      }
+     }
+    },
+    "Salton trough": {
+     "event": {
+      "latitude": 33.0875,
+      "longitude": -115.6195,
+      "magnitude": 5.75
+     },
+     "is_mainshock": true,
+     "events": 315,
+     "leaves": 199,
+     "mean_leaf_depth": 15.78391959798995,
+     "foreshocks": 81,
+     "aftershocks": 233,
+     "comparison": {
+      "events": {
+       "published": 315,
+       "computed": 315,
+       "equal": true
+      },
+      "foreshocks": {
+       "published": 81,
+       "computed": 81,
+       "equal": true
+      },
+      "aftershocks": {
+       "published": 233,
+       "computed": 233,
+       "equal": true
+      }
+     }
+    },
+    "San Gabriel": {
+     "event": {
+      "latitude": 34.138,
+      "longitude": -117.70817,
+      "magnitude": 5.51
+     },
+     "is_mainshock": true,
+     "events": 400,
+     "leaves": 331,
+     "mean_leaf_depth": 3.7613293051359515,
+     "foreshocks": 3,
+     "aftershocks": 396,
+     "comparison": {
+      "events": {
+       "published": 400,
+       "computed": 400,
+       "equal": true
+      },
+      "foreshocks": {
+       "published": 3,
+       "computed": 3,
+       "equal": true
+      },
+      "aftershocks": {
+       "published": 396,
+       "computed": 396,
+       "equal": true
+      }
+     }
+    }
+   },
+   "comparison": {
+    "events": {
+     "published": 111981,
+     "computed": 111981,
+     "equal": true
+    },
+    "single": {
+     "published": 34836,
+     "computed": 34806,
+     "equal": false
+    },
+    "mainshock": {
+     "published": 6557,
+     "computed": 6552,
+     "equal": false
+    },
+    "aftershock": {
+     "published": 62441,
+     "computed": 62481,
+     "equal": false
+    },
+    "foreshock": {
+     "published": 8147,
+     "computed": 8142,
+     "equal": false
+    },
+    "classes.0.0": {
+     "published": 32376,
+     "computed": 32352,
+     "equal": false
+    },
+    "classes.0.1": {
+     "published": 4392,
+     "computed": 4387,
+     "equal": false
+    },
+    "classes.0.2": {
+     "published": 55682,
+     "computed": 55714,
+     "equal": false
+    },
+    "classes.0.3": {
+     "published": 7426,
+     "computed": 7423,
+     "equal": false
+    },
+    "classes.1.0": {
+     "published": 2379,
+     "computed": 2373,
+     "equal": false
+    },
+    "classes.1.1": {
+     "published": 1794,
+     "computed": 1794,
+     "equal": true
+    },
+    "classes.1.2": {
+     "published": 6115,
+     "computed": 6123,
+     "equal": false
+    },
+    "classes.1.3": {
+     "published": 671,
+     "computed": 669,
+     "equal": false
+    },
+    "classes.2.0": {
+     "published": 80,
+     "computed": 80,
+     "equal": true
+    },
+    "classes.2.1": {
+     "published": 312,
+     "computed": 312,
+     "equal": true
+    },
+    "classes.2.2": {
+     "published": 596,
+     "computed": 596,
+     "equal": true
+    },
+    "classes.2.3": {
+     "published": 47,
+     "computed": 47,
+     "equal": true
+    },
+    "classes.3.0": {
+     "published": 1,
+     "computed": 1,
+     "equal": true
+    },
+    "classes.3.1": {
+     "published": 48,
+     "computed": 48,
+     "equal": true
+    },
+    "classes.3.2": {
+     "published": 47,
+     "computed": 47,
+     "equal": true
+    },
+    "classes.3.3": {
+     "published": 2,
+     "computed": 2,
+     "equal": true
+    },
+    "classes.4.0": {
+     "published": 0,
+     "computed": 0,
+     "equal": true
+    },
+    "classes.4.1": {
+     "published": 11,
+     "computed": 11,
+     "equal": true
+    },
+    "classes.4.2": {
+     "published": 1,
+     "computed": 1,
+     "equal": true
+    },
+    "classes.4.3": {
+     "published": 1,
+     "computed": 1,
+     "equal": true
+    },
+    "childless_all_links": {
+     "published": 0.663,
+     "computed": 0.6664255543351104,
+     "equal": false
+    },
+    "childless_strong_links": {
+     "published": 0.761,
+     "computed": 0.7619953384949233,
+     "equal": false
+    },
+    "childless_in_families": {
+     "published": 0.713,
+     "computed": 0.715390170341107,
+     "equal": false
+    },
+    "families_of_10_below_7": {
+     "published": 489,
+     "computed": 488,
+     "equal": false
+    }
+   }
+  },
+  {
+   "cutoff": 2,
+   "floor_m": 10.0,
+   "summary": {
+    "threshold_log10": -5.0,
+    "events": 111981,
+    "strong_links": 70595,
+    "singles": 34837,
+    "families": 6549,
+    "foreshocks": 8145,
+    "aftershocks": 62450,
+    "largest_family": 14646
+   },
+   "zero_eta": 0,
+   "classes": [
+    [
+     32384,
+     4384,
+     55682,
+     7426
+    ],
+    [
+     2372,
+     1794,
+     6124,
+     669
+    ],
+    [
+     80,
+     312,
+     596,
+     47
+    ],
+    [
+     1,
+     48,
+     47,
+     2
+    ],
+    [
+     0,
+     11,
+     1,
+     1
+    ]
+   ],
+   "childless_all_links": 0.6667738277029139,
+   "childless_strong_links": 0.7623614720354346,
+   "childless_in_families": 0.7158155676747645,
+   "families_of_10_below_7": 488,
+   "sequences": {
+    "Landers": {
+     "event": {
+      "latitude": 34.20183,
+      "longitude": -116.435,
+      "magnitude": 7.3
+     },
+     "is_mainshock": true,
+     "events": 14646,
+     "leaves": 10377,
+     "mean_leaf_depth": 10.598535222125856,
+     "foreshocks": 23,
+     "aftershocks": 14622,
+     "comparison": {
+      "events": {
+       "published": 14622,
+       "computed": 14646,
+       "equal": false
+      },
+      "leaves": {
+       "published": 10311,
+       "computed": 10377,
+       "equal": false
+      },
+      "mean_leaf_depth": {
+       "published": 11.6,
+       "computed": 10.598535222125856,
+       "equal": false
+      }
+     }
+    },
+    "Hector Mine": {
+     "event": {
+      "latitude": 34.5945,
+      "longitude": -116.27133,
+      "magnitude": 7.1
+     },
+     "is_mainshock": true,
+     "events": 5695,
+     "leaves": 4662,
+     "mean_leaf_depth": 6.084298584298584,
+     "foreshocks": 10,
+     "aftershocks": 5684,
+     "comparison": {
+      "events": {
+       "published": 5689,
+       "computed": 5695,
+       "equal": false
+      },
+      "leaves": {
+       "published": 4630,
+       "computed": 4662,
+       "equal": false
+      },
+      "mean_leaf_depth": {
+       "published": 6.0,
+       "computed": 6.084298584298584,
+       "equal": false
+      }
+     }
+    },
+    "El Mayor-Cucapah": {
+     "event": {
+      "latitude": 32.26433,
+      "longitude": -115.2945,
+      "magnitude": 7.2
+     },
+     "is_mainshock": true,
+     "events": 7494,
+     "leaves": 5741,
+     "mean_leaf_depth": 9.155896185333566,
+     "foreshocks": 21,
+     "aftershocks": 7472,
+     "comparison": {
+      "events": {
+       "published": 7495,
+       "computed": 7494,
+       "equal": false
+      },
+      "leaves": {
+       "published": 5724,
+       "computed": 5741,
+       "equal": false
+      },
+      "mean_leaf_depth": {
+       "published": 9.2,
+       "computed": 9.155896185333566,
+       "equal": true
+      }
+     }
+    },
+    "Salton trough": {
+     "event": {
+      "latitude": 33.0875,
+      "longitude": -115.6195,
+      "magnitude": 5.75
+     },
+     "is_mainshock": true,
+     "events": 315,
+     "leaves": 199,
+     "mean_leaf_depth": 15.78391959798995,
+     "foreshocks": 81,
+     "aftershocks": 233,
+     "comparison": {
+      "events": {
+       "published": 315,
+       "computed": 315,
+       "equal": true
+      },
+      "foreshocks": {
+       "published": 81,
+       "computed": 81,
+       "equal": true
+      },
+      "aftershocks": {
+       "published": 233,
+       "computed": 233,
+       "equal": true
+      }
+     }
+    },
+    "San Gabriel": {
+     "event": {
+      "latitude": 34.138,
+      "longitude": -117.70817,
+      "magnitude": 5.51
+     },
+     "is_mainshock": true,
+     "events": 399,
+     "leaves": 332,
+     "mean_leaf_depth": 3.753012048192771,
+     "foreshocks": 3,
+     "aftershocks": 395,
+     "comparison": {
+      "events": {
+       "published": 400,
+       "computed": 399,
+       "equal": false
+      },
+      "foreshocks": {
+       "published": 3,
+       "computed": 3,
+       "equal": true
+      },
+      "aftershocks": {
+       "published": 396,
+       "computed": 395,
+       "equal": false
+      }
+     }
+    }
+   },
+   "comparison": {
+    "events": {
+     "published": 111981,
+     "computed": 111981,
+     "equal": true
+    },
+    "single": {
+     "published": 34836,
+     "computed": 34837,
+     "equal": false
+    },
+    "mainshock": {
+     "published": 6557,
+     "computed": 6549,
+     "equal": false
+    },
+    "aftershock": {
+     "published": 62441,
+     "computed": 62450,
+     "equal": false
+    },
+    "foreshock": {
+     "published": 8147,
+     "computed": 8145,
+     "equal": false
+    },
+    "classes.0.0": {
+     "published": 32376,
+     "computed": 32384,
+     "equal": false
+    },
+    "classes.0.1": {
+     "published": 4392,
+     "computed": 4384,
+     "equal": false
+    },
+    "classes.0.2": {
+     "published": 55682,
+     "computed": 55682,
+     "equal": true
+    },
+    "classes.0.3": {
+     "published": 7426,
+     "computed": 7426,
+     "equal": true
+    },
+    "classes.1.0": {
+     "published": 2379,
+     "computed": 2372,
+     "equal": false
+    },
+    "classes.1.1": {
+     "published": 1794,
+     "computed": 1794,
+     "equal": true
+    },
+    "classes.1.2": {
+     "published": 6115,
+     "computed": 6124,
+     "equal": false
+    },
+    "classes.1.3": {
+     "published": 671,
+     "computed": 669,
+     "equal": false
+    },
+    "classes.2.0": {
+     "published": 80,
+     "computed": 80,
+     "equal": true
+    },
+    "classes.2.1": {
+     "published": 312,
+     "computed": 312,
+     "equal": true
+    },
+    "classes.2.2": {
+     "published": 596,
+     "computed": 596,
+     "equal": true
+    },
+    "classes.2.3": {
+     "published": 47,
+     "computed": 47,
+     "equal": true
+    },
+    "classes.3.0": {
+     "published": 1,
+     "computed": 1,
+     "equal": true
+    },
+    "classes.3.1": {
+     "published": 48,
+     "computed": 48,
+     "equal": true
+    },
+    "classes.3.2": {
+     "published": 47,
+     "computed": 47,
+     "equal": true
+    },
+    "classes.3.3": {
+     "published": 2,
+     "computed": 2,
+     "equal": true
+    },
+    "classes.4.0": {
+     "published": 0,
+     "computed": 0,
+     "equal": true
+    },
+    "classes.4.1": {
+     "published": 11,
+     "computed": 11,
+     "equal": true
+    },
+    "classes.4.2": {
+     "published": 1,
+     "computed": 1,
+     "equal": true
+    },
+    "classes.4.3": {
+     "published": 1,
+     "computed": 1,
+     "equal": true
+    },
+    "childless_all_links": {
+     "published": 0.663,
+     "computed": 0.6667738277029139,
+     "equal": false
+    },
+    "childless_strong_links": {
+     "published": 0.761,
+     "computed": 0.7623614720354346,
+     "equal": false
+    },
+    "childless_in_families": {
+     "published": 0.713,
+     "computed": 0.7158155676747645,
+     "equal": false
+    },
+    "families_of_10_below_7": {
+     "published": 489,
+     "computed": 488,
+     "equal": false
+    }
+   }
+  },
+  {
+   "cutoff": 3,
+   "floor_m": 0.0,
+   "summary": {
+    "threshold_log10": -5.0,
+    "events": 12105,
+    "strong_links": 7439,
+    "singles": 3919,
+    "families": 747,
+    "foreshocks": 768,
+    "aftershocks": 6671,
+    "largest_family": 1326
+   },
+   "zero_eta": 1,
+   "classes": [
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     3724,
+     487,
+     6032,
+     716
+    ],
+    [
+     190,
+     204,
+     592,
+     49
+    ],
+    [
+     5,
+     45,
+     46,
+     2
+    ],
+    [
+     0,
+     11,
+     1,
+     1
+    ]
+   ],
+   "childless_all_links": 0.6796365138372573,
+   "childless_strong_links": 0.7814126394052044,
+   "childless_in_families": 0.7447237531926334,
+   "families_of_10_below_7": 71,
+   "sequences": {
+    "Salton trough, m >= 3": {
+     "event": {
+      "latitude": 33.0875,
+      "longitude": -115.6195,
+      "magnitude": 5.75
+     },
+     "is_mainshock": true,
+     "events": 31,
+     "leaves": 17,
+     "mean_leaf_depth": 9.529411764705882,
+     "foreshocks": 12,
+     "aftershocks": 18,
+     "comparison": {
+      "events": {
+       "published": 31,
+       "computed": 31,
+       "equal": true
+      },
+      "foreshocks": {
+       "published": 12,
+       "computed": 12,
+       "equal": true
+      },
+      "aftershocks": {
+       "published": 18,
+       "computed": 18,
+       "equal": true
+      }
+     }
+    },
+    "San Gabriel, m >= 3": {
+     "event": {
+      "latitude": 34.138,
+      "longitude": -117.70817,
+      "magnitude": 5.51
+     },
+     "is_mainshock": true,
+     "events": 34,
+     "leaves": 26,
+     "mean_leaf_depth": 2.230769230769231,
+     "foreshocks": 1,
+     "aftershocks": 32,
+     "comparison": {
+      "events": {
+       "published": 34,
+       "computed": 34,
+       "equal": true
+      },
+      "foreshocks": {
+       "published": 1,
+       "computed": 1,
+       "equal": true
+      }
+     }
+    }
+   }
+  },
+  {
+   "cutoff": 3,
+   "floor_m": 10.0,
+   "summary": {
+    "threshold_log10": -5.0,
+    "events": 12105,
+    "strong_links": 7439,
+    "singles": 3919,
+    "families": 747,
+    "foreshocks": 768,
+    "aftershocks": 6671,
+    "largest_family": 1326
+   },
+   "zero_eta": 0,
+   "classes": [
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     3724,
+     487,
+     6032,
+     716
+    ],
+    [
+     190,
+     204,
+     592,
+     49
+    ],
+    [
+     5,
+     45,
+     46,
+     2
+    ],
+    [
+     0,
+     11,
+     1,
+     1
+    ]
+   ],
+   "childless_all_links": 0.6796365138372573,
+   "childless_strong_links": 0.7814126394052044,
+   "childless_in_families": 0.7447237531926334,
+   "families_of_10_below_7": 71,
+   "sequences": {
+    "Salton trough, m >= 3": {
+     "event": {
+      "latitude": 33.0875,
+      "longitude": -115.6195,
+      "magnitude": 5.75
+     },
+     "is_mainshock": true,
+     "events": 31,
+     "leaves": 17,
+     "mean_leaf_depth": 9.529411764705882,
+     "foreshocks": 12,
+     "aftershocks": 18,
+     "comparison": {
+      "events": {
+       "published": 31,
+       "computed": 31,
+       "equal": true
+      },
+      "foreshocks": {
+       "published": 12,
+       "computed": 12,
+       "equal": true
+      },
+      "aftershocks": {
+       "published": 18,
+       "computed": 18,
+       "equal": true
+      }
+     }
+    },
+    "San Gabriel, m >= 3": {
+     "event": {
+      "latitude": 34.138,
+      "longitude": -117.70817,
+      "magnitude": 5.51
+     },
+     "is_mainshock": true,
+     "events": 34,
+     "leaves": 26,
+     "mean_leaf_depth": 2.230769230769231,
+     "foreshocks": 1,
+     "aftershocks": 32,
+     "comparison": {
+      "events": {
+       "published": 34,
+       "computed": 34,
+       "equal": true
+      },
+      "foreshocks": {
+       "published": 1,
+       "computed": 1,
+       "equal": true
+      }
+     }
+    }
+   }
+  },
+  {
+   "cutoff": 4,
+   "floor_m": 0.0,
+   "summary": {
+    "threshold_log10": -5.0,
+    "events": 1146,
+    "strong_links": 684,
+    "singles": 373,
+    "families": 89,
+    "foreshocks": 46,
+    "aftershocks": 638,
+    "largest_family": 166
+   },
+   "zero_eta": 0,
+   "classes": [
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     351,
+     50,
+     591,
+     43
+    ],
+    [
+     22,
+     28,
+     46,
+     2
+    ],
+    [
+     0,
+     11,
+     1,
+     1
+    ]
+   ],
+   "childless_all_links": 0.6858638743455497,
+   "childless_strong_links": 0.7809773123909249,
+   "childless_in_families": 0.7631578947368421,
+   "families_of_10_below_7": 8,
+   "sequences": {
+    "Coso": {
+     "event": {
+      "latitude": 35.736,
+      "longitude": -117.75584,
+      "magnitude": 5.12
+     },
+     "is_mainshock": true,
+     "events": 5,
+     "leaves": 1,
+     "mean_leaf_depth": 4.0,
+     "foreshocks": 2,
+     "aftershocks": 2,
+     "comparison": {
+      "events": {
+       "published": 5,
+       "computed": 5,
+       "equal": true
+      },
+      "mean_leaf_depth": {
+       "published": 4.0,
+       "computed": 4.0,
+       "equal": true
+      }
+     }
+    },
+    "San Bernardino": {
+     "event": {
+      "latitude": 34.30744,
+      "longitude": -116.8437,
+      "magnitude": 4.99
+     },
+     "is_mainshock": true,
+     "events": 8,
+     "leaves": 6,
+     "mean_leaf_depth": 1.1666666666666667,
+     "foreshocks": 0,
+     "aftershocks": 7,
+     "comparison": {
+      "events": {
+       "published": 8,
+       "computed": 8,
+       "equal": true
+      },
+      "mean_leaf_depth": {
+       "published": 1.17,
+       "computed": 1.1666666666666667,
+       "equal": true
+      }
+     }
+    },
+    "Salton trough, m >= 4": {
+     "event": {
+      "latitude": 33.0875,
+      "longitude": -115.6195,
+      "magnitude": 5.75
+     },
+     "is_mainshock": true,
+     "events": 1,
+     "leaves": 1,
+     "mean_leaf_depth": 0.0,
+     "foreshocks": 0,
+     "aftershocks": 0,
+     "comparison": {
+      "events": {
+       "published": 1,
+       "computed": 1,
+       "equal": true
+      }
+     }
+    },
+    "San Gabriel, m >= 4": {
+     "event": {
+      "latitude": 34.138,
+      "longitude": -117.70817,
+      "magnitude": 5.51
+     },
+     "is_mainshock": true,
+     "events": 6,
+     "leaves": 4,
+     "mean_leaf_depth": 2.0,
+     "foreshocks": 1,
+     "aftershocks": 4,
+     "comparison": {
+      "events": {
+       "published": 6,
+       "computed": 6,
+       "equal": true
+      },
+      "foreshocks": {
+       "published": 1,
+       "computed": 1,
+       "equal": true
+      }
+     }
+    }
+   },
+   "comparison": {
+    "events": {
+     "published": 1146,
+     "computed": 1146,
+     "equal": true
+    },
+    "single": {
+     "published": 373,
+     "computed": 373,
+     "equal": true
+    },
+    "families": {
+     "published": 89,
+     "computed": 89,
+     "equal": true
+    },
+    "in_families": {
+     "published": 773,
+     "computed": 773,
+     "equal": true
+    },
+    "strong_links": {
+     "published": 685,
+     "computed": 684,
+     "equal": false
+    },
+    "weak_links": {
+     "published": 461,
+     "computed": 461,
+     "equal": true
+    },
+    "largest_family": {
+     "published": 166,
+     "computed": 166,
+     "equal": true
+    }
+   }
+  },
+  {
+   "cutoff": 4,
+   "floor_m": 10.0,
+   "summary": {
+    "threshold_log10": -5.0,
+    "events": 1146,
+    "strong_links": 684,
+    "singles": 373,
+    "families": 89,
+    "foreshocks": 46,
+    "aftershocks": 638,
+    "largest_family": 166
+   },
+   "zero_eta": 0,
+   "classes": [
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     351,
+     50,
+     591,
+     43
+    ],
+    [
+     22,
+     28,
+     46,
+     2
+    ],
+    [
+     0,
+     11,
+     1,
+     1
+    ]
+   ],
+   "childless_all_links": 0.6858638743455497,
+   "childless_strong_links": 0.7809773123909249,
+   "childless_in_families": 0.7631578947368421,
+   "families_of_10_below_7": 8,
+   "sequences": {
+    "Coso": {
+     "event": {
+      "latitude": 35.736,
+      "longitude": -117.75584,
+      "magnitude": 5.12
+     },
+     "is_mainshock": true,
+     "events": 5,
+     "leaves": 1,
+     "mean_leaf_depth": 4.0,
+     "foreshocks": 2,
+     "aftershocks": 2,
+     "comparison": {
+      "events": {
+       "published": 5,
+       "computed": 5,
+       "equal": true
+      },
+      "mean_leaf_depth": {
+       "published": 4.0,
+       "computed": 4.0,
+       "equal": true
+      }
+     }
+    },
+    "San Bernardino": {
+     "event": {
+      "latitude": 34.30744,
+      "longitude": -116.8437,
+      "magnitude": 4.99
+     },
+     "is_mainshock": true,
+     "events": 8,
+     "leaves": 6,
+     "mean_leaf_depth": 1.1666666666666667,
+     "foreshocks": 0,
+     "aftershocks": 7,
+     "comparison": {
+      "events": {
+       "published": 8,
+       "computed": 8,
+       "equal": true
+      },
+      "mean_leaf_depth": {
+       "published": 1.17,
+       "computed": 1.1666666666666667,
+       "equal": true
+      }
+     }
+    },
+    "Salton trough, m >= 4": {
+     "event": {
+      "latitude": 33.0875,
+      "longitude": -115.6195,
+      "magnitude": 5.75
+     },
+     "is_mainshock": true,
+     "events": 1,
+     "leaves": 1,
+     "mean_leaf_depth": 0.0,
+     "foreshocks": 0,
+     "aftershocks": 0,
+     "comparison": {
+      "events": {
+       "published": 1,
+       "computed": 1,
+       "equal": true
+      }
+     }
+    },
+    "San Gabriel, m >= 4": {
+     "event": {
+      "latitude": 34.138,
+      "longitude": -117.70817,
+      "magnitude": 5.51
+     },
+     "is_mainshock": true,
+     "events": 6,
+     "leaves": 4,
+     "mean_leaf_depth": 2.0,
+     "foreshocks": 1,
+     "aftershocks": 4,
+     "comparison": {
+      "events": {
+       "published": 6,
+       "computed": 6,
+       "equal": true
+      },
+      "foreshocks": {
+       "published": 1,
+       "computed": 1,
+       "equal": true
+      }
+     }
+    }
+   },
+   "comparison": {
+    "events": {
+     "published": 1146,
+     "computed": 1146,
+     "equal": true
+    },
+    "single": {
+     "published": 373,
+     "computed": 373,
+     "equal": true
+    },
+    "families": {
+     "published": 89,
+     "computed": 89,
+     "equal": true
+    },
+    "in_families": {
+     "published": 773,
+     "computed": 773,
+     "equal": true
+    },
+    "strong_links": {
+     "published": 685,
+     "computed": 684,
+     "equal": false
+    },
+    "weak_links": {
+     "published": 461,
+     "computed": 461,
+     "equal": true
+    },
+    "largest_family": {
+     "published": 166,
+     "computed": 166,
+     "equal": true
+    }
+   }
+  }
+ ],
+ "environment": {
+  "python": "3.10.11",
+  "numpy": "1.24.3",
+  "numba": "0.57.1",
+  "llvm": "14.0.6",
+  "system": "Windows-10-10.0.26100-SP0, build 26300",
+  "processor": "AMD Ryzen 5 5600G with Radeon Graphics",
+  "cores": 6,
+  "threads": 12,
+  "memory_gib": 31.9
+ },
+ "sources": {
+  "experiments/audit.py": "41f31c81a8270755a33228d8cee0710fe5dd1527505d33746c74f8762138798f",
+  "experiments/browser.html": "d0dc262af1bbf1fd03b430e6245d21604c801547812378a5f1a6a25046896a44",
+  "experiments/card.py": "a1bd37e6e2b299493b613a2c7810576ffffaca1aaba4751e9427f9ed7f6df5f4",
+  "experiments/cell.cjs": "cfd05f9478e10844ba007d551510a9bf5635fe9e5ea246629293cf32d0539420",
+  "experiments/cell.py": "88309fb52d224c8d95a649222936f2823e484819ade6e3b0629c69dabf2ac318",
+  "experiments/common.py": "d80a1d03270f61485b7535a86b4c594b5667fd033829bc4d3417b5d4e7a97439",
+  "experiments/decide.py": "9ba625af4b2b00e9d06118bf18e160932cc1ca3b879c87857eabb5b8dce9b670",
+  "experiments/execute.py": "55c85669e9afd53892cba3dda9a0abdf2d9e66b3191bf45ca8ffe4b2796705a4",
+  "experiments/figures.py": "70571ece89b9403ff98ddf690fc4cc2c48c283cb41720d6535d25a1df1b0b836",
+  "experiments/freeze.py": "03e30103126f4f9b2aa13c3aa083a0f48af4b6b99659bbfe1092d67f732b32c0",
+  "experiments/javascript.py": "94af228d2b4a104b5160145643eebdf5e6d38fa2974e257a69f3b7652ec3f22d",
+  "experiments/library-errors.cjs": "a87e00230b2d854dd33eaa27ce57f51fb9475b70a5153de1745aa314f6695bb8",
+  "experiments/library_errors.py": "1c1dd0f725bc32127e1fbc0d6e7efee20e9c6725792a0c00b33a5300b9e53565",
+  "experiments/measure.js": "1394d876247fa0ce379b9b0fab84d84ae8a7162b26e78b30113652ed248390b0",
+  "experiments/object_code.py": "b20e51cf1be2b1576ef47d4e46088f4b6840e28b7727de25bf9d4a10f2519873",
+  "experiments/plans.py": "206c845af303547f87af1145c3ec10ef674b78bf565e41cefda54c1aac78e829",
+  "experiments/published_counts.py": "14bc74a34a027c68b2cd5f9c2cac2fdef38000072445ca5726f9f869541a8adb",
+  "experiments/published_engines.cjs": "e8a9d4729c50df38200a95d15e53fe44a0789e7c007c456e1b2d55b65d6d5d4b",
+  "experiments/published_engines.py": "58daae95aa703012916d5f9966efa14c2442539a3fd5dd1b8a3faebb22605ad2",
+  "experiments/repeated.py": "cf4ad2fd5884c52752e713c03d2ac639341684598aa5accb5d8f52e2f1f8aca6",
+  "experiments/summarise.py": "0fe8e7df32d54b65bc4bccf44ec0d1075cedf384e586647cc63fceb993c2c459",
+  "experiments/synthetic.py": "7406534056de91bd24a2122f71c2a70968fce6246721159f3fa3daff6609304a",
+  "experiments/tune.py": "67648fe5eacdba30dfac9d17438d34eaf747acc59d3b330a8db3564d9e5b9164",
+  "js/exact-parent.js": "bab0566ef0fec1399c811429573e8bbcee2fcb19e5aa202411a149a6bb410b93",
+  "python/baselines/__init__.py": "52241d12068323d70eadc41fd52181defaa02c6a50fb91d0e253e3b3ff695a28",
+  "python/baselines/rules.py": "d5979c573ede4eb4e9184aca2f279252a13a745b455038848c4d75a8858822b6",
+  "python/baselines/run.py": "02a0ae8a5da0ace7218c836cd1a68c8d00e36a5cb8e966abc5706a3ecb4465dc",
+  "python/baselines/structures.py": "3616f1f38308a5bf20f03a4a8a94eb214dd06702d202e8ded22dbdd65111c328",
+  "python/exact_parent/__init__.py": "34192a3300e769637c9d153586064b5796818657e735b706d26bf31e82ba5e48",
+  "python/exact_parent/api.py": "9b674e6e2fa05c3d49b525e32fba02bd58837e5dffd89ca53ab23378b95eefca",
+  "python/exact_parent/arithmetic.py": "6d2f14200750a66ad1c543dfa6feff2ea7908599bcde16112ec575794cc9d96e",
+  "python/exact_parent/clusters.py": "8b8e1a11001e6679e7d70c9f22e0f006337dead7bc3cf3f74ada0a1a3cad9433",
+  "python/exact_parent/scan.py": "2d96da4c3ebf18e87ac401f63f4f1d12e46e9439fc42e9f982c8e5aaaa1b114a",
+  "python/exact_parent/tree.py": "871990738cdd8c3b493dce9788d393716359b3fc7114a0691565bb3e19a98d6a"
+ }
+}

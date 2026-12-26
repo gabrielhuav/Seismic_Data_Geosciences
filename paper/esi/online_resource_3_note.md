@@ -1,0 +1,7 @@
+**Note added for publication.** This protocol was frozen on {{frozen.model.date}} at {{frozen.model.time}} UTC, by the clock of our computer (file FREEZE.json of the repository). The text above section 9 is printed exactly as it was frozen. Section 9 holds what was noted later.
+
+Names of the catalogues: scsn-hs2011 is HS2011 of the article, scsn-gc2025 is GC2025, scedc-qtm is QTM, comcat-global is ComCat and geonet-nz is GeoNet; ssn-m35, ssn-m45, usgs-m35 and nrcan-full are the development catalogues of Mexico (SSN and USGS) and Canada (NRCan), with the magnitude threshold in the name. The magnitude threshold of the article is called the smallest magnitude here, and the limit at which a law stops is often called its end. A space separates the thousands, the sign ^ marks a power, and >= means at least. The background share, $\varphi$ in the article, is written b here.
+
+The rules on the later events were written after a rehearsal on the development catalogues, whose results were therefore known. There the later events rejected the law that ends at 300 days in the catalogue of Canada but in neither of the two of Mexico (USGS, and SSN at two magnitude thresholds), where it lost 3 to 11 units of log-likelihood, less than twice the error.
+
+The text cites these works by name and year, and the list at the end was added: @hainzl2016, @marzocchi2008, @moutote2021, @musmeci1992, @nandan2022, @wells1994 and @zhuang2002.

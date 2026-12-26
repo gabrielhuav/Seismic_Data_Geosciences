@@ -1,0 +1,56 @@
+{
+ "cell": {
+  "catalogue": "geonet-nz",
+  "thin": 100000,
+  "method": "strips",
+  "options": {
+   "w": 1.0,
+   "r_min": 10.0,
+   "factor": 1.0,
+   "running": false,
+   "stop_outward": false,
+   "threads": 1
+  }
+ },
+ "label": "observed, external",
+ "events": 100000,
+ "info": {
+  "method": "strips",
+  "threads": 1,
+  "factor": 1.0,
+  "running": false,
+  "stop_outward": false,
+  "prepare_s": 0.008173300011549145,
+  "build_s": 0.014183300023432821,
+  "search_s": 0.4819328999728896,
+  "total_s": 0.5042895000078715,
+  "index_bytes": 6412688,
+  "pairs": 104966253,
+  "exact_evaluations": 499014,
+  "bound_tests": 31599684
+ },
+ "elapsed_s": 0.5050929000135511,
+ "suspended_s": 0.0,
+ "others_percent": 4.9,
+ "parent_sha256": "1b4d2d8f367788b4efc5a8ced0fb9577bc281b948630a7126e5845b0d0685df0",
+ "eta_sha256": "1dd1cf0adb764ecfc8482dc8c068f715836b78f4ca0662561315273883ab9c91",
+ "environment": {
+  "python": "3.10.11",
+  "numpy": "1.24.3",
+  "numba": "0.57.1",
+  "llvm": "14.0.6",
+  "system": "Windows-10-10.0.26100-SP0, build 26300",
+  "processor": "AMD Ryzen 5 5600G with Radeon Graphics",
+  "cores": 6,
+  "threads": 12,
+  "memory_gib": 31.9
+ },
+ "code": "963ff82c7831a2f25ebc78bae3075f720ff4f8b0999bd8214d114d780866a807",
+ "utc": "2026-12-24T09:21:10Z",
+ "reference": "{\"catalogue\": \"geonet-nz\", \"d\": 1.6, \"r_min\": 10.0, \"thin\": 100000, \"w\": 1.0}",
+ "different_parents": 0,
+ "different_eta": 0,
+ "load_before_percent": 1.2,
+ "waited_s": 1.0,
+ "attempts": 1
+}

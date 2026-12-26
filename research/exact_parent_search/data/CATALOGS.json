@@ -1,0 +1,904 @@
+{
+ "schema": "prepared-catalogues/1",
+ "generated_utc": "2026-12-22T05:38:29Z",
+ "order": "t_us ascending, then key bytes ascending",
+ "catalogs": [
+  {
+   "name": "scsn-hs2011",
+   "label": "observed, external",
+   "rows_read": 502962,
+   "notes": {
+    "magnitude 0.0 set to missing: unassigned according to the format note": 2283,
+    "rows without a usable epicentre": 0,
+    "repeated identifiers removed (first kept)": 0
+   },
+   "arrays_sha256": "797fb615122af0f3c4239a8c097a5dc4b8fc0e263ce2cca6bba4585beb3effde",
+   "inputs": [
+    {
+     "path": "data/raw/catalogs/scsn-hs2011/hs_1981_2011_06_comb_K2_A.cat_so_SCSN_v01",
+     "bytes": 78462072,
+     "sha256": "45bfe4fc71ddd8b82918eb1bc3377c268acefffa2cd5c31818362ba04c4c0b24"
+    }
+   ],
+   "events": 502962,
+   "first_utc": "1981-01-01T01:49:29.040000",
+   "last_utc": "2011-06-30T23:22:03.440000",
+   "magnitude_missing": 2283,
+   "magnitude_quantiles_0_1_50_99_100": [
+    -0.6,
+    0.31,
+    1.5,
+    3.37,
+    7.3
+   ],
+   "magnitude_step": 0.01,
+   "gutenberg_richter": {
+    "mc_max_curvature_plus_0.2": 1.6,
+    "events_at_or_above": 228408,
+    "b": 0.794
+   },
+   "time_step_us": 1000,
+   "events_sharing_time_with_the_previous": 32,
+   "largest_equal_time_group": 2,
+   "equal_time_pairs": 32,
+   "distinct_epicentres": 502501,
+   "events_sharing_an_epicentre": 909,
+   "largest_shared_epicentre": 4,
+   "latitude_range": [
+    30.031,
+    37.5
+   ],
+   "longitude_range": [
+    -122.0,
+    -113.08317
+   ],
+   "longitude_range_0_360": [
+    238.0,
+    246.91683
+   ],
+   "both_sides_of_the_antimeridian": false
+  },
+  {
+   "name": "scsn-gc2025",
+   "label": "observed, external",
+   "rows_read": 808517,
+   "notes": {
+    "solution type": {
+     "1d": 6704,
+     "3d": 99966,
+     "gc": 701847
+    },
+    "magnitude 0.0 set to missing: 2512 rows against about 240 at each neighbouring hundredth; 1651 of the 1656 events that the 2011 catalogue lists as unassigned and that are present here have it": 2512,
+    "rows without a usable epicentre": 0,
+    "repeated identifiers removed (first kept)": 0
+   },
+   "arrays_sha256": "0d8f1dcc3fb5d58f2b250863bc3dad1dcc29ac6115776a5935ae43a47c50231d",
+   "inputs": [
+    {
+     "path": "data/raw/catalogs/scsn-gc2025/sc_1981_2025_1d_3d_gc_soda_noqb_10_1_SCSN.gc",
+     "bytes": 152809713,
+     "sha256": "0435c757694bcf75ec53eca97e89c752a3c82d360ab81e413322ee9c20a43844"
+    }
+   ],
+   "events": 808517,
+   "first_utc": "1981-01-01T01:49:29.554000",
+   "last_utc": "2025-12-31T23:37:09.738000",
+   "magnitude_missing": 2512,
+   "magnitude_quantiles_0_1_50_99_100": [
+    -1.02,
+    0.13,
+    1.3,
+    3.21,
+    7.3
+   ],
+   "magnitude_step": 0.01,
+   "gutenberg_richter": {
+    "mc_max_curvature_plus_0.2": 1.6,
+    "events_at_or_above": 280525,
+    "b": 0.831
+   },
+   "time_step_us": 1000,
+   "events_sharing_time_with_the_previous": 321,
+   "largest_equal_time_group": 2,
+   "equal_time_pairs": 321,
+   "distinct_epicentres": 804463,
+   "events_sharing_an_epicentre": 8014,
+   "largest_shared_epicentre": 5,
+   "latitude_range": [
+    31.50019,
+    37.36
+   ],
+   "longitude_range": [
+    -121.12483,
+    -114.005
+   ],
+   "longitude_range_0_360": [
+    238.87517,
+    245.995
+   ],
+   "both_sides_of_the_antimeridian": false
+  },
+  {
+   "name": "scedc-qtm",
+   "label": "observed, external",
+   "rows_read": 1811362,
+   "notes": {
+    "relocated": 701262,
+    "not relocated, at the initial position of their template": 1078283,
+    "not relocated, network events at their own position": 31817,
+    "rows without a usable epicentre": 0,
+    "repeated identifiers removed (first kept)": 0
+   },
+   "arrays_sha256": "91375cbc31f7ff2fafa095f82ced0930d5dbf1419c45caf54bc0b7e3b77b02bf",
+   "inputs": [
+    {
+     "path": "data/raw/catalogs/scedc-qtm/qtm_final_9.5dev.hypo",
+     "bytes": 201061306,
+     "sha256": "0cd2010281a3b7c2c6c7162931d267cf65063ae29da61b606fa39f14d7539e31"
+    }
+   ],
+   "events": 1811362,
+   "first_utc": "2008-01-01T00:01:31.150000",
+   "last_utc": "2017-12-31T23:53:10.630000",
+   "magnitude_missing": 0,
+   "magnitude_quantiles_0_1_50_99_100": [
+    -1.99,
+    -1.09,
+    -0.01,
+    2.23,
+    7.2
+   ],
+   "magnitude_step": 0.01,
+   "gutenberg_richter": {
+    "mc_max_curvature_plus_0.2": 0.2,
+    "events_at_or_above": 714643,
+    "b": 0.729
+   },
+   "time_step_us": 1000,
+   "events_sharing_time_with_the_previous": 1,
+   "largest_equal_time_group": 2,
+   "equal_time_pairs": 1,
+   "distinct_epicentres": 848576,
+   "events_sharing_an_epicentre": 1085640,
+   "largest_shared_epicentre": 5474,
+   "latitude_range": [
+    31.86317,
+    37.22333
+   ],
+   "longitude_range": [
+    -121.953,
+    -114.026
+   ],
+   "longitude_range_0_360": [
+    238.047,
+    245.974
+   ],
+   "both_sides_of_the_antimeridian": false
+  },
+  {
+   "name": "comcat-global",
+   "label": "observed, external",
+   "rows_read": 488813,
+   "notes": {
+    "windows whose row count differs from the service count": [],
+    "rows without a usable epicentre": 0,
+    "repeated identifiers removed (first kept)": 0
+   },
+   "arrays_sha256": "4fc9b0e1da11f40841f778beb9c5ba23a86a72d12e35ea3552cc4b16202ef2f9",
+   "inputs": {
+    "receipt": "data/raw/catalogs/comcat-global/RECEIPT.json",
+    "files": 47
+   },
+   "events": 488813,
+   "first_utc": "1980-01-01T01:24:37.200000",
+   "last_utc": "2025-12-31T23:52:11.327000",
+   "magnitude_missing": 0,
+   "magnitude_quantiles_0_1_50_99_100": [
+    3.38,
+    4.0,
+    4.5,
+    6.1,
+    9.1
+   ],
+   "magnitude_step": null,
+   "gutenberg_richter": {
+    "mc_max_curvature_plus_0.2": 4.6,
+    "events_at_or_above": 211818,
+    "b": 1.079
+   },
+   "time_step_us": 1000,
+   "events_sharing_time_with_the_previous": 3,
+   "largest_equal_time_group": 2,
+   "equal_time_pairs": 3,
+   "distinct_epicentres": 488564,
+   "events_sharing_an_epicentre": 465,
+   "largest_shared_epicentre": 18,
+   "latitude_range": [
+    -84.422,
+    87.386
+   ],
+   "longitude_range": [
+    -179.9997,
+    180.0
+   ],
+   "longitude_range_0_360": [
+    0.0062,
+    359.997
+   ],
+   "both_sides_of_the_antimeridian": true
+  },
+  {
+   "name": "geonet-nz",
+   "label": "observed, external",
+   "rows_read": 714078,
+   "notes": {
+    "windows whose row count differs from the service count": [],
+    "event type": {
+     "(blank)": 106261,
+     "controlled explosion": 3,
+     "debris avalanche": 2,
+     "duplicate": 1,
+     "earthquake": 598669,
+     "experimental explosion": 4,
+     "explosion": 128,
+     "induced earthquake": 1,
+     "landslide": 35,
+     "not locatable": 668,
+     "nuclear explosion": 1,
+     "other": 630,
+     "outside of network interest": 2384,
+     "quarry blast": 5003,
+     "snow avalanche": 78,
+     "sonic boom": 3,
+     "volcanic eruption": 3,
+     "volcanic hybrid": 4,
+     "volcanic long-period": 1,
+     "volcanic tremor": 9,
+     "volcano-tectonic": 190
+    },
+    "rows kept: event type earthquake or blank": 704930,
+    "magnitude -9.0 set to missing: code, all before 2012": 6730,
+    "magnitude 0.0 set to missing: 59 rows, 2008-2011, and none at the neighbouring thousandths": 59,
+    "rows without a usable epicentre": 0,
+    "repeated identifiers removed (first kept)": 0
+   },
+   "arrays_sha256": "96f43f7ef29706112a07ef1ad254e6b049f6eac153a03a483407fe979891c126",
+   "inputs": {
+    "receipt": "data/raw/catalogs/geonet-nz/RECEIPT.json",
+    "files": 65
+   },
+   "events": 704930,
+   "first_utc": "1987-01-01T08:26:47.372000",
+   "last_utc": "2025-12-31T23:24:35.107000",
+   "magnitude_missing": 6789,
+   "magnitude_quantiles_0_1_50_99_100": [
+    -0.691,
+    0.751,
+    2.292,
+    4.371,
+    7.82
+   ],
+   "magnitude_step": null,
+   "gutenberg_richter": {
+    "mc_max_curvature_plus_0.2": 2.4,
+    "events_at_or_above": 324292,
+    "b": 0.709
+   },
+   "time_step_us": 1000,
+   "events_sharing_time_with_the_previous": 5,
+   "largest_equal_time_group": 2,
+   "equal_time_pairs": 5,
+   "distinct_epicentres": 674018,
+   "events_sharing_an_epicentre": 42315,
+   "largest_shared_epicentre": 6235,
+   "latitude_range": [
+    -49.18137,
+    -32.28811264
+   ],
+   "longitude_range": [
+    -180.0,
+    180.0
+   ],
+   "longitude_range_0_360": [
+    163.9246368,
+    182.9638519
+   ],
+   "both_sides_of_the_antimeridian": true
+  },
+  {
+   "name": "ssn-full",
+   "label": "observed, repository",
+   "rows_read": 402082,
+   "notes": {
+    "rows without a usable epicentre": 0,
+    "repeated identifiers removed (first kept)": 0
+   },
+   "arrays_sha256": "107dcc378969353c0a9c16f38c7d64d4797c2ee3ccf67b98ea1926ec927cc4fc",
+   "inputs": [
+    {
+     "path": "research-data/catalogs/ssn-mx/ssn_19000101_20261106.csv",
+     "bytes": 45950120,
+     "sha256": "0601c65544bc95ef865d3440e5e6d84249acdebd8edfb379669597096543f993"
+    }
+   ],
+   "events": 402082,
+   "first_utc": "1900-01-20T06:33:30.000000",
+   "last_utc": "2026-11-06T20:31:07.000000",
+   "magnitude_missing": 17649,
+   "magnitude_quantiles_0_1_50_99_100": [
+    0.3,
+    1.5,
+    3.6,
+    4.7,
+    8.2
+   ],
+   "magnitude_step": 0.1,
+   "gutenberg_richter": {
+    "mc_max_curvature_plus_0.2": 3.8,
+    "events_at_or_above": 118307,
+    "b": 1.675
+   },
+   "time_step_us": 1000000,
+   "events_sharing_time_with_the_previous": 197,
+   "largest_equal_time_group": 2,
+   "equal_time_pairs": 197,
+   "distinct_epicentres": 383273,
+   "events_sharing_an_epicentre": 28693,
+   "largest_shared_epicentre": 57,
+   "latitude_range": [
+    10.271,
+    38.0923
+   ],
+   "longitude_range": [
+    -120.595,
+    -85.5467
+   ],
+   "longitude_range_0_360": [
+    239.405,
+    274.4533
+   ],
+   "both_sides_of_the_antimeridian": false
+  },
+  {
+   "name": "nrcan-full",
+   "label": "observed, repository",
+   "rows_read": 101365,
+   "notes": {
+    "depth": "left missing: the source does not state its unit",
+    "rows without a usable epicentre": 0,
+    "repeated identifiers removed (first kept)": 0
+   },
+   "arrays_sha256": "e53dae6d490a39d021f5a658df3d10eea192762fc22ea544239481517c88397e",
+   "inputs": [
+    {
+     "path": "research-data/catalogs/nrcan-ca/eqarchive-en.csv",
+     "bytes": 8178598,
+     "sha256": "f10b91ddbc683406e2f1a642aa8a15fba3d1b46eef3a775f2798cfdc75a31241"
+    }
+   ],
+   "events": 101365,
+   "first_utc": "1985-01-01T11:01:00.000000",
+   "last_utc": "2019-12-31T23:54:02.000000",
+   "magnitude_missing": 0,
+   "magnitude_quantiles_0_1_50_99_100": [
+    -1.9,
+    -0.1,
+    2.0,
+    4.5,
+    7.7
+   ],
+   "magnitude_step": null,
+   "gutenberg_richter": {
+    "mc_max_curvature_plus_0.2": 1.9,
+    "events_at_or_above": 57688,
+    "b": 0.515
+   },
+   "time_step_us": 1000000,
+   "events_sharing_time_with_the_previous": 262,
+   "largest_equal_time_group": 3,
+   "equal_time_pairs": 263,
+   "distinct_epicentres": 99624,
+   "events_sharing_an_epicentre": 2235,
+   "largest_shared_epicentre": 270,
+   "latitude_range": [
+    40.8085,
+    83.545
+   ],
+   "longitude_range": [
+    -149.8912,
+    -39.32
+   ],
+   "longitude_range_0_360": [
+    210.1088,
+    320.68
+   ],
+   "both_sides_of_the_antimeridian": false
+  },
+  {
+   "name": "ssn-m35",
+   "label": "observed, repository",
+   "rows_read": 170880,
+   "notes": {
+    "rows without a usable epicentre": 0,
+    "repeated identifiers removed (first kept)": 0
+   },
+   "arrays_sha256": "8890187cb2ab59c04517bd47402a009bbf1ca56d148626d48ca029304f7ead5e",
+   "inputs": [
+    {
+     "path": "system/dist/sequences/data/inputs_3_5.json",
+     "bytes": 65132347,
+     "sha256": "9bcac42fe96e6b0980020bae609383d7a5898ddc467e536b4203f437fadceb03"
+    }
+   ],
+   "events": 170880,
+   "first_utc": "2016-01-01T00:02:48.000000",
+   "last_utc": "2025-12-31T23:45:40.000000",
+   "magnitude_missing": 0,
+   "magnitude_quantiles_0_1_50_99_100": [
+    3.5,
+    3.5,
+    3.7,
+    4.5,
+    8.2
+   ],
+   "magnitude_step": 0.1,
+   "gutenberg_richter": {
+    "mc_max_curvature_plus_0.2": 3.8,
+    "events_at_or_above": 74172,
+    "b": 2.198
+   },
+   "time_step_us": 1000000,
+   "events_sharing_time_with_the_previous": 17,
+   "largest_equal_time_group": 2,
+   "equal_time_pairs": 17,
+   "distinct_epicentres": 170633,
+   "events_sharing_an_epicentre": 448,
+   "largest_shared_epicentre": 20,
+   "latitude_range": [
+    14.0003,
+    32.8422
+   ],
+   "longitude_range": [
+    -117.993,
+    -88.696
+   ],
+   "longitude_range_0_360": [
+    242.007,
+    271.304
+   ],
+   "both_sides_of_the_antimeridian": false
+  },
+  {
+   "name": "usgs-m35",
+   "label": "observed, repository",
+   "rows_read": 3945,
+   "notes": {
+    "rows without a usable epicentre": 0,
+    "repeated identifiers removed (first kept)": 0
+   },
+   "arrays_sha256": "0005f1ed9032a58a957a645ecdf4471ec99f570c0c6912a77d4e5f8a06386160",
+   "inputs": [
+    {
+     "path": "system/dist/sequences/data/inputs_3_5.json",
+     "bytes": 65132347,
+     "sha256": "9bcac42fe96e6b0980020bae609383d7a5898ddc467e536b4203f437fadceb03"
+    }
+   ],
+   "events": 3945,
+   "first_utc": "2016-01-02T17:17:38.630000",
+   "last_utc": "2025-12-25T18:50:26.874000",
+   "magnitude_missing": 0,
+   "magnitude_quantiles_0_1_50_99_100": [
+    3.5,
+    3.5,
+    4.3,
+    5.8,
+    8.2
+   ],
+   "magnitude_step": null,
+   "gutenberg_richter": {
+    "mc_max_curvature_plus_0.2": 4.4,
+    "events_at_or_above": 1651,
+    "b": 1.084
+   },
+   "time_step_us": 1000,
+   "events_sharing_time_with_the_previous": 0,
+   "largest_equal_time_group": 1,
+   "equal_time_pairs": 0,
+   "distinct_epicentres": 3943,
+   "events_sharing_an_epicentre": 4,
+   "largest_shared_epicentre": 2,
+   "latitude_range": [
+    14.0006,
+    32.975
+   ],
+   "longitude_range": [
+    -117.8025,
+    -86.0272
+   ],
+   "longitude_range_0_360": [
+    242.1975,
+    273.9728
+   ],
+   "both_sides_of_the_antimeridian": false
+  },
+  {
+   "name": "alaska-m35",
+   "label": "observed, repository",
+   "rows_read": 3630,
+   "notes": {
+    "rows without a usable epicentre": 0,
+    "repeated identifiers removed (first kept)": 0
+   },
+   "arrays_sha256": "5bc9c1bfade262c450692a85637b700da59e4837dd372ac8b426ae1e50c60009",
+   "inputs": [
+    {
+     "path": "system/dist/sequences/data/inputs_3_5.json",
+     "bytes": 65132347,
+     "sha256": "9bcac42fe96e6b0980020bae609383d7a5898ddc467e536b4203f437fadceb03"
+    }
+   ],
+   "events": 3630,
+   "first_utc": "2020-01-01T16:43:31.547000",
+   "last_utc": "2025-12-31T20:36:19.146000",
+   "magnitude_missing": 0,
+   "magnitude_quantiles_0_1_50_99_100": [
+    3.5,
+    3.5,
+    3.8,
+    5.671,
+    8.2
+   ],
+   "magnitude_step": null,
+   "gutenberg_richter": {
+    "mc_max_curvature_plus_0.2": 3.7,
+    "events_at_or_above": 2562,
+    "b": 0.828
+   },
+   "time_step_us": 1000,
+   "events_sharing_time_with_the_previous": 1,
+   "largest_equal_time_group": 2,
+   "equal_time_pairs": 1,
+   "distinct_epicentres": 3629,
+   "events_sharing_an_epicentre": 2,
+   "largest_shared_epicentre": 2,
+   "latitude_range": [
+    50.0993,
+    71.6491
+   ],
+   "longitude_range": [
+    -169.9905,
+    -130.0066
+   ],
+   "longitude_range_0_360": [
+    190.0095,
+    229.9934
+   ],
+   "both_sides_of_the_antimeridian": false
+  },
+  {
+   "name": "ssn-m41",
+   "label": "observed, repository",
+   "rows_read": 14537,
+   "notes": {
+    "rows without a usable epicentre": 0,
+    "repeated identifiers removed (first kept)": 0
+   },
+   "arrays_sha256": "c0a1f2c51e318c528f1d45d19a4ca71d3d5bc3cbb1040919567eb4b43bdcb1ad",
+   "inputs": [
+    {
+     "path": "system/dist/sequences/data/inputs_4_1.json",
+     "bytes": 6841299,
+     "sha256": "562c41864f1cd0b168a7a25c2a6aad9f1acdea5345aabb9dffc9c9d90f64018e"
+    }
+   ],
+   "events": 14537,
+   "first_utc": "2016-01-01T09:32:37.000000",
+   "last_utc": "2025-12-31T20:54:51.000000",
+   "magnitude_missing": 0,
+   "magnitude_quantiles_0_1_50_99_100": [
+    4.1,
+    4.1,
+    4.2,
+    5.264,
+    8.2
+   ],
+   "magnitude_step": 0.1,
+   "gutenberg_richter": {
+    "mc_max_curvature_plus_0.2": 4.3,
+    "events_at_or_above": 4563,
+    "b": 1.703
+   },
+   "time_step_us": 1000000,
+   "events_sharing_time_with_the_previous": 0,
+   "largest_equal_time_group": 1,
+   "equal_time_pairs": 0,
+   "distinct_epicentres": 14534,
+   "events_sharing_an_epicentre": 4,
+   "largest_shared_epicentre": 4,
+   "latitude_range": [
+    14.0003,
+    32.6358
+   ],
+   "longitude_range": [
+    -117.866,
+    -89.463
+   ],
+   "longitude_range_0_360": [
+    242.13400000000001,
+    270.53700000000003
+   ],
+   "both_sides_of_the_antimeridian": false
+  },
+  {
+   "name": "usgs-m41",
+   "label": "observed, repository",
+   "rows_read": 3139,
+   "notes": {
+    "rows without a usable epicentre": 0,
+    "repeated identifiers removed (first kept)": 0
+   },
+   "arrays_sha256": "379b506b19059e134bbbdbae357fe61d76a7aa64302ab2531d0d413aa3acb557",
+   "inputs": [
+    {
+     "path": "system/dist/sequences/data/inputs_4_1.json",
+     "bytes": 6841299,
+     "sha256": "562c41864f1cd0b168a7a25c2a6aad9f1acdea5345aabb9dffc9c9d90f64018e"
+    }
+   ],
+   "events": 3139,
+   "first_utc": "2016-01-02T17:17:38.630000",
+   "last_utc": "2025-12-24T10:00:12.999000",
+   "magnitude_missing": 0,
+   "magnitude_quantiles_0_1_50_99_100": [
+    4.1,
+    4.1,
+    4.4,
+    5.9,
+    8.2
+   ],
+   "magnitude_step": 0.01,
+   "gutenberg_richter": {
+    "mc_max_curvature_plus_0.2": 4.4,
+    "events_at_or_above": 1651,
+    "b": 1.084
+   },
+   "time_step_us": 1000,
+   "events_sharing_time_with_the_previous": 0,
+   "largest_equal_time_group": 1,
+   "equal_time_pairs": 0,
+   "distinct_epicentres": 3138,
+   "events_sharing_an_epicentre": 2,
+   "largest_shared_epicentre": 2,
+   "latitude_range": [
+    14.0006,
+    32.8135
+   ],
+   "longitude_range": [
+    -117.8025,
+    -86.0272
+   ],
+   "longitude_range_0_360": [
+    242.1975,
+    273.9728
+   ],
+   "both_sides_of_the_antimeridian": false
+  },
+  {
+   "name": "alaska-m41",
+   "label": "observed, repository",
+   "rows_read": 1260,
+   "notes": {
+    "rows without a usable epicentre": 0,
+    "repeated identifiers removed (first kept)": 0
+   },
+   "arrays_sha256": "abc1c873e2b40383dd46a3d2cc90de3eaeb6a2b9d6451e83d9307e1479e50b05",
+   "inputs": [
+    {
+     "path": "system/dist/sequences/data/inputs_4_1.json",
+     "bytes": 6841299,
+     "sha256": "562c41864f1cd0b168a7a25c2a6aad9f1acdea5345aabb9dffc9c9d90f64018e"
+    }
+   ],
+   "events": 1260,
+   "first_utc": "2020-01-02T08:54:33.083000",
+   "last_utc": "2025-12-30T10:17:19.055000",
+   "magnitude_missing": 0,
+   "magnitude_quantiles_0_1_50_99_100": [
+    4.1,
+    4.1,
+    4.4,
+    6.2,
+    8.2
+   ],
+   "magnitude_step": null,
+   "gutenberg_richter": {
+    "mc_max_curvature_plus_0.2": 4.4,
+    "events_at_or_above": 699,
+    "b": 0.954
+   },
+   "time_step_us": 1000,
+   "events_sharing_time_with_the_previous": 1,
+   "largest_equal_time_group": 2,
+   "equal_time_pairs": 1,
+   "distinct_epicentres": 1259,
+   "events_sharing_an_epicentre": 2,
+   "largest_shared_epicentre": 2,
+   "latitude_range": [
+    50.4853,
+    71.6491
+   ],
+   "longitude_range": [
+    -169.9697,
+    -130.0066
+   ],
+   "longitude_range_0_360": [
+    190.0303,
+    229.9934
+   ],
+   "both_sides_of_the_antimeridian": false
+  },
+  {
+   "name": "ssn-m45",
+   "label": "observed, repository",
+   "rows_read": 1780,
+   "notes": {
+    "rows without a usable epicentre": 0,
+    "repeated identifiers removed (first kept)": 0
+   },
+   "arrays_sha256": "fbb9efb647d370e35f1aa83f90adb6361f9cf70031a0a5a8ce1ad66b23c68506",
+   "inputs": [
+    {
+     "path": "system/dist/sequences/data/inputs_4_5.json",
+     "bytes": 1279415,
+     "sha256": "9751f4c6fd79f75dde7c203af3310932e2d4a7ae8a182c382fe96e553e1369b5"
+    }
+   ],
+   "events": 1780,
+   "first_utc": "2016-01-04T01:51:04.000000",
+   "last_utc": "2025-12-23T09:09:22.000000",
+   "magnitude_missing": 0,
+   "magnitude_quantiles_0_1_50_99_100": [
+    4.5,
+    4.5,
+    4.7,
+    6.121,
+    8.2
+   ],
+   "magnitude_step": 0.1,
+   "gutenberg_richter": {
+    "mc_max_curvature_plus_0.2": 4.7,
+    "events_at_or_above": 902,
+    "b": 1.233
+   },
+   "time_step_us": 1000000,
+   "events_sharing_time_with_the_previous": 0,
+   "largest_equal_time_group": 1,
+   "equal_time_pairs": 0,
+   "distinct_epicentres": 1780,
+   "events_sharing_an_epicentre": 0,
+   "largest_shared_epicentre": 1,
+   "latitude_range": [
+    14.008,
+    32.6152
+   ],
+   "longitude_range": [
+    -117.055,
+    -90.5618
+   ],
+   "longitude_range_0_360": [
+    242.945,
+    269.4382
+   ],
+   "both_sides_of_the_antimeridian": false
+  },
+  {
+   "name": "usgs-m45",
+   "label": "observed, repository",
+   "rows_read": 1256,
+   "notes": {
+    "rows without a usable epicentre": 0,
+    "repeated identifiers removed (first kept)": 0
+   },
+   "arrays_sha256": "2334e41b1455ec769759ca37d4c4fa2cf9bf612bedf350e8a74f6216e1192350",
+   "inputs": [
+    {
+     "path": "system/dist/sequences/data/inputs_4_5.json",
+     "bytes": 1279415,
+     "sha256": "9751f4c6fd79f75dde7c203af3310932e2d4a7ae8a182c382fe96e553e1369b5"
+    }
+   ],
+   "events": 1256,
+   "first_utc": "2016-01-04T01:56:30.440000",
+   "last_utc": "2025-12-22T02:23:24.870000",
+   "magnitude_missing": 0,
+   "magnitude_quantiles_0_1_50_99_100": [
+    4.5,
+    4.5,
+    4.7,
+    6.345,
+    8.2
+   ],
+   "magnitude_step": 0.01,
+   "gutenberg_richter": {
+    "mc_max_curvature_plus_0.2": 4.7,
+    "events_at_or_above": 751,
+    "b": 1.028
+   },
+   "time_step_us": 1000,
+   "events_sharing_time_with_the_previous": 0,
+   "largest_equal_time_group": 1,
+   "equal_time_pairs": 0,
+   "distinct_epicentres": 1255,
+   "events_sharing_an_epicentre": 2,
+   "largest_shared_epicentre": 2,
+   "latitude_range": [
+    14.0033,
+    32.8135
+   ],
+   "longitude_range": [
+    -117.6677,
+    -86.0272
+   ],
+   "longitude_range_0_360": [
+    242.3323,
+    273.9728
+   ],
+   "both_sides_of_the_antimeridian": false
+  },
+  {
+   "name": "alaska-m45",
+   "label": "observed, repository",
+   "rows_read": 555,
+   "notes": {
+    "rows without a usable epicentre": 0,
+    "repeated identifiers removed (first kept)": 0
+   },
+   "arrays_sha256": "cb7d5897da05528cb7a42757b48d3ee246a68c482ec713b4b2446d31cbcb7c2c",
+   "inputs": [
+    {
+     "path": "system/dist/sequences/data/inputs_4_5.json",
+     "bytes": 1279415,
+     "sha256": "9751f4c6fd79f75dde7c203af3310932e2d4a7ae8a182c382fe96e553e1369b5"
+    }
+   ],
+   "events": 555,
+   "first_utc": "2020-01-02T08:54:33.083000",
+   "last_utc": "2025-12-30T10:17:19.055000",
+   "magnitude_missing": 0,
+   "magnitude_quantiles_0_1_50_99_100": [
+    4.5,
+    4.5,
+    4.8,
+    6.946,
+    8.2
+   ],
+   "magnitude_step": null,
+   "gutenberg_richter": {
+    "mc_max_curvature_plus_0.2": 4.7,
+    "events_at_or_above": 344,
+    "b": 0.895
+   },
+   "time_step_us": 1000,
+   "events_sharing_time_with_the_previous": 1,
+   "largest_equal_time_group": 2,
+   "equal_time_pairs": 1,
+   "distinct_epicentres": 554,
+   "events_sharing_an_epicentre": 2,
+   "largest_shared_epicentre": 2,
+   "latitude_range": [
+    50.4853,
+    71.6491
+   ],
+   "longitude_range": [
+    -169.9113,
+    -130.0453
+   ],
+   "longitude_range_0_360": [
+    190.0887,
+    229.9547
+   ],
+   "both_sides_of_the_antimeridian": false
+  }
+ ]
+}

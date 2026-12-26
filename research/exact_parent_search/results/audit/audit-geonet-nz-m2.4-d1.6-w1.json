@@ -1,0 +1,3521 @@
+{
+ "catalogue": "geonet-nz",
+ "label": "observed, external",
+ "events": 303567,
+ "min_magnitude": 2.4,
+ "metric": {
+  "d": 1.6,
+  "w": 1.0
+ },
+ "types": [
+  "single",
+  "foreshock",
+  "mainshock",
+  "aftershock"
+ ],
+ "large_family": 10,
+ "groups": {
+  "restrictions": {
+   "floor_m": 10.0,
+   "zero_eta": 0,
+   "exact": {
+    "mixture": {
+     "threshold_log10": -5.112563872787588,
+     "events": 303567,
+     "strong_links": 109298,
+     "singles": 176922,
+     "families": 17347,
+     "foreshocks": 11057,
+     "aftershocks": 98241,
+     "largest_family": 9970
+    }
+   },
+   "equal_mainshocks": {
+    "mixture": {
+     "families": 17347,
+     "families_with_equal_largest": 22,
+     "types_changed": 106,
+     "foreshocks": [
+      11057,
+      11141
+     ],
+     "aftershocks": [
+      98241,
+      98157
+     ]
+    }
+   },
+   "rules": {
+    "horizon": {
+     "linked_events": 303566,
+     "changed_parents": 22670,
+     "changed_eta": 22670,
+     "left_without_parent": 0,
+     "at_thresholds": {
+      "mixture": {
+       "exact": {
+        "threshold_log10": -5.112563872787588,
+        "events": 303567,
+        "strong_links": 109298,
+        "singles": 176922,
+        "families": 17347,
+        "foreshocks": 11057,
+        "aftershocks": 98241,
+        "largest_family": 9970
+       },
+       "rule": {
+        "threshold_log10": -5.112563872787588,
+        "events": 303567,
+        "strong_links": 107281,
+        "singles": 179742,
+        "families": 16544,
+        "foreshocks": 10368,
+        "aftershocks": 96913,
+        "largest_family": 9907
+       },
+       "strong_links_changed": 3371,
+       "strong_links_lost": 2017,
+       "strong_links_gained": 0,
+       "types_changed": 3491,
+       "types_changed_in_one_family": 60,
+       "clustered_events": 126645,
+       "mainshock_changed": 2833,
+       "families_broken": 1729,
+       "large_families": 698,
+       "leaf_depth_changed": 32,
+       "mainshocks_by_magnitude": [
+        [
+         9075,
+         9100,
+         27
+        ],
+        [
+         786,
+         786,
+         0
+        ],
+        [
+         61,
+         61,
+         0
+        ]
+       ],
+       "type_table": [
+        [
+         176866,
+         16,
+         40,
+         0
+        ],
+        [
+         549,
+         10235,
+         75,
+         198
+        ],
+        [
+         1034,
+         7,
+         16283,
+         23
+        ],
+        [
+         1293,
+         110,
+         146,
+         96692
+        ]
+       ]
+      }
+     },
+     "source": "t_i <= t_j + 50 s 10^(1.4 m_j): Bountzis et al. (2026), SBI-ETAS",
+     "definition": false,
+     "own_mixture": {
+      "crossing": null
+     },
+     "pairs": 641344830,
+     "seconds": 1.059,
+     "changed_links": {
+      "distance_km": [
+       0.0,
+       0.136,
+       0.3882,
+       0.9298,
+       2.59
+      ],
+      "lag_days": [
+       5.0437,
+       33.8911,
+       211.4909,
+       1265.1452,
+       6474.3822
+      ],
+      "parent_magnitude": [
+       2.47,
+       2.76,
+       3.18,
+       3.74,
+       4.5
+      ],
+      "quantiles": [
+       0.05,
+       0.25,
+       0.5,
+       0.75,
+       0.95
+      ]
+     },
+     "changed_strong_links": {
+      "distance_km": [
+       0.0,
+       0.0,
+       0.0244,
+       0.0953,
+       0.2672
+      ],
+      "lag_days": [
+       3.8713,
+       20.1526,
+       94.4884,
+       427.9921,
+       2625.0692
+      ],
+      "parent_magnitude": [
+       2.44,
+       2.61,
+       2.84,
+       3.35,
+       4.17
+      ],
+      "quantiles": [
+       0.05,
+       0.25,
+       0.5,
+       0.75,
+       0.95
+      ]
+     }
+    },
+    "previous 5000": {
+     "linked_events": 303566,
+     "changed_parents": 52271,
+     "changed_eta": 52271,
+     "left_without_parent": 0,
+     "at_thresholds": {
+      "mixture": {
+       "exact": {
+        "threshold_log10": -5.112563872787588,
+        "events": 303567,
+        "strong_links": 109298,
+        "singles": 176922,
+        "families": 17347,
+        "foreshocks": 11057,
+        "aftershocks": 98241,
+        "largest_family": 9970
+       },
+       "rule": {
+        "threshold_log10": -5.112563872787588,
+        "events": 303567,
+        "strong_links": 102289,
+        "singles": 183255,
+        "families": 18023,
+        "foreshocks": 11448,
+        "aftershocks": 90841,
+        "largest_family": 7139
+       },
+       "strong_links_changed": 10470,
+       "strong_links_lost": 7009,
+       "strong_links_gained": 0,
+       "types_changed": 8571,
+       "types_changed_in_one_family": 1911,
+       "clustered_events": 126645,
+       "mainshock_changed": 12591,
+       "families_broken": 1282,
+       "large_families": 698,
+       "leaf_depth_changed": 18,
+       "mainshocks_by_magnitude": [
+        [
+         9075,
+         9303,
+         232
+        ],
+        [
+         786,
+         810,
+         24
+        ],
+        [
+         61,
+         64,
+         3
+        ]
+       ],
+       "type_table": [
+        [
+         176831,
+         23,
+         68,
+         0
+        ],
+        [
+         207,
+         10669,
+         37,
+         144
+        ],
+        [
+         513,
+         9,
+         16812,
+         13
+        ],
+        [
+         5704,
+         747,
+         1106,
+         90684
+        ]
+       ]
+      }
+     },
+     "source": "the 5000 rows before the event: nn_compute.py, Zhou",
+     "definition": false,
+     "own_mixture": {
+      "crossing": null
+     },
+     "pairs": 1505332500,
+     "seconds": 0.235,
+     "changed_links": {
+      "distance_km": [
+       0.0807,
+       0.8763,
+       6.9788,
+       49.2325,
+       280.9068
+      ],
+      "lag_days": [
+       72.674,
+       291.9164,
+       676.7557,
+       1759.1597,
+       6128.4395
+      ],
+      "parent_magnitude": [
+       3.14,
+       4.72,
+       6.2,
+       7.2,
+       7.82
+      ],
+      "quantiles": [
+       0.05,
+       0.25,
+       0.5,
+       0.75,
+       0.95
+      ]
+     },
+     "changed_strong_links": {
+      "distance_km": [
+       0.0004,
+       0.6059,
+       5.7339,
+       20.5014,
+       75.8364
+      ],
+      "lag_days": [
+       20.0206,
+       93.039,
+       221.5768,
+       523.4202,
+       2274.8396
+      ],
+      "parent_magnitude": [
+       2.93,
+       5.39,
+       6.8,
+       7.8,
+       7.82
+      ],
+      "quantiles": [
+       0.05,
+       0.25,
+       0.5,
+       0.75,
+       0.95
+      ]
+     }
+    },
+    "500 km": {
+     "linked_events": 303566,
+     "changed_parents": 10748,
+     "changed_eta": 10748,
+     "left_without_parent": 0,
+     "at_thresholds": {
+      "mixture": {
+       "exact": {
+        "threshold_log10": -5.112563872787588,
+        "events": 303567,
+        "strong_links": 109298,
+        "singles": 176922,
+        "families": 17347,
+        "foreshocks": 11057,
+        "aftershocks": 98241,
+        "largest_family": 9970
+       },
+       "rule": {
+        "threshold_log10": -5.112563872787588,
+        "events": 303567,
+        "strong_links": 108695,
+        "singles": 177594,
+        "families": 17278,
+        "foreshocks": 10976,
+        "aftershocks": 97719,
+        "largest_family": 9902
+       },
+       "strong_links_changed": 670,
+       "strong_links_lost": 603,
+       "strong_links_gained": 0,
+       "types_changed": 845,
+       "types_changed_in_one_family": 66,
+       "clustered_events": 126645,
+       "mainshock_changed": 959,
+       "families_broken": 345,
+       "large_families": 698,
+       "leaf_depth_changed": 2,
+       "mainshocks_by_magnitude": [
+        [
+         9075,
+         9088,
+         17
+        ],
+        [
+         786,
+         789,
+         3
+        ],
+        [
+         61,
+         61,
+         0
+        ]
+       ],
+       "type_table": [
+        [
+         176915,
+         0,
+         7,
+         0
+        ],
+        [
+         43,
+         10945,
+         6,
+         63
+        ],
+        [
+         131,
+         0,
+         17211,
+         5
+        ],
+        [
+         505,
+         31,
+         54,
+         97651
+        ]
+       ]
+      }
+     },
+     "source": "distance below 500 km: clustering.py, Goebel",
+     "definition": false,
+     "own_mixture": {
+      "crossing": null
+     },
+     "pairs": 46076309961,
+     "seconds": 5.273,
+     "changed_links": {
+      "distance_km": [
+       516.1312,
+       584.5366,
+       706.7826,
+       913.9427,
+       1297.4679
+      ],
+      "lag_days": [
+       0.0004,
+       0.0111,
+       0.1986,
+       7.5439,
+       142.8991
+      ],
+      "parent_magnitude": [
+       2.93,
+       4.07,
+       5.3,
+       7.1,
+       7.82
+      ],
+      "quantiles": [
+       0.05,
+       0.25,
+       0.5,
+       0.75,
+       0.95
+      ]
+     },
+     "changed_strong_links": {
+      "distance_km": [
+       515.2124,
+       582.4523,
+       689.6089,
+       892.6506,
+       1278.8917
+      ],
+      "lag_days": [
+       0.0,
+       0.0002,
+       0.0048,
+       0.1897,
+       2.8063
+      ],
+      "parent_magnitude": [
+       2.83,
+       3.92,
+       5.16,
+       7.1,
+       7.82
+      ],
+      "quantiles": [
+       0.05,
+       0.25,
+       0.5,
+       0.75,
+       0.95
+      ]
+     }
+    },
+    "20 km": {
+     "linked_events": 303566,
+     "changed_parents": 138199,
+     "changed_eta": 138199,
+     "left_without_parent": 898,
+     "at_thresholds": {
+      "mixture": {
+       "exact": {
+        "threshold_log10": -5.112563872787588,
+        "events": 303567,
+        "strong_links": 109298,
+        "singles": 176922,
+        "families": 17347,
+        "foreshocks": 11057,
+        "aftershocks": 98241,
+        "largest_family": 9970
+       },
+       "rule": {
+        "threshold_log10": -5.112563872787588,
+        "events": 303567,
+        "strong_links": 96861,
+        "singles": 191405,
+        "families": 15301,
+        "foreshocks": 12490,
+        "aftershocks": 84371,
+        "largest_family": 5057
+       },
+       "strong_links_changed": 21589,
+       "strong_links_lost": 12437,
+       "strong_links_gained": 0,
+       "types_changed": 19679,
+       "types_changed_in_one_family": 2355,
+       "clustered_events": 126645,
+       "mainshock_changed": 27702,
+       "families_broken": 5450,
+       "large_families": 698,
+       "leaf_depth_changed": 93,
+       "mainshocks_by_magnitude": [
+        [
+         9075,
+         9886,
+         827
+        ],
+        [
+         786,
+         893,
+         109
+        ],
+        [
+         61,
+         69,
+         8
+        ]
+       ],
+       "type_table": [
+        [
+         176793,
+         40,
+         89,
+         0
+        ],
+        [
+         1165,
+         9354,
+         151,
+         387
+        ],
+        [
+         3475,
+         11,
+         13809,
+         52
+        ],
+        [
+         9972,
+         3085,
+         1252,
+         83932
+        ]
+       ]
+      }
+     },
+     "source": "distance up to 20 km: nnd.m and nnd_parameters.m of GNND_Hawkes, whose example is a mine",
+     "definition": false,
+     "own_mixture": {
+      "crossing": null
+     },
+     "pairs": 46076309961,
+     "seconds": 5.549,
+     "changed_links": {
+      "distance_km": [
+       23.3097,
+       43.7698,
+       95.7599,
+       216.4615,
+       631.7086
+      ],
+      "lag_days": [
+       0.0026,
+       0.0485,
+       0.6381,
+       15.8556,
+       696.0551
+      ],
+      "parent_magnitude": [
+       2.72,
+       3.62,
+       4.67,
+       6.43,
+       7.82
+      ],
+      "quantiles": [
+       0.05,
+       0.25,
+       0.5,
+       0.75,
+       0.95
+      ]
+     },
+     "changed_strong_links": {
+      "distance_km": [
+       21.3047,
+       28.3971,
+       46.5295,
+       94.2622,
+       369.2111
+      ],
+      "lag_days": [
+       0.0005,
+       0.012,
+       0.5443,
+       9.4628,
+       124.799
+      ],
+      "parent_magnitude": [
+       3.01,
+       4.3,
+       6.48,
+       7.8,
+       7.82
+      ],
+      "quantiles": [
+       0.05,
+       0.25,
+       0.5,
+       0.75,
+       0.95
+      ]
+     }
+    },
+    "20 years": {
+     "linked_events": 303566,
+     "changed_parents": 1688,
+     "changed_eta": 1688,
+     "left_without_parent": 0,
+     "at_thresholds": {
+      "mixture": {
+       "exact": {
+        "threshold_log10": -5.112563872787588,
+        "events": 303567,
+        "strong_links": 109298,
+        "singles": 176922,
+        "families": 17347,
+        "foreshocks": 11057,
+        "aftershocks": 98241,
+        "largest_family": 9970
+       },
+       "rule": {
+        "threshold_log10": -5.112563872787588,
+        "events": 303567,
+        "strong_links": 109230,
+        "singles": 176995,
+        "families": 17342,
+        "foreshocks": 11056,
+        "aftershocks": 98174,
+        "largest_family": 9970
+       },
+       "strong_links_changed": 72,
+       "strong_links_lost": 68,
+       "strong_links_gained": 0,
+       "types_changed": 88,
+       "types_changed_in_one_family": 11,
+       "clustered_events": 126645,
+       "mainshock_changed": 108,
+       "families_broken": 53,
+       "large_families": 698,
+       "leaf_depth_changed": 1,
+       "mainshocks_by_magnitude": [
+        [
+         9075,
+         9081,
+         6
+        ],
+        [
+         786,
+         787,
+         1
+        ],
+        [
+         61,
+         61,
+         0
+        ]
+       ],
+       "type_table": [
+        [
+         176920,
+         0,
+         2,
+         0
+        ],
+        [
+         0,
+         11054,
+         1,
+         2
+        ],
+        [
+         14,
+         0,
+         17333,
+         0
+        ],
+        [
+         61,
+         2,
+         6,
+         98172
+        ]
+       ]
+      }
+     },
+     "source": "lag up to 20 years of 365 days: example of StatSei.jl, Trugman",
+     "definition": false,
+     "own_mixture": {
+      "crossing": null
+     },
+     "pairs": 37953751753,
+     "seconds": 4.344,
+     "changed_links": {
+      "distance_km": [
+       0.0386,
+       0.1997,
+       0.6988,
+       2.3558,
+       7.5793
+      ],
+      "lag_days": [
+       7423.3923,
+       8034.0945,
+       8993.156,
+       10411.3507,
+       12285.1185
+      ],
+      "parent_magnitude": [
+       3.37,
+       4.29,
+       5.15,
+       5.99,
+       6.72
+      ],
+      "quantiles": [
+       0.05,
+       0.25,
+       0.5,
+       0.75,
+       0.95
+      ]
+     },
+     "changed_strong_links": {
+      "distance_km": [
+       0.012,
+       0.0236,
+       0.1022,
+       0.3996,
+       1.34
+      ],
+      "lag_days": [
+       7418.4229,
+       7913.1618,
+       8941.6008,
+       9659.5714,
+       11516.9977
+      ],
+      "parent_magnitude": [
+       3.76,
+       4.36,
+       5.22,
+       6.19,
+       6.76
+      ],
+      "quantiles": [
+       0.05,
+       0.25,
+       0.5,
+       0.75,
+       0.95
+      ]
+     }
+    },
+    "parent not smaller": {
+     "linked_events": 303566,
+     "changed_parents": 40517,
+     "changed_eta": 40517,
+     "left_without_parent": 10,
+     "at_thresholds": {
+      "mixture": {
+       "exact": {
+        "threshold_log10": -5.112563872787588,
+        "events": 303567,
+        "strong_links": 109298,
+        "singles": 176922,
+        "families": 17347,
+        "foreshocks": 11057,
+        "aftershocks": 98241,
+        "largest_family": 9970
+       },
+       "rule": {
+        "threshold_log10": -5.112563872787588,
+        "events": 303567,
+        "strong_links": 102240,
+        "singles": 186345,
+        "families": 14982,
+        "foreshocks": 0,
+        "aftershocks": 102240,
+        "largest_family": 9902
+       },
+       "strong_links_changed": 14055,
+       "strong_links_lost": 7058,
+       "strong_links_gained": 0,
+       "types_changed": 16059,
+       "types_changed_in_one_family": 563,
+       "clustered_events": 126645,
+       "mainshock_changed": 16354,
+       "families_broken": 6102,
+       "large_families": 698,
+       "leaf_depth_changed": 402,
+       "mainshocks_by_magnitude": [
+        [
+         9075,
+         9502,
+         491
+        ],
+        [
+         786,
+         830,
+         52
+        ],
+        [
+         61,
+         63,
+         2
+        ]
+       ],
+       "type_table": [
+        [
+         176822,
+         0,
+         100,
+         0
+        ],
+        [
+         5154,
+         0,
+         1318,
+         4585
+        ],
+        [
+         3756,
+         0,
+         13311,
+         280
+        ],
+        [
+         613,
+         0,
+         253,
+         97375
+        ]
+       ]
+      }
+     },
+     "source": "magnitude at least that of the event: Cluster_Detection.m, CatStat",
+     "definition": true,
+     "own_mixture": {
+      "crossing": null
+     },
+     "pairs": 46076309961,
+     "seconds": 5.263,
+     "changed_links": {
+      "distance_km": [
+       0.0858,
+       1.2279,
+       6.5226,
+       44.406,
+       272.979
+      ],
+      "lag_days": [
+       0.0005,
+       0.0103,
+       0.1193,
+       1.9358,
+       163.4644
+      ],
+      "parent_magnitude": [
+       2.43,
+       2.59,
+       2.86,
+       3.29,
+       4.02
+      ],
+      "quantiles": [
+       0.05,
+       0.25,
+       0.5,
+       0.75,
+       0.95
+      ]
+     },
+     "changed_strong_links": {
+      "distance_km": [
+       0.0,
+       0.4857,
+       1.7532,
+       6.0053,
+       53.4628
+      ],
+      "lag_days": [
+       0.0002,
+       0.0025,
+       0.0259,
+       0.2865,
+       37.895
+      ],
+      "parent_magnitude": [
+       2.43,
+       2.58,
+       2.86,
+       3.31,
+       4.13
+      ],
+      "quantiles": [
+       0.05,
+       0.25,
+       0.5,
+       0.75,
+       0.95
+      ]
+     }
+    },
+    "travel time": {
+     "linked_events": 303566,
+     "changed_parents": 2289,
+     "changed_eta": 2289,
+     "left_without_parent": 0,
+     "at_thresholds": {
+      "mixture": {
+       "exact": {
+        "threshold_log10": -5.112563872787588,
+        "events": 303567,
+        "strong_links": 109298,
+        "singles": 176922,
+        "families": 17347,
+        "foreshocks": 11057,
+        "aftershocks": 98241,
+        "largest_family": 9970
+       },
+       "rule": {
+        "threshold_log10": -5.112563872787588,
+        "events": 303567,
+        "strong_links": 108527,
+        "singles": 178097,
+        "families": 16943,
+        "foreshocks": 10778,
+        "aftershocks": 97749,
+        "largest_family": 9912
+       },
+       "strong_links_changed": 1023,
+       "strong_links_lost": 771,
+       "strong_links_gained": 0,
+       "types_changed": 1378,
+       "types_changed_in_one_family": 61,
+       "clustered_events": 126645,
+       "mainshock_changed": 1168,
+       "families_broken": 740,
+       "large_families": 698,
+       "leaf_depth_changed": 5,
+       "mainshocks_by_magnitude": [
+        [
+         9075,
+         9084,
+         13
+        ],
+        [
+         786,
+         785,
+         1
+        ],
+        [
+         61,
+         61,
+         0
+        ]
+       ],
+       "type_table": [
+        [
+         176901,
+         5,
+         16,
+         0
+        ],
+        [
+         214,
+         10754,
+         19,
+         70
+        ],
+        [
+         455,
+         1,
+         16873,
+         18
+        ],
+        [
+         527,
+         18,
+         35,
+         97661
+        ]
+       ]
+      }
+     },
+     "source": "distance below 6 km/s times the lag: Gu et al. (2013), Moradpour et al. (2014)",
+     "definition": true,
+     "own_mixture": {
+      "crossing": null
+     },
+     "pairs": 46076309961,
+     "seconds": 5.243,
+     "changed_links": {
+      "distance_km": [
+       78.8228,
+       292.7948,
+       497.6225,
+       782.8567,
+       1227.6896
+      ],
+      "lag_days": [
+       0.0,
+       0.0001,
+       0.0003,
+       0.0006,
+       0.0013
+      ],
+      "parent_magnitude": [
+       2.46,
+       2.7,
+       3.05,
+       3.54,
+       4.26
+      ],
+      "quantiles": [
+       0.05,
+       0.25,
+       0.5,
+       0.75,
+       0.95
+      ]
+     },
+     "changed_strong_links": {
+      "distance_km": [
+       22.5847,
+       179.5877,
+       313.8299,
+       509.3374,
+       1021.3123
+      ],
+      "lag_days": [
+       0.0,
+       0.0,
+       0.0001,
+       0.0003,
+       0.0007
+      ],
+      "parent_magnitude": [
+       2.51,
+       2.87,
+       3.32,
+       3.8,
+       4.51
+      ],
+      "quantiles": [
+       0.05,
+       0.25,
+       0.5,
+       0.75,
+       0.95
+      ]
+     }
+    }
+   }
+  },
+  "conventions": {
+   "floor_m": 0.0,
+   "zero_eta": 2814,
+   "exact": {
+    "mixture": {
+     "threshold_log10": -5.112563872787588,
+     "events": 303567,
+     "strong_links": 109336,
+     "singles": 176832,
+     "families": 17399,
+     "foreshocks": 11108,
+     "aftershocks": 98228,
+     "largest_family": 9917
+    }
+   },
+   "equal_mainshocks": {
+    "mixture": {
+     "families": 17399,
+     "families_with_equal_largest": 22,
+     "types_changed": 106,
+     "foreshocks": [
+      11108,
+      11192
+     ],
+     "aftershocks": [
+      98228,
+      98144
+     ]
+    }
+   },
+   "rules": {
+    "oldest": {
+     "linked_events": 303566,
+     "changed_parents": 0,
+     "changed_eta": 0,
+     "left_without_parent": 0,
+     "at_thresholds": {
+      "mixture": {
+       "exact": {
+        "threshold_log10": -5.112563872787588,
+        "events": 303567,
+        "strong_links": 109336,
+        "singles": 176832,
+        "families": 17399,
+        "foreshocks": 11108,
+        "aftershocks": 98228,
+        "largest_family": 9917
+       },
+       "rule": {
+        "threshold_log10": -5.112563872787588,
+        "events": 303567,
+        "strong_links": 109336,
+        "singles": 176832,
+        "families": 17399,
+        "foreshocks": 11108,
+        "aftershocks": 98228,
+        "largest_family": 9917
+       },
+       "strong_links_changed": 0,
+       "strong_links_lost": 0,
+       "strong_links_gained": 0,
+       "types_changed": 0,
+       "types_changed_in_one_family": 0,
+       "clustered_events": 126735,
+       "mainshock_changed": 0,
+       "families_broken": 0,
+       "large_families": 699,
+       "leaf_depth_changed": 0,
+       "mainshocks_by_magnitude": [
+        [
+         9075,
+         9075,
+         0
+        ],
+        [
+         786,
+         786,
+         0
+        ],
+        [
+         61,
+         61,
+         0
+        ]
+       ],
+       "type_table": [
+        [
+         176832,
+         0,
+         0,
+         0
+        ],
+        [
+         0,
+         11108,
+         0,
+         0
+        ],
+        [
+         0,
+         0,
+         17399,
+         0
+        ],
+        [
+         0,
+         0,
+         0,
+         98228
+        ]
+       ]
+      },
+      "refitted": {
+       "exact": {
+        "threshold_log10": -5.112563872787588,
+        "events": 303567,
+        "strong_links": 109336,
+        "singles": 176832,
+        "families": 17399,
+        "foreshocks": 11108,
+        "aftershocks": 98228,
+        "largest_family": 9917
+       },
+       "rule": {
+        "threshold_log10": -5.112563872787588,
+        "events": 303567,
+        "strong_links": 109336,
+        "singles": 176832,
+        "families": 17399,
+        "foreshocks": 11108,
+        "aftershocks": 98228,
+        "largest_family": 9917
+       },
+       "strong_links_changed": 0,
+       "strong_links_lost": 0,
+       "strong_links_gained": 0,
+       "types_changed": 0,
+       "types_changed_in_one_family": 0,
+       "clustered_events": 126735,
+       "mainshock_changed": 0,
+       "families_broken": 0,
+       "large_families": 699,
+       "leaf_depth_changed": 0,
+       "mainshocks_by_magnitude": [
+        [
+         9075,
+         9075,
+         0
+        ],
+        [
+         786,
+         786,
+         0
+        ],
+        [
+         61,
+         61,
+         0
+        ]
+       ],
+       "type_table": [
+        [
+         176832,
+         0,
+         0,
+         0
+        ],
+        [
+         0,
+         11108,
+         0,
+         0
+        ],
+        [
+         0,
+         0,
+         17399,
+         0
+        ],
+        [
+         0,
+         0,
+         0,
+         98228
+        ]
+       ]
+      }
+     },
+     "source": "eta = 0 admitted, first of equals: the most frequent convention of the programs read",
+     "definition": false,
+     "own_mixture": {
+      "mean": [
+       -6.555128972712207,
+       -4.166911997005195
+      ],
+      "sigma": [
+       1.4318842155867613,
+       0.5539348974524669
+      ],
+      "weight": [
+       0.3790350956731025,
+       0.6209649043268946
+      ],
+      "steps": 99,
+      "crossing": -5.112563872787588
+     },
+     "pairs": 46076309961,
+     "seconds": 5.29,
+     "changed_links": null,
+     "changed_strong_links": null
+    },
+    "latest": {
+     "linked_events": 303566,
+     "changed_parents": 1451,
+     "changed_eta": 0,
+     "left_without_parent": 0,
+     "at_thresholds": {
+      "mixture": {
+       "exact": {
+        "threshold_log10": -5.112563872787588,
+        "events": 303567,
+        "strong_links": 109336,
+        "singles": 176832,
+        "families": 17399,
+        "foreshocks": 11108,
+        "aftershocks": 98228,
+        "largest_family": 9917
+       },
+       "rule": {
+        "threshold_log10": -5.112563872787588,
+        "events": 303567,
+        "strong_links": 109336,
+        "singles": 176832,
+        "families": 17399,
+        "foreshocks": 11108,
+        "aftershocks": 98228,
+        "largest_family": 9917
+       },
+       "strong_links_changed": 1451,
+       "strong_links_lost": 0,
+       "strong_links_gained": 0,
+       "types_changed": 0,
+       "types_changed_in_one_family": 0,
+       "clustered_events": 126735,
+       "mainshock_changed": 0,
+       "families_broken": 0,
+       "large_families": 699,
+       "leaf_depth_changed": 11,
+       "mainshocks_by_magnitude": [
+        [
+         9075,
+         9075,
+         0
+        ],
+        [
+         786,
+         786,
+         0
+        ],
+        [
+         61,
+         61,
+         0
+        ]
+       ],
+       "type_table": [
+        [
+         176832,
+         0,
+         0,
+         0
+        ],
+        [
+         0,
+         11108,
+         0,
+         0
+        ],
+        [
+         0,
+         0,
+         17399,
+         0
+        ],
+        [
+         0,
+         0,
+         0,
+         98228
+        ]
+       ]
+      },
+      "refitted": {
+       "exact": {
+        "threshold_log10": -5.112563872787588,
+        "events": 303567,
+        "strong_links": 109336,
+        "singles": 176832,
+        "families": 17399,
+        "foreshocks": 11108,
+        "aftershocks": 98228,
+        "largest_family": 9917
+       },
+       "rule": {
+        "threshold_log10": -5.112563872787588,
+        "events": 303567,
+        "strong_links": 109336,
+        "singles": 176832,
+        "families": 17399,
+        "foreshocks": 11108,
+        "aftershocks": 98228,
+        "largest_family": 9917
+       },
+       "strong_links_changed": 1451,
+       "strong_links_lost": 0,
+       "strong_links_gained": 0,
+       "types_changed": 0,
+       "types_changed_in_one_family": 0,
+       "clustered_events": 126735,
+       "mainshock_changed": 0,
+       "families_broken": 0,
+       "large_families": 699,
+       "leaf_depth_changed": 11,
+       "mainshocks_by_magnitude": [
+        [
+         9075,
+         9075,
+         0
+        ],
+        [
+         786,
+         786,
+         0
+        ],
+        [
+         61,
+         61,
+         0
+        ]
+       ],
+       "type_table": [
+        [
+         176832,
+         0,
+         0,
+         0
+        ],
+        [
+         0,
+         11108,
+         0,
+         0
+        ],
+        [
+         0,
+         0,
+         17399,
+         0
+        ],
+        [
+         0,
+         0,
+         0,
+         98228
+        ]
+       ]
+      }
+     },
+     "source": "eta = 0 admitted, last of equals: Kasahara (2016) inside a strip",
+     "definition": false,
+     "own_mixture": {
+      "mean": [
+       -6.555128972712207,
+       -4.166911997005195
+      ],
+      "sigma": [
+       1.4318842155867613,
+       0.5539348974524669
+      ],
+      "weight": [
+       0.3790350956731025,
+       0.6209649043268946
+      ],
+      "steps": 99,
+      "crossing": -5.112563872787588
+     },
+     "pairs": 46076309961,
+     "seconds": 5.243,
+     "changed_links": {
+      "distance_km": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "lag_days": [
+       0.0265,
+       0.2491,
+       1.5556,
+       40.6203,
+       740.5397
+      ],
+      "parent_magnitude": [
+       2.48,
+       2.74,
+       3.62,
+       4.44,
+       4.44
+      ],
+      "quantiles": [
+       0.05,
+       0.25,
+       0.5,
+       0.75,
+       0.95
+      ]
+     },
+     "changed_strong_links": {
+      "distance_km": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "lag_days": [
+       0.0265,
+       0.2491,
+       1.5556,
+       40.6203,
+       740.5397
+      ],
+      "parent_magnitude": [
+       2.48,
+       2.74,
+       3.62,
+       4.44,
+       4.44
+      ],
+      "quantiles": [
+       0.05,
+       0.25,
+       0.5,
+       0.75,
+       0.95
+      ]
+     }
+    },
+    "skipped": {
+     "linked_events": 303566,
+     "changed_parents": 2814,
+     "changed_eta": 2814,
+     "left_without_parent": 0,
+     "at_thresholds": {
+      "mixture": {
+       "exact": {
+        "threshold_log10": -5.112563872787588,
+        "events": 303567,
+        "strong_links": 109336,
+        "singles": 176832,
+        "families": 17399,
+        "foreshocks": 11108,
+        "aftershocks": 98228,
+        "largest_family": 9917
+       },
+       "rule": {
+        "threshold_log10": -5.112563872787588,
+        "events": 303567,
+        "strong_links": 108704,
+        "singles": 177781,
+        "families": 17082,
+        "foreshocks": 10802,
+        "aftershocks": 97902,
+        "largest_family": 9937
+       },
+       "strong_links_changed": 2814,
+       "strong_links_lost": 632,
+       "strong_links_gained": 0,
+       "types_changed": 1130,
+       "types_changed_in_one_family": 44,
+       "clustered_events": 126735,
+       "mainshock_changed": 922,
+       "families_broken": 488,
+       "large_families": 699,
+       "leaf_depth_changed": 8,
+       "mainshocks_by_magnitude": [
+        [
+         9075,
+         9076,
+         3
+        ],
+        [
+         786,
+         786,
+         0
+        ],
+        [
+         61,
+         61,
+         0
+        ]
+       ],
+       "type_table": [
+        [
+         176815,
+         3,
+         14,
+         0
+        ],
+        [
+         257,
+         10778,
+         15,
+         58
+        ],
+        [
+         340,
+         3,
+         17028,
+         28
+        ],
+        [
+         369,
+         18,
+         25,
+         97816
+        ]
+       ]
+      },
+      "refitted": {
+       "exact": {
+        "threshold_log10": -5.112563872787588,
+        "events": 303567,
+        "strong_links": 109336,
+        "singles": 176832,
+        "families": 17399,
+        "foreshocks": 11108,
+        "aftershocks": 98228,
+        "largest_family": 9917
+       },
+       "rule": {
+        "threshold_log10": -5.112310250030616,
+        "events": 303567,
+        "strong_links": 108714,
+        "singles": 177769,
+        "families": 17084,
+        "foreshocks": 10803,
+        "aftershocks": 97911,
+        "largest_family": 9939
+       },
+       "strong_links_changed": 2814,
+       "strong_links_lost": 631,
+       "strong_links_gained": 9,
+       "types_changed": 1140,
+       "types_changed_in_one_family": 44,
+       "clustered_events": 126735,
+       "mainshock_changed": 922,
+       "families_broken": 492,
+       "large_families": 699,
+       "leaf_depth_changed": 8,
+       "mainshocks_by_magnitude": [
+        [
+         9075,
+         9076,
+         3
+        ],
+        [
+         786,
+         786,
+         0
+        ],
+        [
+         61,
+         61,
+         0
+        ]
+       ],
+       "type_table": [
+        [
+         176804,
+         4,
+         16,
+         8
+        ],
+        [
+         257,
+         10778,
+         15,
+         58
+        ],
+        [
+         340,
+         3,
+         17028,
+         28
+        ],
+        [
+         368,
+         18,
+         25,
+         97817
+        ]
+       ]
+      }
+     },
+     "source": "coincident events are not candidates: CatStat, bruces, GNND_Hawkes",
+     "definition": false,
+     "own_mixture": {
+      "mean": [
+       -6.560453615740931,
+       -4.16639748025519
+      ],
+      "sigma": [
+       1.4540307271619808,
+       0.553065636017773
+      ],
+      "weight": [
+       0.38537682412138863,
+       0.6146231758786106
+      ],
+      "steps": 95,
+      "crossing": -5.112310250030616
+     },
+     "pairs": 46076309961,
+     "seconds": 5.27,
+     "changed_links": {
+      "distance_km": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "lag_days": [
+       0.0321,
+       0.4413,
+       11.0634,
+       104.9617,
+       922.7331
+      ],
+      "parent_magnitude": [
+       2.44,
+       2.57,
+       2.82,
+       3.97,
+       4.44
+      ],
+      "quantiles": [
+       0.05,
+       0.25,
+       0.5,
+       0.75,
+       0.95
+      ]
+     },
+     "changed_strong_links": {
+      "distance_km": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "lag_days": [
+       0.0321,
+       0.4413,
+       11.0634,
+       104.9617,
+       922.7331
+      ],
+      "parent_magnitude": [
+       2.44,
+       2.57,
+       2.82,
+       3.97,
+       4.44
+      ],
+      "quantiles": [
+       0.05,
+       0.25,
+       0.5,
+       0.75,
+       0.95
+      ]
+     }
+    },
+    "coincident at 0.1 m": {
+     "linked_events": 303566,
+     "changed_parents": 1279,
+     "changed_eta": 2814,
+     "left_without_parent": 0,
+     "at_thresholds": {
+      "mixture": {
+       "exact": {
+        "threshold_log10": -5.112563872787588,
+        "events": 303567,
+        "strong_links": 109336,
+        "singles": 176832,
+        "families": 17399,
+        "foreshocks": 11108,
+        "aftershocks": 98228,
+        "largest_family": 9917
+       },
+       "rule": {
+        "threshold_log10": -5.112563872787588,
+        "events": 303567,
+        "strong_links": 109336,
+        "singles": 176832,
+        "families": 17399,
+        "foreshocks": 11108,
+        "aftershocks": 98228,
+        "largest_family": 9920
+       },
+       "strong_links_changed": 1279,
+       "strong_links_lost": 0,
+       "strong_links_gained": 0,
+       "types_changed": 0,
+       "types_changed_in_one_family": 0,
+       "clustered_events": 126735,
+       "mainshock_changed": 3,
+       "families_broken": 2,
+       "large_families": 699,
+       "leaf_depth_changed": 11,
+       "mainshocks_by_magnitude": [
+        [
+         9075,
+         9075,
+         0
+        ],
+        [
+         786,
+         786,
+         0
+        ],
+        [
+         61,
+         61,
+         0
+        ]
+       ],
+       "type_table": [
+        [
+         176832,
+         0,
+         0,
+         0
+        ],
+        [
+         0,
+         11108,
+         0,
+         0
+        ],
+        [
+         0,
+         0,
+         17399,
+         0
+        ],
+        [
+         0,
+         0,
+         0,
+         98228
+        ]
+       ]
+      },
+      "refitted": {
+       "exact": {
+        "threshold_log10": -5.112563872787588,
+        "events": 303567,
+        "strong_links": 109336,
+        "singles": 176832,
+        "families": 17399,
+        "foreshocks": 11108,
+        "aftershocks": 98228,
+        "largest_family": 9917
+       },
+       "rule": {
+        "threshold_log10": -5.129531621326375,
+        "events": 303567,
+        "strong_links": 108411,
+        "singles": 177945,
+        "families": 17211,
+        "foreshocks": 10975,
+        "aftershocks": 97436,
+        "largest_family": 9885
+       },
+       "strong_links_changed": 1279,
+       "strong_links_lost": 925,
+       "strong_links_gained": 0,
+       "types_changed": 1310,
+       "types_changed_in_one_family": 30,
+       "clustered_events": 126735,
+       "mainshock_changed": 1228,
+       "families_broken": 691,
+       "large_families": 699,
+       "leaf_depth_changed": 16,
+       "mainshocks_by_magnitude": [
+        [
+         9075,
+         9120,
+         45
+        ],
+        [
+         786,
+         789,
+         3
+        ],
+        [
+         61,
+         61,
+         0
+        ]
+       ],
+       "type_table": [
+        [
+         176832,
+         0,
+         0,
+         0
+        ],
+        [
+         110,
+         10931,
+         22,
+         45
+        ],
+        [
+         296,
+         0,
+         17103,
+         0
+        ],
+        [
+         707,
+         44,
+         86,
+         97391
+        ]
+       ]
+      }
+     },
+     "source": "equal coordinates only: cluster-func, Bayliss et al. (2019)",
+     "definition": false,
+     "own_mixture": {
+      "mean": [
+       -6.565398489632974,
+       -4.176277117451133
+      ],
+      "sigma": [
+       1.7342843403871262,
+       0.5529986426487168
+      ],
+      "weight": [
+       0.40129725425783697,
+       0.5987027457421646
+      ],
+      "steps": 55,
+      "crossing": -5.129531621326375
+     },
+     "pairs": 46076309961,
+     "seconds": 5.446,
+     "changed_links": {
+      "distance_km": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "lag_days": [
+       0.0346,
+       0.2585,
+       0.994,
+       30.4177,
+       808.004
+      ],
+      "parent_magnitude": [
+       2.48,
+       2.71,
+       3.58,
+       4.44,
+       4.44
+      ],
+      "quantiles": [
+       0.05,
+       0.25,
+       0.5,
+       0.75,
+       0.95
+      ]
+     },
+     "changed_strong_links": {
+      "distance_km": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "lag_days": [
+       0.0346,
+       0.2585,
+       0.994,
+       30.4177,
+       808.004
+      ],
+      "parent_magnitude": [
+       2.48,
+       2.71,
+       3.58,
+       4.44,
+       4.44
+      ],
+      "quantiles": [
+       0.05,
+       0.25,
+       0.5,
+       0.75,
+       0.95
+      ]
+     }
+    },
+    "coincident at 10 m": {
+     "linked_events": 303566,
+     "changed_parents": 1498,
+     "changed_eta": 2814,
+     "left_without_parent": 0,
+     "at_thresholds": {
+      "mixture": {
+       "exact": {
+        "threshold_log10": -5.112563872787588,
+        "events": 303567,
+        "strong_links": 109336,
+        "singles": 176832,
+        "families": 17399,
+        "foreshocks": 11108,
+        "aftershocks": 98228,
+        "largest_family": 9917
+       },
+       "rule": {
+        "threshold_log10": -5.112563872787588,
+        "events": 303567,
+        "strong_links": 109323,
+        "singles": 176875,
+        "families": 17369,
+        "foreshocks": 11072,
+        "aftershocks": 98251,
+        "largest_family": 9966
+       },
+       "strong_links_changed": 1498,
+       "strong_links_lost": 13,
+       "strong_links_gained": 0,
+       "types_changed": 87,
+       "types_changed_in_one_family": 14,
+       "clustered_events": 126735,
+       "mainshock_changed": 128,
+       "families_broken": 60,
+       "large_families": 699,
+       "leaf_depth_changed": 11,
+       "mainshocks_by_magnitude": [
+        [
+         9075,
+         9075,
+         0
+        ],
+        [
+         786,
+         786,
+         0
+        ],
+        [
+         61,
+         61,
+         0
+        ]
+       ],
+       "type_table": [
+        [
+         176830,
+         1,
+         1,
+         0
+        ],
+        [
+         20,
+         11069,
+         5,
+         14
+        ],
+        [
+         19,
+         0,
+         17362,
+         18
+        ],
+        [
+         6,
+         2,
+         1,
+         98219
+        ]
+       ]
+      },
+      "refitted": {
+       "exact": {
+        "threshold_log10": -5.112563872787588,
+        "events": 303567,
+        "strong_links": 109336,
+        "singles": 176832,
+        "families": 17399,
+        "foreshocks": 11108,
+        "aftershocks": 98228,
+        "largest_family": 9917
+       },
+       "rule": {
+        "threshold_log10": -5.11032910933865,
+        "events": 303567,
+        "strong_links": 109421,
+        "singles": 176748,
+        "families": 17398,
+        "foreshocks": 11084,
+        "aftershocks": 98337,
+        "largest_family": 9968
+       },
+       "strong_links_changed": 1498,
+       "strong_links_lost": 12,
+       "strong_links_gained": 97,
+       "types_changed": 224,
+       "types_changed_in_one_family": 15,
+       "clustered_events": 126735,
+       "mainshock_changed": 149,
+       "families_broken": 115,
+       "large_families": 699,
+       "leaf_depth_changed": 11,
+       "mainshocks_by_magnitude": [
+        [
+         9075,
+         9074,
+         1
+        ],
+        [
+         786,
+         785,
+         1
+        ],
+        [
+         61,
+         61,
+         0
+        ]
+       ],
+       "type_table": [
+        [
+         176704,
+         14,
+         39,
+         75
+        ],
+        [
+         20,
+         11066,
+         5,
+         17
+        ],
+        [
+         19,
+         2,
+         17353,
+         25
+        ],
+        [
+         5,
+         2,
+         1,
+         98220
+        ]
+       ]
+      }
+     },
+     "source": "zero distance only: SBI-ETAS; SusClust, which also raises a zero lag to 1 s",
+     "definition": false,
+     "own_mixture": {
+      "mean": [
+       -6.554577479282499,
+       -4.166391978767689
+      ],
+      "sigma": [
+       1.52545614170619,
+       0.5512619967254653
+      ],
+      "weight": [
+       0.3935364395094358,
+       0.6064635604905629
+      ],
+      "steps": 71,
+      "crossing": -5.11032910933865
+     },
+     "pairs": 46076309961,
+     "seconds": 5.406,
+     "changed_links": {
+      "distance_km": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "lag_days": [
+       0.0381,
+       0.3029,
+       3.7412,
+       59.2185,
+       923.9561
+      ],
+      "parent_magnitude": [
+       2.47,
+       2.64,
+       3.15,
+       4.44,
+       4.44
+      ],
+      "quantiles": [
+       0.05,
+       0.25,
+       0.5,
+       0.75,
+       0.95
+      ]
+     },
+     "changed_strong_links": {
+      "distance_km": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "lag_days": [
+       0.0381,
+       0.3029,
+       3.7412,
+       59.2185,
+       923.9561
+      ],
+      "parent_magnitude": [
+       2.47,
+       2.64,
+       3.15,
+       4.44,
+       4.44
+      ],
+      "quantiles": [
+       0.05,
+       0.25,
+       0.5,
+       0.75,
+       0.95
+      ]
+     }
+    },
+    "coincident at 10 m, 1 s added": {
+     "linked_events": 303566,
+     "changed_parents": 1623,
+     "changed_eta": 303566,
+     "left_without_parent": 0,
+     "at_thresholds": {
+      "mixture": {
+       "exact": {
+        "threshold_log10": -5.112563872787588,
+        "events": 303567,
+        "strong_links": 109336,
+        "singles": 176832,
+        "families": 17399,
+        "foreshocks": 11108,
+        "aftershocks": 98228,
+        "largest_family": 9917
+       },
+       "rule": {
+        "threshold_log10": -5.112563872787588,
+        "events": 303567,
+        "strong_links": 109282,
+        "singles": 176955,
+        "families": 17330,
+        "foreshocks": 11048,
+        "aftershocks": 98234,
+        "largest_family": 9965
+       },
+       "strong_links_changed": 1572,
+       "strong_links_lost": 54,
+       "strong_links_gained": 0,
+       "types_changed": 179,
+       "types_changed_in_one_family": 14,
+       "clustered_events": 126735,
+       "mainshock_changed": 193,
+       "families_broken": 121,
+       "large_families": 699,
+       "leaf_depth_changed": 11,
+       "mainshocks_by_magnitude": [
+        [
+         9075,
+         9074,
+         1
+        ],
+        [
+         786,
+         786,
+         0
+        ],
+        [
+         61,
+         61,
+         0
+        ]
+       ],
+       "type_table": [
+        [
+         176828,
+         2,
+         2,
+         0
+        ],
+        [
+         45,
+         11043,
+         6,
+         14
+        ],
+        [
+         54,
+         0,
+         17321,
+         24
+        ],
+        [
+         28,
+         3,
+         1,
+         98196
+        ]
+       ]
+      },
+      "refitted": {
+       "exact": {
+        "threshold_log10": -5.112563872787588,
+        "events": 303567,
+        "strong_links": 109336,
+        "singles": 176832,
+        "families": 17399,
+        "foreshocks": 11108,
+        "aftershocks": 98228,
+        "largest_family": 9917
+       },
+       "rule": {
+        "threshold_log10": -5.110225652202551,
+        "events": 303567,
+        "strong_links": 109395,
+        "singles": 176804,
+        "families": 17368,
+        "foreshocks": 11062,
+        "aftershocks": 98333,
+        "largest_family": 9969
+       },
+       "strong_links_changed": 1572,
+       "strong_links_lost": 41,
+       "strong_links_gained": 100,
+       "types_changed": 296,
+       "types_changed_in_one_family": 16,
+       "clustered_events": 126735,
+       "mainshock_changed": 198,
+       "families_broken": 163,
+       "large_families": 699,
+       "leaf_depth_changed": 11,
+       "mainshocks_by_magnitude": [
+        [
+         9075,
+         9073,
+         2
+        ],
+        [
+         786,
+         785,
+         1
+        ],
+        [
+         61,
+         61,
+         0
+        ]
+       ],
+       "type_table": [
+        [
+         176699,
+         16,
+         38,
+         79
+        ],
+        [
+         42,
+         11043,
+         6,
+         17
+        ],
+        [
+         45,
+         0,
+         17323,
+         31
+        ],
+        [
+         18,
+         3,
+         1,
+         98206
+        ]
+       ]
+      }
+     },
+     "source": "the same, 1 s added to every lag and simultaneous events admitted: SBI-ETAS",
+     "definition": false,
+     "own_mixture": {
+      "mean": [
+       -6.554190730761339,
+       -4.166367779244846
+      ],
+      "sigma": [
+       1.5233492161570565,
+       0.5512824439953441
+      ],
+      "weight": [
+       0.3932354966571721,
+       0.6067645033428293
+      ],
+      "steps": 71,
+      "crossing": -5.110225652202551
+     },
+     "pairs": 46076309961,
+     "seconds": 5.712,
+     "changed_links": {
+      "distance_km": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       24.542
+      ],
+      "lag_days": [
+       0.001,
+       0.2159,
+       1.8824,
+       45.0743,
+       885.4786
+      ],
+      "parent_magnitude": [
+       2.47,
+       2.64,
+       3.08,
+       4.44,
+       4.44
+      ],
+      "quantiles": [
+       0.05,
+       0.25,
+       0.5,
+       0.75,
+       0.95
+      ]
+     },
+     "changed_strong_links": {
+      "distance_km": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "lag_days": [
+       0.006,
+       0.2488,
+       2.7723,
+       48.8947,
+       905.5294
+      ],
+      "parent_magnitude": [
+       2.47,
+       2.64,
+       3.08,
+       4.44,
+       4.44
+      ],
+      "quantiles": [
+       0.05,
+       0.25,
+       0.5,
+       0.75,
+       0.95
+      ]
+     }
+    },
+    "floor 1 m": {
+     "linked_events": 303566,
+     "changed_parents": 1307,
+     "changed_eta": 3061,
+     "left_without_parent": 0,
+     "at_thresholds": {
+      "mixture": {
+       "exact": {
+        "threshold_log10": -5.112563872787588,
+        "events": 303567,
+        "strong_links": 109336,
+        "singles": 176832,
+        "families": 17399,
+        "foreshocks": 11108,
+        "aftershocks": 98228,
+        "largest_family": 9917
+       },
+       "rule": {
+        "threshold_log10": -5.112563872787588,
+        "events": 303567,
+        "strong_links": 109336,
+        "singles": 176841,
+        "families": 17390,
+        "foreshocks": 11092,
+        "aftershocks": 98244,
+        "largest_family": 9937
+       },
+       "strong_links_changed": 1307,
+       "strong_links_lost": 0,
+       "strong_links_gained": 0,
+       "types_changed": 31,
+       "types_changed_in_one_family": 6,
+       "clustered_events": 126735,
+       "mainshock_changed": 54,
+       "families_broken": 20,
+       "large_families": 699,
+       "leaf_depth_changed": 11,
+       "mainshocks_by_magnitude": [
+        [
+         9075,
+         9075,
+         0
+        ],
+        [
+         786,
+         786,
+         0
+        ],
+        [
+         61,
+         61,
+         0
+        ]
+       ],
+       "type_table": [
+        [
+         176832,
+         0,
+         0,
+         0
+        ],
+        [
+         5,
+         11090,
+         2,
+         11
+        ],
+        [
+         4,
+         0,
+         17388,
+         7
+        ],
+        [
+         0,
+         2,
+         0,
+         98226
+        ]
+       ]
+      },
+      "refitted": {
+       "exact": {
+        "threshold_log10": -5.112563872787588,
+        "events": 303567,
+        "strong_links": 109336,
+        "singles": 176832,
+        "families": 17399,
+        "foreshocks": 11108,
+        "aftershocks": 98228,
+        "largest_family": 9917
+       },
+       "rule": {
+        "threshold_log10": -5.114903543325803,
+        "events": 303567,
+        "strong_links": 109204,
+        "singles": 176993,
+        "families": 17370,
+        "foreshocks": 11082,
+        "aftershocks": 98122,
+        "largest_family": 9930
+       },
+       "strong_links_changed": 1307,
+       "strong_links_lost": 132,
+       "strong_links_gained": 0,
+       "types_changed": 215,
+       "types_changed_in_one_family": 7,
+       "clustered_events": 126735,
+       "mainshock_changed": 283,
+       "families_broken": 123,
+       "large_families": 699,
+       "leaf_depth_changed": 11,
+       "mainshocks_by_magnitude": [
+        [
+         9075,
+         9086,
+         11
+        ],
+        [
+         786,
+         786,
+         0
+        ],
+        [
+         61,
+         61,
+         0
+        ]
+       ],
+       "type_table": [
+        [
+         176832,
+         0,
+         0,
+         0
+        ],
+        [
+         17,
+         11073,
+         3,
+         15
+        ],
+        [
+         45,
+         0,
+         17347,
+         7
+        ],
+        [
+         99,
+         9,
+         20,
+         98100
+        ]
+       ]
+      }
+     },
+     "source": "GTCML; bp_add_1.m",
+     "definition": false,
+     "own_mixture": {
+      "mean": [
+       -6.557345516666162,
+       -4.169092589802798
+      ],
+      "sigma": [
+       1.6090868075879459,
+       0.5509324899870276
+      ],
+      "weight": [
+       0.39785746335328603,
+       0.6021425366467142
+      ],
+      "steps": 74,
+      "crossing": -5.114903543325803
+     },
+     "pairs": 46076309961,
+     "seconds": 5.26,
+     "changed_links": {
+      "distance_km": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "lag_days": [
+       0.035,
+       0.2632,
+       1.322,
+       37.8131,
+       897.5998
+      ],
+      "parent_magnitude": [
+       2.48,
+       2.69,
+       3.39,
+       4.44,
+       4.44
+      ],
+      "quantiles": [
+       0.05,
+       0.25,
+       0.5,
+       0.75,
+       0.95
+      ]
+     },
+     "changed_strong_links": {
+      "distance_km": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "lag_days": [
+       0.035,
+       0.2632,
+       1.322,
+       37.8131,
+       897.5998
+      ],
+      "parent_magnitude": [
+       2.48,
+       2.69,
+       3.39,
+       4.44,
+       4.44
+      ],
+      "quantiles": [
+       0.05,
+       0.25,
+       0.5,
+       0.75,
+       0.95
+      ]
+     }
+    },
+    "floor 10 m": {
+     "linked_events": 303566,
+     "changed_parents": 1482,
+     "changed_eta": 3200,
+     "left_without_parent": 0,
+     "at_thresholds": {
+      "mixture": {
+       "exact": {
+        "threshold_log10": -5.112563872787588,
+        "events": 303567,
+        "strong_links": 109336,
+        "singles": 176832,
+        "families": 17399,
+        "foreshocks": 11108,
+        "aftershocks": 98228,
+        "largest_family": 9917
+       },
+       "rule": {
+        "threshold_log10": -5.112563872787588,
+        "events": 303567,
+        "strong_links": 109298,
+        "singles": 176922,
+        "families": 17347,
+        "foreshocks": 11057,
+        "aftershocks": 98241,
+        "largest_family": 9970
+       },
+       "strong_links_changed": 1481,
+       "strong_links_lost": 38,
+       "strong_links_gained": 0,
+       "types_changed": 145,
+       "types_changed_in_one_family": 14,
+       "clustered_events": 126735,
+       "mainshock_changed": 185,
+       "families_broken": 97,
+       "large_families": 699,
+       "leaf_depth_changed": 11,
+       "mainshocks_by_magnitude": [
+        [
+         9075,
+         9075,
+         0
+        ],
+        [
+         786,
+         786,
+         0
+        ],
+        [
+         61,
+         61,
+         0
+        ]
+       ],
+       "type_table": [
+        [
+         176828,
+         2,
+         2,
+         0
+        ],
+        [
+         33,
+         11052,
+         6,
+         17
+        ],
+        [
+         42,
+         1,
+         17337,
+         19
+        ],
+        [
+         19,
+         2,
+         2,
+         98205
+        ]
+       ]
+      },
+      "refitted": {
+       "exact": {
+        "threshold_log10": -5.112563872787588,
+        "events": 303567,
+        "strong_links": 109336,
+        "singles": 176832,
+        "families": 17399,
+        "foreshocks": 11108,
+        "aftershocks": 98228,
+        "largest_family": 9917
+       },
+       "rule": {
+        "threshold_log10": -5.108273813919915,
+        "events": 303567,
+        "strong_links": 109526,
+        "singles": 176643,
+        "families": 17398,
+        "foreshocks": 11078,
+        "aftershocks": 98448,
+        "largest_family": 9979
+       },
+       "strong_links_changed": 1481,
+       "strong_links_lost": 37,
+       "strong_links_gained": 227,
+       "types_changed": 455,
+       "types_changed_in_one_family": 22,
+       "clustered_events": 126735,
+       "mainshock_changed": 237,
+       "families_broken": 216,
+       "large_families": 699,
+       "leaf_depth_changed": 11,
+       "mainshocks_by_magnitude": [
+        [
+         9075,
+         9070,
+         5
+        ],
+        [
+         786,
+         785,
+         1
+        ],
+        [
+         61,
+         61,
+         0
+        ]
+       ],
+       "type_table": [
+        [
+         176550,
+         31,
+         76,
+         175
+        ],
+        [
+         33,
+         11042,
+         6,
+         27
+        ],
+        [
+         42,
+         3,
+         17314,
+         40
+        ],
+        [
+         18,
+         2,
+         2,
+         98206
+        ]
+       ]
+      }
+     },
+     "source": "our choice, of the order of the best relative locations",
+     "definition": false,
+     "own_mixture": {
+      "mean": [
+       -6.545643333639134,
+       -4.1660404123666845
+      ],
+      "sigma": [
+       1.5205004699782634,
+       0.551069153321079
+      ],
+      "weight": [
+       0.3939293444915446,
+       0.6060706555084546
+      ],
+      "steps": 84,
+      "crossing": -5.108273813919915
+     },
+     "pairs": 46076309961,
+     "seconds": 5.285,
+     "changed_links": {
+      "distance_km": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "lag_days": [
+       0.0376,
+       0.3002,
+       3.625,
+       60.5484,
+       957.8186
+      ],
+      "parent_magnitude": [
+       2.47,
+       2.63,
+       3.08,
+       4.44,
+       4.44
+      ],
+      "quantiles": [
+       0.05,
+       0.25,
+       0.5,
+       0.75,
+       0.95
+      ]
+     },
+     "changed_strong_links": {
+      "distance_km": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "lag_days": [
+       0.0375,
+       0.2999,
+       3.622,
+       60.5114,
+       957.3682
+      ],
+      "parent_magnitude": [
+       2.47,
+       2.63,
+       3.08,
+       4.44,
+       4.44
+      ],
+      "quantiles": [
+       0.05,
+       0.25,
+       0.5,
+       0.75,
+       0.95
+      ]
+     }
+    },
+    "floor 100 m": {
+     "linked_events": 303566,
+     "changed_parents": 4181,
+     "changed_eta": 7442,
+     "left_without_parent": 0,
+     "at_thresholds": {
+      "mixture": {
+       "exact": {
+        "threshold_log10": -5.112563872787588,
+        "events": 303567,
+        "strong_links": 109336,
+        "singles": 176832,
+        "families": 17399,
+        "foreshocks": 11108,
+        "aftershocks": 98228,
+        "largest_family": 9917
+       },
+       "rule": {
+        "threshold_log10": -5.112563872787588,
+        "events": 303567,
+        "strong_links": 108308,
+        "singles": 178369,
+        "families": 16890,
+        "foreshocks": 10686,
+        "aftershocks": 97622,
+        "largest_family": 9928
+       },
+       "strong_links_changed": 3257,
+       "strong_links_lost": 1028,
+       "strong_links_gained": 0,
+       "types_changed": 1970,
+       "types_changed_in_one_family": 71,
+       "clustered_events": 126735,
+       "mainshock_changed": 1690,
+       "families_broken": 996,
+       "large_families": 699,
+       "leaf_depth_changed": 20,
+       "mainshocks_by_magnitude": [
+        [
+         9075,
+         9086,
+         11
+        ],
+        [
+         786,
+         786,
+         0
+        ],
+        [
+         61,
+         61,
+         0
+        ]
+       ],
+       "type_table": [
+        [
+         176796,
+         9,
+         27,
+         0
+        ],
+        [
+         327,
+         10596,
+         45,
+         140
+        ],
+        [
+         593,
+         9,
+         16760,
+         37
+        ],
+        [
+         653,
+         72,
+         58,
+         97445
+        ]
+       ]
+      },
+      "refitted": {
+       "exact": {
+        "threshold_log10": -5.112563872787588,
+        "events": 303567,
+        "strong_links": 109336,
+        "singles": 176832,
+        "families": 17399,
+        "foreshocks": 11108,
+        "aftershocks": 98228,
+        "largest_family": 9917
+       },
+       "rule": {
+        "threshold_log10": -5.10946987878323,
+        "events": 303567,
+        "strong_links": 108465,
+        "singles": 178177,
+        "families": 16925,
+        "foreshocks": 10702,
+        "aftershocks": 97763,
+        "largest_family": 9933
+       },
+       "strong_links_changed": 3257,
+       "strong_links_lost": 1022,
+       "strong_links_gained": 151,
+       "types_changed": 2170,
+       "types_changed_in_one_family": 72,
+       "clustered_events": 126735,
+       "mainshock_changed": 1719,
+       "families_broken": 1064,
+       "large_families": 699,
+       "leaf_depth_changed": 20,
+       "mainshocks_by_magnitude": [
+        [
+         9075,
+         9084,
+         13
+        ],
+        [
+         786,
+         785,
+         1
+        ],
+        [
+         61,
+         61,
+         0
+        ]
+       ],
+       "type_table": [
+        [
+         176610,
+         27,
+         77,
+         118
+        ],
+        [
+         327,
+         10591,
+         45,
+         145
+        ],
+        [
+         592,
+         11,
+         16746,
+         50
+        ],
+        [
+         648,
+         73,
+         57,
+         97450
+        ]
+       ]
+      }
+     },
+     "source": "Baiesi and Paczuski (2004), without their time cutoff of 180 s",
+     "definition": false,
+     "own_mixture": {
+      "mean": [
+       -6.555738876066111,
+       -4.165354252921615
+      ],
+      "sigma": [
+       1.4619224924591712,
+       0.5518128076850642
+      ],
+      "weight": [
+       0.38519500668960055,
+       0.6148049933104007
+      ],
+      "steps": 81,
+      "crossing": -5.10946987878323
+     },
+     "pairs": 46076309961,
+     "seconds": 5.277,
+     "changed_links": {
+      "distance_km": [
+       0.0,
+       0.0,
+       0.0,
+       0.0351,
+       0.0731
+      ],
+      "lag_days": [
+       0.1107,
+       3.0961,
+       60.023,
+       961.1398,
+       6204.0527
+      ],
+      "parent_magnitude": [
+       2.45,
+       2.62,
+       2.89,
+       3.51,
+       4.44
+      ],
+      "quantiles": [
+       0.05,
+       0.25,
+       0.5,
+       0.75,
+       0.95
+      ]
+     },
+     "changed_strong_links": {
+      "distance_km": [
+       0.0,
+       0.0,
+       0.0,
+       0.0108,
+       0.0615
+      ],
+      "lag_days": [
+       0.0816,
+       0.8195,
+       17.103,
+       179.9175,
+       1631.0175
+      ],
+      "parent_magnitude": [
+       2.45,
+       2.6,
+       2.88,
+       3.62,
+       4.44
+      ],
+      "quantiles": [
+       0.05,
+       0.25,
+       0.5,
+       0.75,
+       0.95
+      ]
+     }
+    },
+    "noise 1e-5 degrees": {
+     "linked_events": 303566,
+     "changed_parents": 1586,
+     "changed_eta": 303566,
+     "left_without_parent": 0,
+     "at_thresholds": {
+      "mixture": {
+       "exact": {
+        "threshold_log10": -5.112563872787588,
+        "events": 303567,
+        "strong_links": 109336,
+        "singles": 176832,
+        "families": 17399,
+        "foreshocks": 11108,
+        "aftershocks": 98228,
+        "largest_family": 9917
+       },
+       "rule": {
+        "threshold_log10": -5.112563872787588,
+        "events": 303567,
+        "strong_links": 109328,
+        "singles": 176851,
+        "families": 17388,
+        "foreshocks": 11104,
+        "aftershocks": 98224,
+        "largest_family": 9944
+       },
+       "strong_links_changed": 1411,
+       "strong_links_lost": 30,
+       "strong_links_gained": 22,
+       "types_changed": 130,
+       "types_changed_in_one_family": 12,
+       "clustered_events": 126735,
+       "mainshock_changed": 119,
+       "families_broken": 75,
+       "large_families": 699,
+       "leaf_depth_changed": 10,
+       "mainshocks_by_magnitude": [
+        [
+         9075,
+         9075,
+         0
+        ],
+        [
+         786,
+         786,
+         0
+        ],
+        [
+         61,
+         61,
+         0
+        ]
+       ],
+       "type_table": [
+        [
+         176797,
+         6,
+         12,
+         17
+        ],
+        [
+         11,
+         11084,
+         3,
+         10
+        ],
+        [
+         19,
+         1,
+         17369,
+         10
+        ],
+        [
+         24,
+         13,
+         4,
+         98187
+        ]
+       ]
+      },
+      "refitted": {
+       "exact": {
+        "threshold_log10": -5.112563872787588,
+        "events": 303567,
+        "strong_links": 109336,
+        "singles": 176832,
+        "families": 17399,
+        "foreshocks": 11108,
+        "aftershocks": 98228,
+        "largest_family": 9917
+       },
+       "rule": {
+        "threshold_log10": -5.112741394628271,
+        "events": 303567,
+        "strong_links": 109324,
+        "singles": 176858,
+        "families": 17385,
+        "foreshocks": 11104,
+        "aftershocks": 98220,
+        "largest_family": 9944
+       },
+       "strong_links_changed": 1411,
+       "strong_links_lost": 32,
+       "strong_links_gained": 20,
+       "types_changed": 131,
+       "types_changed_in_one_family": 12,
+       "clustered_events": 126735,
+       "mainshock_changed": 121,
+       "families_broken": 76,
+       "large_families": 699,
+       "leaf_depth_changed": 10,
+       "mainshocks_by_magnitude": [
+        [
+         9075,
+         9075,
+         0
+        ],
+        [
+         786,
+         786,
+         0
+        ],
+        [
+         61,
+         61,
+         0
+        ]
+       ],
+       "type_table": [
+        [
+         176800,
+         6,
+         11,
+         15
+        ],
+        [
+         11,
+         11084,
+         3,
+         10
+        ],
+        [
+         21,
+         1,
+         17367,
+         10
+        ],
+        [
+         26,
+         13,
+         4,
+         98185
+        ]
+       ]
+      }
+     },
+     "source": "normal noise added to the coordinates: StatSei.jl",
+     "definition": false,
+     "own_mixture": {
+      "mean": [
+       -6.550099601949825,
+       -4.168479398345459
+      ],
+      "sigma": [
+       1.609165666105625,
+       0.550363457539649
+      ],
+      "weight": [
+       0.3987182615472764,
+       0.6012817384527223
+      ],
+      "steps": 61,
+      "crossing": -5.112741394628271
+     },
+     "pairs": 46076309961,
+     "seconds": 5.362,
+     "changed_links": {
+      "distance_km": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       7.0024
+      ],
+      "lag_days": [
+       0.032,
+       0.2835,
+       3.3131,
+       76.3423,
+       1213.3074
+      ],
+      "parent_magnitude": [
+       2.48,
+       2.76,
+       3.53,
+       4.44,
+       4.44
+      ],
+      "quantiles": [
+       0.05,
+       0.25,
+       0.5,
+       0.75,
+       0.95
+      ]
+     },
+     "changed_strong_links": {
+      "distance_km": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0862
+      ],
+      "lag_days": [
+       0.032,
+       0.2605,
+       1.7891,
+       40.1223,
+       894.5155
+      ],
+      "parent_magnitude": [
+       2.48,
+       2.73,
+       3.55,
+       4.44,
+       4.44
+      ],
+      "quantiles": [
+       0.05,
+       0.25,
+       0.5,
+       0.75,
+       0.95
+      ]
+     }
+    }
+   }
+  }
+ },
+ "environment": {
+  "python": "3.10.11",
+  "numpy": "1.24.3",
+  "numba": "0.57.1",
+  "llvm": "14.0.6",
+  "system": "Windows-10-10.0.26100-SP0, build 26300",
+  "processor": "AMD Ryzen 5 5600G with Radeon Graphics",
+  "cores": 6,
+  "threads": 12,
+  "memory_gib": 31.9
+ },
+ "sources": {
+  "experiments/audit.py": "41f31c81a8270755a33228d8cee0710fe5dd1527505d33746c74f8762138798f",
+  "experiments/browser.html": "d0dc262af1bbf1fd03b430e6245d21604c801547812378a5f1a6a25046896a44",
+  "experiments/card.py": "a1bd37e6e2b299493b613a2c7810576ffffaca1aaba4751e9427f9ed7f6df5f4",
+  "experiments/cell.cjs": "cfd05f9478e10844ba007d551510a9bf5635fe9e5ea246629293cf32d0539420",
+  "experiments/cell.py": "88309fb52d224c8d95a649222936f2823e484819ade6e3b0629c69dabf2ac318",
+  "experiments/common.py": "d80a1d03270f61485b7535a86b4c594b5667fd033829bc4d3417b5d4e7a97439",
+  "experiments/decide.py": "9ba625af4b2b00e9d06118bf18e160932cc1ca3b879c87857eabb5b8dce9b670",
+  "experiments/execute.py": "55c85669e9afd53892cba3dda9a0abdf2d9e66b3191bf45ca8ffe4b2796705a4",
+  "experiments/figures.py": "70571ece89b9403ff98ddf690fc4cc2c48c283cb41720d6535d25a1df1b0b836",
+  "experiments/freeze.py": "03e30103126f4f9b2aa13c3aa083a0f48af4b6b99659bbfe1092d67f732b32c0",
+  "experiments/javascript.py": "94af228d2b4a104b5160145643eebdf5e6d38fa2974e257a69f3b7652ec3f22d",
+  "experiments/library-errors.cjs": "a87e00230b2d854dd33eaa27ce57f51fb9475b70a5153de1745aa314f6695bb8",
+  "experiments/library_errors.py": "1c1dd0f725bc32127e1fbc0d6e7efee20e9c6725792a0c00b33a5300b9e53565",
+  "experiments/measure.js": "1394d876247fa0ce379b9b0fab84d84ae8a7162b26e78b30113652ed248390b0",
+  "experiments/object_code.py": "b20e51cf1be2b1576ef47d4e46088f4b6840e28b7727de25bf9d4a10f2519873",
+  "experiments/plans.py": "206c845af303547f87af1145c3ec10ef674b78bf565e41cefda54c1aac78e829",
+  "experiments/published_counts.py": "14bc74a34a027c68b2cd5f9c2cac2fdef38000072445ca5726f9f869541a8adb",
+  "experiments/published_engines.cjs": "e8a9d4729c50df38200a95d15e53fe44a0789e7c007c456e1b2d55b65d6d5d4b",
+  "experiments/published_engines.py": "58daae95aa703012916d5f9966efa14c2442539a3fd5dd1b8a3faebb22605ad2",
+  "experiments/repeated.py": "cf4ad2fd5884c52752e713c03d2ac639341684598aa5accb5d8f52e2f1f8aca6",
+  "experiments/summarise.py": "0fe8e7df32d54b65bc4bccf44ec0d1075cedf384e586647cc63fceb993c2c459",
+  "experiments/synthetic.py": "7406534056de91bd24a2122f71c2a70968fce6246721159f3fa3daff6609304a",
+  "experiments/tune.py": "67648fe5eacdba30dfac9d17438d34eaf747acc59d3b330a8db3564d9e5b9164",
+  "js/exact-parent.js": "bab0566ef0fec1399c811429573e8bbcee2fcb19e5aa202411a149a6bb410b93",
+  "python/baselines/__init__.py": "52241d12068323d70eadc41fd52181defaa02c6a50fb91d0e253e3b3ff695a28",
+  "python/baselines/rules.py": "d5979c573ede4eb4e9184aca2f279252a13a745b455038848c4d75a8858822b6",
+  "python/baselines/run.py": "02a0ae8a5da0ace7218c836cd1a68c8d00e36a5cb8e966abc5706a3ecb4465dc",
+  "python/baselines/structures.py": "3616f1f38308a5bf20f03a4a8a94eb214dd06702d202e8ded22dbdd65111c328",
+  "python/exact_parent/__init__.py": "34192a3300e769637c9d153586064b5796818657e735b706d26bf31e82ba5e48",
+  "python/exact_parent/api.py": "9b674e6e2fa05c3d49b525e32fba02bd58837e5dffd89ca53ab23378b95eefca",
+  "python/exact_parent/arithmetic.py": "6d2f14200750a66ad1c543dfa6feff2ea7908599bcde16112ec575794cc9d96e",
+  "python/exact_parent/clusters.py": "8b8e1a11001e6679e7d70c9f22e0f006337dead7bc3cf3f74ada0a1a3cad9433",
+  "python/exact_parent/scan.py": "2d96da4c3ebf18e87ac401f63f4f1d12e46e9439fc42e9f982c8e5aaaa1b114a",
+  "python/exact_parent/tree.py": "871990738cdd8c3b493dce9788d393716359b3fc7114a0691565bb3e19a98d6a"
+ },
+ "utc": "2026-12-24T21:43:58Z",
+ "mixture": {
+  "mean": [
+   -6.555128972712207,
+   -4.166911997005195
+  ],
+  "sigma": [
+   1.4318842155867613,
+   0.5539348974524669
+  ],
+  "weight": [
+   0.3790350956731025,
+   0.6209649043268946
+  ],
+  "steps": 99,
+  "crossing": -5.112563872787588
+ }
+}

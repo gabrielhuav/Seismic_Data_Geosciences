@@ -1,0 +1,333 @@
+{
+ "catalogue": "usgs-m35",
+ "smallest_magnitude": 3.5,
+ "events": 3943,
+ "background": [
+  3,
+  5.0
+ ],
+ "share": {
+  "apart": 0.5515602672363223,
+  "study": 0.5515593105540808
+ },
+ "law": {
+  "apart": [
+   1.7308398930708124,
+   1.0742715224471482,
+   0.01085549155860779,
+   1.0710108660332092,
+   5.183255220333502,
+   0.49025692166422685,
+   0.7810326507907681
+  ],
+  "study": [
+   1.730845431691566,
+   1.0742710645954605,
+   0.010855419031571464,
+   1.0710097091664759,
+   5.183258323510753,
+   0.49025704977797935,
+   0.7810329010142006
+  ]
+ },
+ "left_out": [
+  "50 km, matched",
+  "300 days and 50 km, matched"
+ ],
+ "limits": {
+  "30 days, matched": {
+   "change_percent": {
+    "apart": 16.47407504808285,
+    "study": 16.474238285976938
+   },
+   "pairs": {
+    "apart": 227944,
+    "study": 227944
+   },
+   "turns": 11,
+   "last_mean_change_of_the_shares": 1.6633432487823309e-10,
+   "q_at_the_edge_in_the_study": false
+  },
+  "100 days, matched": {
+   "change_percent": {
+    "apart": 10.871228035793079,
+    "study": 10.871366781926506
+   },
+   "pairs": {
+    "apart": 543789,
+    "study": 543789
+   },
+   "turns": 11,
+   "last_mean_change_of_the_shares": 2.6506046155786005e-10,
+   "q_at_the_edge_in_the_study": false
+  },
+  "300 days, matched": {
+   "change_percent": {
+    "apart": 6.314449492818142,
+    "study": 6.314562707395632
+   },
+   "pairs": {
+    "apart": 1353636,
+    "study": 1353636
+   },
+   "turns": 12,
+   "last_mean_change_of_the_shares": 7.342451646550835e-10,
+   "q_at_the_edge_in_the_study": false
+  },
+  "1000 days, matched": {
+   "change_percent": {
+    "apart": 2.259023388121051,
+    "study": 2.259039744078817
+   },
+   "pairs": {
+    "apart": 3687357,
+    "study": 3687357
+   },
+   "turns": 13,
+   "last_mean_change_of_the_shares": 6.187564534432128e-10,
+   "q_at_the_edge_in_the_study": false
+  },
+  "3000 days, matched": {
+   "change_percent": {
+    "apart": -0.04497850627592781,
+    "study": -0.0445750835937786
+   },
+   "pairs": {
+    "apart": 7605858,
+    "study": 7605859
+   },
+   "turns": 10,
+   "last_mean_change_of_the_shares": 6.878378562054017e-10,
+   "q_at_the_edge_in_the_study": false
+  },
+  "300 days, whole": {
+   "change_percent": {
+    "apart": 14.06112283104546,
+    "study": 14.061039071287396
+   },
+   "pairs": {
+    "apart": 1353636,
+    "study": 1353636
+   },
+   "turns": 13,
+   "last_mean_change_of_the_shares": 7.567582189395423e-10,
+   "q_at_the_edge_in_the_study": false
+  },
+  "1000 days, whole": {
+   "change_percent": {
+    "apart": 7.946359167741313,
+    "study": 7.9464344022475375
+   },
+   "pairs": {
+    "apart": 3687357,
+    "study": 3687357
+   },
+   "turns": 13,
+   "last_mean_change_of_the_shares": 7.633226730381181e-10,
+   "q_at_the_edge_in_the_study": false
+  },
+  "3000 days, whole": {
+   "change_percent": {
+    "apart": 0.2311555488495154,
+    "study": 0.23112607536943663
+   },
+   "pairs": {
+    "apart": 7605858,
+    "study": 7605859
+   },
+   "turns": 11,
+   "last_mean_change_of_the_shares": 7.558290279567862e-10,
+   "q_at_the_edge_in_the_study": false
+  },
+  "25 km, matched": {
+   "change_percent": {
+    "apart": 10.118670635385785,
+    "study": 10.125827379781605
+   },
+   "pairs": {
+    "apart": 80746,
+    "study": 80746
+   },
+   "turns": 23,
+   "last_mean_change_of_the_shares": 1.449206387997533e-10,
+   "q_at_the_edge_in_the_study": true
+  },
+  "100 km, matched": {
+   "change_percent": {
+    "apart": -0.293906973587299,
+    "study": -0.2935651760587743
+   },
+   "pairs": {
+    "apart": 572607,
+    "study": 572607
+   },
+   "turns": 14,
+   "last_mean_change_of_the_shares": 5.502191388713262e-10,
+   "q_at_the_edge_in_the_study": false
+  },
+  "200 km, matched": {
+   "change_percent": {
+    "apart": -0.2970385826517319,
+    "study": -0.2967262746080057
+   },
+   "pairs": {
+    "apart": 1352835,
+    "study": 1352835
+   },
+   "turns": 13,
+   "last_mean_change_of_the_shares": 5.776094731285178e-10,
+   "q_at_the_edge_in_the_study": false
+  },
+  "400 km, matched": {
+   "change_percent": {
+    "apart": 0.001171008094513759,
+    "study": 0.0014856477864588769
+   },
+   "pairs": {
+    "apart": 2591227,
+    "study": 2591227
+   },
+   "turns": 12,
+   "last_mean_change_of_the_shares": 4.024259142968956e-10,
+   "q_at_the_edge_in_the_study": false
+  },
+  "50 lengths, whole": {
+   "change_percent": {
+    "apart": 2.848007254202134,
+    "study": 2.8479906845528147
+   },
+   "pairs": {
+    "apart": 484983,
+    "study": 484983
+   },
+   "turns": 13,
+   "last_mean_change_of_the_shares": 8.645699585907308e-10,
+   "q_at_the_edge_in_the_study": false
+  },
+  "100 lengths, whole": {
+   "change_percent": {
+    "apart": 1.4448040636261927,
+    "study": 1.4447637949577707
+   },
+   "pairs": {
+    "apart": 1047852,
+    "study": 1047852
+   },
+   "turns": 13,
+   "last_mean_change_of_the_shares": 7.20968880755825e-10,
+   "q_at_the_edge_in_the_study": false
+  },
+  "1000 lengths, whole": {
+   "change_percent": {
+    "apart": 0.03417932670153334,
+    "study": 0.03444887120143125
+   },
+   "pairs": {
+    "apart": 5144651,
+    "study": 5144651
+   },
+   "turns": 10,
+   "last_mean_change_of_the_shares": 6.182179153480117e-10,
+   "q_at_the_edge_in_the_study": false
+  },
+  "100 km, whole": {
+   "change_percent": {
+    "apart": 2.927515114241719,
+    "study": 2.927428833713863
+   },
+   "pairs": {
+    "apart": 572607,
+    "study": 572607
+   },
+   "turns": 14,
+   "last_mean_change_of_the_shares": 5.602448058610889e-10,
+   "q_at_the_edge_in_the_study": false
+  },
+  "100 lengths, matched": {
+   "change_percent": {
+    "apart": 0.12189159098923152,
+    "study": 0.12197838157286256
+   },
+   "pairs": {
+    "apart": 1047852,
+    "study": 1047852
+   },
+   "turns": 12,
+   "last_mean_change_of_the_shares": 4.5668581360536715e-10,
+   "q_at_the_edge_in_the_study": false
+  },
+  "2.5 lengths, matched": {
+   "change_percent": {
+    "apart": 36.97558382331396,
+    "study": 36.97558939811303
+   },
+   "pairs": {
+    "apart": 8673,
+    "study": 8673
+   },
+   "turns": 12,
+   "last_mean_change_of_the_shares": 5.254165203713862e-10,
+   "q_at_the_edge_in_the_study": false
+  },
+  "34 to 200 km, twice, whole": {
+   "change_percent": {
+    "apart": 3.350201453768431,
+    "study": 3.350169795523783
+   },
+   "pairs": {
+    "apart": 375858,
+    "study": 375858
+   },
+   "turns": 13,
+   "last_mean_change_of_the_shares": 5.346776007901054e-10,
+   "q_at_the_edge_in_the_study": false
+  },
+  "300 days and 100 km, matched": {
+   "change_percent": {
+    "apart": 5.740167429533183,
+    "study": 5.740266622358425
+   },
+   "pairs": {
+    "apart": 179670,
+    "study": 179670
+   },
+   "turns": 12,
+   "last_mean_change_of_the_shares": 6.938076600618428e-10,
+   "q_at_the_edge_in_the_study": false
+  },
+  "500 days and 120 km, whole": {
+   "change_percent": {
+    "apart": 13.03282281042517,
+    "study": 13.032770656442993
+   },
+   "pairs": {
+    "apart": 281632,
+    "study": 281632
+   },
+   "turns": 13,
+   "last_mean_change_of_the_shares": 8.009366114884648e-10,
+   "q_at_the_edge_in_the_study": false
+  }
+ },
+ "largest_difference_of_a_change": {
+  "q inside its range": 0.0004034226821492126,
+  "q at the edge": 0.007156744395819814
+ },
+ "utc": "2026-12-23T14:07:16Z",
+ "environment": {
+  "python": "3.10.11",
+  "numpy": "1.24.3",
+  "scipy": "1.11.2",
+  "numba": "0.57.1",
+  "torch": "2.0.1+cu118",
+  "card": "NVIDIA GeForce RTX 2060 SUPER, 621.47"
+ },
+ "sources": {
+  "python/card.py": "9057fab6f2187340a1e8222a34948d3cacd96eae04398f3c7a928f1d345e6ad7",
+  "python/model.py": "2d5f2590c2cdbfb4a85d19957e9d433ec220c0cedc5aaea61285c68e4c8d6aec",
+  "experiments/common.py": "0be054b348c2da5e8878c86276aee9d34d6526336523088d5e34ac31abc26fa0",
+  "experiments/decide.py": "e391454d431f00ee7f02605b000b98d8f9f1dd0c22c7197b584cbcf6750ab890",
+  "experiments/freeze.py": "1211a9337228fbe338cc006ec680ecb054f440b70f568ab64c1ec13883721edf",
+  "experiments/run.py": "b408da6735f2aed6d4ec7616af092435a3966108136bd950442371ee0cf2f334"
+ }
+}

@@ -1,0 +1,356 @@
+{
+ "catalogue": "ssn-m45",
+ "smallest_magnitude": 4.5,
+ "events": 1780,
+ "background": [
+  3,
+  5.0
+ ],
+ "share": {
+  "apart": 0.6346607727741558,
+  "study": 0.6346615850803173
+ },
+ "law": {
+  "apart": [
+   1.2652120870913608,
+   1.2095780567428536,
+   0.026332908725899485,
+   1.103315101345656,
+   7.242502262199854,
+   0.457063920257822,
+   0.8671991992518823
+  ],
+  "study": [
+   1.2652071544545185,
+   1.2095786933448474,
+   0.026333111663904653,
+   1.1033165132149767,
+   7.242507343847136,
+   0.4570642093914135,
+   0.8672005452464537
+  ]
+ },
+ "left_out": [],
+ "limits": {
+  "30 days, matched": {
+   "change_percent": {
+    "apart": 11.96018237940104,
+    "study": 11.960006790388267
+   },
+   "pairs": {
+    "apart": 46571,
+    "study": 46571
+   },
+   "turns": 10,
+   "last_mean_change_of_the_shares": 2.2916473500427566e-10,
+   "q_at_the_edge_in_the_study": false
+  },
+  "100 days, matched": {
+   "change_percent": {
+    "apart": 8.040377512671038,
+    "study": 8.040189811610588
+   },
+   "pairs": {
+    "apart": 110753,
+    "study": 110753
+   },
+   "turns": 11,
+   "last_mean_change_of_the_shares": 2.652886557361765e-10,
+   "q_at_the_edge_in_the_study": false
+  },
+  "300 days, matched": {
+   "change_percent": {
+    "apart": 4.0708213844337315,
+    "study": 4.070622653006772
+   },
+   "pairs": {
+    "apart": 283181,
+    "study": 283181
+   },
+   "turns": 12,
+   "last_mean_change_of_the_shares": 2.0734518227419366e-10,
+   "q_at_the_edge_in_the_study": false
+  },
+  "1000 days, matched": {
+   "change_percent": {
+    "apart": 1.5639322422434043,
+    "study": 1.5636740643419245
+   },
+   "pairs": {
+    "apart": 784386,
+    "study": 784386
+   },
+   "turns": 12,
+   "last_mean_change_of_the_shares": 3.7923458219598526e-10,
+   "q_at_the_edge_in_the_study": false
+  },
+  "3000 days, matched": {
+   "change_percent": {
+    "apart": 0.017953253736013863,
+    "study": 0.017930549024547382
+   },
+   "pairs": {
+    "apart": 1556056,
+    "study": 1556057
+   },
+   "turns": 10,
+   "last_mean_change_of_the_shares": 3.302821014824035e-10,
+   "q_at_the_edge_in_the_study": false
+  },
+  "300 days, whole": {
+   "change_percent": {
+    "apart": 9.382764308806868,
+    "study": 9.382535127335089
+   },
+   "pairs": {
+    "apart": 283181,
+    "study": 283181
+   },
+   "turns": 12,
+   "last_mean_change_of_the_shares": 2.600418276530595e-10,
+   "q_at_the_edge_in_the_study": false
+  },
+  "1000 days, whole": {
+   "change_percent": {
+    "apart": 5.437284163782885,
+    "study": 5.437072247603658
+   },
+   "pairs": {
+    "apart": 784386,
+    "study": 784386
+   },
+   "turns": 12,
+   "last_mean_change_of_the_shares": 2.7714791820586056e-10,
+   "q_at_the_edge_in_the_study": false
+  },
+  "3000 days, whole": {
+   "change_percent": {
+    "apart": 0.17280096875971207,
+    "study": 0.17254045356327463
+   },
+   "pairs": {
+    "apart": 1556056,
+    "study": 1556057
+   },
+   "turns": 10,
+   "last_mean_change_of_the_shares": 8.327204915483282e-10,
+   "q_at_the_edge_in_the_study": false
+  },
+  "25 km, matched": {
+   "change_percent": {
+    "apart": 7.51296683773095,
+    "study": 7.512729369399529
+   },
+   "pairs": {
+    "apart": 19177,
+    "study": 19177
+   },
+   "turns": 13,
+   "last_mean_change_of_the_shares": 4.183992523414742e-10,
+   "q_at_the_edge_in_the_study": false
+  },
+  "50 km, matched": {
+   "change_percent": {
+    "apart": 1.4556349425908222,
+    "study": 1.4556077070582818
+   },
+   "pairs": {
+    "apart": 53547,
+    "study": 53547
+   },
+   "turns": 12,
+   "last_mean_change_of_the_shares": 4.000700245570316e-10,
+   "q_at_the_edge_in_the_study": false
+  },
+  "100 km, matched": {
+   "change_percent": {
+    "apart": -0.09265057114993258,
+    "study": -0.09268760780472007
+   },
+   "pairs": {
+    "apart": 143666,
+    "study": 143666
+   },
+   "turns": 12,
+   "last_mean_change_of_the_shares": 4.839421241300808e-10,
+   "q_at_the_edge_in_the_study": false
+  },
+  "200 km, matched": {
+   "change_percent": {
+    "apart": -0.16703773116252263,
+    "study": -0.1670479876720976
+   },
+   "pairs": {
+    "apart": 350606,
+    "study": 350606
+   },
+   "turns": 11,
+   "last_mean_change_of_the_shares": 9.620522019950818e-10,
+   "q_at_the_edge_in_the_study": false
+  },
+  "400 km, matched": {
+   "change_percent": {
+    "apart": -0.1343485465251204,
+    "study": -0.13462962143718782
+   },
+   "pairs": {
+    "apart": 662040,
+    "study": 662040
+   },
+   "turns": 11,
+   "last_mean_change_of_the_shares": 4.27631551343264e-10,
+   "q_at_the_edge_in_the_study": false
+  },
+  "50 lengths, whole": {
+   "change_percent": {
+    "apart": 0.8727778754741955,
+    "study": 0.8725139381920988
+   },
+   "pairs": {
+    "apart": 203778,
+    "study": 203778
+   },
+   "turns": 12,
+   "last_mean_change_of_the_shares": 3.7394686036973454e-10,
+   "q_at_the_edge_in_the_study": false
+  },
+  "100 lengths, whole": {
+   "change_percent": {
+    "apart": 0.26078041601815816,
+    "study": 0.2604985900496404
+   },
+   "pairs": {
+    "apart": 427052,
+    "study": 427052
+   },
+   "turns": 11,
+   "last_mean_change_of_the_shares": 3.3094890314878066e-10,
+   "q_at_the_edge_in_the_study": false
+  },
+  "1000 lengths, whole": {
+   "change_percent": {
+    "apart": 0.00033286643663643645,
+    "study": 0.00014396800174232283
+   },
+   "pairs": {
+    "apart": 1445019,
+    "study": 1445019
+   },
+   "turns": 7,
+   "last_mean_change_of_the_shares": 7.13344364553942e-10,
+   "q_at_the_edge_in_the_study": false
+  },
+  "100 km, whole": {
+   "change_percent": {
+    "apart": 1.7950822671573219,
+    "study": 1.7948084916557416
+   },
+   "pairs": {
+    "apart": 143666,
+    "study": 143666
+   },
+   "turns": 12,
+   "last_mean_change_of_the_shares": 5.007463105550814e-10,
+   "q_at_the_edge_in_the_study": false
+  },
+  "100 lengths, matched": {
+   "change_percent": {
+    "apart": -0.19284516508246696,
+    "study": -0.1929078295501374
+   },
+   "pairs": {
+    "apart": 427052,
+    "study": 427052
+   },
+   "turns": 11,
+   "last_mean_change_of_the_shares": 3.7289952938238906e-10,
+   "q_at_the_edge_in_the_study": false
+  },
+  "2.5 lengths, matched": {
+   "change_percent": {
+    "apart": 19.77430056958742,
+    "study": 19.785673469166774
+   },
+   "pairs": {
+    "apart": 4236,
+    "study": 4236
+   },
+   "turns": 12,
+   "last_mean_change_of_the_shares": 9.287689670056103e-10,
+   "q_at_the_edge_in_the_study": true
+  },
+  "34 to 200 km, twice, whole": {
+   "change_percent": {
+    "apart": 1.696363477813101,
+    "study": 1.6961236662486945
+   },
+   "pairs": {
+    "apart": 98263,
+    "study": 98263
+   },
+   "turns": 12,
+   "last_mean_change_of_the_shares": 6.870059147421063e-10,
+   "q_at_the_edge_in_the_study": false
+  },
+  "300 days and 50 km, matched": {
+   "change_percent": {
+    "apart": 5.4039553868979295,
+    "study": 5.40373180003797
+   },
+   "pairs": {
+    "apart": 18279,
+    "study": 18279
+   },
+   "turns": 11,
+   "last_mean_change_of_the_shares": 2.7769310891845675e-10,
+   "q_at_the_edge_in_the_study": false
+  },
+  "300 days and 100 km, matched": {
+   "change_percent": {
+    "apart": 4.037798543881266,
+    "study": 4.037565326708337
+   },
+   "pairs": {
+    "apart": 42439,
+    "study": 42439
+   },
+   "turns": 12,
+   "last_mean_change_of_the_shares": 2.1472707681326925e-10,
+   "q_at_the_edge_in_the_study": false
+  },
+  "500 days and 120 km, whole": {
+   "change_percent": {
+    "apart": 8.55250771044016,
+    "study": 8.552277697830979
+   },
+   "pairs": {
+    "apart": 70013,
+    "study": 70013
+   },
+   "turns": 11,
+   "last_mean_change_of_the_shares": 9.562242241505034e-10,
+   "q_at_the_edge_in_the_study": false
+  }
+ },
+ "largest_difference_of_a_change": {
+  "q inside its range": 0.0002818259685177793,
+  "q at the edge": 0.011372899579352946
+ },
+ "utc": "2026-12-23T13:39:16Z",
+ "environment": {
+  "python": "3.10.11",
+  "numpy": "1.24.3",
+  "scipy": "1.11.2",
+  "numba": "0.57.1",
+  "torch": "2.0.1+cu118",
+  "card": "NVIDIA GeForce RTX 2060 SUPER, 621.47"
+ },
+ "sources": {
+  "python/card.py": "9057fab6f2187340a1e8222a34948d3cacd96eae04398f3c7a928f1d345e6ad7",
+  "python/model.py": "2d5f2590c2cdbfb4a85d19957e9d433ec220c0cedc5aaea61285c68e4c8d6aec",
+  "experiments/common.py": "0be054b348c2da5e8878c86276aee9d34d6526336523088d5e34ac31abc26fa0",
+  "experiments/decide.py": "e391454d431f00ee7f02605b000b98d8f9f1dd0c22c7197b584cbcf6750ab890",
+  "experiments/freeze.py": "1211a9337228fbe338cc006ec680ecb054f440b70f568ab64c1ec13883721edf",
+  "experiments/run.py": "b408da6735f2aed6d4ec7616af092435a3966108136bd950442371ee0cf2f334"
+ }
+}

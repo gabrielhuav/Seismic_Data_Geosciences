@@ -1,0 +1,83 @@
+{
+ "catalogue": "scsn-hs2011",
+ "part": "second part",
+ "events": 5437,
+ "days": 5567.761403587963,
+ "largest magnitudes": [
+  7.2,
+  7.1,
+  6.48
+ ],
+ "b_value": 0.9982050759173967,
+ "complete": {
+  "alpha": 1.2802016514376617,
+  "p": 1.0658023859205816,
+  "background_share": 0.28678421203870114,
+  "log_likelihood": -43551.667511422194,
+  "sound": true
+ },
+ "forms": {
+  "own law after 10 days": {
+   "alpha": 1.4086482475057331,
+   "error of alpha": 0.0275116314958551,
+   "alpha of the old pairs": 0.4306666927974907,
+   "error of alpha of the old pairs": 0.12325119077088177,
+   "p of the old pairs": 1.2091128786627987,
+   "background_share": 0.2917713551756928,
+   "gain_on_the_fitted_events": 110.64056860308483,
+   "expected": [
+    2796.1599027425445,
+    1054.4794676445558
+   ],
+   "at_the_edge": false,
+   "converged": true
+  },
+  "own law after 100 days": {
+   "alpha": 1.3267612953931984,
+   "error of alpha": 0.02789493772532485,
+   "alpha of the old pairs": 0.0010707042156459334,
+   "error of alpha of the old pairs": 0.2767870289908417,
+   "p of the old pairs": 1.136908917306824,
+   "background_share": 0.28963715045430427,
+   "gain_on_the_fitted_events": 56.73907431108091,
+   "expected": [
+    3434.0024926886617,
+    428.24722635665745
+   ],
+   "at_the_edge": false,
+   "converged": true
+  },
+  "own law after 300 days": {
+   "alpha": 1.3037452968375343,
+   "error of alpha": 0.028016765412385115,
+   "alpha of the old pairs": -0.00874129234545003,
+   "error of alpha of the old pairs": 0.3836570292521279,
+   "p of the old pairs": 1.1672649360099943,
+   "background_share": 0.29165958008714965,
+   "gain_on_the_fitted_events": 27.564185647577688,
+   "expected": [
+    3630.8407746983444,
+    220.40631259885183
+   ],
+   "at_the_edge": false,
+   "converged": true
+  }
+ },
+ "utc": "2026-12-25T08:07:14Z",
+ "environment": {
+  "python": "3.10.11",
+  "numpy": "1.24.3",
+  "scipy": "1.11.2",
+  "numba": "0.57.1",
+  "torch": "2.0.1+cu118",
+  "card": "NVIDIA GeForce RTX 2060 SUPER, 621.47"
+ },
+ "sources": {
+  "python/card.py": "9057fab6f2187340a1e8222a34948d3cacd96eae04398f3c7a928f1d345e6ad7",
+  "python/model.py": "2d5f2590c2cdbfb4a85d19957e9d433ec220c0cedc5aaea61285c68e4c8d6aec",
+  "experiments/common.py": "0be054b348c2da5e8878c86276aee9d34d6526336523088d5e34ac31abc26fa0",
+  "experiments/decide.py": "e391454d431f00ee7f02605b000b98d8f9f1dd0c22c7197b584cbcf6750ab890",
+  "experiments/freeze.py": "1211a9337228fbe338cc006ec680ecb054f440b70f568ab64c1ec13883721edf",
+  "experiments/run.py": "b408da6735f2aed6d4ec7616af092435a3966108136bd950442371ee0cf2f334"
+ }
+}

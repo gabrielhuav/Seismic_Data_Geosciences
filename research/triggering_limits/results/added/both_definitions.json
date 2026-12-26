@@ -1,0 +1,768 @@
+{
+ "catalogues": {
+  "scsn-hs2011": {
+   "smallest_magnitude": 2.5,
+   "events": 39730,
+   "threshold_log10": -4.737167937587079,
+   "share_without_a_strong_link": 0.3464384596023156,
+   "background_share": 0.2279657180280081,
+   "exact": {
+    "threshold_log10": -4.737167937587079,
+    "events": 39730,
+    "strong_links": 25966,
+    "singles": 11458,
+    "families": 2306,
+    "foreshocks": 2731,
+    "aftershocks": 23235,
+    "largest_family": 5258
+   },
+   "limits": {
+    "25 km, matched": {
+     "nearest_neighbour": {
+      "same_origin": 0.9440724893027939,
+      "change_percent": 5.071200232490547,
+      "parents_changed": 0.22741574164967657,
+      "strong_links_changed": 0.08557344219363783,
+      "types_changed": 0.07920966524037251
+     },
+     "triggering_model": {
+      "same_origin": 0.9616159073747798,
+      "change_percent": 1.2695371534640287
+     }
+    },
+    "50 km, matched": {
+     "nearest_neighbour": {
+      "same_origin": 0.9794613642084068,
+      "change_percent": 2.9351932577738937,
+      "parents_changed": 0.15635933449117773,
+      "strong_links_changed": 0.03142571054455827,
+      "types_changed": 0.01719103951673798
+     },
+     "triggering_model": {
+      "same_origin": 0.9755600302038762,
+      "change_percent": -0.238884227373104
+     }
+    },
+    "100 km, matched": {
+     "nearest_neighbour": {
+      "same_origin": 0.9915177447772464,
+      "change_percent": 1.7073525138041168,
+      "parents_changed": 0.1041304840292985,
+      "strong_links_changed": 0.012978510359701148,
+      "types_changed": 0.010269317895796628
+     },
+     "triggering_model": {
+      "same_origin": 0.9831361691417065,
+      "change_percent": -1.194856332197225
+     }
+    },
+    "200 km, matched": {
+     "nearest_neighbour": {
+      "same_origin": 0.9967782532091618,
+      "change_percent": 0.7192676547515209,
+      "parents_changed": 0.05668403433260339,
+      "strong_links_changed": 0.0049295232226758065,
+      "types_changed": 0.003372766171658696
+     },
+     "triggering_model": {
+      "same_origin": 0.9877674301535364,
+      "change_percent": -1.7392184783129316
+     }
+    },
+    "400 km, matched": {
+     "nearest_neighbour": {
+      "same_origin": 0.9995721117543418,
+      "change_percent": 0.10171461784365121,
+      "parents_changed": 0.012711117823252537,
+      "strong_links_changed": 0.0006547023030116306,
+      "types_changed": 0.0004278882456581928
+     },
+     "triggering_model": {
+      "same_origin": 0.9909136672539642,
+      "change_percent": -1.676907859991672
+     }
+    },
+    "30 days, matched": {
+     "nearest_neighbour": {
+      "same_origin": 0.9049332997734709,
+      "change_percent": 16.62307468759081,
+      "parents_changed": 0.30496614563668856,
+      "strong_links_changed": 0.14545944696911345,
+      "types_changed": 0.07898313616914171
+     },
+     "triggering_model": {
+      "same_origin": 0.8360684621193053,
+      "change_percent": 51.24664559469325
+     }
+    },
+    "100 days, matched": {
+     "nearest_neighbour": {
+      "same_origin": 0.951875157311855,
+      "change_percent": 9.684684684684687,
+      "parents_changed": 0.2159883208739208,
+      "strong_links_changed": 0.07363475313871987,
+      "types_changed": 0.0429146740498364
+     },
+     "triggering_model": {
+      "same_origin": 0.8936068462119305,
+      "change_percent": 36.480969961978715
+     }
+    },
+    "300 days, matched": {
+     "nearest_neighbour": {
+      "same_origin": 0.980191291215706,
+      "change_percent": 4.686137750653874,
+      "parents_changed": 0.1371793903697551,
+      "strong_links_changed": 0.030308865439420782,
+      "types_changed": 0.02033727661716587
+     },
+     "triggering_model": {
+      "same_origin": 0.9355902340800403,
+      "change_percent": 24.140204439138625
+     }
+    },
+    "1000 days, matched": {
+     "nearest_neighbour": {
+      "same_origin": 0.994588472187264,
+      "change_percent": 1.4603312990409734,
+      "parents_changed": 0.06775906768355609,
+      "strong_links_changed": 0.00828005853808827,
+      "types_changed": 0.006946891517744777
+     },
+     "triggering_model": {
+      "same_origin": 0.9702743518751573,
+      "change_percent": 12.012995263528303
+     }
+    },
+    "3000 days, matched": {
+     "nearest_neighbour": {
+      "same_origin": 0.9991945633022905,
+      "change_percent": 0.22522522522523403,
+      "parents_changed": 0.020665005411664022,
+      "strong_links_changed": 0.0012323808056689516,
+      "types_changed": 0.0020639315378806946
+     },
+     "triggering_model": {
+      "same_origin": 0.9896803423105965,
+      "change_percent": 3.704047020429213
+     }
+    }
+   }
+  },
+  "scsn-gc2025": {
+   "smallest_magnitude": 2.5,
+   "events": 44660,
+   "threshold_log10": -4.818775643140873,
+   "share_without_a_strong_link": 0.31522615315718766,
+   "background_share": 0.20911047311671335,
+   "exact": {
+    "threshold_log10": -4.818775643140873,
+    "events": 44660,
+    "strong_links": 30582,
+    "singles": 11415,
+    "families": 2663,
+    "foreshocks": 3597,
+    "aftershocks": 26985,
+    "largest_family": 5181
+   },
+   "limits": {
+    "25 km, matched": {
+     "nearest_neighbour": {
+      "same_origin": 0.9477608598298254,
+      "change_percent": 4.617133115499361,
+      "parents_changed": 0.21149152466468124,
+      "strong_links_changed": 0.07628670459747564,
+      "types_changed": 0.06735333631885355
+     },
+     "triggering_model": {
+      "same_origin": 0.9775862068965517,
+      "change_percent": 0.8514343849173933
+     }
+    },
+    "50 km, matched": {
+     "nearest_neighbour": {
+      "same_origin": 0.9820868786386028,
+      "change_percent": 2.358289529762758,
+      "parents_changed": 0.1408898542287109,
+      "strong_links_changed": 0.026159178601791903,
+      "types_changed": 0.01025526197939991
+     },
+     "triggering_model": {
+      "same_origin": 0.9857142857142858,
+      "change_percent": -0.32510244384459375
+     }
+    },
+    "100 km, matched": {
+     "nearest_neighbour": {
+      "same_origin": 0.9935736677115987,
+      "change_percent": 1.2359710186105932,
+      "parents_changed": 0.08638796211289998,
+      "strong_links_changed": 0.009384605323392846,
+      "types_changed": 0.005642633228840125
+     },
+     "triggering_model": {
+      "same_origin": 0.9900358262427228,
+      "change_percent": -0.8838239394080571
+     }
+    },
+    "200 km, matched": {
+     "nearest_neighbour": {
+      "same_origin": 0.997962382445141,
+      "change_percent": 0.4546100298337796,
+      "parents_changed": 0.040820439329138584,
+      "strong_links_changed": 0.002975606565953829,
+      "types_changed": 0.002283922973578146
+     },
+     "triggering_model": {
+      "same_origin": 0.992230183609494,
+      "change_percent": -1.2002947626874816
+     }
+    },
+    "400 km, matched": {
+     "nearest_neighbour": {
+      "same_origin": 0.9998656515897896,
+      "change_percent": 0.03551640858077132,
+      "parents_changed": 0.004881434873149869,
+      "strong_links_changed": 0.00019619383951343929,
+      "types_changed": 0.00013434841021047917
+     },
+     "triggering_model": {
+      "same_origin": 0.9947380206000895,
+      "change_percent": -0.9818624716421032
+     }
+    },
+    "30 days, matched": {
+     "nearest_neighbour": {
+      "same_origin": 0.8988132557098074,
+      "change_percent": 21.025713879812468,
+      "parents_changed": 0.31006068205736803,
+      "strong_links_changed": 0.147766660126872,
+      "types_changed": 0.09160322436184505
+     },
+     "triggering_model": {
+      "same_origin": 0.8222346618898343,
+      "change_percent": 61.18660935057383
+     }
+    },
+    "100 days, matched": {
+     "nearest_neighbour": {
+      "same_origin": 0.9460815047021943,
+      "change_percent": 12.878249751385141,
+      "parents_changed": 0.22794957343424618,
+      "strong_links_changed": 0.07873912759139363,
+      "types_changed": 0.05264218540080609
+     },
+     "triggering_model": {
+      "same_origin": 0.8808777429467085,
+      "change_percent": 44.82318916542907
+     }
+    },
+    "300 days, matched": {
+     "nearest_neighbour": {
+      "same_origin": 0.9742498880429915,
+      "change_percent": 6.769427475493672,
+      "parents_changed": 0.15734790299827583,
+      "strong_links_changed": 0.03760381924007586,
+      "types_changed": 0.02639946260635916
+     },
+     "triggering_model": {
+      "same_origin": 0.9230855351545006,
+      "change_percent": 31.14990146614163
+     }
+    },
+    "1000 days, matched": {
+     "nearest_neighbour": {
+      "same_origin": 0.991603224361845,
+      "change_percent": 2.379599374911212,
+      "parents_changed": 0.08735081394567724,
+      "strong_links_changed": 0.012262114969589955,
+      "types_changed": 0.0087102552619794
+     },
+     "triggering_model": {
+      "same_origin": 0.959449171518137,
+      "change_percent": 17.441899908307512
+     }
+    },
+    "3000 days, matched": {
+     "nearest_neighbour": {
+      "same_origin": 0.9980967308553516,
+      "change_percent": 0.5753658190083888,
+      "parents_changed": 0.034640274076893796,
+      "strong_links_changed": 0.00277941272644039,
+      "types_changed": 0.0020824003582624274
+     },
+     "triggering_model": {
+      "same_origin": 0.9837214509628303,
+      "change_percent": 7.319336917237806
+     }
+    }
+   }
+  },
+  "scedc-qtm": {
+   "smallest_magnitude": 1.5,
+   "events": 58459,
+   "threshold_log10": -4.564177851172189,
+   "share_without_a_strong_link": 0.2997485417129954,
+   "background_share": 0.27587220823725356,
+   "exact": {
+    "threshold_log10": -4.564177851172189,
+    "events": 58459,
+    "strong_links": 40936,
+    "singles": 14241,
+    "families": 3282,
+    "foreshocks": 4602,
+    "aftershocks": 36334,
+    "largest_family": 21307
+   },
+   "limits": {
+    "25 km, matched": {
+     "nearest_neighbour": {
+      "same_origin": 0.9215347508510238,
+      "change_percent": 10.99697540375506,
+      "parents_changed": 0.21860138903144138,
+      "strong_links_changed": 0.1120529607191714,
+      "types_changed": 0.20191929386407567
+     },
+     "triggering_model": {
+      "same_origin": 0.9800715031047401,
+      "change_percent": 1.0844618066716771
+     }
+    },
+    "50 km, matched": {
+     "nearest_neighbour": {
+      "same_origin": 0.9557638686942985,
+      "change_percent": 6.939451007247621,
+      "parents_changed": 0.15931095829484415,
+      "strong_links_changed": 0.06317178034004299,
+      "types_changed": 0.031355308848936864
+     },
+     "triggering_model": {
+      "same_origin": 0.9845190646435964,
+      "change_percent": -0.2558037580268957
+     }
+    },
+    "100 km, matched": {
+     "nearest_neighbour": {
+      "same_origin": 0.9859217571289279,
+      "change_percent": 3.053130171774243,
+      "parents_changed": 0.09887440555612577,
+      "strong_links_changed": 0.020104553449286692,
+      "types_changed": 0.012572914350228365
+     },
+     "triggering_model": {
+      "same_origin": 0.9875468276912024,
+      "change_percent": -1.1976435831604904
+     }
+    },
+    "200 km, matched": {
+     "nearest_neighbour": {
+      "same_origin": 0.9955866504729811,
+      "change_percent": 1.0500485076756272,
+      "parents_changed": 0.05520202538574703,
+      "strong_links_changed": 0.0063025210084033615,
+      "types_changed": 0.004806787663148532
+     },
+     "triggering_model": {
+      "same_origin": 0.9910022408867754,
+      "change_percent": -1.1774779974348504
+     }
+    },
+    "400 km, matched": {
+     "nearest_neighbour": {
+      "same_origin": 0.9993841837869276,
+      "change_percent": 0.15408320493066618,
+      "parents_changed": 0.015977282835540046,
+      "strong_links_changed": 0.0008794215360562829,
+      "types_changed": 0.0005644981953163756
+     },
+     "triggering_model": {
+      "same_origin": 0.9939957919225441,
+      "change_percent": -0.9017000139823761
+     }
+    },
+    "30 days, matched": {
+     "nearest_neighbour": {
+      "same_origin": 0.8874937990728545,
+      "change_percent": 17.84511784511784,
+      "parents_changed": 0.2749666427178487,
+      "strong_links_changed": 0.16066542896228259,
+      "types_changed": 0.08789065841016781
+     },
+     "triggering_model": {
+      "same_origin": 0.8683692844557724,
+      "change_percent": 34.71845863133161
+     }
+    },
+    "100 days, matched": {
+     "nearest_neighbour": {
+      "same_origin": 0.9378538804974427,
+      "change_percent": 11.567653940535294,
+      "parents_changed": 0.18784426425809983,
+      "strong_links_changed": 0.08874829001367988,
+      "types_changed": 0.05227595408748011
+     },
+     "triggering_model": {
+      "same_origin": 0.9153936947262183,
+      "change_percent": 22.17665720876272
+     }
+    },
+    "300 days, matched": {
+     "nearest_neighbour": {
+      "same_origin": 0.9719803623052053,
+      "change_percent": 6.482908177823421,
+      "parents_changed": 0.11579253481131753,
+      "strong_links_changed": 0.04001367989056088,
+      "types_changed": 0.028960468020321935
+     },
+     "triggering_model": {
+      "same_origin": 0.9500333567115414,
+      "change_percent": 12.601494515251455
+     }
+    },
+    "1000 days, matched": {
+     "nearest_neighbour": {
+      "same_origin": 0.9918917531945466,
+      "change_percent": 2.277007361753114,
+      "parents_changed": 0.04748708474460296,
+      "strong_links_changed": 0.01157905022474106,
+      "types_changed": 0.01086231375836056
+     },
+     "triggering_model": {
+      "same_origin": 0.9793701568620743,
+      "change_percent": 3.9947882788250233
+     }
+    },
+    "3000 days, matched": {
+     "nearest_neighbour": {
+      "same_origin": 0.9999828939940814,
+      "change_percent": 0.005706785367798339,
+      "parents_changed": 0.0005987204488692736,
+      "strong_links_changed": 2.4428376001563415e-05,
+      "types_changed": 1.710600591867805e-05
+     },
+     "triggering_model": {
+      "same_origin": 0.9996236678697891,
+      "change_percent": 0.0723219787899021
+     }
+    }
+   }
+  },
+  "comcat-global": {
+   "smallest_magnitude": 5.0,
+   "events": 61556,
+   "threshold_log10": -5.149126026653615,
+   "share_without_a_strong_link": 0.584540905841835,
+   "background_share": 0.5469573083477131,
+   "exact": {
+    "threshold_log10": -5.149126026653615,
+    "events": 61556,
+    "strong_links": 25574,
+    "singles": 30162,
+    "families": 5820,
+    "foreshocks": 3873,
+    "aftershocks": 21701,
+    "largest_family": 955
+   },
+   "limits": {
+    "25 km, matched": {
+     "nearest_neighbour": {
+      "same_origin": 0.8425498732861134,
+      "change_percent": 14.660107831693626,
+      "parents_changed": 0.5851514905369182,
+      "strong_links_changed": 0.3789786501916008,
+      "types_changed": 0.13171746052375072
+     },
+     "triggering_model": {
+      "same_origin": 0.9007732796153096,
+      "change_percent": 13.005612811042111
+     }
+    },
+    "50 km, matched": {
+     "nearest_neighbour": {
+      "same_origin": 0.9091558905711872,
+      "change_percent": 7.220276805069203,
+      "parents_changed": 0.4574932986759808,
+      "strong_links_changed": 0.21865957613200906,
+      "types_changed": 0.06537136915978946
+     },
+     "triggering_model": {
+      "same_origin": 0.9545941906556631,
+      "change_percent": 3.7837711026493137
+     }
+    },
+    "100 km, matched": {
+     "nearest_neighbour": {
+      "same_origin": 0.9506465657287673,
+      "change_percent": 3.687955088655448,
+      "parents_changed": 0.3563967183819349,
+      "strong_links_changed": 0.11879252365683898,
+      "types_changed": 0.03458639287802976
+     },
+     "triggering_model": {
+      "same_origin": 0.9808467086880239,
+      "change_percent": 0.8971671818721383
+     }
+    },
+    "200 km, matched": {
+     "nearest_neighbour": {
+      "same_origin": 0.9775976346741179,
+      "change_percent": 2.0037796676115827,
+      "parents_changed": 0.27279668589066686,
+      "strong_links_changed": 0.05392195198248221,
+      "types_changed": 0.01665150432126844
+     },
+     "triggering_model": {
+      "same_origin": 0.9942328936253167,
+      "change_percent": 0.1994740814276197
+     }
+    },
+    "400 km, matched": {
+     "nearest_neighbour": {
+      "same_origin": 0.9893267918643187,
+      "change_percent": 1.2395086432104963,
+      "parents_changed": 0.21211924295345627,
+      "strong_links_changed": 0.02569015406271995,
+      "types_changed": 0.009617259081161868
+     },
+     "triggering_model": {
+      "same_origin": 0.9987491065046462,
+      "change_percent": 0.06024036741942851
+     }
+    },
+    "30 days, matched": {
+     "nearest_neighbour": {
+      "same_origin": 0.9460978621092988,
+      "change_percent": 7.978989494747379,
+      "parents_changed": 0.3999512630980424,
+      "strong_links_changed": 0.12974114334871353,
+      "types_changed": 0.06046526739879134
+     },
+     "triggering_model": {
+      "same_origin": 0.9550653063876795,
+      "change_percent": 16.76159672476296
+     }
+    },
+    "100 days, matched": {
+     "nearest_neighbour": {
+      "same_origin": 0.9702222366625511,
+      "change_percent": 4.566171974876321,
+      "parents_changed": 0.30288360003249126,
+      "strong_links_changed": 0.0716743567685931,
+      "types_changed": 0.03276691143024238
+     },
+     "triggering_model": {
+      "same_origin": 0.9779875235557866,
+      "change_percent": 12.025351847910336
+     }
+    },
+    "300 days, matched": {
+     "nearest_neighbour": {
+      "same_origin": 0.9847293521346416,
+      "change_percent": 2.4150964371074446,
+      "parents_changed": 0.21439363171147754,
+      "strong_links_changed": 0.036756080394150306,
+      "types_changed": 0.017869907076483203
+     },
+     "triggering_model": {
+      "same_origin": 0.9886444863213985,
+      "change_percent": 8.237197422145393
+     }
+    },
+    "1000 days, matched": {
+     "nearest_neighbour": {
+      "same_origin": 0.9934531158619794,
+      "change_percent": 1.0533044299927852,
+      "parents_changed": 0.126488506213955,
+      "strong_links_changed": 0.015758191913662314,
+      "types_changed": 0.008138930404834622
+     },
+     "triggering_model": {
+      "same_origin": 0.9953375787900448,
+      "change_percent": 4.595484912237735
+     }
+    },
+    "3000 days, matched": {
+     "nearest_neighbour": {
+      "same_origin": 0.9975956852297095,
+      "change_percent": 0.3779667611583548,
+      "parents_changed": 0.0559174721793518,
+      "strong_links_changed": 0.0057871275514194105,
+      "types_changed": 0.0031191110533497954
+     },
+     "triggering_model": {
+      "same_origin": 0.998375462993047,
+      "change_percent": 1.9751072288455518
+     }
+    }
+   }
+  },
+  "geonet-nz": {
+   "smallest_magnitude": 3.0,
+   "events": 72463,
+   "threshold_log10": -4.907393703751046,
+   "share_without_a_strong_link": 0.46913597284131214,
+   "background_share": 0.3136120416900836,
+   "exact": {
+    "threshold_log10": -4.907393703751046,
+    "events": 72463,
+    "strong_links": 38468,
+    "singles": 30406,
+    "families": 3589,
+    "foreshocks": 3132,
+    "aftershocks": 35336,
+    "largest_family": 3884
+   },
+   "limits": {
+    "25 km, matched": {
+     "nearest_neighbour": {
+      "same_origin": 0.9143010915915709,
+      "change_percent": 6.977496690689811,
+      "parents_changed": 0.37233308492727224,
+      "strong_links_changed": 0.16143287927628158,
+      "types_changed": 0.06128644963636615
+     },
+     "triggering_model": {
+      "same_origin": 0.9460966286242635,
+      "change_percent": 4.496204210694343
+     }
+    },
+    "50 km, matched": {
+     "nearest_neighbour": {
+      "same_origin": 0.9599795757835033,
+      "change_percent": 3.8593910869245462,
+      "parents_changed": 0.2692721702409539,
+      "strong_links_changed": 0.07538733492773214,
+      "types_changed": 0.028524902363965057
+     },
+     "triggering_model": {
+      "same_origin": 0.9706608890054235,
+      "change_percent": 1.3207226113167936
+     }
+    },
+    "100 km, matched": {
+     "nearest_neighbour": {
+      "same_origin": 0.9860204518167892,
+      "change_percent": 2.044418296808348,
+      "parents_changed": 0.17790014076343463,
+      "strong_links_changed": 0.02633357595923885,
+      "types_changed": 0.013082538674909954
+     },
+     "triggering_model": {
+      "same_origin": 0.9826670162703725,
+      "change_percent": -0.07315461949546354
+     }
+    },
+    "200 km, matched": {
+     "nearest_neighbour": {
+      "same_origin": 0.9946731435353214,
+      "change_percent": 0.982497426092066,
+      "parents_changed": 0.10330932074742624,
+      "strong_links_changed": 0.010034314235208485,
+      "types_changed": 0.006403267874639471
+     },
+     "triggering_model": {
+      "same_origin": 0.9886148793177207,
+      "change_percent": -0.5706634881546546
+     }
+    },
+    "400 km, matched": {
+     "nearest_neighbour": {
+      "same_origin": 0.9978333770337966,
+      "change_percent": 0.405942050301511,
+      "parents_changed": 0.04601032265187271,
+      "strong_links_changed": 0.0040813143391910155,
+      "types_changed": 0.0025806273546499594
+     },
+     "triggering_model": {
+      "same_origin": 0.9928791245187198,
+      "change_percent": -0.5656676755967149
+     }
+    },
+    "30 days, matched": {
+     "nearest_neighbour": {
+      "same_origin": 0.9297710555731891,
+      "change_percent": 9.922047359905871,
+      "parents_changed": 0.30337280229637603,
+      "strong_links_changed": 0.13229177498180306,
+      "types_changed": 0.058733422574279284
+     },
+     "triggering_model": {
+      "same_origin": 0.9130590784262314,
+      "change_percent": 42.73509832444837
+     }
+    },
+    "100 days, matched": {
+     "nearest_neighbour": {
+      "same_origin": 0.9609179857306488,
+      "change_percent": 6.580379467568753,
+      "parents_changed": 0.21743810548977396,
+      "strong_links_changed": 0.0736196319018405,
+      "types_changed": 0.03612878296509943
+     },
+     "triggering_model": {
+      "same_origin": 0.9494086637318355,
+      "change_percent": 32.024252845225696
+     }
+    },
+    "300 days, matched": {
+     "nearest_neighbour": {
+      "same_origin": 0.981024798862868,
+      "change_percent": 3.541697308427705,
+      "parents_changed": 0.1450967403604648,
+      "strong_links_changed": 0.035743995008838514,
+      "types_changed": 0.01892000055200585
+     },
+     "triggering_model": {
+      "same_origin": 0.969598277741744,
+      "change_percent": 22.13852148812643
+     }
+    },
+    "1000 days, matched": {
+     "nearest_neighbour": {
+      "same_origin": 0.9939969363675255,
+      "change_percent": 1.1236946609795462,
+      "parents_changed": 0.07271397422097099,
+      "strong_links_changed": 0.011308100239159822,
+      "types_changed": 0.006058264217600706
+     },
+     "triggering_model": {
+      "same_origin": 0.982128810565392,
+      "change_percent": 11.67818076196998
+     }
+    },
+    "3000 days, matched": {
+     "nearest_neighbour": {
+      "same_origin": 0.9987441866883789,
+      "change_percent": 0.23532872481246692,
+      "parents_changed": 0.02329496839722889,
+      "strong_links_changed": 0.0023656025787667672,
+      "types_changed": 0.0011868125802133502
+     },
+     "triggering_model": {
+      "same_origin": 0.9904364986268854,
+      "change_percent": 3.684729270572129
+     }
+    }
+   }
+  }
+ },
+ "fractal_dimension": 1.6,
+ "floor_m": 10.0,
+ "utc": "2026-12-24T22:23:30Z",
+ "environment": {
+  "python": "3.10.11",
+  "numpy": "1.24.3",
+  "scipy": "1.11.2",
+  "numba": "0.57.1",
+  "torch": "2.0.1+cu118",
+  "card": "NVIDIA GeForce RTX 2060 SUPER, 621.47"
+ },
+ "sources": {
+  "python/card.py": "9057fab6f2187340a1e8222a34948d3cacd96eae04398f3c7a928f1d345e6ad7",
+  "python/model.py": "2d5f2590c2cdbfb4a85d19957e9d433ec220c0cedc5aaea61285c68e4c8d6aec",
+  "experiments/common.py": "0be054b348c2da5e8878c86276aee9d34d6526336523088d5e34ac31abc26fa0",
+  "experiments/decide.py": "e391454d431f00ee7f02605b000b98d8f9f1dd0c22c7197b584cbcf6750ab890",
+  "experiments/freeze.py": "1211a9337228fbe338cc006ec680ecb054f440b70f568ab64c1ec13883721edf",
+  "experiments/run.py": "b408da6735f2aed6d4ec7616af092435a3966108136bd950442371ee0cf2f334"
+ }
+}

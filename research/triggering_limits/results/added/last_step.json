@@ -1,0 +1,271 @@
+{
+ "catalogues": {
+  "scsn-hs2011": {
+   "smallest_magnitude": 2.5,
+   "events": 39730,
+   "simultaneous_neighbours_in_time": 4,
+   "shortest_time_between_two_others_us": 10000,
+   "fits": {
+    "100 km, matched": {
+     "gradient_at_the_law_returned": 6.274337173483325e-08,
+     "gradient_reported": 6.274337173483325e-08,
+     "converged": true,
+     "change_percent": -1.194856332197225,
+     "change_percent_stored": -1.194856332197225
+    },
+    "300 days, matched": {
+     "gradient_at_the_law_returned": 4.872309587021042e-07,
+     "gradient_reported": 4.872309587021042e-07,
+     "converged": true,
+     "change_percent": 24.140204439138625,
+     "change_percent_stored": 24.140204439138625
+    },
+    "1000 days, matched": {
+     "gradient_at_the_law_returned": 8.036823016857428e-08,
+     "gradient_reported": 8.036823016857428e-08,
+     "converged": true,
+     "change_percent": 12.012995263528303,
+     "change_percent_stored": 12.012995263528303
+    },
+    "3000 days, matched": {
+     "gradient_at_the_law_returned": 1.21823313118355e-07,
+     "gradient_reported": 1.21823313118355e-07,
+     "converged": true,
+     "change_percent": 3.704047020429213,
+     "change_percent_stored": 3.704047020429213
+    },
+    "100 km, whole": {
+     "gradient_at_the_law_returned": 2.7626807544860504e-07,
+     "gradient_reported": 2.7626807544860504e-07,
+     "converged": true,
+     "change_percent": 2.764706332214928,
+     "change_percent_stored": 2.764706332214928
+    },
+    "300 days, whole": {
+     "gradient_at_the_law_returned": 6.060247176359395e-07,
+     "gradient_reported": 6.060247176359395e-07,
+     "converged": true,
+     "change_percent": 35.325677708929874,
+     "change_percent_stored": 35.325677708929874
+    }
+   }
+  },
+  "scsn-gc2025": {
+   "smallest_magnitude": 2.5,
+   "events": 44660,
+   "simultaneous_neighbours_in_time": 1,
+   "shortest_time_between_two_others_us": 25000,
+   "fits": {
+    "100 km, matched": {
+     "gradient_at_the_law_returned": 3.0655363478488884e-07,
+     "gradient_reported": 3.0655363478488884e-07,
+     "converged": true,
+     "change_percent": -0.8838239394080571,
+     "change_percent_stored": -0.8838239394080571
+    },
+    "300 days, matched": {
+     "gradient_at_the_law_returned": 3.4682428892522523e-07,
+     "gradient_reported": 3.4682428892522523e-07,
+     "converged": true,
+     "change_percent": 31.14990146614163,
+     "change_percent_stored": 31.14990146614163
+    },
+    "1000 days, matched": {
+     "gradient_at_the_law_returned": 5.53926617946464e-07,
+     "gradient_reported": 5.53926617946464e-07,
+     "converged": true,
+     "change_percent": 17.441899908307512,
+     "change_percent_stored": 17.441899908307512
+    },
+    "3000 days, matched": {
+     "gradient_at_the_law_returned": 6.334889629107941e-07,
+     "gradient_reported": 6.334889629107941e-07,
+     "converged": true,
+     "change_percent": 7.319336917237806,
+     "change_percent_stored": 7.319336917237806
+    },
+    "100 km, whole": {
+     "gradient_at_the_law_returned": 6.182418981954069e-08,
+     "gradient_reported": 6.182418981954069e-08,
+     "converged": true,
+     "change_percent": 1.6062816949259373,
+     "change_percent_stored": 1.6062816949259373
+    },
+    "300 days, whole": {
+     "gradient_at_the_law_returned": 6.130730686589377e-07,
+     "gradient_reported": 6.130730686589377e-07,
+     "converged": true,
+     "change_percent": 40.74715303097107,
+     "change_percent_stored": 40.74715303097107
+    }
+   }
+  },
+  "scedc-qtm": {
+   "smallest_magnitude": 1.5,
+   "events": 58459,
+   "simultaneous_neighbours_in_time": 0,
+   "shortest_time_between_two_others_us": 17000,
+   "fits": {
+    "100 km, matched": {
+     "gradient_at_the_law_returned": 3.8599413389548073e-07,
+     "gradient_reported": 3.8599413389548073e-07,
+     "converged": true,
+     "change_percent": -1.1976435831604904,
+     "change_percent_stored": -1.1976435831604904
+    },
+    "300 days, matched": {
+     "gradient_at_the_law_returned": 5.609603465783863e-07,
+     "gradient_reported": 5.609603465783863e-07,
+     "converged": true,
+     "change_percent": 12.601494515251455,
+     "change_percent_stored": 12.601494515251455
+    },
+    "1000 days, matched": {
+     "gradient_at_the_law_returned": 9.936839200329545e-08,
+     "gradient_reported": 9.936839200329545e-08,
+     "converged": true,
+     "change_percent": 3.9947882788250233,
+     "change_percent_stored": 3.9947882788250233
+    },
+    "3000 days, matched": {
+     "gradient_at_the_law_returned": 1.696894167433333e-07,
+     "gradient_reported": 1.696894167433333e-07,
+     "converged": true,
+     "change_percent": 0.0723219787899021,
+     "change_percent_stored": 0.0723219787899021
+    },
+    "100 km, whole": {
+     "gradient_at_the_law_returned": 1.9476628053191178e-07,
+     "gradient_reported": 1.9476628053191178e-07,
+     "converged": true,
+     "change_percent": 1.083546281057135,
+     "change_percent_stored": 1.083546281057135
+    },
+    "300 days, whole": {
+     "gradient_at_the_law_returned": 4.518369999263672e-08,
+     "gradient_reported": 4.518369999263672e-08,
+     "converged": true,
+     "change_percent": 24.37445174279631,
+     "change_percent_stored": 24.37445174279631
+    }
+   }
+  },
+  "comcat-global": {
+   "smallest_magnitude": 5.0,
+   "events": 61556,
+   "simultaneous_neighbours_in_time": 0,
+   "shortest_time_between_two_others_us": 30000,
+   "fits": {
+    "100 km, matched": {
+     "gradient_at_the_law_returned": 9.593824254828121e-07,
+     "gradient_reported": 9.593824254828121e-07,
+     "converged": true,
+     "change_percent": 0.8971671818721383,
+     "change_percent_stored": 0.8971671818721383
+    },
+    "300 days, matched": {
+     "gradient_at_the_law_returned": 1.652891877216498e-07,
+     "gradient_reported": 1.652891877216498e-07,
+     "converged": true,
+     "change_percent": 8.237197422145393,
+     "change_percent_stored": 8.237197422145393
+    },
+    "1000 days, matched": {
+     "gradient_at_the_law_returned": 2.0984697035834932e-07,
+     "gradient_reported": 2.0984697035834932e-07,
+     "converged": true,
+     "change_percent": 4.595484912237735,
+     "change_percent_stored": 4.595484912237735
+    },
+    "3000 days, matched": {
+     "gradient_at_the_law_returned": 5.001901765346413e-08,
+     "gradient_reported": 5.001901765346413e-08,
+     "converged": true,
+     "change_percent": 1.9751072288455518,
+     "change_percent_stored": 1.9751072288455518
+    },
+    "100 km, whole": {
+     "gradient_at_the_law_returned": 6.602139255000534e-07,
+     "gradient_reported": 6.602139255000534e-07,
+     "converged": true,
+     "change_percent": 1.9111351597509207,
+     "change_percent_stored": 1.9111351597509207
+    },
+    "300 days, whole": {
+     "gradient_at_the_law_returned": 7.534893511034726e-07,
+     "gradient_reported": 7.534893511034726e-07,
+     "converged": true,
+     "change_percent": 12.092164203305057,
+     "change_percent_stored": 12.092164203305057
+    }
+   }
+  },
+  "geonet-nz": {
+   "smallest_magnitude": 3.0,
+   "events": 72463,
+   "simultaneous_neighbours_in_time": 0,
+   "shortest_time_between_two_others_us": 19000,
+   "fits": {
+    "100 km, matched": {
+     "gradient_at_the_law_returned": 3.041214416924511e-07,
+     "gradient_reported": 3.041214416924511e-07,
+     "converged": true,
+     "change_percent": -0.07315461949546354,
+     "change_percent_stored": -0.07315461949546354
+    },
+    "300 days, matched": {
+     "gradient_at_the_law_returned": 3.355967433300323e-07,
+     "gradient_reported": 3.355967433300323e-07,
+     "converged": true,
+     "change_percent": 22.13852148812643,
+     "change_percent_stored": 22.13852148812643
+    },
+    "1000 days, matched": {
+     "gradient_at_the_law_returned": 5.003487846128794e-07,
+     "gradient_reported": 5.003487846128794e-07,
+     "converged": true,
+     "change_percent": 11.67818076196998,
+     "change_percent_stored": 11.67818076196998
+    },
+    "3000 days, matched": {
+     "gradient_at_the_law_returned": 4.0672912524684503e-07,
+     "gradient_reported": 4.0672912524684503e-07,
+     "converged": true,
+     "change_percent": 3.684729270572129,
+     "change_percent_stored": 3.684729270572129
+    },
+    "100 km, whole": {
+     "gradient_at_the_law_returned": 5.615455888075184e-07,
+     "gradient_reported": 5.615455888075184e-07,
+     "converged": true,
+     "change_percent": 2.7842140653829395,
+     "change_percent_stored": 2.7842140653829395
+    },
+    "300 days, whole": {
+     "gradient_at_the_law_returned": 1.525620728127196e-07,
+     "gradient_reported": 1.525620728127196e-07,
+     "converged": true,
+     "change_percent": 36.46443469567504,
+     "change_percent_stored": 36.46443469567504
+    }
+   }
+  }
+ },
+ "utc": "2026-12-24T23:28:25Z",
+ "environment": {
+  "python": "3.10.11",
+  "numpy": "1.24.3",
+  "scipy": "1.11.2",
+  "numba": "0.57.1",
+  "torch": "2.0.1+cu118",
+  "card": "NVIDIA GeForce RTX 2060 SUPER, 621.47"
+ },
+ "sources": {
+  "python/card.py": "9057fab6f2187340a1e8222a34948d3cacd96eae04398f3c7a928f1d345e6ad7",
+  "python/model.py": "2d5f2590c2cdbfb4a85d19957e9d433ec220c0cedc5aaea61285c68e4c8d6aec",
+  "experiments/common.py": "0be054b348c2da5e8878c86276aee9d34d6526336523088d5e34ac31abc26fa0",
+  "experiments/decide.py": "e391454d431f00ee7f02605b000b98d8f9f1dd0c22c7197b584cbcf6750ab890",
+  "experiments/freeze.py": "1211a9337228fbe338cc006ec680ecb054f440b70f568ab64c1ec13883721edf",
+  "experiments/run.py": "b408da6735f2aed6d4ec7616af092435a3966108136bd950442371ee0cf2f334"
+ }
+}

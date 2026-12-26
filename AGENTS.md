@@ -1,4 +1,4 @@
-# Continuidad: artículo de sismos para Computers & Geosciences
+# Continuidad: artículo de sismos para Earth Science Informatics
 
 Lee completos contexto/MEMORIA_COMPARTIDA.md, contexto/INICIAR_CONVERSACION.md y
 contexto/NUEVA_PC.md antes de trabajar. Actualiza Estado actual, Siguiente paso y
@@ -15,10 +15,14 @@ Bitácora al cerrar. Habla con Gabriel en español y sé breve.
   committers, coautores, trailers, firmas ni créditos automáticos de commits o PR.
   Autor y committer: Gabriel Hurtado <gabrielhurtadoaviles@gmail.com>.
   Conservar licencias, créditos humanos y la declaración académica veraz de asistencia de IA.
-- Autores decididos: José Manuel Villa Vargas primero; Gabriel Hurtado Avilés segundo
-  y de correspondencia. Preguntar antes de cambiar autores. No inventar roles ni aprobaciones.
-- Destino: Computers & Geosciences, vía suscripción sin cargo al autor. Revalidar tarifas
-  antes de enviar. No seleccionar OA con APC, color impreso de pago ni coenvíos pagados.
+- Autores decididos: José Manuel Villa Vargas primero; Eric Abraham Hurtado-Aviles segundo
+  (Gabriel lo añadió el 24 dic 2026); Gabriel Hurtado Avilés tercero y de correspondencia.
+  Preguntar antes de cambiar autores. No inventar roles ni aprobaciones.
+- Destino: Earth Science Informatics (Springer), artículo de método (tipo Methodology), vía
+  suscripción sin cargo al autor. Gabriel lo decidió el 21 dic 2026; Computers & Geosciences
+  ya no es el destino. Revalidar tarifas y políticas antes de enviar. No seleccionar OA con
+  APC, color impreso de pago ni coenvíos pagados. No cambiar de revista sin decisión expresa
+  de Gabriel.
 - Primero diagnosticar novedad computacional y geocientífica con fuentes primarias y
   acordar la ruta científica antes de implementar. Cada cifra nueva se recalcula.
   Distinguir datos observados, imputados y sintéticos; no presentar catálogo/mapa como

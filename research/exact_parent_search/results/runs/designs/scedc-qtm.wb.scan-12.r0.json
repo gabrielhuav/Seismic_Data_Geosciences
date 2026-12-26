@@ -1,0 +1,43 @@
+{
+ "cell": {
+  "catalogue": "scedc-qtm",
+  "method": "scan",
+  "options": {
+   "w": 0.73,
+   "r_min": 10.0,
+   "threads": 12
+  }
+ },
+ "label": "observed, external",
+ "events": 1811362,
+ "info": {
+  "method": "scan",
+  "threads": 12,
+  "prepare_s": 0.17906850000144914,
+  "pairs": 1640515241840,
+  "exact_evaluations": 63244749,
+  "search_s": 203.14925109996693,
+  "total_s": 203.32831959996838
+ },
+ "elapsed_s": 203.49613779998617,
+ "suspended_s": 0.0,
+ "others_percent": 1.4,
+ "parent_sha256": "73f05332c5a13bd813c5d18109464a34e46b45769205230f0a076ff7d8b368e7",
+ "eta_sha256": "cd5c53a6ccdc137e2a8388f11d6fa8c64b99db12b77428a05515af1c5e6e854e",
+ "environment": {
+  "python": "3.10.11",
+  "numpy": "1.24.3",
+  "numba": "0.57.1",
+  "llvm": "14.0.6",
+  "system": "Windows-10-10.0.26100-SP0, build 26300",
+  "processor": "AMD Ryzen 5 5600G with Radeon Graphics",
+  "cores": 6,
+  "threads": 12,
+  "memory_gib": 31.9
+ },
+ "code": "963ff82c7831a2f25ebc78bae3075f720ff4f8b0999bd8214d114d780866a807",
+ "utc": "2026-12-24T07:39:27Z",
+ "load_before_percent": 0.6,
+ "waited_s": 1.0,
+ "attempts": 1
+}

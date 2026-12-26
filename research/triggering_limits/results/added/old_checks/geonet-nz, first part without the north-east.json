@@ -1,0 +1,83 @@
+{
+ "catalogue": "geonet-nz",
+ "part": "first part without the north-east",
+ "events": 16955,
+ "days": 9129.978065266203,
+ "largest magnitudes": [
+  7.8,
+  7.2,
+  7.15
+ ],
+ "b_value": 1.0484260275608686,
+ "complete": {
+  "alpha": 1.52406428670631,
+  "p": 1.123644973147908,
+  "background_share": 0.35319348523203364,
+  "log_likelihood": -155293.38332993965,
+  "sound": true
+ },
+ "forms": {
+  "own law after 10 days": {
+   "alpha": 1.5844467535171023,
+   "error of alpha": 0.01669754032256849,
+   "alpha of the old pairs": 0.6368687008295435,
+   "error of alpha of the old pairs": 0.11863266887885023,
+   "p of the old pairs": 1.1623993444016294,
+   "background_share": 0.3431502392042912,
+   "gain_on_the_fitted_events": 79.75800345177413,
+   "expected": [
+    8284.479536941042,
+    2852.3940562825674
+   ],
+   "at_the_edge": false,
+   "converged": true
+  },
+  "own law after 100 days": {
+   "alpha": 1.5485172633325597,
+   "error of alpha": 0.016532581392222072,
+   "alpha of the old pairs": 0.17682503103348668,
+   "error of alpha of the old pairs": 0.23672027238170656,
+   "p of the old pairs": 1.3379206946552553,
+   "background_share": 0.3528977177811899,
+   "gain_on_the_fitted_events": 45.14299323252635,
+   "expected": [
+    9628.88583983003,
+    1342.7479160136518
+   ],
+   "at_the_edge": false,
+   "converged": true
+  },
+  "own law after 300 days": {
+   "alpha": 1.533673877181429,
+   "error of alpha": 0.016498271334642187,
+   "alpha of the old pairs": -1.1266043813863749,
+   "error of alpha of the old pairs": 0.7056845621064641,
+   "p of the old pairs": 1.586431296542648,
+   "background_share": 0.3544999242258191,
+   "gain_on_the_fitted_events": 34.88365135452477,
+   "expected": [
+    10153.385604530487,
+    791.0687375237003
+   ],
+   "at_the_edge": false,
+   "converged": true
+  }
+ },
+ "utc": "2026-12-25T08:13:03Z",
+ "environment": {
+  "python": "3.10.11",
+  "numpy": "1.24.3",
+  "scipy": "1.11.2",
+  "numba": "0.57.1",
+  "torch": "2.0.1+cu118",
+  "card": "NVIDIA GeForce RTX 2060 SUPER, 621.47"
+ },
+ "sources": {
+  "python/card.py": "9057fab6f2187340a1e8222a34948d3cacd96eae04398f3c7a928f1d345e6ad7",
+  "python/model.py": "2d5f2590c2cdbfb4a85d19957e9d433ec220c0cedc5aaea61285c68e4c8d6aec",
+  "experiments/common.py": "0be054b348c2da5e8878c86276aee9d34d6526336523088d5e34ac31abc26fa0",
+  "experiments/decide.py": "e391454d431f00ee7f02605b000b98d8f9f1dd0c22c7197b584cbcf6750ab890",
+  "experiments/freeze.py": "1211a9337228fbe338cc006ec680ecb054f440b70f568ab64c1ec13883721edf",
+  "experiments/run.py": "b408da6735f2aed6d4ec7616af092435a3966108136bd950442371ee0cf2f334"
+ }
+}

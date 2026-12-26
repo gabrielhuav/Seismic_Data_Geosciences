@@ -1,0 +1,332 @@
+{
+ "catalogue": "geonet-nz",
+ "background chosen": "5 neighbours",
+ "test": {
+  "later_events": 17368,
+  "chosen": {
+   "complete": "one scale",
+   "300 days, matched": "1/3",
+   "1000 days, matched": "1/3",
+   "100 km, matched": "one scale"
+  },
+  "fits": {
+   "complete": {
+    "one scale": {
+     "choice": -142832.5505837132,
+     "mass": 0.0,
+     "share": 0.35707453220542,
+     "log_likelihood": -498824.12158499064,
+     "later_log_likelihood": -165770.58797338814,
+     "expected": 24013.73255226911,
+     "sound": true
+    },
+    "1/3": {
+     "choice": -142835.1608672095,
+     "mass": 0.09777398657517426,
+     "share": 0.35844793866570557,
+     "log_likelihood": -498783.1389124551,
+     "later_log_likelihood": -165784.82644362588,
+     "expected": 24017.481316299753,
+     "sound": true
+    },
+    "1/10": {
+     "choice": -142839.36110519522,
+     "mass": 0.011263998337074126,
+     "share": 0.357437168363295,
+     "log_likelihood": -498818.18334761093,
+     "later_log_likelihood": -165774.5897403929,
+     "expected": 24014.49371702611,
+     "sound": true
+    }
+   },
+   "300 days, matched": {
+    "one scale": {
+     "choice": -143163.32549438626,
+     "mass": 0.0,
+     "share": 0.4150361357307699,
+     "log_likelihood": -499422.29007106187,
+     "later_log_likelihood": -166746.5462371247,
+     "expected": 23247.465097037508,
+     "sound": true
+    },
+    "1/3": {
+     "choice": -143161.08537352487,
+     "mass": 0.17358967062665331,
+     "share": 0.41557665913738806,
+     "log_likelihood": -499306.53785649315,
+     "later_log_likelihood": -166762.94269861886,
+     "expected": 23257.216007597817,
+     "sound": true
+    },
+    "1/10": {
+     "choice": -143171.65346751217,
+     "mass": 0.038106693771133064,
+     "share": 0.41538851381854636,
+     "log_likelihood": -499370.6933727668,
+     "later_log_likelihood": -166757.38453175576,
+     "expected": 23252.15853304939,
+     "sound": true
+    }
+   },
+   "1000 days, matched": {
+    "one scale": {
+     "choice": -142883.1773817548,
+     "mass": 0.0,
+     "share": 0.3885364869392226,
+     "log_likelihood": -498920.64871499146,
+     "later_log_likelihood": -165985.16459651815,
+     "expected": 23281.89055672122,
+     "sound": true
+    },
+    "1/3": {
+     "choice": -142882.66013214682,
+     "mass": 0.1362478818557011,
+     "share": 0.3894365000381315,
+     "log_likelihood": -498848.2413590283,
+     "later_log_likelihood": -166003.24197797535,
+     "expected": 23294.380945632103,
+     "sound": true
+    },
+    "1/10": {
+     "choice": -142890.59950362856,
+     "mass": 0.025052056455351378,
+     "share": 0.3889291857938033,
+     "log_likelihood": -498897.95232638984,
+     "later_log_likelihood": -165993.2286678556,
+     "expected": 23286.609589119034,
+     "sound": true
+    }
+   },
+   "100 km, matched": {
+    "one scale": {
+     "choice": -142790.11857561662,
+     "mass": 0.0,
+     "share": 0.356884040398526,
+     "log_likelihood": -498769.10602342285,
+     "later_log_likelihood": -165732.2177303812,
+     "expected": 23996.98905712438,
+     "sound": true
+    },
+    "1/3": {
+     "choice": -142791.17199373612,
+     "mass": 0.0930194463357332,
+     "share": 0.35826155204595184,
+     "log_likelihood": -498731.2746580114,
+     "later_log_likelihood": -165745.95154150273,
+     "expected": 24000.822236920125,
+     "sound": true
+    },
+    "1/10": {
+     "choice": -142795.41142886886,
+     "mass": 0.008556280660703084,
+     "share": 0.35718114009066837,
+     "log_likelihood": -498765.1573277756,
+     "later_log_likelihood": -165735.48665990526,
+     "expected": 23997.59852617822,
+     "sound": true
+    }
+   }
+  },
+  "sound": true,
+  "complete, against one scale": {
+   "1/3": {
+    "gain": -14.238470237740028,
+    "error": 3.3915343471311292,
+    "gain_by_place_and_time": -13.20079878928914,
+    "error_of_the_gain_by_place_and_time": 5.21156651567665
+   },
+   "1/10": {
+    "gain": -4.0017670047599,
+    "error": 1.4134992903168628,
+    "gain_by_place_and_time": -3.79110808682657,
+    "error_of_the_gain_by_place_and_time": 1.7106938125338447
+   }
+  },
+  "laws": {
+   "300 days, matched": {
+    "each with its choice": {
+     "gain": -992.354725230771,
+     "error": 205.33590065128288,
+     "gain_by_place_and_time": -1192.9145282518562,
+     "error_of_the_gain_by_place_and_time": 377.0033476749345
+    },
+    "one scale": {
+     "gain": -975.9582637365781,
+     "error": 204.45799072273255,
+     "gain_by_place_and_time": -1178.9856753762936,
+     "error_of_the_gain_by_place_and_time": 376.86554260719424
+    },
+    "1/3": {
+     "gain": -978.1162549930309,
+     "error": 204.55041917202018,
+     "gain_by_place_and_time": -1179.7137294625636,
+     "error_of_the_gain_by_place_and_time": 375.5025492497476
+    },
+    "1/10": {
+     "gain": -982.79479136288,
+     "error": 204.86676427368383,
+     "gain_by_place_and_time": -1184.8455014665735,
+     "error_of_the_gain_by_place_and_time": 376.74389769714816
+    }
+   },
+   "1000 days, matched": {
+    "each with its choice": {
+     "gain": -232.65400458723317,
+     "error": 68.41208206950154,
+     "gain_by_place_and_time": -423.78071222452616,
+     "error_of_the_gain_by_place_and_time": 175.24513061306294
+    },
+    "one scale": {
+     "gain": -214.5766231300312,
+     "error": 67.35635504273881,
+     "gain_by_place_and_time": -408.8785438254751,
+     "error_of_the_gain_by_place_and_time": 174.76394263464977
+    },
+    "1/3": {
+     "gain": -218.4155343494932,
+     "error": 67.71049684684917,
+     "gain_by_place_and_time": -410.5799134352361,
+     "error_of_the_gain_by_place_and_time": 173.97327375162712
+    },
+    "1/10": {
+     "gain": -218.63892746272143,
+     "error": 67.18354672277366,
+     "gain_by_place_and_time": -411.9524572720584,
+     "error_of_the_gain_by_place_and_time": 174.41265313958306
+    }
+   },
+   "100 km, matched": {
+    "each with its choice": {
+     "gain": 38.370243006936896,
+     "error": 14.136419115635912,
+     "gain_by_place_and_time": 33.74075180611599,
+     "error_of_the_gain_by_place_and_time": 14.173885609660994
+    },
+    "one scale": {
+     "gain": 38.370243006936896,
+     "error": 14.136419115635912,
+     "gain_by_place_and_time": 33.74075180611599,
+     "error_of_the_gain_by_place_and_time": 14.173885609660994
+    },
+    "1/3": {
+     "gain": 38.87490212313479,
+     "error": 14.287857039853677,
+     "gain_by_place_and_time": 34.266848325991475,
+     "error_of_the_gain_by_place_and_time": 14.478470368696435
+    },
+    "1/10": {
+     "gain": 39.103080487624666,
+     "error": 14.208293530986134,
+     "gain_by_place_and_time": 34.431297245958056,
+     "error_of_the_gain_by_place_and_time": 14.294098538344747
+    }
+   }
+  }
+ },
+ "shares": {
+  "one scale": {
+   "share": 0.3136120416900836,
+   "mass": 0.0,
+   "log_likelihood": -663479.7424519786,
+   "sound": true,
+   "limits": {
+    "300 days, matched": {
+     "change_percent": 22.13852148812643,
+     "gain": -1239.0226020080736,
+     "mass": 0.0,
+     "same_origin": null,
+     "sound": true
+    },
+    "1000 days, matched": {
+     "change_percent": 11.67818076196998,
+     "gain": -179.4457422539126,
+     "mass": 0.0,
+     "same_origin": null,
+     "sound": true
+    },
+    "100 km, matched": {
+     "change_percent": -0.07315461949546354,
+     "gain": 95.08597410423681,
+     "mass": 0.0,
+     "same_origin": null,
+     "sound": true
+    }
+   }
+  },
+  "1/3": {
+   "share": 0.31497318235616745,
+   "mass": 0.11443422551036904,
+   "log_likelihood": -663418.7003723963,
+   "sound": true,
+   "limits": {
+    "300 days, matched": {
+     "change_percent": 21.727521858266698,
+     "gain": -1100.9111299449578,
+     "mass": 0.21520717332639736,
+     "same_origin": null,
+     "sound": true
+    },
+    "1000 days, matched": {
+     "change_percent": 11.460961769645905,
+     "gain": -122.86827289673965,
+     "mass": 0.16552086420601725,
+     "same_origin": null,
+     "sound": true
+    },
+    "100 km, matched": {
+     "change_percent": -0.08463780301928292,
+     "gain": 88.54884965030942,
+     "mass": 0.10598926788388414,
+     "same_origin": null,
+     "sound": true
+    }
+   }
+  },
+  "1/10": {
+   "share": 0.3139372069705261,
+   "mass": 0.01313812358941859,
+   "log_likelihood": -663470.8626983366,
+   "sound": true,
+   "limits": {
+    "300 days, matched": {
+     "change_percent": 22.104812592598442,
+     "gain": -1166.3667489987565,
+     "mass": 0.04585955078014746,
+     "same_origin": null,
+     "sound": true
+    },
+    "1000 days, matched": {
+     "change_percent": 11.663794718114007,
+     "gain": -152.2555457035778,
+     "mass": 0.03025479938160194,
+     "same_origin": null,
+     "sound": true
+    },
+    "100 km, matched": {
+     "change_percent": -0.10491511731964831,
+     "gain": 90.83054263121448,
+     "mass": 0.00824356343100554,
+     "same_origin": null,
+     "sound": true
+    }
+   }
+  }
+ },
+ "utc": "2026-12-25T07:33:59Z",
+ "environment": {
+  "python": "3.10.11",
+  "numpy": "1.24.3",
+  "scipy": "1.11.2",
+  "numba": "0.57.1",
+  "torch": "2.0.1+cu118",
+  "card": "NVIDIA GeForce RTX 2060 SUPER, 621.47"
+ },
+ "sources": {
+  "python/card.py": "9057fab6f2187340a1e8222a34948d3cacd96eae04398f3c7a928f1d345e6ad7",
+  "python/model.py": "2d5f2590c2cdbfb4a85d19957e9d433ec220c0cedc5aaea61285c68e4c8d6aec",
+  "experiments/common.py": "0be054b348c2da5e8878c86276aee9d34d6526336523088d5e34ac31abc26fa0",
+  "experiments/decide.py": "e391454d431f00ee7f02605b000b98d8f9f1dd0c22c7197b584cbcf6750ab890",
+  "experiments/freeze.py": "1211a9337228fbe338cc006ec680ecb054f440b70f568ab64c1ec13883721edf",
+  "experiments/run.py": "b408da6735f2aed6d4ec7616af092435a3966108136bd950442371ee0cf2f334"
+ }
+}

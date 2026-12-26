@@ -1,0 +1,267 @@
+{
+ "catalogue": "scsn-hs2011",
+ "world": "ruptures",
+ "draw": 3,
+ "smallest_magnitude": 3.0,
+ "true law": [
+  7.245388759276682,
+  1.2045475989372654,
+  0.006212210244345975,
+  1.083643139566023,
+  0.3153564673992581,
+  0.5862230867737522,
+  0.4459264139039883
+ ],
+ "events": 11675,
+ "complete": {
+  "law": {
+   "k0": 7.481309451317732,
+   "alpha": 1.1850899247519484,
+   "c": 0.006103527338260209,
+   "p": 1.088701628537295,
+   "D": 0.3034452221682572,
+   "gamma": 0.7884949300416227,
+   "q": 0.4652002516705785
+  },
+  "background_share": 0.2917962258858728,
+  "sound": true
+ },
+ "forms": {
+  "growing p": {
+   "background_share": 0.2917940083554964,
+   "gain_on_the_fitted_events": 0.0020653577375924215,
+   "expected": [
+    8268.304808756635
+   ],
+   "at_the_edge": false,
+   "converged": true,
+   "turns": 2,
+   "seconds": 0.4,
+   "law": {
+    "k0": 7.481770921991013,
+    "alpha": 1.18503135354611,
+    "c": 0.00610339474384433,
+    "p": 1.0887126273275385,
+    "D": 0.3034432719742729,
+    "gamma": 0.7885024508648676,
+    "q": 0.46520203241385855,
+    "kappa": -1.543547646291878e-05
+   },
+   "kappa": -1.543547646291878e-05,
+   "error of kappa": 0.005031774994564023
+  },
+  "own law after 1 days": {
+   "background_share": 0.29383543601137097,
+   "gain_on_the_fitted_events": 7.126652969309362,
+   "expected": [
+    4284.468461159628,
+    3960.004271882912
+   ],
+   "at_the_edge": false,
+   "converged": true,
+   "turns": 19,
+   "seconds": 4.5,
+   "law": {
+    "k0": 7.683746513654594,
+    "alpha": 1.1980967160677056,
+    "c": 0.0055534524466484166,
+    "p": 1.0767734833245914,
+    "D": 0.3091654842210883,
+    "gamma": 0.7760360490521035,
+    "q": 0.4694975738264388,
+    "kappa": 0.0
+   },
+   "law of the old pairs": {
+    "k0": 10.318202387422671,
+    "alpha": 1.1545476805358443,
+    "c": 0.0055534524466484166,
+    "p": 1.1096360129289724,
+    "D": 0.2947830275074164,
+    "gamma": 0.8013803080092136,
+    "q": 0.452946096580235
+   },
+   "alpha": 1.1980967160677056,
+   "error of alpha": 0.018257057264446642,
+   "alpha of the old pairs": 1.1545476805358443,
+   "error of alpha of the old pairs": 0.02844823648373266,
+   "gamma of the old pairs": 0.8013803080092136,
+   "error of gamma of the old pairs": 0.0285088637828719,
+   "p of the old pairs": 1.1096360129289724,
+   "error of p of the old pairs": 0.008327131415859949
+  },
+  "own law after 10 days": {
+   "background_share": 0.2999495039847133,
+   "gain_on_the_fitted_events": 13.589676315255929,
+   "expected": [
+    5728.125705236395,
+    2444.963877419635
+   ],
+   "at_the_edge": false,
+   "converged": true,
+   "turns": 24,
+   "seconds": 5.7,
+   "law": {
+    "k0": 7.88423640080867,
+    "alpha": 1.1750691222562057,
+    "c": 0.005461355029240735,
+    "p": 1.0724403575438164,
+    "D": 0.31080922411914086,
+    "gamma": 0.7792547238042665,
+    "q": 0.4651730076235606,
+    "kappa": 0.0
+   },
+   "law of the old pairs": {
+    "k0": 13.47057223229867,
+    "alpha": 1.2495200097620487,
+    "c": 0.005461355029240735,
+    "p": 1.1434993018401403,
+    "D": 0.28056923380390913,
+    "gamma": 0.8389125958427515,
+    "q": 0.49050210207071615
+   },
+   "alpha": 1.1750691222562057,
+   "error of alpha": 0.016646348432382795,
+   "alpha of the old pairs": 1.2495200097620487,
+   "error of alpha of the old pairs": 0.0376604384170597,
+   "gamma of the old pairs": 0.8389125958427515,
+   "error of gamma of the old pairs": 0.03548324841442626,
+   "p of the old pairs": 1.1434993018401403,
+   "error of p of the old pairs": 0.015349016059286381
+  },
+  "own law after 100 days": {
+   "background_share": 0.30500500810105946,
+   "gain_on_the_fitted_events": 15.587012498523109,
+   "expected": [
+    6937.714926491031,
+    1176.3514369775394
+   ],
+   "at_the_edge": false,
+   "converged": true,
+   "turns": 37,
+   "seconds": 8.7,
+   "law": {
+    "k0": 7.832391022397509,
+    "alpha": 1.1777393114143397,
+    "c": 0.005521223763128977,
+    "p": 1.0739321951995817,
+    "D": 0.3074344209529314,
+    "gamma": 0.7855828033423436,
+    "q": 0.4635731750579644,
+    "kappa": 0.0
+   },
+   "law of the old pairs": {
+    "k0": 24.999718303709074,
+    "alpha": 1.3343171982766042,
+    "c": 0.005521223763128977,
+    "p": 1.2102439436397823,
+    "D": 0.2865750016071695,
+    "gamma": 0.8632125033954178,
+    "q": 0.6192642321937739
+   },
+   "alpha": 1.1777393114143397,
+   "error of alpha": 0.01566487948318366,
+   "alpha of the old pairs": 1.3343171982766042,
+   "error of alpha of the old pairs": 0.06057497654016343,
+   "gamma of the old pairs": 0.8632125033954178,
+   "error of gamma of the old pairs": 0.051046592824752594,
+   "p of the old pairs": 1.2102439436397823,
+   "error of p of the old pairs": 0.037470876708408166
+  },
+  "own law after 300 days": {
+   "background_share": 0.3073985867923353,
+   "gain_on_the_fitted_events": 19.992113885382423,
+   "expected": [
+    7433.181067823349,
+    652.9405123970803
+   ],
+   "at_the_edge": false,
+   "converged": true,
+   "turns": 26,
+   "seconds": 10.0,
+   "law": {
+    "k0": 7.81371228643324,
+    "alpha": 1.1777857550942563,
+    "c": 0.005553152512718884,
+    "p": 1.0747515583595548,
+    "D": 0.30639711205895,
+    "gamma": 0.7860879095058062,
+    "q": 0.46301178626142825,
+    "kappa": 0.0
+   },
+   "law of the old pairs": {
+    "k0": 14.672780491545364,
+    "alpha": 1.4924076237230368,
+    "c": 0.005553152512718884,
+    "p": 1.189929887153571,
+    "D": 0.3942571270462486,
+    "gamma": 0.9331712147685461,
+    "q": 1.5145324279237542
+   },
+   "alpha": 1.1777857550942563,
+   "error of alpha": 0.015426592583678563,
+   "alpha of the old pairs": 1.4924076237230368,
+   "error of alpha of the old pairs": 0.06873316077956372,
+   "gamma of the old pairs": 0.9331712147685461,
+   "error of gamma of the old pairs": 0.05238423465531336,
+   "p of the old pairs": 1.189929887153571,
+   "error of p of the old pairs": 0.06572869747945657
+  },
+  "own law after 1000 days": {
+   "background_share": 0.3039543495005926,
+   "gain_on_the_fitted_events": 11.751730091316858,
+   "expected": [
+    7855.261489454142,
+    271.07172313472427
+   ],
+   "at_the_edge": false,
+   "converged": true,
+   "turns": 33,
+   "seconds": 13.1,
+   "law": {
+    "k0": 7.675286051177434,
+    "alpha": 1.182872788762268,
+    "c": 0.005752076965655746,
+    "p": 1.0801924184903882,
+    "D": 0.304702067240706,
+    "gamma": 0.7894054104449001,
+    "q": 0.46375428114980555,
+    "kappa": 0.0
+   },
+   "law of the old pairs": {
+    "k0": 74.64038502769573,
+    "alpha": 1.27657334839894,
+    "c": 0.005752076965655746,
+    "p": 1.314056791757561,
+    "D": 0.3690772641210934,
+    "gamma": 0.6725625142394135,
+    "q": 1.2973650999283726
+   },
+   "alpha": 1.182872788762268,
+   "error of alpha": 0.015283392288556194,
+   "alpha of the old pairs": 1.27657334839894,
+   "error of alpha of the old pairs": 0.16881500031821994,
+   "gamma of the old pairs": 0.6725625142394135,
+   "error of gamma of the old pairs": 0.1451365606292165,
+   "p of the old pairs": 1.314056791757561,
+   "error of p of the old pairs": 0.1676152476045388
+  }
+ },
+ "largest_difference_with_equal_laws": 1.1102230246251565e-16,
+ "utc": "2026-12-25T07:31:38Z",
+ "environment": {
+  "python": "3.10.11",
+  "numpy": "1.24.3",
+  "scipy": "1.11.2",
+  "numba": "0.57.1",
+  "torch": "2.0.1+cu118",
+  "card": "NVIDIA GeForce RTX 2060 SUPER, 621.47"
+ },
+ "sources": {
+  "python/card.py": "9057fab6f2187340a1e8222a34948d3cacd96eae04398f3c7a928f1d345e6ad7",
+  "python/model.py": "2d5f2590c2cdbfb4a85d19957e9d433ec220c0cedc5aaea61285c68e4c8d6aec",
+  "experiments/common.py": "0be054b348c2da5e8878c86276aee9d34d6526336523088d5e34ac31abc26fa0",
+  "experiments/decide.py": "e391454d431f00ee7f02605b000b98d8f9f1dd0c22c7197b584cbcf6750ab890",
+  "experiments/freeze.py": "1211a9337228fbe338cc006ec680ecb054f440b70f568ab64c1ec13883721edf",
+  "experiments/run.py": "b408da6735f2aed6d4ec7616af092435a3966108136bd950442371ee0cf2f334"
+ }
+}

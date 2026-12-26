@@ -1,0 +1,64 @@
+{
+ "limit": "300 days and 50 km, matched",
+ "pairs": 16376996.0,
+ "log_likelihood": -270269.7303529612,
+ "expected": 28521.972107296726,
+ "turns": 13,
+ "passes": 80,
+ "seconds": 3.8543793999706395,
+ "converged": true,
+ "last": [
+  3.545642847324615e-06,
+  7.424936244539966e-07,
+  4.038379314664274e-07
+ ],
+ "law": {
+  "k0": 10.353009383316897,
+  "alpha": 1.1117502373637538,
+  "c": 0.003444196077177108,
+  "p": 1.0010289364683138,
+  "D": 0.11896750669924196,
+  "gamma": 0.6851972553187112,
+  "q": 0.27531424446875413
+ },
+ "background_share": 0.2821048772057881,
+ "events_where_the_background_vanishes": 0,
+ "at_the_edge_of_the_box": [],
+ "change_percent": 23.748816114152916,
+ "same_origin": 0.9278127359677826,
+ "mean_difference": 0.06063758683887162,
+ "background_ratio_quantiles_5_50_95": [
+  1.0098510251018837,
+  1.403241361797169,
+  14.632121012575226
+ ],
+ "log_likelihood_gain": -258.3453686271678,
+ "lost_percent_by_magnitude_of_the_source": {
+  "below 5": 14.133537105795336,
+  "5 to 6": 17.66705354175243,
+  "6 to 7": 21.942417261272475,
+  "7 or more": 22.686446432291174
+ },
+ "lost_percent": 14.373558173883206,
+ "lost_percent_by_its_own_law": 22.40084627456056,
+ "predicted_change_percent": 48.67784402035924,
+ "restored_change_percent": -67.15849779027614,
+ "change_with_the_same_shapes_percent": 27.324142156544262,
+ "utc": "2026-12-23T11:26:41Z",
+ "environment": {
+  "python": "3.10.11",
+  "numpy": "1.24.3",
+  "scipy": "1.11.2",
+  "numba": "0.57.1",
+  "torch": "2.0.1+cu118",
+  "card": "NVIDIA GeForce RTX 2060 SUPER, 621.47"
+ },
+ "sources": {
+  "python/card.py": "9057fab6f2187340a1e8222a34948d3cacd96eae04398f3c7a928f1d345e6ad7",
+  "python/model.py": "2d5f2590c2cdbfb4a85d19957e9d433ec220c0cedc5aaea61285c68e4c8d6aec",
+  "experiments/common.py": "0be054b348c2da5e8878c86276aee9d34d6526336523088d5e34ac31abc26fa0",
+  "experiments/decide.py": "e391454d431f00ee7f02605b000b98d8f9f1dd0c22c7197b584cbcf6750ab890",
+  "experiments/freeze.py": "1211a9337228fbe338cc006ec680ecb054f440b70f568ab64c1ec13883721edf",
+  "experiments/run.py": "b408da6735f2aed6d4ec7616af092435a3966108136bd950442371ee0cf2f334"
+ }
+}

@@ -1,0 +1,223 @@
+[
+ {
+  "id": "scsn-hs2011.w1.scan-12",
+  "cell": {
+   "catalogue": "scsn-hs2011",
+   "method": "scan",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "threads": 12
+   }
+  },
+  "repetitions": 1,
+  "reference": true
+ },
+ {
+  "id": "scsn-hs2011.w1.definition-sample",
+  "cell": {
+   "catalogue": "scsn-hs2011",
+   "targets": 20000,
+   "method": "definition",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "threads": 12
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "scsn-gc2025.w1.scan-12",
+  "cell": {
+   "catalogue": "scsn-gc2025",
+   "method": "scan",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "threads": 12
+   }
+  },
+  "repetitions": 1,
+  "reference": true
+ },
+ {
+  "id": "scsn-gc2025.w1.definition-sample",
+  "cell": {
+   "catalogue": "scsn-gc2025",
+   "targets": 20000,
+   "method": "definition",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "threads": 12
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "comcat-global.w1.scan-12",
+  "cell": {
+   "catalogue": "comcat-global",
+   "method": "scan",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "threads": 12
+   }
+  },
+  "repetitions": 1,
+  "reference": true
+ },
+ {
+  "id": "comcat-global.w1.definition-sample",
+  "cell": {
+   "catalogue": "comcat-global",
+   "targets": 20000,
+   "method": "definition",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "threads": 12
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "geonet-nz.w1.scan-12",
+  "cell": {
+   "catalogue": "geonet-nz",
+   "method": "scan",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "threads": 12
+   }
+  },
+  "repetitions": 1,
+  "reference": true
+ },
+ {
+  "id": "geonet-nz.w1.definition-sample",
+  "cell": {
+   "catalogue": "geonet-nz",
+   "targets": 20000,
+   "method": "definition",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "threads": 12
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "scedc-qtm.w1.scan-12",
+  "cell": {
+   "catalogue": "scedc-qtm",
+   "method": "scan",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "threads": 12
+   }
+  },
+  "repetitions": 1,
+  "reference": true
+ },
+ {
+  "id": "scedc-qtm.w1.definition-sample",
+  "cell": {
+   "catalogue": "scedc-qtm",
+   "targets": 20000,
+   "method": "definition",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "threads": 12
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "hs2011-m2.scan",
+  "cell": {
+   "catalogue": "scsn-hs2011",
+   "min_magnitude": 2.0,
+   "method": "scan",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "threads": 12
+   }
+  },
+  "repetitions": 3,
+  "reference": true
+ },
+ {
+  "id": "hs2011-m2.definition",
+  "cell": {
+   "catalogue": "scsn-hs2011",
+   "min_magnitude": 2.0,
+   "method": "definition",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "threads": 1
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "hs2011-m2.numpy-rows",
+  "cell": {
+   "catalogue": "scsn-hs2011",
+   "min_magnitude": 2.0,
+   "method": "numpy-rows",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0
+   }
+  },
+  "repetitions": 1,
+  "reference": false
+ },
+ {
+  "id": "hs2011-m2.tree",
+  "cell": {
+   "catalogue": "scsn-hs2011",
+   "min_magnitude": 2.0,
+   "method": "index",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "hs2011-m2.strips",
+  "cell": {
+   "catalogue": "scsn-hs2011",
+   "min_magnitude": 2.0,
+   "method": "strips",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "threads": 1
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ }
+]

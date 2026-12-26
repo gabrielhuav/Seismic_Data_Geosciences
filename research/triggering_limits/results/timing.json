@@ -1,0 +1,245 @@
+{
+ "fits": {
+  "scsn-hs2011-2.5": {
+   "catalogue": "scsn-hs2011",
+   "smallest_magnitude": 2.5,
+   "events": 39730,
+   "seconds": 4.952193000004627,
+   "runs": [
+    {
+     "seconds": 5.104888400062919,
+     "fit_seconds": 4.788496099994518,
+     "passes": 150,
+     "load_before_percent": [
+      6.4,
+      6.0
+     ],
+     "processor_percent": 15.496642722294085,
+     "own_processor_s": 3.28125
+    },
+    {
+     "seconds": 4.952193000004627,
+     "fit_seconds": 4.9329613000154495,
+     "passes": 150,
+     "load_before_percent": [
+      4.4,
+      5.0
+     ],
+     "processor_percent": 8.053151065347974,
+     "own_processor_s": 5.0625
+    },
+    {
+     "seconds": 4.906259099952877,
+     "fit_seconds": 4.886371599975973,
+     "passes": 150,
+     "load_before_percent": [
+      3.3,
+      6.0
+     ],
+     "processor_percent": 9.872778630006085,
+     "own_processor_s": 6.859375
+    }
+   ]
+  },
+  "scsn-gc2025-2.5": {
+   "catalogue": "scsn-gc2025",
+   "smallest_magnitude": 2.5,
+   "events": 44660,
+   "seconds": 5.047124999924563,
+   "runs": [
+    {
+     "seconds": 5.103710500057787,
+     "fit_seconds": 5.083108699996956,
+     "passes": 117,
+     "load_before_percent": [
+      4.8,
+      5.0
+     ],
+     "processor_percent": 8.001982088387704,
+     "own_processor_s": 8.5
+    },
+    {
+     "seconds": 5.047124999924563,
+     "fit_seconds": 5.019762299954891,
+     "passes": 117,
+     "load_before_percent": [
+      7.0,
+      5.0
+     ],
+     "processor_percent": 7.925097620207044,
+     "own_processor_s": 9.953125
+    },
+    {
+     "seconds": 5.045960200019181,
+     "fit_seconds": 5.0245294000487775,
+     "passes": 117,
+     "load_before_percent": [
+      5.3,
+      6.0
+     ],
+     "processor_percent": 7.181318037700802,
+     "own_processor_s": 11.4375
+    }
+   ]
+  },
+  "scedc-qtm-1.5": {
+   "catalogue": "scedc-qtm",
+   "smallest_magnitude": 1.5,
+   "events": 58459,
+   "seconds": 14.314009200083092,
+   "runs": [
+    {
+     "seconds": 14.36178649996873,
+     "fit_seconds": 14.334049199940637,
+     "passes": 206,
+     "load_before_percent": [
+      5.3,
+      5.0
+     ],
+     "processor_percent": 11.213677467207184,
+     "own_processor_s": 15.078125
+    },
+    {
+     "seconds": 14.314009200083092,
+     "fit_seconds": 14.287383300019428,
+     "passes": 206,
+     "load_before_percent": [
+      3.3,
+      5.0
+     ],
+     "processor_percent": 8.86150250210166,
+     "own_processor_s": 18.546875
+    },
+    {
+     "seconds": 14.23470910009928,
+     "fit_seconds": 14.208526200032793,
+     "passes": 206,
+     "load_before_percent": [
+      4.8,
+      5.0
+     ],
+     "processor_percent": 5.573017646660217,
+     "own_processor_s": 22.015625
+    }
+   ]
+  },
+  "comcat-global-5.0": {
+   "catalogue": "comcat-global",
+   "smallest_magnitude": 5.0,
+   "events": 61556,
+   "seconds": 7.1722910000244156,
+   "runs": [
+    {
+     "seconds": 7.198238900047727,
+     "fit_seconds": 7.171315500047058,
+     "passes": 99,
+     "load_before_percent": [
+      4.6,
+      6.0
+     ],
+     "processor_percent": 8.34346648377765,
+     "own_processor_s": 23.765625
+    },
+    {
+     "seconds": 7.150767800048925,
+     "fit_seconds": 7.1232311000349,
+     "passes": 99,
+     "load_before_percent": [
+      5.3,
+      5.0
+     ],
+     "processor_percent": 9.592313290388644,
+     "own_processor_s": 25.625
+    },
+    {
+     "seconds": 7.1722910000244156,
+     "fit_seconds": 7.1470000999979675,
+     "passes": 99,
+     "load_before_percent": [
+      6.5,
+      0.0
+     ],
+     "processor_percent": 12.042138976534488,
+     "own_processor_s": 27.546875
+    }
+   ]
+  },
+  "geonet-nz-3.0": {
+   "catalogue": "geonet-nz",
+   "smallest_magnitude": 3.0,
+   "events": 72463,
+   "seconds": 14.412386600044556,
+   "runs": [
+    {
+     "seconds": 14.418142899987288,
+     "fit_seconds": 14.384071700042114,
+     "passes": 157,
+     "load_before_percent": [
+      1.8,
+      5.0
+     ],
+     "processor_percent": 13.086934378968817,
+     "own_processor_s": 31.15625
+    },
+    {
+     "seconds": 14.412386600044556,
+     "fit_seconds": 14.378754699951969,
+     "passes": 157,
+     "load_before_percent": [
+      6.4,
+      6.0
+     ],
+     "processor_percent": 9.736569352829349,
+     "own_processor_s": 34.6875
+    },
+    {
+     "seconds": 14.28822579991538,
+     "fit_seconds": 14.246871400042437,
+     "passes": 157,
+     "load_before_percent": [
+      7.9,
+      6.0
+     ],
+     "processor_percent": 7.412110839226704,
+     "own_processor_s": 38.28125
+    }
+   ]
+  },
+  "scedc-qtm-0.5": {
+   "catalogue": "scedc-qtm",
+   "smallest_magnitude": 0.5,
+   "events": 299560,
+   "seconds": 268.63731599994935,
+   "runs": [
+    {
+     "seconds": 268.63731599994935,
+     "fit_seconds": 268.489046499948,
+     "passes": 176,
+     "load_before_percent": [
+      3.3,
+      5.0
+     ],
+     "processor_percent": 6.590679432385649,
+     "own_processor_s": 65.3125
+    }
+   ]
+  }
+ },
+ "utc": "2026-12-24T23:49:21Z",
+ "environment": {
+  "python": "3.10.11",
+  "numpy": "1.24.3",
+  "scipy": "1.11.2",
+  "numba": "0.57.1",
+  "torch": "2.0.1+cu118",
+  "card": "NVIDIA GeForce RTX 2060 SUPER, 621.47"
+ },
+ "sources": {
+  "python/card.py": "9057fab6f2187340a1e8222a34948d3cacd96eae04398f3c7a928f1d345e6ad7",
+  "python/model.py": "2d5f2590c2cdbfb4a85d19957e9d433ec220c0cedc5aaea61285c68e4c8d6aec",
+  "experiments/common.py": "0be054b348c2da5e8878c86276aee9d34d6526336523088d5e34ac31abc26fa0",
+  "experiments/decide.py": "e391454d431f00ee7f02605b000b98d8f9f1dd0c22c7197b584cbcf6750ab890",
+  "experiments/freeze.py": "1211a9337228fbe338cc006ec680ecb054f440b70f568ab64c1ec13883721edf",
+  "experiments/run.py": "b408da6735f2aed6d4ec7616af092435a3966108136bd950442371ee0cf2f334"
+ }
+}

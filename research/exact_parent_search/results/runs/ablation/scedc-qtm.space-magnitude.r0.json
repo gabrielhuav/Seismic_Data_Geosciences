@@ -1,0 +1,55 @@
+{
+ "cell": {
+  "catalogue": "scedc-qtm",
+  "targets": 20000,
+  "method": "ablation",
+  "options": {
+   "w": 1.0,
+   "r_min": 10.0,
+   "use": 3,
+   "leaf": 128,
+   "cap": 4
+  }
+ },
+ "label": "observed, external",
+ "events": 1811362,
+ "info": {
+  "use": 3,
+  "leaf": 128,
+  "cap": 4,
+  "targets": 20000,
+  "activate_s": 0.4584059999906458,
+  "search_s": 2.8012089999974705,
+  "total_s": 4.52731129998574,
+  "pairs": 1805439,
+  "exact_evaluations": 83051,
+  "bound_tests": 188335338,
+  "leaves": 60140968,
+  "inner_nodes": 94167669,
+  "merges": 10337349
+ },
+ "elapsed_s": 4.99870750005357,
+ "suspended_s": 0.0,
+ "others_percent": 1.17,
+ "parent_sha256": "ef86ecb479076c047eed5b13f3e051124ef213f800d1a6d2f46b0009257c41cb",
+ "eta_sha256": "76c7b86c7577fb652e62e6676dc42764a227983a43f8048b2594d176699a86bf",
+ "environment": {
+  "python": "3.10.11",
+  "numpy": "1.24.3",
+  "numba": "0.57.1",
+  "llvm": "14.0.6",
+  "system": "Windows-10-10.0.26100-SP0, build 26300",
+  "processor": "AMD Ryzen 5 5600G with Radeon Graphics",
+  "cores": 6,
+  "threads": 12,
+  "memory_gib": 31.9
+ },
+ "code": "963ff82c7831a2f25ebc78bae3075f720ff4f8b0999bd8214d114d780866a807",
+ "utc": "2026-12-24T09:08:17Z",
+ "reference": "{\"catalogue\": \"scedc-qtm\", \"d\": 1.6, \"r_min\": 10.0, \"w\": 1.0}",
+ "different_parents": 0,
+ "different_eta": 0,
+ "load_before_percent": 4.1,
+ "waited_s": 1.0,
+ "attempts": 1
+}

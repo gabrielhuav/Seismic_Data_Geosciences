@@ -11,6 +11,9 @@ system/dist/vendor/leaflet/** -text
 # Preserve frozen scientific inputs, source pins and document builds verbatim.
 research/sequences/** -text
 paper/manuscript/** -text
+research/exact_parent_search/** -text
+research/triggering_limits/** -text
+paper/esi/** -text
 
 # Keep continuity out of site archives; these files remain visible in Git if published.
 AGENTS.md export-ignore

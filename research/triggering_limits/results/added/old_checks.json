@@ -1,0 +1,3420 @@
+{
+ "draws": 5,
+ "catalogues": {
+  "scsn-hs2011": {
+   "halves": {
+    "first part": {
+     "events": 6667,
+     "days": 5560.952435300926,
+     "largest magnitudes": [
+      7.3,
+      6.7,
+      6.6
+     ],
+     "b_value": 1.061143445404881,
+     "complete": {
+      "alpha": 1.1797652878429141,
+      "p": 1.0827041471922643,
+      "background_share": 0.2851789931686365,
+      "log_likelihood": -53768.98947500195,
+      "sound": true
+     },
+     "forms": {
+      "own law after 10 days": {
+       "alpha": 1.3122951184006486,
+       "error of alpha": 0.02465203676417152,
+       "alpha of the old pairs": 0.101080786022758,
+       "error of alpha of the old pairs": 0.1402086688478574,
+       "p of the old pairs": 1.2309633102301487,
+       "background_share": 0.2788907062828386,
+       "gain_on_the_fitted_events": 122.21240281328937,
+       "expected": [
+        3388.446458966225,
+        1419.1823172895229
+       ],
+       "at_the_edge": false,
+       "converged": true
+      },
+      "own law after 100 days": {
+       "alpha": 1.223336044689109,
+       "error of alpha": 0.02460054871566155,
+       "alpha of the old pairs": -0.027781439549130014,
+       "error of alpha of the old pairs": 0.27778953032238135,
+       "p of the old pairs": 1.396943633867404,
+       "background_share": 0.28842463938713786,
+       "gain_on_the_fitted_events": 60.3521828066514,
+       "expected": [
+        4165.248146366706,
+        578.8226726312032
+       ],
+       "at_the_edge": false,
+       "converged": true
+      },
+      "own law after 300 days": {
+       "alpha": 1.2029202088657942,
+       "error of alpha": 0.024458087458089584,
+       "alpha of the old pairs": -0.3916112732699235,
+       "error of alpha of the old pairs": 0.541338487567234,
+       "p of the old pairs": 1.802505775362477,
+       "background_share": 0.28940458777038797,
+       "gain_on_the_fitted_events": 45.194536218215944,
+       "expected": [
+        4427.472693545787,
+        310.0664881159371
+       ],
+       "at_the_edge": false,
+       "converged": true
+      }
+     }
+    },
+    "second part": {
+     "events": 5437,
+     "days": 5567.761403587963,
+     "largest magnitudes": [
+      7.2,
+      7.1,
+      6.48
+     ],
+     "b_value": 0.9982050759173967,
+     "complete": {
+      "alpha": 1.2802016514376617,
+      "p": 1.0658023859205816,
+      "background_share": 0.28678421203870114,
+      "log_likelihood": -43551.667511422194,
+      "sound": true
+     },
+     "forms": {
+      "own law after 10 days": {
+       "alpha": 1.4086482475057331,
+       "error of alpha": 0.0275116314958551,
+       "alpha of the old pairs": 0.4306666927974907,
+       "error of alpha of the old pairs": 0.12325119077088177,
+       "p of the old pairs": 1.2091128786627987,
+       "background_share": 0.2917713551756928,
+       "gain_on_the_fitted_events": 110.64056860308483,
+       "expected": [
+        2796.1599027425445,
+        1054.4794676445558
+       ],
+       "at_the_edge": false,
+       "converged": true
+      },
+      "own law after 100 days": {
+       "alpha": 1.3267612953931984,
+       "error of alpha": 0.02789493772532485,
+       "alpha of the old pairs": 0.0010707042156459334,
+       "error of alpha of the old pairs": 0.2767870289908417,
+       "p of the old pairs": 1.136908917306824,
+       "background_share": 0.28963715045430427,
+       "gain_on_the_fitted_events": 56.73907431108091,
+       "expected": [
+        3434.0024926886617,
+        428.24722635665745
+       ],
+       "at_the_edge": false,
+       "converged": true
+      },
+      "own law after 300 days": {
+       "alpha": 1.3037452968375343,
+       "error of alpha": 0.028016765412385115,
+       "alpha of the old pairs": -0.00874129234545003,
+       "error of alpha of the old pairs": 0.3836570292521279,
+       "p of the old pairs": 1.1672649360099943,
+       "background_share": 0.29165958008714965,
+       "gain_on_the_fitted_events": 27.564185647577688,
+       "expected": [
+        3630.8407746983444,
+        220.40631259885183
+       ],
+       "at_the_edge": false,
+       "converged": true
+      }
+     }
+    }
+   },
+   "backgrounds": {
+    "5 neighbours, at least 0.25 km": {
+     "complete": {
+      "alpha": 1.2177376867588847,
+      "p": 1.0959612991330314,
+      "background_share": 0.2767044309004372,
+      "log_likelihood": -96918.30703855595,
+      "sound": true
+     },
+     "forms": {
+      "own law after 10 days": {
+       "alpha": 1.349369403050378,
+       "error of alpha": 0.01849754084128251,
+       "alpha of the old pairs": 0.25771396419616244,
+       "error of alpha of the old pairs": 0.09376852170315667,
+       "p of the old pairs": 1.2807006096088598,
+       "background_share": 0.27760864455421047,
+       "gain_on_the_fitted_events": 281.0608105694264,
+       "expected": [
+        6180.054471946756,
+        2563.7707694211376
+       ],
+       "at_the_edge": false,
+       "converged": true
+      },
+      "own law after 100 days": {
+       "alpha": 1.2630140615216632,
+       "error of alpha": 0.018540919655523666,
+       "alpha of the old pairs": -0.30770389158623385,
+       "error of alpha of the old pairs": 0.24560154043004528,
+       "p of the old pairs": 1.468534861305095,
+       "background_share": 0.27891242142088346,
+       "gain_on_the_fitted_events": 177.51032203770592,
+       "expected": [
+        7597.207574133805,
+        1130.856843576651
+       ],
+       "at_the_edge": false,
+       "converged": true
+      },
+      "own law after 300 days": {
+       "alpha": 1.2393255932576346,
+       "error of alpha": 0.01852259670026647,
+       "alpha of the old pairs": -0.2916307146346602,
+       "error of alpha of the old pairs": 0.4311735095891355,
+       "p of the old pairs": 1.7510156152437915,
+       "background_share": 0.2812505528596206,
+       "gain_on_the_fitted_events": 125.39102669685963,
+       "expected": [
+        8081.108988728761,
+        618.6482359404763
+       ],
+       "at_the_edge": false,
+       "converged": true
+      }
+     }
+    },
+    "5 neighbours, at least 1 km": {
+     "complete": {
+      "alpha": 1.2123347001162812,
+      "p": 1.0908868179996665,
+      "background_share": 0.27078330584371035,
+      "log_likelihood": -97033.7248300631,
+      "sound": true
+     },
+     "forms": {
+      "own law after 10 days": {
+       "alpha": 1.349069604125338,
+       "error of alpha": 0.01850571144644623,
+       "alpha of the old pairs": 0.25286804656706524,
+       "error of alpha of the old pairs": 0.09226005878470024,
+       "p of the old pairs": 1.2620966300350505,
+       "background_share": 0.2722751015639809,
+       "gain_on_the_fitted_events": 272.44536991596397,
+       "expected": [
+        6185.157511760544,
+        2623.2249925438846
+       ],
+       "at_the_edge": false,
+       "converged": true
+      },
+      "own law after 100 days": {
+       "alpha": 1.2610813288212916,
+       "error of alpha": 0.018558838309753477,
+       "alpha of the old pairs": -0.19537680275473404,
+       "error of alpha of the old pairs": 0.22263173076512013,
+       "p of the old pairs": 1.423879304542446,
+       "background_share": 0.2750326261880565,
+       "gain_on_the_fitted_events": 163.74976930455887,
+       "expected": [
+        7614.14148504906,
+        1160.8829003117614
+       ],
+       "at_the_edge": false,
+       "converged": true
+      },
+      "own law after 300 days": {
+       "alpha": 1.2367932347576902,
+       "error of alpha": 0.01853835530569597,
+       "alpha of the old pairs": -0.08535590808009488,
+       "error of alpha of the old pairs": 0.30465655936880504,
+       "p of the old pairs": 1.667877654176344,
+       "background_share": 0.27761846716450067,
+       "gain_on_the_fitted_events": 116.84412475425052,
+       "expected": [
+        8105.304317307071,
+        638.4022698192933
+       ],
+       "at_the_edge": false,
+       "converged": true
+      }
+     }
+    },
+    "5 neighbours, at least 2 km": {
+     "complete": {
+      "alpha": 1.2045475989372654,
+      "p": 1.083643139566023,
+      "background_share": 0.2629916030541308,
+      "log_likelihood": -97151.91871135535,
+      "sound": true
+     },
+     "forms": {
+      "own law after 10 days": {
+       "alpha": 1.3487830326562418,
+       "error of alpha": 0.018507089900620204,
+       "alpha of the old pairs": 0.2393172288624596,
+       "error of alpha of the old pairs": 0.09025250995333034,
+       "p of the old pairs": 1.2281020350229592,
+       "background_share": 0.26401561037831855,
+       "gain_on_the_fitted_events": 261.0674379196862,
+       "expected": [
+        6189.866212940604,
+        2718.4902386069466
+       ],
+       "at_the_edge": false,
+       "converged": true
+      },
+      "own law after 100 days": {
+       "alpha": 1.2596373116768096,
+       "error of alpha": 0.01856095891807781,
+       "alpha of the old pairs": -0.14998157531421955,
+       "error of alpha of the old pairs": 0.19957282839370669,
+       "p of the old pairs": 1.344802282558561,
+       "background_share": 0.2674472761539956,
+       "gain_on_the_fitted_events": 149.72926325231674,
+       "expected": [
+        7626.514888259988,
+        1240.317456375894
+       ],
+       "at_the_edge": false,
+       "converged": true
+      },
+      "own law after 300 days": {
+       "alpha": 1.2344340233614166,
+       "error of alpha": 0.018543922905932108,
+       "alpha of the old pairs": -0.10863908196743802,
+       "error of alpha of the old pairs": 0.2609723255507426,
+       "p of the old pairs": 1.5550347729116532,
+       "background_share": 0.27020169832029534,
+       "gain_on_the_fitted_events": 107.63384384052188,
+       "expected": [
+        8124.903707441928,
+        708.5751393374874
+       ],
+       "at_the_edge": false,
+       "converged": true
+      }
+     }
+    },
+    "3 neighbours": {
+     "complete": {
+      "alpha": 1.1817978462629108,
+      "p": 1.0686245524460092,
+      "background_share": 0.24423876150574106,
+      "log_likelihood": -97459.28741983177,
+      "sound": true
+     },
+     "forms": {
+      "own law after 10 days": {
+       "alpha": 1.34791550005464,
+       "error of alpha": 0.01851230466154672,
+       "alpha of the old pairs": 0.14560064660102093,
+       "error of alpha of the old pairs": 0.08949105146256701,
+       "p of the old pairs": 1.165412278822826,
+       "background_share": 0.2413638568400833,
+       "gain_on_the_fitted_events": 262.01900861972535,
+       "expected": [
+        6195.386130189406,
+        2987.130503321435
+       ],
+       "at_the_edge": false,
+       "converged": true
+      },
+      "own law after 100 days": {
+       "alpha": 1.2549710309864566,
+       "error of alpha": 0.018595632374192508,
+       "alpha of the old pairs": -0.33216379467297075,
+       "error of alpha of the old pairs": 0.1876517801716027,
+       "p of the old pairs": 1.2283879881903792,
+       "background_share": 0.24409418858259024,
+       "gain_on_the_fitted_events": 146.64835784483876,
+       "expected": [
+        7653.8504743687845,
+        1495.6390578498692
+       ],
+       "at_the_edge": false,
+       "converged": true
+      },
+      "own law after 300 days": {
+       "alpha": 1.2258490927880212,
+       "error of alpha": 0.01861056054115575,
+       "alpha of the old pairs": -0.33355519554682933,
+       "error of alpha of the old pairs": 0.24285507448355584,
+       "p of the old pairs": 1.3979284160336467,
+       "background_share": 0.2479726994670972,
+       "gain_on_the_fitted_events": 103.70399830075621,
+       "expected": [
+        8180.788882974034,
+        921.7496670926607
+       ],
+       "at_the_edge": false,
+       "converged": true
+      }
+     }
+    },
+    "5 neighbours": {
+     "complete": {
+      "alpha": 1.1811548035247639,
+      "p": 1.068319689340151,
+      "background_share": 0.24395298035932794,
+      "log_likelihood": -97506.30746866485,
+      "sound": true
+     },
+     "forms": {
+      "own law after 10 days": {
+       "alpha": 1.3480176402374502,
+       "error of alpha": 0.018508626888819473,
+       "alpha of the old pairs": 0.14750234044167115,
+       "error of alpha of the old pairs": 0.08874793848434372,
+       "p of the old pairs": 1.1632458366869953,
+       "background_share": 0.24071779828835962,
+       "gain_on_the_fitted_events": 262.9300667792995,
+       "expected": [
+        6195.085950314368,
+        2995.2597576713224
+       ],
+       "at_the_edge": false,
+       "converged": true
+      },
+      "own law after 100 days": {
+       "alpha": 1.2553435028413198,
+       "error of alpha": 0.018589745559503296,
+       "alpha of the old pairs": -0.3244789950391382,
+       "error of alpha of the old pairs": 0.1913297851405926,
+       "p of the old pairs": 1.2255624007899246,
+       "background_share": 0.24306059429933588,
+       "gain_on_the_fitted_events": 147.20937959387084,
+       "expected": [
+        7651.775962625974,
+        1510.2234311707095
+       ],
+       "at_the_edge": false,
+       "converged": true
+      },
+      "own law after 300 days": {
+       "alpha": 1.2260333377686994,
+       "error of alpha": 0.01860809091322802,
+       "alpha of the old pairs": -0.31525617361229846,
+       "error of alpha of the old pairs": 0.24922732509644943,
+       "p of the old pairs": 1.3982169342368391,
+       "background_share": 0.2468073056240939,
+       "gain_on_the_fitted_events": 103.44947805229458,
+       "expected": [
+        8178.941980861843,
+        937.7025437458153
+       ],
+       "at_the_edge": false,
+       "converged": true
+      }
+     }
+    },
+    "10 neighbours": {
+     "complete": {
+      "alpha": 1.1769673666303413,
+      "p": 1.0666143429452204,
+      "background_share": 0.24154798491818028,
+      "log_likelihood": -97641.00402636421,
+      "sound": true
+     },
+     "forms": {
+      "own law after 10 days": {
+       "alpha": 1.3480794305296366,
+       "error of alpha": 0.01850496310226689,
+       "alpha of the old pairs": 0.12979073490693507,
+       "error of alpha of the old pairs": 0.08790728039164404,
+       "p of the old pairs": 1.1556989447680437,
+       "background_share": 0.2371114318709938,
+       "gain_on_the_fitted_events": 267.13606313556375,
+       "expected": [
+        6195.70792977955,
+        3038.28674261555
+       ],
+       "at_the_edge": false,
+       "converged": true
+      },
+      "own law after 100 days": {
+       "alpha": 1.2548812292228941,
+       "error of alpha": 0.018591016150705148,
+       "alpha of the old pairs": -0.3327949048000245,
+       "error of alpha of the old pairs": 0.18408745224975953,
+       "p of the old pairs": 1.2113054259422258,
+       "background_share": 0.23888115433968052,
+       "gain_on_the_fitted_events": 150.27766403349233,
+       "expected": [
+        7656.208256675419,
+        1556.3680376273826
+       ],
+       "at_the_edge": false,
+       "converged": true
+      },
+      "own law after 300 days": {
+       "alpha": 1.2252810538980303,
+       "error of alpha": 0.01861542595320401,
+       "alpha of the old pairs": -0.31500276713230696,
+       "error of alpha of the old pairs": 0.23421810555190975,
+       "p of the old pairs": 1.3836196350049021,
+       "background_share": 0.2426944206987327,
+       "gain_on_the_fitted_events": 104.53975090678432,
+       "expected": [
+        8185.715044294355,
+        980.7122482300392
+       ],
+       "at_the_edge": false,
+       "converged": true
+      }
+     }
+    },
+    "20 neighbours": {
+     "complete": {
+      "alpha": 1.1708042563274736,
+      "p": 1.063533964873698,
+      "background_share": 0.23733138628383657,
+      "log_likelihood": -97817.90221463393,
+      "sound": true
+     },
+     "forms": {
+      "own law after 10 days": {
+       "alpha": 1.3484476048497087,
+       "error of alpha": 0.01849885273903944,
+       "alpha of the old pairs": 0.10244273184761485,
+       "error of alpha of the old pairs": 0.0874159686294771,
+       "p of the old pairs": 1.1432950658458667,
+       "background_share": 0.23079780123423438,
+       "gain_on_the_fitted_events": 273.3303347186593,
+       "expected": [
+        6194.814862354898,
+        3115.6092027004615
+       ],
+       "at_the_edge": false,
+       "converged": true
+      },
+      "own law after 100 days": {
+       "alpha": 1.2544117290423404,
+       "error of alpha": 0.01859453923588694,
+       "alpha of the old pairs": -0.3906843697527668,
+       "error of alpha of the old pairs": 0.18376988347886075,
+       "p of the old pairs": 1.1904278785868534,
+       "background_share": 0.23181751548210663,
+       "gain_on_the_fitted_events": 156.515604811706,
+       "expected": [
+        7660.629659043953,
+        1637.4517604684697
+       ],
+       "at_the_edge": false,
+       "converged": true
+      },
+      "own law after 300 days": {
+       "alpha": 1.2240932278519452,
+       "error of alpha": 0.018629118810526295,
+       "alpha of the old pairs": -0.3663047282884771,
+       "error of alpha of the old pairs": 0.23024079706837236,
+       "p of the old pairs": 1.3600417060766061,
+       "background_share": 0.23612012116768596,
+       "gain_on_the_fitted_events": 107.94860426627565,
+       "expected": [
+        8195.90844922912,
+        1050.107513769863
+       ],
+       "at_the_edge": false,
+       "converged": true
+      }
+     }
+    },
+    "40 neighbours": {
+     "complete": {
+      "alpha": 1.155160451374476,
+      "p": 1.0560825078353415,
+      "background_share": 0.22618530031400702,
+      "log_likelihood": -98102.11998691439,
+      "sound": true
+     },
+     "forms": {
+      "own law after 10 days": {
+       "alpha": 1.3485200196743186,
+       "error of alpha": 0.018499053590821178,
+       "alpha of the old pairs": 0.017821147752699915,
+       "error of alpha of the old pairs": 0.08826108474627094,
+       "p of the old pairs": 1.1159256245298315,
+       "background_share": 0.2144705688022991,
+       "gain_on_the_fitted_events": 293.4095912751509,
+       "expected": [
+        6196.213347354122,
+        3311.8354909003874
+       ],
+       "at_the_edge": false,
+       "converged": true
+      },
+      "own law after 100 days": {
+       "alpha": 1.2526350686410597,
+       "error of alpha": 0.018620448199943455,
+       "alpha of the old pairs": -0.5818287884224936,
+       "error of alpha of the old pairs": 0.18785163548818354,
+       "p of the old pairs": 1.1517939437244584,
+       "background_share": 0.21372301405409228,
+       "gain_on_the_fitted_events": 178.85602033925534,
+       "expected": [
+        7672.410627286315,
+        1844.6864529224804
+       ],
+       "at_the_edge": false,
+       "converged": true
+      },
+      "own law after 300 days": {
+       "alpha": 1.2192587157270531,
+       "error of alpha": 0.018689317103508397,
+       "alpha of the old pairs": -0.536354459665588,
+       "error of alpha of the old pairs": 0.23680043890998909,
+       "p of the old pairs": 1.3130072021676071,
+       "background_share": 0.2189536529866408,
+       "gain_on_the_fitted_events": 121.00968422341975,
+       "expected": [
+        8229.097683572156,
+        1224.6877423261624
+       ],
+       "at_the_edge": false,
+       "converged": true
+      }
+     }
+    },
+    "5 neighbours, at least 2 km, second scale 1/3": {
+     "complete": {
+      "alpha": 1.2070294554869068,
+      "p": 1.0860430832270367,
+      "background_share": 0.2652514703557154,
+      "log_likelihood": -97130.49092621215,
+      "sound": true
+     },
+     "forms": {
+      "own law after 10 days": {
+       "alpha": 1.3489132205129784,
+       "error of alpha": 0.018506067522394167,
+       "alpha of the old pairs": 0.23999038052603783,
+       "error of alpha of the old pairs": 0.0917446826610527,
+       "p of the old pairs": 1.247436311963604,
+       "background_share": 0.26768378247941976,
+       "gain_on_the_fitted_events": 277.8666296537558,
+       "expected": [
+        6187.8792739351065,
+        2676.077261493243
+       ],
+       "at_the_edge": false,
+       "converged": true
+      },
+      "own law after 100 days": {
+       "alpha": 1.259748590967679,
+       "error of alpha": 0.018563587832435204,
+       "alpha of the old pairs": -0.2002668348297326,
+       "error of alpha of the old pairs": 0.2112482831687703,
+       "p of the old pairs": 1.396914930599318,
+       "background_share": 0.27097377812191786,
+       "gain_on_the_fitted_events": 169.31673327638418,
+       "expected": [
+        7625.0806242143,
+        1199.0644309306188
+       ],
+       "at_the_edge": false,
+       "converged": true
+      },
+      "own law after 300 days": {
+       "alpha": 1.2346258979022846,
+       "error of alpha": 0.018549135551069216,
+       "alpha of the old pairs": -0.13289238660619648,
+       "error of alpha of the old pairs": 0.2913822604111017,
+       "p of the old pairs": 1.625161927198169,
+       "background_share": 0.27341484269021155,
+       "gain_on_the_fitted_events": 121.31605259288335,
+       "expected": [
+        8123.838176257845,
+        670.7498845055862
+       ],
+       "at_the_edge": false,
+       "converged": true
+      }
+     }
+    },
+    "5 neighbours, at least 2 km, second scale 1/10": {
+     "complete": {
+      "alpha": 1.2079659909081149,
+      "p": 1.087172170089231,
+      "background_share": 0.26625814581806173,
+      "log_likelihood": -97121.66318280816,
+      "sound": true
+     },
+     "forms": {
+      "own law after 10 days": {
+       "alpha": 1.349004032483342,
+       "error of alpha": 0.01850449705544562,
+       "alpha of the old pairs": 0.2364611806395028,
+       "error of alpha of the old pairs": 0.0922227322609188,
+       "p of the old pairs": 1.2571918112805396,
+       "background_share": 0.2696160096282468,
+       "gain_on_the_fitted_events": 294.3074694422103,
+       "expected": [
+        6187.1066820515925,
+        2653.462306973332
+       ],
+       "at_the_edge": false,
+       "converged": true
+      },
+      "own law after 100 days": {
+       "alpha": 1.2601780586581022,
+       "error of alpha": 0.01855850550755825,
+       "alpha of the old pairs": -0.23765635190089446,
+       "error of alpha of the old pairs": 0.21722115682359278,
+       "p of the old pairs": 1.434561020135828,
+       "background_share": 0.272413483199431,
+       "gain_on_the_fitted_events": 192.42246685344435,
+       "expected": [
+        7621.151710456678,
+        1185.5734709796097
+       ],
+       "at_the_edge": false,
+       "converged": true
+      },
+      "own law after 300 days": {
+       "alpha": 1.234710556908598,
+       "error of alpha": 0.01855041995934795,
+       "alpha of the old pairs": -0.19386374931834574,
+       "error of alpha of the old pairs": 0.31735324634929496,
+       "p of the old pairs": 1.703789130302363,
+       "background_share": 0.27455385051463493,
+       "gain_on_the_fitted_events": 140.02887596352957,
+       "expected": [
+        8121.502667388921,
+        659.2980880600516
+       ],
+       "at_the_edge": false,
+       "converged": true
+      }
+     }
+    }
+   },
+   "past": {
+    "catalogues": 5,
+    "true law": [
+     7.245388759276682,
+     1.2045475989372654,
+     0.006212210244345975,
+     1.083643139566023,
+     0.3153564673992581,
+     0.5862230867737522,
+     0.4459264139039883
+    ],
+    "forms": {
+     "growing p": {
+      "background_share": [
+       0.3037397911442409,
+       0.28157890553049475,
+       0.28244195666765376,
+       0.2742206045646312,
+       0.2614870493475607
+      ],
+      "gain_on_the_fitted_events": [
+       -0.11219676968175918,
+       0.10833564691711217,
+       0.7485922519263113,
+       1.4482809115434065,
+       0.33334194106282666
+      ],
+      "expected": [
+       [
+        8997.074705251274
+       ],
+       [
+        10398.426758326434
+       ],
+       [
+        10740.409217263637
+       ],
+       [
+        10468.641943653813
+       ],
+       [
+        11198.07244429435
+       ]
+      ],
+      "at_the_edge": [
+       false,
+       false,
+       false,
+       false,
+       false
+      ],
+      "converged": [
+       true,
+       true,
+       true,
+       true,
+       true
+      ],
+      "kappa": [
+       0.002158581521214064,
+       -0.0008707793338403525,
+       -0.003722395584909997,
+       -0.00533726694952461,
+       -0.001952541742459745
+      ],
+      "error of kappa": [
+       0.005333880198962207,
+       0.004559527276822337,
+       0.004573909758345848,
+       0.00422243205687762,
+       0.004133038954496637
+      ]
+     },
+     "own law after 1 days": {
+      "background_share": [
+       0.3073574884111517,
+       0.2818889262777303,
+       0.28276433134933104,
+       0.27708875018791046,
+       0.26245378554477455
+      ],
+      "gain_on_the_fitted_events": [
+       10.680577818202437,
+       11.523771053369273,
+       28.268696582483244,
+       9.581764702830696,
+       6.295013000286417
+      ],
+      "expected": [
+       [
+        4749.615625638344,
+        4200.712062043983
+       ],
+       [
+        5506.02938820837,
+        4887.910602285936
+       ],
+       [
+        5661.625837392173,
+        5073.9491272352225
+       ],
+       [
+        5487.169586180057,
+        4940.102232438037
+       ],
+       [
+        5988.396441698887,
+        5195.017824355432
+       ]
+      ],
+      "at_the_edge": [
+       false,
+       false,
+       false,
+       false,
+       false
+      ],
+      "converged": [
+       true,
+       true,
+       true,
+       true,
+       true
+      ],
+      "alpha": [
+       1.199249832422125,
+       1.2018169691607339,
+       1.2266235697867744,
+       1.2184691627925754,
+       1.22442704573924
+      ],
+      "error of alpha": [
+       0.020050591474820925,
+       0.01715419696831888,
+       0.01699734830403751,
+       0.01664518058889774,
+       0.015456220590759321
+      ],
+      "alpha of the old pairs": [
+       1.1668311127841413,
+       1.214479438960233,
+       1.2046645159043952,
+       1.229333186582738,
+       1.1984416468066428
+      ],
+      "error of alpha of the old pairs": [
+       0.029241469281684584,
+       0.02484399751469533,
+       0.025334053644983017,
+       0.02390164673919638,
+       0.023561108156161897
+      ],
+      "gamma of the old pairs": [
+       0.6311340658510327,
+       0.5851527106791834,
+       0.5678670249701848,
+       0.5800876502739027,
+       0.6198373167952792
+      ],
+      "error of gamma of the old pairs": [
+       0.032080449217658416,
+       0.027393318903869424,
+       0.028153471808281576,
+       0.027146211369889366,
+       0.026541194865678613
+      ],
+      "p of the old pairs": [
+       1.1324271761049496,
+       1.120412381040575,
+       1.1341421541726848,
+       1.11695399390089,
+       1.1158983463540004
+      ],
+      "error of p of the old pairs": [
+       0.008095261394578626,
+       0.007550834909785608,
+       0.007512337898662158,
+       0.00736959310889306,
+       0.007243923956861483
+      ]
+     },
+     "own law after 10 days": {
+      "background_share": [
+       0.3106930537522675,
+       0.28191891076545555,
+       0.28424781686639855,
+       0.2815431105242284,
+       0.26253106382886926
+      ],
+      "gain_on_the_fitted_events": [
+       24.054625107106403,
+       12.994443576637423,
+       35.23437817650847,
+       22.875171590902028,
+       18.22740547459398
+      ],
+      "expected": [
+       [
+        6319.038722193406,
+        2588.189134304333
+       ],
+       [
+        7349.4803475990975,
+        3044.0087969803453
+       ],
+       [
+        7609.745376064983,
+        3103.6216645510976
+       ],
+       [
+        7301.312538052316,
+        3061.7100021634296
+       ],
+       [
+        7913.72513996997,
+        3268.5005157594182
+       ]
+      ],
+      "at_the_edge": [
+       false,
+       false,
+       false,
+       false,
+       false
+      ],
+      "converged": [
+       true,
+       true,
+       true,
+       true,
+       true
+      ],
+      "alpha": [
+       1.182452957923144,
+       1.204476066834917,
+       1.2183867909444321,
+       1.2192058151623728,
+       1.2103885034877426
+      ],
+      "error of alpha": [
+       0.018162813350523336,
+       0.015325455046133264,
+       0.015209662220878004,
+       0.014956679202082717,
+       0.01405139604050631
+      ],
+      "alpha of the old pairs": [
+       1.21002402294878,
+       1.2126531773196012,
+       1.230322272818119,
+       1.2432929926013718,
+       1.2490745868327533
+      ],
+      "error of alpha of the old pairs": [
+       0.03978495138336975,
+       0.03645132214333723,
+       0.03730034041903382,
+       0.03376670680970425,
+       0.03207379690706926
+      ],
+      "gamma of the old pairs": [
+       0.6171072458039195,
+       0.5962054995826781,
+       0.5562572219448711,
+       0.6126521289879479,
+       0.6453913148796863
+      ],
+      "error of gamma of the old pairs": [
+       0.04450657776557231,
+       0.036948538623629436,
+       0.03943997880094,
+       0.03714185590493758,
+       0.03519514194241146
+      ],
+      "p of the old pairs": [
+       1.1920567654469998,
+       1.1361214727017428,
+       1.1639410386259652,
+       1.1620184501032196,
+       1.1349961990773931
+      ],
+      "error of p of the old pairs": [
+       0.015192400951965465,
+       0.013791292265087268,
+       0.014018686438609072,
+       0.013605238649925199,
+       0.013173362562932367
+      ]
+     },
+     "own law after 100 days": {
+      "background_share": [
+       0.3166189694633317,
+       0.2856897118969999,
+       0.2881376653937648,
+       0.2845722244585528,
+       0.26439647283983186
+      ],
+      "gain_on_the_fitted_events": [
+       26.062398316920735,
+       19.426326946428162,
+       33.01660206903762,
+       30.05321242091304,
+       24.42414117444423
+      ],
+      "expected": [
+       [
+        7667.539998592795,
+        1163.1200628648653
+       ],
+       [
+        8800.182174005811,
+        1538.7398721591046
+       ],
+       [
+        9121.697675319094,
+        1533.4730839991885
+       ],
+       [
+        8836.217115103138,
+        1483.1139564061302
+       ],
+       [
+        9461.296527841141,
+        1692.6496996796427
+       ]
+      ],
+      "at_the_edge": [
+       false,
+       false,
+       false,
+       false,
+       false
+      ],
+      "converged": [
+       true,
+       true,
+       true,
+       true,
+       true
+      ],
+      "alpha": [
+       1.1829163499735416,
+       1.2008673903238685,
+       1.2152059627942053,
+       1.220187649292362,
+       1.2143065280998402
+      ],
+      "error of alpha": [
+       0.01703723735335545,
+       0.014543252715539563,
+       0.014423714425325881,
+       0.014066100949023119,
+       0.01328225274370422
+      ],
+      "alpha of the old pairs": [
+       1.2461078819425133,
+       1.297632768541368,
+       1.3308609989342755,
+       1.2533620730426671,
+       1.2633758761125877
+      ],
+      "error of alpha of the old pairs": [
+       0.06764238930338744,
+       0.0557140306698219,
+       0.059605342002267636,
+       0.059623896256109934,
+       0.053219000159203
+      ],
+      "gamma of the old pairs": [
+       0.5730791609257815,
+       0.6595915764155337,
+       0.5356866184030404,
+       0.6193003838259719,
+       0.6896150431071617
+      ],
+      "error of gamma of the old pairs": [
+       0.07175449259182574,
+       0.058571549097439196,
+       0.058236079250236744,
+       0.05903110331036799,
+       0.05961516533268291
+      ],
+      "p of the old pairs": [
+       1.2695485116981653,
+       1.2160754634665891,
+       1.240234093453453,
+       1.258277120655839,
+       1.2250375559005005
+      ],
+      "error of p of the old pairs": [
+       0.03830853345812578,
+       0.03363410472935889,
+       0.03400600490045499,
+       0.03381528914853716,
+       0.032039993288657774
+      ]
+     },
+     "own law after 300 days": {
+      "background_share": [
+       0.319685299770276,
+       0.29206601031998203,
+       0.2910932500074688,
+       0.2924650865205947,
+       0.2658892188263422
+      ],
+      "gain_on_the_fitted_events": [
+       23.371859343038523,
+       23.595475398629787,
+       28.805448993021855,
+       32.49608307542803,
+       20.941597089069546
+      ],
+      "expected": [
+       [
+        8165.025657204489,
+        626.0010442807295
+       ],
+       [
+        9391.827888078707,
+        854.8087515453067
+       ],
+       [
+        9707.500329445114,
+        903.4159181280822
+       ],
+       [
+        9441.538088173918,
+        763.9459040519689
+       ],
+       [
+        10093.473320330058,
+        1037.8479303038278
+       ]
+      ],
+      "at_the_edge": [
+       false,
+       false,
+       false,
+       false,
+       false
+      ],
+      "converged": [
+       true,
+       true,
+       true,
+       true,
+       true
+      ],
+      "alpha": [
+       1.184197080751155,
+       1.2016670265531872,
+       1.2187449319506893,
+       1.215453178132987,
+       1.2161187474566
+      ],
+      "error of alpha": [
+       0.016728159577165853,
+       0.014306009904256352,
+       0.014230819356895573,
+       0.0138804393856012,
+       0.013069916052151397
+      ],
+      "alpha of the old pairs": [
+       1.2872244183034693,
+       1.4006467192986483,
+       1.3411221070539767,
+       1.4408813559850777,
+       1.2067887812207945
+      ],
+      "error of alpha of the old pairs": [
+       0.09836005110189167,
+       0.07089966730811134,
+       0.08398422940851008,
+       0.06290181783686594,
+       0.08178482122053717
+      ],
+      "gamma of the old pairs": [
+       0.625722407332087,
+       0.7984801523334375,
+       0.593351976518649,
+       0.7143690072124643,
+       0.6198186902493746
+      ],
+      "error of gamma of the old pairs": [
+       0.09964182768797251,
+       0.06845542680390244,
+       0.0765344900865018,
+       0.05973876553005008,
+       0.08288528231244399
+      ],
+      "p of the old pairs": [
+       1.3541839851937314,
+       1.281373002312505,
+       1.3992326649145417,
+       1.3333678402204456,
+       1.2984351604016546
+      ],
+      "error of p of the old pairs": [
+       0.07413670337662683,
+       0.06174293257945588,
+       0.06566397298595694,
+       0.06324043867415743,
+       0.05852791954548867
+      ]
+     },
+     "own law after 1000 days": {
+      "background_share": [
+       0.3163959525077302,
+       0.29308464795590305,
+       0.290365796486819,
+       0.28946641114983407,
+       0.26601769825344856
+      ],
+      "gain_on_the_fitted_events": [
+       22.952539659672766,
+       17.625111605695565,
+       27.18544358733925,
+       36.560145541792735,
+       24.96709614530846
+      ],
+      "expected": [
+       [
+        8594.488222795018,
+        239.04533648457348
+       ],
+       [
+        9908.499751749692,
+        323.3931749914119
+       ],
+       [
+        10250.263337564844,
+        371.5422266041714
+       ],
+       [
+        9957.79241892058,
+        290.9444642191285
+       ],
+       [
+        10660.365972454081,
+        469.00482476931165
+       ]
+      ],
+      "at_the_edge": [
+       false,
+       false,
+       false,
+       false,
+       false
+      ],
+      "converged": [
+       true,
+       true,
+       true,
+       true,
+       true
+      ],
+      "alpha": [
+       1.1858101325411579,
+       1.2043910250642247,
+       1.2218446001765748,
+       1.2170161082972486,
+       1.2157686918529502
+      ],
+      "error of alpha": [
+       0.016552627500401068,
+       0.014137073249598191,
+       0.014077840742325392,
+       0.013723377044126553,
+       0.012935723379289395
+      ],
+      "alpha of the old pairs": [
+       1.0298519580795187,
+       1.2225902400014983,
+       1.0731530111416205,
+       1.5533179523862395,
+       1.2050988619064258
+      ],
+      "error of alpha of the old pairs": [
+       0.19696807127875934,
+       0.173059571826293,
+       0.2309866113614576,
+       0.08674787883429318,
+       0.16371660915189495
+      ],
+      "gamma of the old pairs": [
+       0.4674867731140973,
+       0.6975541585574441,
+       0.3391094484472146,
+       0.6342590509732605,
+       0.6020645285474867
+      ],
+      "error of gamma of the old pairs": [
+       0.14477165630468788,
+       0.13554504849087093,
+       0.2165527318332025,
+       0.05261474474820446,
+       0.17703534880636898
+      ],
+      "p of the old pairs": [
+       1.5088453184052109,
+       1.5251373334342826,
+       1.7412029580181467,
+       1.6653911139571567,
+       1.6099128043381756
+      ],
+      "error of p of the old pairs": [
+       0.19616672052376657,
+       0.15953469067793383,
+       0.1997331207944763,
+       0.17435510226482978,
+       0.16599951503004803
+      ]
+     }
+    }
+   }
+  },
+  "scsn-gc2025": {
+   "halves": {
+    "first part": {
+     "events": 7334,
+     "days": 8210.85167755787,
+     "largest magnitudes": [
+      7.3,
+      7.1,
+      6.7
+     ],
+     "b_value": 1.0707351095164055,
+     "complete": {
+      "alpha": 1.2616133501194515,
+      "p": 1.0969825536675273,
+      "background_share": 0.2634921442312246,
+      "log_likelihood": -53973.15320194719,
+      "sound": true
+     },
+     "forms": {
+      "own law after 10 days": {
+       "alpha": 1.4032012694797251,
+       "error of alpha": 0.02071487394388472,
+       "alpha of the old pairs": 0.1541220386754151,
+       "error of alpha of the old pairs": 0.123331565349787,
+       "p of the old pairs": 1.2196649200087846,
+       "background_share": 0.2605062363320851,
+       "gain_on_the_fitted_events": 178.65125830155011,
+       "expected": [
+        3878.3821862441982,
+        1545.0657983596811
+       ],
+       "at_the_edge": false,
+       "converged": true
+      },
+      "own law after 100 days": {
+       "alpha": 1.3151748158020313,
+       "error of alpha": 0.020906529757622815,
+       "alpha of the old pairs": -0.008886521288201167,
+       "error of alpha of the old pairs": 0.24579756797551983,
+       "p of the old pairs": 1.262836518997519,
+       "background_share": 0.26620014018170596,
+       "gain_on_the_fitted_events": 84.11373744232696,
+       "expected": [
+        4695.121960158889,
+        686.5757721309874
+       ],
+       "at_the_edge": false,
+       "converged": true
+      },
+      "own law after 300 days": {
+       "alpha": 1.293169969976761,
+       "error of alpha": 0.020853039096812118,
+       "alpha of the old pairs": -0.19578784415707595,
+       "error of alpha of the old pairs": 0.3159900105358908,
+       "p of the old pairs": 1.4783020038672494,
+       "background_share": 0.2672333227618765,
+       "gain_on_the_fitted_events": 55.71293779615371,
+       "expected": [
+        4954.534111218849,
+        419.57719756520885
+       ],
+       "at_the_edge": false,
+       "converged": true
+      }
+     }
+    },
+    "second part": {
+     "events": 6133,
+     "days": 8205.191413657407,
+     "largest magnitudes": [
+      7.2,
+      7.1,
+      6.4
+     ],
+     "b_value": 0.9808700347131324,
+     "complete": {
+      "alpha": 1.3552018494124511,
+      "p": 1.0921360673152782,
+      "background_share": 0.27577409954929083,
+      "log_likelihood": -42441.61772408102,
+      "sound": true
+     },
+     "forms": {
+      "own law after 10 days": {
+       "alpha": 1.497410338492185,
+       "error of alpha": 0.024797921075712017,
+       "alpha of the old pairs": 0.013827868022479484,
+       "error of alpha of the old pairs": 0.1555589321659494,
+       "p of the old pairs": 1.1767408295691697,
+       "background_share": 0.2741225696734299,
+       "gain_on_the_fitted_events": 120.97201767643128,
+       "expected": [
+        3304.166399048074,
+        1147.6400227955733
+       ],
+       "at_the_edge": false,
+       "converged": true
+      },
+      "own law after 100 days": {
+       "alpha": 1.424747820241161,
+       "error of alpha": 0.02562874842995246,
+       "alpha of the old pairs": -0.41382459914217623,
+       "error of alpha of the old pairs": 0.29255655687133403,
+       "p of the old pairs": 1.2148260077551156,
+       "background_share": 0.27586737429552854,
+       "gain_on_the_fitted_events": 66.4583415022571,
+       "expected": [
+        3881.1243208119135,
+        559.9811582136502
+       ],
+       "at_the_edge": false,
+       "converged": true
+      },
+      "own law after 300 days": {
+       "alpha": 1.4025971086098934,
+       "error of alpha": 0.02588543655807123,
+       "alpha of the old pairs": -1.1090480020476554,
+       "error of alpha of the old pairs": 0.5368869014878974,
+       "p of the old pairs": 1.4053914049301877,
+       "background_share": 0.2783181729322926,
+       "gain_on_the_fitted_events": 53.26071873098408,
+       "expected": [
+        4088.5437564209046,
+        337.53100300257717
+       ],
+       "at_the_edge": false,
+       "converged": true
+      }
+     }
+    }
+   },
+   "backgrounds": {
+    "5 neighbours, at least 0.25 km": {
+     "complete": {
+      "alpha": 1.2949596764787017,
+      "p": 1.108191806652968,
+      "background_share": 0.2662291628652767,
+      "log_likelihood": -95932.31435926081,
+      "sound": true
+     },
+     "forms": {
+      "own law after 10 days": {
+       "alpha": 1.435953740113033,
+       "error of alpha": 0.0159862453304958,
+       "alpha of the old pairs": 0.10862991412758219,
+       "error of alpha of the old pairs": 0.09903501558204222,
+       "p of the old pairs": 1.2611221571713553,
+       "background_share": 0.2662997216237098,
+       "gain_on_the_fitted_events": 340.98763027870154,
+       "expected": [
+        7171.762978542147,
+        2708.978857469837
+       ],
+       "at_the_edge": false,
+       "converged": true
+      },
+      "own law after 100 days": {
+       "alpha": 1.3529615756990887,
+       "error of alpha": 0.01629884737368791,
+       "alpha of the old pairs": -0.15577827741256303,
+       "error of alpha of the old pairs": 0.20008839199586426,
+       "p of the old pairs": 1.37968296170911,
+       "background_share": 0.2695136705659807,
+       "gain_on_the_fitted_events": 191.00624507475004,
+       "expected": [
+        8568.107762353979,
+        1269.3669216716044
+       ],
+       "at_the_edge": false,
+       "converged": true
+      },
+      "own law after 300 days": {
+       "alpha": 1.3299251271528068,
+       "error of alpha": 0.016349616479470124,
+       "alpha of the old pairs": -0.6349198079119257,
+       "error of alpha of the old pairs": 0.408817783330963,
+       "p of the old pairs": 1.6550426132569083,
+       "background_share": 0.2712909364728552,
+       "gain_on_the_fitted_events": 144.68077922241355,
+       "expected": [
+        9029.255982246785,
+        784.2697590187565
+       ],
+       "at_the_edge": false,
+       "converged": true
+      }
+     }
+    },
+    "5 neighbours, at least 1 km": {
+     "complete": {
+      "alpha": 1.2875845755730801,
+      "p": 1.101327361441244,
+      "background_share": 0.2580727377346783,
+      "log_likelihood": -96107.72729619381,
+      "sound": true
+     },
+     "forms": {
+      "own law after 10 days": {
+       "alpha": 1.4354102811103489,
+       "error of alpha": 0.01599500290146773,
+       "alpha of the old pairs": 0.08783480029254555,
+       "error of alpha of the old pairs": 0.09772546946167762,
+       "p of the old pairs": 1.2315815910408914,
+       "background_share": 0.25846605937486106,
+       "gain_on_the_fitted_events": 331.85132819856517,
+       "expected": [
+        7180.607134210936,
+        2805.63125809316
+       ],
+       "at_the_edge": false,
+       "converged": true
+      },
+      "own law after 100 days": {
+       "alpha": 1.351835447628686,
+       "error of alpha": 0.01631003107587429,
+       "alpha of the old pairs": -0.1509686802095517,
+       "error of alpha of the old pairs": 0.18466029775807485,
+       "p of the old pairs": 1.3187629318696021,
+       "background_share": 0.2624946689821993,
+       "gain_on_the_fitted_events": 180.01315514389717,
+       "expected": [
+        8583.393587540082,
+        1348.6088278390216
+       ],
+       "at_the_edge": false,
+       "converged": true
+      },
+      "own law after 300 days": {
+       "alpha": 1.3277463421463696,
+       "error of alpha": 0.01636524227384927,
+       "alpha of the old pairs": -0.49850315749627655,
+       "error of alpha of the old pairs": 0.31330033799867396,
+       "p of the old pairs": 1.5422685484983636,
+       "background_share": 0.2646159888211321,
+       "gain_on_the_fitted_events": 133.658052531493,
+       "expected": [
+        9055.43860201857,
+        847.9789230086033
+       ],
+       "at_the_edge": false,
+       "converged": true
+      }
+     }
+    },
+    "5 neighbours, at least 2 km": {
+     "complete": {
+      "alpha": 1.2771618469655213,
+      "p": 1.0929498456032665,
+      "background_share": 0.24822880958003518,
+      "log_likelihood": -96300.49404613841,
+      "sound": true
+     },
+     "forms": {
+      "own law after 10 days": {
+       "alpha": 1.4348168811859114,
+       "error of alpha": 0.016000244689332442,
+       "alpha of the old pairs": 0.06606421092512163,
+       "error of alpha of the old pairs": 0.09521211352894067,
+       "p of the old pairs": 1.1900724144910366,
+       "background_share": 0.2473334409172538,
+       "gain_on_the_fitted_events": 324.21590857734554,
+       "expected": [
+        7188.903859812257,
+        2947.2571548257947
+       ],
+       "at_the_edge": false,
+       "converged": true
+      },
+      "own law after 100 days": {
+       "alpha": 1.350476931589393,
+       "error of alpha": 0.016314428749422665,
+       "alpha of the old pairs": -0.18774825829703476,
+       "error of alpha of the old pairs": 0.17013906154983116,
+       "p of the old pairs": 1.2317208443680936,
+       "background_share": 0.25100254198052846,
+       "gain_on_the_fitted_events": 174.35304244660074,
+       "expected": [
+        8596.644548127082,
+        1490.120407616684
+       ],
+       "at_the_edge": false,
+       "converged": true
+      },
+      "own law after 300 days": {
+       "alpha": 1.3248208715578935,
+       "error of alpha": 0.016378381317245307,
+       "alpha of the old pairs": -0.4800244157173176,
+       "error of alpha of the old pairs": 0.2615161845206163,
+       "p of the old pairs": 1.38033255396248,
+       "background_share": 0.2528928329017038,
+       "gain_on_the_fitted_events": 126.39736107447243,
+       "expected": [
+        9082.656228478783,
+        978.6512732284533
+       ],
+       "at_the_edge": false,
+       "converged": true
+      }
+     }
+    },
+    "3 neighbours": {
+     "complete": {
+      "alpha": 1.2568670856320032,
+      "p": 1.079391134662486,
+      "background_share": 0.23085413747776526,
+      "log_likelihood": -96730.63323116352,
+      "sound": true
+     },
+     "forms": {
+      "own law after 10 days": {
+       "alpha": 1.4350154325880973,
+       "error of alpha": 0.01598752251523204,
+       "alpha of the old pairs": -0.010455717737557322,
+       "error of alpha of the old pairs": 0.09355706866141113,
+       "p of the old pairs": 1.1347622856411612,
+       "background_share": 0.22622684774210622,
+       "gain_on_the_fitted_events": 335.73701369467017,
+       "expected": [
+        7192.365011442979,
+        3228.038096202272
+       ],
+       "at_the_edge": false,
+       "converged": true
+      },
+      "own law after 100 days": {
+       "alpha": 1.3480582322067187,
+       "error of alpha": 0.01632789718453764,
+       "alpha of the old pairs": -0.3204023508280849,
+       "error of alpha of the old pairs": 0.1575347919818374,
+       "p of the old pairs": 1.1370307903335497,
+       "background_share": 0.22892189712544347,
+       "gain_on_the_fitted_events": 187.17380389891332,
+       "expected": [
+        8613.618770602377,
+        1770.4838207641278
+       ],
+       "at_the_edge": false,
+       "converged": true
+      },
+      "own law after 300 days": {
+       "alpha": 1.3194718312599896,
+       "error of alpha": 0.016414874213845902,
+       "alpha of the old pairs": -0.5806430237359561,
+       "error of alpha of the old pairs": 0.22396525876291754,
+       "p of the old pairs": 1.2320423778944047,
+       "background_share": 0.23082240560026696,
+       "gain_on_the_fitted_events": 136.79812280899205,
+       "expected": [
+        9125.660777230703,
+        1232.8625700315504
+       ],
+       "at_the_edge": false,
+       "converged": true
+      }
+     }
+    },
+    "5 neighbours": {
+     "complete": {
+      "alpha": 1.256745295839358,
+      "p": 1.0792145741486439,
+      "background_share": 0.23063575027324903,
+      "log_likelihood": -96772.33673062321,
+      "sound": true
+     },
+     "forms": {
+      "own law after 10 days": {
+       "alpha": 1.4349223840700556,
+       "error of alpha": 0.01599256503761643,
+       "alpha of the old pairs": 0.004650869298477786,
+       "error of alpha of the old pairs": 0.09237453256328942,
+       "p of the old pairs": 1.1337822132201234,
+       "background_share": 0.22595367954931028,
+       "gain_on_the_fitted_events": 333.9615918992786,
+       "expected": [
+        7192.479649640009,
+        3231.60267856479
+       ],
+       "at_the_edge": false,
+       "converged": true
+      },
+      "own law after 100 days": {
+       "alpha": 1.3483546034290204,
+       "error of alpha": 0.01632869616778926,
+       "alpha of the old pairs": -0.27735565635657033,
+       "error of alpha of the old pairs": 0.15574428158128148,
+       "p of the old pairs": 1.1357744761825561,
+       "background_share": 0.22857558148425647,
+       "gain_on_the_fitted_events": 185.80012610820995,
+       "expected": [
+        8613.170504043675,
+        1775.595783957222
+       ],
+       "at_the_edge": false,
+       "converged": true
+      },
+      "own law after 300 days": {
+       "alpha": 1.3197827083216531,
+       "error of alpha": 0.016414980211513948,
+       "alpha of the old pairs": -0.5156442661935882,
+       "error of alpha of the old pairs": 0.22069877263297497,
+       "p of the old pairs": 1.2311085491349005,
+       "background_share": 0.2304409889737386,
+       "gain_on_the_fitted_events": 135.51104012088035,
+       "expected": [
+        9125.14573114441,
+        1238.520054355629
+       ],
+       "at_the_edge": false,
+       "converged": true
+      }
+     }
+    },
+    "10 neighbours": {
+     "complete": {
+      "alpha": 1.255621092086428,
+      "p": 1.0784535916571678,
+      "background_share": 0.22947951450838858,
+      "log_likelihood": -96860.9836478041,
+      "sound": true
+     },
+     "forms": {
+      "own law after 10 days": {
+       "alpha": 1.4348639448979617,
+       "error of alpha": 0.015993731289440528,
+       "alpha of the old pairs": 0.003107965628709549,
+       "error of alpha of the old pairs": 0.09169222948145617,
+       "p of the old pairs": 1.1310784916832113,
+       "background_share": 0.2243232876381843,
+       "gain_on_the_fitted_events": 334.45460947515676,
+       "expected": [
+        7193.146492956204,
+        3252.8820434353643
+       ],
+       "at_the_edge": false,
+       "converged": true
+      },
+      "own law after 100 days": {
+       "alpha": 1.3482632411363111,
+       "error of alpha": 0.0163308862923799,
+       "alpha of the old pairs": -0.27365604292554957,
+       "error of alpha of the old pairs": 0.15276902247173224,
+       "p of the old pairs": 1.132183703639102,
+       "background_share": 0.22683049480516046,
+       "gain_on_the_fitted_events": 186.41217136035266,
+       "expected": [
+        8614.985688550874,
+        1797.2884174683027
+       ],
+       "at_the_edge": false,
+       "converged": true
+      },
+      "own law after 300 days": {
+       "alpha": 1.3197642558107148,
+       "error of alpha": 0.01641865370034852,
+       "alpha of the old pairs": -0.4891900008596204,
+       "error of alpha of the old pairs": 0.2151260615301418,
+       "p of the old pairs": 1.2284157767712929,
+       "background_share": 0.2287460986496689,
+       "gain_on_the_fitted_events": 135.85194140502426,
+       "expected": [
+        9127.709284850722,
+        1258.7788727336801
+       ],
+       "at_the_edge": false,
+       "converged": true
+      }
+     }
+    },
+    "20 neighbours": {
+     "complete": {
+      "alpha": 1.2513830551751588,
+      "p": 1.0767376504059616,
+      "background_share": 0.22689567795242796,
+      "log_likelihood": -97022.80217608309,
+      "sound": true
+     },
+     "forms": {
+      "own law after 10 days": {
+       "alpha": 1.4349473735344285,
+       "error of alpha": 0.015992463690768895,
+       "alpha of the old pairs": -0.015938911032393824,
+       "error of alpha of the old pairs": 0.0913751137144605,
+       "p of the old pairs": 1.1244676713375161,
+       "background_share": 0.22041002918282793,
+       "gain_on_the_fitted_events": 340.4975194586732,
+       "expected": [
+        7193.230737206975,
+        3305.5079603495524
+       ],
+       "at_the_edge": false,
+       "converged": true
+      },
+      "own law after 100 days": {
+       "alpha": 1.3476627482556698,
+       "error of alpha": 0.01633938208973839,
+       "alpha of the old pairs": -0.3028713997228379,
+       "error of alpha of the old pairs": 0.15089189243552392,
+       "p of the old pairs": 1.1224636249696862,
+       "background_share": 0.22253681538670406,
+       "gain_on_the_fitted_events": 191.26884434265958,
+       "expected": [
+        8618.72029249132,
+        1851.36411251016
+       ],
+       "at_the_edge": false,
+       "converged": true
+      },
+      "own law after 300 days": {
+       "alpha": 1.3188699064597773,
+       "error of alpha": 0.016433687302578683,
+       "alpha of the old pairs": -0.49877705044930304,
+       "error of alpha of the old pairs": 0.20643779233217124,
+       "p of the old pairs": 1.216044928321791,
+       "background_share": 0.22466917271103473,
+       "gain_on_the_fitted_events": 139.994780913039,
+       "expected": [
+        9135.114830495255,
+        1306.2656046139532
+       ],
+       "at_the_edge": false,
+       "converged": true
+      }
+     }
+    },
+    "40 neighbours": {
+     "complete": {
+      "alpha": 1.240263902885436,
+      "p": 1.0724787725972023,
+      "background_share": 0.2202320264416178,
+      "log_likelihood": -97293.79977656233,
+      "sound": true
+     },
+     "forms": {
+      "own law after 10 days": {
+       "alpha": 1.4347777283741945,
+       "error of alpha": 0.01599432572216419,
+       "alpha of the old pairs": -0.07217300460730201,
+       "error of alpha of the old pairs": 0.09168655327361126,
+       "p of the old pairs": 1.1092860092391168,
+       "background_share": 0.21075092943132648,
+       "gain_on_the_fitted_events": 359.9445420042175,
+       "expected": [
+        7194.754528220559,
+        3434.0626291610897
+       ],
+       "at_the_edge": false,
+       "converged": true
+      },
+      "own law after 100 days": {
+       "alpha": 1.345945845468956,
+       "error of alpha": 0.016364293425148897,
+       "alpha of the old pairs": -0.39597195179434097,
+       "error of alpha of the old pairs": 0.15071892095549488,
+       "p of the old pairs": 1.1001052045113733,
+       "background_share": 0.21222450682477761,
+       "gain_on_the_fitted_events": 209.39355147986498,
+       "expected": [
+        8628.637810443695,
+        1980.3226780216914
+       ],
+       "at_the_edge": false,
+       "converged": true
+      },
+      "own law after 300 days": {
+       "alpha": 1.316077750694999,
+       "error of alpha": 0.016476170063899263,
+       "alpha of the old pairs": -0.5840741120016539,
+       "error of alpha of the old pairs": 0.2002050897200586,
+       "p of the old pairs": 1.1853269456178679,
+       "background_share": 0.21473744408065742,
+       "gain_on_the_fitted_events": 155.01959229983913,
+       "expected": [
+        9155.259080104697,
+        1419.8717651779227
+       ],
+       "at_the_edge": false,
+       "converged": true
+      }
+     }
+    },
+    "5 neighbours, at least 2 km, second scale 1/3": {
+     "complete": {
+      "alpha": 1.2853203980481809,
+      "p": 1.0994214514874852,
+      "background_share": 0.2550745027419955,
+      "log_likelihood": -96182.31738352256,
+      "sound": true
+     },
+     "forms": {
+      "own law after 10 days": {
+       "alpha": 1.435241050582037,
+       "error of alpha": 0.01599754131466209,
+       "alpha of the old pairs": 0.07339652357758675,
+       "error of alpha of the old pairs": 0.09863199364297925,
+       "p of the old pairs": 1.227050989516122,
+       "background_share": 0.25536490977731635,
+       "gain_on_the_fitted_events": 340.80234814068535,
+       "expected": [
+        7184.212693619359,
+        2843.7893761671485
+       ],
+       "at_the_edge": false,
+       "converged": true
+      },
+      "own law after 100 days": {
+       "alpha": 1.3503730080760303,
+       "error of alpha": 0.016324493918117168,
+       "alpha of the old pairs": -0.20705800583684053,
+       "error of alpha of the old pairs": 0.19073071045729426,
+       "p of the old pairs": 1.3128337939048973,
+       "background_share": 0.25934785636029617,
+       "gain_on_the_fitted_events": 185.09089016236248,
+       "expected": [
+        8594.607744394052,
+        1379.7694921134128
+       ],
+       "at_the_edge": false,
+       "converged": true
+      },
+      "own law after 300 days": {
+       "alpha": 1.3254265596991723,
+       "error of alpha": 0.016389115464788325,
+       "alpha of the old pairs": -0.562505152919306,
+       "error of alpha of the old pairs": 0.3295183044964678,
+       "p of the old pairs": 1.5252604696877317,
+       "background_share": 0.2616833149623534,
+       "gain_on_the_fitted_events": 136.40479500158108,
+       "expected": [
+        9075.457414246968,
+        867.4538339869262
+       ],
+       "at_the_edge": false,
+       "converged": true
+      }
+     }
+    },
+    "5 neighbours, at least 2 km, second scale 1/10": {
+     "complete": {
+      "alpha": 1.288000755700198,
+      "p": 1.1017903096368848,
+      "background_share": 0.25768194409218065,
+      "log_likelihood": -96146.68433304093,
+      "sound": true
+     },
+     "forms": {
+      "own law after 10 days": {
+       "alpha": 1.435931802020764,
+       "error of alpha": 0.015990627222868672,
+       "alpha of the old pairs": 0.09319155148484919,
+       "error of alpha of the old pairs": 0.09792758819121597,
+       "p of the old pairs": 1.2431687382978716,
+       "background_share": 0.2596346116039487,
+       "gain_on_the_fitted_events": 357.26021503133234,
+       "expected": [
+        7179.621227952966,
+        2790.880110826575
+       ],
+       "at_the_edge": false,
+       "converged": true
+      },
+      "own law after 100 days": {
+       "alpha": 1.351734102161104,
+       "error of alpha": 0.01630237898406021,
+       "alpha of the old pairs": -0.23602523967504557,
+       "error of alpha of the old pairs": 0.19438474685004936,
+       "p of the old pairs": 1.3652387422529697,
+       "background_share": 0.2635428611544134,
+       "gain_on_the_fitted_events": 217.1846846663102,
+       "expected": [
+        8587.103836562324,
+        1330.7787183205292
+       ],
+       "at_the_edge": false,
+       "converged": true
+      },
+      "own law after 300 days": {
+       "alpha": 1.3266677385357286,
+       "error of alpha": 0.016369146188016697,
+       "alpha of the old pairs": -0.7242489425690641,
+       "error of alpha of the old pairs": 0.37581873569117313,
+       "p of the old pairs": 1.643920538970766,
+       "background_share": 0.2658076776035604,
+       "gain_on_the_fitted_events": 171.73107312519278,
+       "expected": [
+        9068.077392733585,
+        819.2914895986137
+       ],
+       "at_the_edge": false,
+       "converged": true
+      }
+     }
+    }
+   },
+   "past": {
+    "catalogues": 5,
+    "true law": [
+     11.014391140235196,
+     1.2771618469655213,
+     0.003971864866368066,
+     1.0929498456032665,
+     0.19041143521970308,
+     0.7925920033041836,
+     0.48553631582493983
+    ],
+    "forms": {
+     "growing p": {
+      "background_share": [
+       0.2668537286112091,
+       0.26850510068832933,
+       0.29177747780266733,
+       0.2648606459080091,
+       0.2536843225617235
+      ],
+      "gain_on_the_fitted_events": [
+       0.0783597579866182,
+       -0.11625688021013048,
+       0.071057240726077,
+       1.0565259805734968,
+       -0.046540586539776996
+      ],
+      "expected": [
+       [
+        10749.390859424997
+       ],
+       [
+        10951.941741209279
+       ],
+       [
+        9541.882621465102
+       ],
+       [
+        11023.415153930524
+       ],
+       [
+        11509.68026041456
+       ]
+      ],
+      "at_the_edge": [
+       false,
+       false,
+       false,
+       false,
+       false
+      ],
+      "converged": [
+       true,
+       true,
+       true,
+       true,
+       true
+      ],
+      "kappa": [
+       -0.0006094855675038885,
+       0.002670826523269265,
+       -0.00042907623727919724,
+       -0.004054358025134393,
+       0.0004009691535982369
+      ],
+      "error of kappa": [
+       0.004057278528424834,
+       0.0037134617191360757,
+       0.0043604632752417905,
+       0.003509940469601994,
+       0.0039894204224478445
+      ]
+     },
+     "own law after 1 days": {
+      "background_share": [
+       0.2684427955479063,
+       0.2684794465518769,
+       0.29339431930661886,
+       0.2666180089708841,
+       0.2548950206638719
+      ],
+      "gain_on_the_fitted_events": [
+       3.7745731917821104,
+       7.537676561201806,
+       2.5502139677264495,
+       3.29789674760832,
+       5.702975565116503
+      ],
+      "expected": [
+       [
+        5958.145262911123,
+        4767.946993738551
+       ],
+       [
+        6134.9055555810755,
+        4817.420262765491
+       ],
+       [
+        5410.819564590107,
+        4109.278609096979
+       ],
+       [
+        6174.920131354176,
+        4822.1425981199445
+       ],
+       [
+        6420.923804690363,
+        5070.085543154225
+       ]
+      ],
+      "at_the_edge": [
+       false,
+       false,
+       false,
+       false,
+       false
+      ],
+      "converged": [
+       true,
+       true,
+       true,
+       true,
+       true
+      ],
+      "alpha": [
+       1.2593930967527245,
+       1.3048042795549069,
+       1.2948336155596685,
+       1.2793331400852208,
+       1.2909032188521943
+      ],
+      "error of alpha": [
+       0.01581417777124506,
+       0.014678824351945795,
+       0.01701027617638201,
+       0.014135728041056839,
+       0.015230170903717102
+      ],
+      "alpha of the old pairs": [
+       1.2586237464192804,
+       1.2905448692326018,
+       1.2834041436146852,
+       1.305241636112913,
+       1.2876684116230248
+      ],
+      "error of alpha of the old pairs": [
+       0.023759070702300114,
+       0.022225815822465647,
+       0.026257298751605786,
+       0.02125497743962213,
+       0.02363098694949343
+      ],
+      "gamma of the old pairs": [
+       0.7879560929640648,
+       0.7662958922554912,
+       0.8349501498635562,
+       0.8026507283394827,
+       0.8039596967729328
+      ],
+      "error of gamma of the old pairs": [
+       0.025240814964664904,
+       0.025107098251939897,
+       0.02807213530861913,
+       0.023477314101707357,
+       0.02448824443538395
+      ],
+      "p of the old pairs": [
+       1.1169100131475815,
+       1.1139782861748841,
+       1.1099770093339896,
+       1.1080347671384618,
+       1.1196279298554797
+      ],
+      "error of p of the old pairs": [
+       0.00710500073109203,
+       0.0069861127580575786,
+       0.007615137440097773,
+       0.006971417075424313,
+       0.006812082953358166
+      ]
+     },
+     "own law after 10 days": {
+      "background_share": [
+       0.271322942883807,
+       0.2704983146737261,
+       0.2917473699085367,
+       0.26797475082678773,
+       0.2571613711680632
+      ],
+      "gain_on_the_fitted_events": [
+       12.296374107318115,
+       11.388062445825199,
+       3.3394263797526946,
+       7.193752352162846,
+       8.015826171438675
+      ],
+      "expected": [
+       [
+        7663.356464378752,
+        3020.5169882095192
+       ],
+       [
+        7873.7415769202835,
+        3048.359681917711
+       ],
+       [
+        6907.2387226177925,
+        2635.0493120408933
+       ],
+       [
+        7900.148377409376,
+        3076.5824069345176
+       ],
+       [
+        8279.959949587883,
+        3176.097770628649
+       ]
+      ],
+      "at_the_edge": [
+       false,
+       false,
+       false,
+       false,
+       false
+      ],
+      "converged": [
+       true,
+       true,
+       true,
+       true,
+       true
+      ],
+      "alpha": [
+       1.2591010910931628,
+       1.3059553140572993,
+       1.2888778406749846,
+       1.2783637121340017,
+       1.2847469391880988
+      ],
+      "error of alpha": [
+       0.014344466493379374,
+       0.013303471369782884,
+       0.015531905284774371,
+       0.012898964991053755,
+       0.013881305125644127
+      ],
+      "alpha of the old pairs": [
+       1.25838090300694,
+       1.2731029888308394,
+       1.297710305398281,
+       1.3388296233527648,
+       1.3267525473814017
+      ],
+      "error of alpha of the old pairs": [
+       0.033484095093171226,
+       0.03169153634962173,
+       0.03652687757044569,
+       0.02865246076927754,
+       0.032340599812411774
+      ],
+      "gamma of the old pairs": [
+       0.7870205931810831,
+       0.7657496502822125,
+       0.8415021623135012,
+       0.832760077663945,
+       0.8295513707191813
+      ],
+      "error of gamma of the old pairs": [
+       0.03489470632034093,
+       0.03486909447412119,
+       0.03829688741984354,
+       0.032345799272140305,
+       0.03283273174536844
+      ],
+      "p of the old pairs": [
+       1.1543347519087959,
+       1.1397996229782685,
+       1.1122702293006055,
+       1.116754335100087,
+       1.134251056488168
+      ],
+      "error of p of the old pairs": [
+       0.012738776567050218,
+       0.01239284842096654,
+       0.0132535451105727,
+       0.01214117062749289,
+       0.011978008028357435
+      ]
+     },
+     "own law after 100 days": {
+      "background_share": [
+       0.2723257729389295,
+       0.2756717891069676,
+       0.2940991336076944,
+       0.27691971120741293,
+       0.2573406341281989
+      ],
+      "gain_on_the_fitted_events": [
+       17.52426509569341,
+       14.586230208456982,
+       6.340193143681972,
+       18.961698615326895,
+       20.485281100613065
+      ],
+      "expected": [
+       [
+        9092.452131519472,
+        1576.7086487685208
+       ],
+       [
+        9284.371509136563,
+        1560.2808056663148
+       ],
+       [
+        8074.2517579603245,
+        1436.3615887063434
+       ],
+       [
+        9266.080576334805,
+        1576.5075362503133
+       ],
+       [
+        9728.854204212745,
+        1724.4305799251774
+       ]
+      ],
+      "at_the_edge": [
+       false,
+       false,
+       false,
+       false,
+       false
+      ],
+      "converged": [
+       true,
+       true,
+       true,
+       true,
+       true
+      ],
+      "alpha": [
+       1.2554283138943105,
+       1.3045324557891114,
+       1.288818420941346,
+       1.2814057130374414,
+       1.2858755867695775
+      ],
+      "error of alpha": [
+       0.01357554443222315,
+       0.012588374887481928,
+       0.014753557184357953,
+       0.012229622399297455,
+       0.013185087877700705
+      ],
+      "alpha of the old pairs": [
+       1.3155812987912907,
+       1.2377850836642412,
+       1.3093058587629713,
+       1.4139403719427195,
+       1.3586097827383445
+      ],
+      "error of alpha of the old pairs": [
+       0.05239968767946735,
+       0.054030832524812965,
+       0.05734102814086079,
+       0.0400632519302719,
+       0.05160608426565388
+      ],
+      "gamma of the old pairs": [
+       0.7907467774997038,
+       0.7125514024460146,
+       0.8443299547967272,
+       0.9005588352496116,
+       0.845679559363468
+      ],
+      "error of gamma of the old pairs": [
+       0.051925351050218865,
+       0.05853204240214621,
+       0.06067842061209486,
+       0.04310109231953397,
+       0.058087720378895806
+      ],
+      "p of the old pairs": [
+       1.1954445138312375,
+       1.2230656038108685,
+       1.1542487481454147,
+       1.1907735412544718,
+       1.194360419723443
+      ],
+      "error of p of the old pairs": [
+       0.02914171588733379,
+       0.028407400079995735,
+       0.029223539098988005,
+       0.0270641011066822,
+       0.026765858564549785
+      ]
+     },
+     "own law after 300 days": {
+      "background_share": [
+       0.277497154078061,
+       0.27518112823653385,
+       0.29582249761761076,
+       0.2805733240187946,
+       0.2580137643298201
+      ],
+      "gain_on_the_fitted_events": [
+       11.264364434900926,
+       18.13360988747445,
+       4.525295719329733,
+       24.822139301802963,
+       25.123340207894216
+      ],
+      "expected": [
+       [
+        9659.708233252284,
+        933.6280103232441
+       ],
+       [
+        9854.305149517531,
+        997.6840729730524
+       ],
+       [
+        8541.364281411019,
+        946.0204971829698
+       ],
+       [
+        9828.62861962143,
+        959.1743469350411
+       ],
+       [
+        10304.22039675078,
+        1138.6876631742007
+       ]
+      ],
+      "at_the_edge": [
+       false,
+       false,
+       false,
+       false,
+       false
+      ],
+      "converged": [
+       true,
+       true,
+       true,
+       true,
+       true
+      ],
+      "alpha": [
+       1.2595557178407235,
+       1.3047987045120835,
+       1.2887783490998892,
+       1.2865030541089701,
+       1.2868758994953657
+      ],
+      "error of alpha": [
+       0.013332192570257799,
+       0.012384026900576694,
+       0.014539882812421653,
+       0.012015792136657568,
+       0.013003552893255497
+      ],
+      "alpha of the old pairs": [
+       1.2740223562730841,
+       1.1453536335896268,
+       1.3025911150725673,
+       1.382515953472452,
+       1.4380775103338048
+      ],
+      "error of alpha of the old pairs": [
+       0.08139618937184204,
+       0.08876285943497987,
+       0.07966176891088438,
+       0.05339451745782995,
+       0.06492643198668725
+      ],
+      "gamma of the old pairs": [
+       0.8308630509173257,
+       0.6964446831556034,
+       0.7933978017903007,
+       0.9192280181189111,
+       1.0056597319799536
+      ],
+      "error of gamma of the old pairs": [
+       0.06726289019973065,
+       0.09677370347230152,
+       0.08941047707132216,
+       0.046994607977757646,
+       0.07532572380163188
+      ],
+      "p of the old pairs": [
+       1.215734636050704,
+       1.2799527911407649,
+       1.2234374465386528,
+       1.292108723782158,
+       1.2613662685454385
+      ],
+      "error of p of the old pairs": [
+       0.05076622596020233,
+       0.0496871171362525,
+       0.05100483567019695,
+       0.047289248451709606,
+       0.04590791358557538
+      ]
+     },
+     "own law after 1000 days": {
+      "background_share": [
+       0.2770385914747854,
+       0.27767062956028066,
+       0.30208782831290526,
+       0.27569699889554367,
+       0.26092432705779195
+      ],
+      "gain_on_the_fitted_events": [
+       11.18008919377462,
+       18.438607916323235,
+       6.1979422929289285,
+       19.825722220586613,
+       17.061081027422915
+      ],
+      "expected": [
+       [
+        10151.512976776346,
+        448.5475835235404
+       ],
+       [
+        10381.455298633677,
+        433.2598216960421
+       ],
+       [
+        9014.001420869834,
+        388.9695100561057
+       ],
+       [
+        10393.269940249042,
+        467.6536953219209
+       ],
+       [
+        10859.762934514187,
+        538.262052056315
+       ]
+      ],
+      "at_the_edge": [
+       false,
+       false,
+       false,
+       false,
+       false
+      ],
+      "converged": [
+       true,
+       true,
+       true,
+       true,
+       true
+      ],
+      "alpha": [
+       1.2592891759963385,
+       1.30028162222081,
+       1.2895966631323699,
+       1.2864980815026876,
+       1.2878724877742058
+      ],
+      "error of alpha": [
+       0.01319281227683609,
+       0.012272710810795671,
+       0.014365737874881544,
+       0.01185896493384239,
+       0.01287121724269284
+      ],
+      "alpha of the old pairs": [
+       1.272500574689202,
+       1.3517730236392524,
+       1.272763177070767,
+       1.4116360876060825,
+       1.5029293307375853
+      ],
+      "error of alpha of the old pairs": [
+       0.14329435473029276,
+       0.11931145070448608,
+       0.1147380735474215,
+       0.0919672260853153,
+       0.08931596860431523
+      ],
+      "gamma of the old pairs": [
+       0.9174958704494416,
+       0.7805163736848059,
+       0.7425387779948315,
+       0.9762611968938246,
+       1.0086821715426202
+      ],
+      "error of gamma of the old pairs": [
+       0.08776568081210817,
+       0.10350855880410993,
+       0.07842492217052238,
+       0.08030132514746809,
+       0.08797067890439002
+      ],
+      "p of the old pairs": [
+       1.2326971537115312,
+       1.327150134393492,
+       1.1210872160194596,
+       1.2538673287617137,
+       1.3338974206995244
+      ],
+      "error of p of the old pairs": [
+       0.11103440094917537,
+       0.11538450590294233,
+       0.10934323295159558,
+       0.10422629067591056,
+       0.10187149414445455
+      ]
+     }
+    }
+   }
+  },
+  "scedc-qtm": {
+   "halves": {
+    "first part": {
+     "events": 19067,
+     "days": 1825.8272172222223,
+     "largest magnitudes": [
+      7.2,
+      5.8,
+      5.72
+     ],
+     "b_value": 0.858171810321482,
+     "complete": {
+      "alpha": 1.1303723914338821,
+      "p": 1.0286011701085023,
+      "background_share": 0.19880407332166294,
+      "log_likelihood": -90861.19130947857,
+      "sound": true
+     },
+     "forms": {
+      "own law after 10 days": {
+       "alpha": 1.2067272012461723,
+       "error of alpha": 0.015756267255822232,
+       "alpha of the old pairs": 0.5876991911954685,
+       "error of alpha of the old pairs": 0.0655301276083868,
+       "p of the old pairs": 1.3233693185907127,
+       "background_share": 0.21205941187412836,
+       "gain_on_the_fitted_events": 506.5452191531076,
+       "expected": [
+        11192.914314722317,
+        3830.7517334908725
+       ],
+       "at_the_edge": false,
+       "converged": true
+      },
+      "own law after 100 days": {
+       "alpha": 1.1597383777178178,
+       "error of alpha": 0.015555820270045097,
+       "alpha of the old pairs": 0.41385024277914745,
+       "error of alpha of the old pairs": 0.14846565313289592,
+       "p of the old pairs": 1.3671796410040198,
+       "background_share": 0.21242378763532274,
+       "gain_on_the_fitted_events": 325.6015087260166,
+       "expected": [
+        13990.766568715148,
+        1025.9530171978367
+       ],
+       "at_the_edge": false,
+       "converged": true
+      },
+      "own law after 300 days": {
+       "alpha": 1.1462538647109834,
+       "error of alpha": 0.015539535532945375,
+       "alpha of the old pairs": 0.16396145180434668,
+       "error of alpha of the old pairs": 0.29240728885800266,
+       "p of the old pairs": 1.0790192436014958,
+       "background_share": 0.20787568810511464,
+       "gain_on_the_fitted_events": 197.0241968073242,
+       "expected": [
+        14755.181944324002,
+        348.2549330434171
+       ],
+       "at_the_edge": false,
+       "converged": true
+      }
+     }
+    },
+    "second part": {
+     "events": 5815,
+     "days": 1825.9854622453704,
+     "largest magnitudes": [
+      5.19,
+      5.09,
+      4.87
+     ],
+     "b_value": 0.9096048697204148,
+     "complete": {
+      "alpha": 1.1072547515130986,
+      "p": 1.0059972238426667,
+      "background_share": 0.5815024277430239,
+      "log_likelihood": -44831.154015395965,
+      "sound": true
+     },
+     "forms": {
+      "own law after 10 days": {
+       "alpha": 1.2019157012963069,
+       "error of alpha": 0.044934582798595205,
+       "alpha of the old pairs": 0.44225953157219366,
+       "error of alpha of the old pairs": 0.1419727639975501,
+       "p of the old pairs": 1.1186297015096573,
+       "background_share": 0.5816947983073136,
+       "gain_on_the_fitted_events": 39.58795769990684,
+       "expected": [
+        1817.3616482133566,
+        615.0777339172773
+       ],
+       "at_the_edge": false,
+       "converged": true
+      },
+      "own law after 100 days": {
+       "alpha": 1.1489743566601351,
+       "error of alpha": 0.043229299152771294,
+       "alpha of the old pairs": 0.07893358027270987,
+       "error of alpha of the old pairs": 0.2657733129941601,
+       "p of the old pairs": 1.1098640657840046,
+       "background_share": 0.5843627236478895,
+       "gain_on_the_fitted_events": 22.533401230815798,
+       "expected": [
+        2186.2048306170373,
+        230.72607202398495
+       ],
+       "at_the_edge": false,
+       "converged": true
+      },
+      "own law after 300 days": {
+       "alpha": 1.1245982545865563,
+       "error of alpha": 0.04287007002220537,
+       "alpha of the old pairs": -0.1704442826038249,
+       "error of alpha of the old pairs": 0.40474726931210503,
+       "p of the old pairs": 1.220620034579694,
+       "background_share": 0.5833383308241885,
+       "gain_on_the_fitted_events": 15.512691812618868,
+       "expected": [
+        2320.9268623845433,
+        101.96078929226701
+       ],
+       "at_the_edge": false,
+       "converged": true
+      }
+     }
+    }
+   }
+  },
+  "comcat-global": {
+   "halves": {
+    "first part": {
+     "events": 8220,
+     "days": 8400.313548611111,
+     "largest magnitudes": [
+      8.4,
+      8.3,
+      8.1
+     ],
+     "b_value": 1.1637931719771466,
+     "complete": {
+      "alpha": 1.6073204745347696,
+      "p": 1.1043330595525949,
+      "background_share": 0.6885794238104197,
+      "log_likelihood": -134889.28463948864,
+      "sound": true
+     },
+     "forms": {
+      "own law after 10 days": {
+       "alpha": 1.6312580469055022,
+       "error of alpha": 0.036602707170878254,
+       "alpha of the old pairs": 1.3574898427829991,
+       "error of alpha of the old pairs": 0.09903355274481744,
+       "p of the old pairs": 1.0395050134404384,
+       "background_share": 0.6711781726349454,
+       "gain_on_the_fitted_events": 38.79353989570518,
+       "expected": [
+        1807.5435715154617,
+        895.3656800580862
+       ],
+       "at_the_edge": false,
+       "converged": true
+      },
+      "own law after 100 days": {
+       "alpha": 1.6386214251521727,
+       "error of alpha": 0.034398610819739925,
+       "alpha of the old pairs": -0.37732472861294153,
+       "error of alpha of the old pairs": 0.42357957021589787,
+       "p of the old pairs": 0.4151323215512316,
+       "background_share": 0.6531638817072882,
+       "gain_on_the_fitted_events": 54.7723835031793,
+       "expected": [
+        2183.512847266208,
+        667.4729039797423
+       ],
+       "at_the_edge": false,
+       "converged": true
+      },
+      "own law after 300 days": {
+       "alpha": 1.6437808433062746,
+       "error of alpha": 0.03406021017517897,
+       "alpha of the old pairs": -0.9021737886544344,
+       "error of alpha of the old pairs": 0.4324049409675172,
+       "p of the old pairs": 0.0315044751284259,
+       "background_share": 0.6557866694164278,
+       "gain_on_the_fitted_events": 55.31882979848888,
+       "expected": [
+        2295.767506439432,
+        533.6593740090411
+       ],
+       "at_the_edge": false,
+       "converged": true
+      }
+     }
+    },
+    "second part": {
+     "events": 9358,
+     "days": 8398.536627569445,
+     "largest magnitudes": [
+      9.1,
+      9.1,
+      8.8
+     ],
+     "b_value": 1.1822985913083541,
+     "complete": {
+      "alpha": 1.630818591731696,
+      "p": 1.1176370382811684,
+      "background_share": 0.621460140024311,
+      "log_likelihood": -147523.66331075664,
+      "sound": true
+     },
+     "forms": {
+      "own law after 10 days": {
+       "alpha": 1.6621749025996733,
+       "error of alpha": 0.02512022062549386,
+       "alpha of the old pairs": 1.3617402662009608,
+       "error of alpha of the old pairs": 0.08415321430821038,
+       "p of the old pairs": 1.2141778545985895,
+       "background_share": 0.6209295594279821,
+       "gain_on_the_fitted_events": 27.16499226144515,
+       "expected": [
+        2579.5966616297524,
+        967.7531486784943
+       ],
+       "at_the_edge": false,
+       "converged": true
+      },
+      "own law after 100 days": {
+       "alpha": 1.6546719552891296,
+       "error of alpha": 0.024047044992674235,
+       "alpha of the old pairs": 0.5025154101098918,
+       "error of alpha of the old pairs": 0.2838315084943705,
+       "p of the old pairs": 0.957849677022236,
+       "background_share": 0.6107526279158011,
+       "gain_on_the_fitted_events": 30.876137073966675,
+       "expected": [
+        3095.3824048611496,
+        547.1897632379142
+       ],
+       "at_the_edge": false,
+       "converged": true
+      },
+      "own law after 300 days": {
+       "alpha": 1.6539422937662707,
+       "error of alpha": 0.02383698005104674,
+       "alpha of the old pairs": -0.756352106913427,
+       "error of alpha of the old pairs": 0.45901643436011297,
+       "p of the old pairs": 0.6497896033334597,
+       "background_share": 0.610540419384208,
+       "gain_on_the_fitted_events": 34.0828221537231,
+       "expected": [
+        3252.273155464488,
+        392.28953786413115
+       ],
+       "at_the_edge": false,
+       "converged": true
+      }
+     }
+    }
+   }
+  },
+  "geonet-nz": {
+   "halves": {
+    "first part": {
+     "events": 19591,
+     "days": 9129.978065266203,
+     "largest magnitudes": [
+      7.8,
+      7.2,
+      7.15
+     ],
+     "b_value": 1.0079003288684392,
+     "complete": {
+      "alpha": 1.4470233727047423,
+      "p": 1.1281805156023677,
+      "background_share": 0.33871631122262436,
+      "log_likelihood": -183308.98760387677,
+      "sound": true
+     },
+     "forms": {
+      "own law after 10 days": {
+       "alpha": 1.5162009386109654,
+       "error of alpha": 0.01662645697920441,
+       "alpha of the old pairs": 0.43966354986999956,
+       "error of alpha of the old pairs": 0.11358071944587587,
+       "p of the old pairs": 1.1787133117419664,
+       "background_share": 0.3292078308090132,
+       "gain_on_the_fitted_events": 112.61880325191305,
+       "expected": [
+        9794.341075022965,
+        3347.1347516562737
+       ],
+       "at_the_edge": false,
+       "converged": true
+      },
+      "own law after 100 days": {
+       "alpha": 1.47282478927206,
+       "error of alpha": 0.016507971158219906,
+       "alpha of the old pairs": -0.08113486284767109,
+       "error of alpha of the old pairs": 0.24053555582457326,
+       "p of the old pairs": 1.3007245692852651,
+       "background_share": 0.33795235069561286,
+       "gain_on_the_fitted_events": 54.59213164509856,
+       "expected": [
+        11420.716492591677,
+        1549.4728247569521
+       ],
+       "at_the_edge": false,
+       "converged": true
+      },
+      "own law after 300 days": {
+       "alpha": 1.4580735144323285,
+       "error of alpha": 0.016484153820038393,
+       "alpha of the old pairs": -1.4851231185087077,
+       "error of alpha of the old pairs": 0.8594428191308656,
+       "p of the old pairs": 1.4824276730889863,
+       "background_share": 0.338573216216696,
+       "gain_on_the_fitted_events": 41.926504842645954,
+       "expected": [
+        12022.647917869708,
+        935.3644410993523
+       ],
+       "at_the_edge": false,
+       "converged": true
+      }
+     }
+    },
+    "second part": {
+     "events": 8526,
+     "days": 5109.6256365625,
+     "largest magnitudes": [
+      7.820379733,
+      7.394644571,
+      7.235519568
+     ],
+     "b_value": 0.7625631109383014,
+     "complete": {
+      "alpha": 0.9869113935400692,
+      "p": 1.106324316675954,
+      "background_share": 0.3244423428415404,
+      "log_likelihood": -86623.374644515,
+      "sound": true
+     },
+     "forms": {
+      "own law after 10 days": {
+       "alpha": 1.0385765591350316,
+       "error of alpha": 0.03370723043403294,
+       "alpha of the old pairs": 0.8738670067763116,
+       "error of alpha of the old pairs": 0.07480538870581074,
+       "p of the old pairs": 1.0343727098872175,
+       "background_share": 0.3137593145055617,
+       "gain_on_the_fitted_events": 27.649467493291013,
+       "expected": [
+        4131.963886161969,
+        1718.9247721025333
+       ],
+       "at_the_edge": false,
+       "converged": true
+      },
+      "own law after 100 days": {
+       "alpha": 0.9832849671725411,
+       "error of alpha": 0.03264633935458193,
+       "alpha of the old pairs": 1.2490390489898315,
+       "error of alpha of the old pairs": 0.08441107942994118,
+       "p of the old pairs": 1.0311551228919706,
+       "background_share": 0.3140358118499046,
+       "gain_on_the_fitted_events": 17.20526149912621,
+       "expected": [
+        4882.416893484145,
+        966.105235471756
+       ],
+       "at_the_edge": false,
+       "converged": true
+      },
+      "own law after 300 days": {
+       "alpha": 0.9777416022386823,
+       "error of alpha": 0.03195130877324503,
+       "alpha of the old pairs": 1.3276178570055028,
+       "error of alpha of the old pairs": 0.10097117473086714,
+       "p of the old pairs": 1.0282134686800335,
+       "background_share": 0.3176001058866317,
+       "gain_on_the_fitted_events": 12.166617938317358,
+       "expected": [
+        5215.532702603306,
+        602.6097689534271
+       ],
+       "at_the_edge": false,
+       "converged": true
+      }
+     }
+    },
+    "all the years without the north-east": {
+     "events": 23199,
+     "days": 14240.235484710649,
+     "largest magnitudes": [
+      7.820379733,
+      7.8,
+      7.235519568
+     ],
+     "b_value": 0.9964057325554176,
+     "complete": {
+      "alpha": 1.4046092521925924,
+      "p": 1.1257399487374908,
+      "background_share": 0.329339094965241,
+      "log_likelihood": -214601.56618001964,
+      "sound": true
+     },
+     "forms": {
+      "own law after 10 days": {
+       "alpha": 1.4843920959712606,
+       "error of alpha": 0.014718898795224492,
+       "alpha of the old pairs": 0.3233757416444465,
+       "error of alpha of the old pairs": 0.10268004003143347,
+       "p of the old pairs": 1.1641774590179337,
+       "background_share": 0.3179531581938123,
+       "gain_on_the_fitted_events": 140.0320747787482,
+       "expected": [
+        11375.239590915835,
+        4447.55001534523
+       ],
+       "at_the_edge": false,
+       "converged": true
+      },
+      "own law after 100 days": {
+       "alpha": 1.4393735132524943,
+       "error of alpha": 0.01459182689972597,
+       "alpha of the old pairs": -0.2776513977061201,
+       "error of alpha of the old pairs": 0.23378995395174615,
+       "p of the old pairs": 1.3267161297988372,
+       "background_share": 0.3262787090825236,
+       "gain_on_the_fitted_events": 89.62980275563314,
+       "expected": [
+        13296.955389636398,
+        2332.7403425865896
+       ],
+       "at_the_edge": false,
+       "converged": true
+      },
+      "own law after 300 days": {
+       "alpha": 1.421117940657367,
+       "error of alpha": 0.01457043280537199,
+       "alpha of the old pairs": -1.2264877343432259,
+       "error of alpha of the old pairs": 0.44270240414600226,
+       "p of the old pairs": 1.5565921789188117,
+       "background_share": 0.3287016517806656,
+       "gain_on_the_fitted_events": 74.33089489015401,
+       "expected": [
+        14074.474576259065,
+        1498.9756404621103
+       ],
+       "at_the_edge": false,
+       "converged": true
+      }
+     }
+    },
+    "all the years only the north-east": {
+     "events": 4918,
+     "days": 14203.402135520833,
+     "largest magnitudes": [
+      7.394644571,
+      7.107,
+      6.691298983
+     ],
+     "b_value": 0.6704412418804842,
+     "complete": {
+      "alpha": 0.6896436807019716,
+      "p": 1.0789814910068818,
+      "background_share": 0.187818176802818,
+      "log_likelihood": -55429.11940033548,
+      "sound": true
+     },
+     "forms": {
+      "own law after 10 days": {
+       "alpha": 0.5988778988963402,
+       "error of alpha": 0.045267603399051,
+       "alpha of the old pairs": 0.9174320834044858,
+       "error of alpha of the old pairs": 0.07482643197129059,
+       "p of the old pairs": 1.1266929822672322,
+       "background_share": 0.184832488454036,
+       "gain_on_the_fitted_events": 38.419578747518244,
+       "expected": [
+        2538.4783222799015,
+        1470.50990697408
+       ],
+       "at_the_edge": false,
+       "converged": true
+      },
+      "own law after 100 days": {
+       "alpha": 0.5877611398122035,
+       "error of alpha": 0.042138576723070004,
+       "alpha of the old pairs": 1.2315132045549402,
+       "error of alpha of the old pairs": 0.10035394409678422,
+       "p of the old pairs": 1.2928167169306588,
+       "background_share": 0.19603337877906987,
+       "gain_on_the_fitted_events": 36.7854830424767,
+       "expected": [
+        3136.6144997095253,
+        817.2951942981409
+       ],
+       "at_the_edge": false,
+       "converged": true
+      },
+      "own law after 300 days": {
+       "alpha": 0.6118693826814702,
+       "error of alpha": 0.04043514750735393,
+       "alpha of the old pairs": 1.4181079592976717,
+       "error of alpha of the old pairs": 0.11214769962338841,
+       "p of the old pairs": 1.47259977184741,
+       "background_share": 0.1974701904080464,
+       "gain_on_the_fitted_events": 30.218355927223456,
+       "expected": [
+        3435.286245397387,
+        511.56054757386664
+       ],
+       "at_the_edge": false,
+       "converged": true
+      }
+     }
+    },
+    "first part without the north-east": {
+     "events": 16955,
+     "days": 9129.978065266203,
+     "largest magnitudes": [
+      7.8,
+      7.2,
+      7.15
+     ],
+     "b_value": 1.0484260275608686,
+     "complete": {
+      "alpha": 1.52406428670631,
+      "p": 1.123644973147908,
+      "background_share": 0.35319348523203364,
+      "log_likelihood": -155293.38332993965,
+      "sound": true
+     },
+     "forms": {
+      "own law after 10 days": {
+       "alpha": 1.5844467535171023,
+       "error of alpha": 0.01669754032256849,
+       "alpha of the old pairs": 0.6368687008295435,
+       "error of alpha of the old pairs": 0.11863266887885023,
+       "p of the old pairs": 1.1623993444016294,
+       "background_share": 0.3431502392042912,
+       "gain_on_the_fitted_events": 79.75800345177413,
+       "expected": [
+        8284.479536941042,
+        2852.3940562825674
+       ],
+       "at_the_edge": false,
+       "converged": true
+      },
+      "own law after 100 days": {
+       "alpha": 1.5485172633325597,
+       "error of alpha": 0.016532581392222072,
+       "alpha of the old pairs": 0.17682503103348668,
+       "error of alpha of the old pairs": 0.23672027238170656,
+       "p of the old pairs": 1.3379206946552553,
+       "background_share": 0.3528977177811899,
+       "gain_on_the_fitted_events": 45.14299323252635,
+       "expected": [
+        9628.88583983003,
+        1342.7479160136518
+       ],
+       "at_the_edge": false,
+       "converged": true
+      },
+      "own law after 300 days": {
+       "alpha": 1.533673877181429,
+       "error of alpha": 0.016498271334642187,
+       "alpha of the old pairs": -1.1266043813863749,
+       "error of alpha of the old pairs": 0.7056845621064641,
+       "p of the old pairs": 1.586431296542648,
+       "background_share": 0.3544999242258191,
+       "gain_on_the_fitted_events": 34.88365135452477,
+       "expected": [
+        10153.385604530487,
+        791.0687375237003
+       ],
+       "at_the_edge": false,
+       "converged": true
+      }
+     }
+    },
+    "first part only the north-east": {
+     "events": 2636,
+     "days": 9099.026685069444,
+     "largest magnitudes": [
+      7.107,
+      6.1,
+      6.1
+     ],
+     "b_value": 0.8072080776472044,
+     "complete": {
+      "alpha": 0.9379015199097911,
+      "p": 1.1881338493290097,
+      "background_share": 0.29730913119318314,
+      "log_likelihood": -27709.192447923535,
+      "sound": true
+     },
+     "forms": {
+      "own law after 10 days": {
+       "alpha": 1.0329057341184467,
+       "error of alpha": 0.06460667485367164,
+       "alpha of the old pairs": 0.14807815560319984,
+       "error of alpha of the old pairs": 0.2764401389931368,
+       "p of the old pairs": 1.2435366064438365,
+       "background_share": 0.2863022116678191,
+       "gain_on_the_fitted_events": 23.09610166972925,
+       "expected": [
+        1435.4765435376537,
+        445.8291417690511
+       ],
+       "at_the_edge": true,
+       "converged": true
+      },
+      "own law after 100 days": {
+       "alpha": 0.9700275484069963,
+       "error of alpha": 0.0637220616184093,
+       "alpha of the old pairs": -5.0,
+       "error of alpha of the old pairs": NaN,
+       "p of the old pairs": 1.0901999574958345,
+       "background_share": 0.2783520281701079,
+       "gain_on_the_fitted_events": 11.317456339631462,
+       "expected": [
+        1672.9187692558369,
+        229.34330605543946
+       ],
+       "at_the_edge": true,
+       "converged": true
+      },
+      "own law after 300 days": {
+       "alpha": 0.961233741502094,
+       "error of alpha": 0.06352237313875161,
+       "alpha of the old pairs": -5.0,
+       "error of alpha of the old pairs": NaN,
+       "p of the old pairs": 1.008536025906784,
+       "background_share": 0.28186117344998857,
+       "gain_on_the_fitted_events": 10.314061211178341,
+       "expected": [
+        1738.6770360057772,
+        154.33687225950223
+       ],
+       "at_the_edge": true,
+       "converged": true
+      }
+     }
+    },
+    "second part without the north-east": {
+     "events": 6244,
+     "days": 5109.6256365625,
+     "largest magnitudes": [
+      7.820379733,
+      7.235519568,
+      7.079899473
+     ],
+     "b_value": 0.8780980543484784,
+     "complete": {
+      "alpha": 1.2922771834903521,
+      "p": 1.1482606717596644,
+      "background_share": 0.34662732121187056,
+      "log_likelihood": -58740.2829591622,
+      "sound": true
+     },
+     "forms": {
+      "own law after 10 days": {
+       "alpha": 1.3563379640236208,
+       "error of alpha": 0.029307891934387587,
+       "alpha of the old pairs": 0.4148382745731363,
+       "error of alpha of the old pairs": 0.18219957706685547,
+       "p of the old pairs": 1.1275530021639226,
+       "background_share": 0.3422138925415284,
+       "gain_on_the_fitted_events": 22.80341870996199,
+       "expected": [
+        3070.6703932631226,
+        1036.5462436931311
+       ],
+       "at_the_edge": false,
+       "converged": true
+      },
+      "own law after 100 days": {
+       "alpha": 1.3142211198307154,
+       "error of alpha": 0.028721207691500533,
+       "alpha of the old pairs": 0.1699917852111797,
+       "error of alpha of the old pairs": 0.2749355248232864,
+       "p of the old pairs": 1.09145750212383,
+       "background_share": 0.3457397420496472,
+       "gain_on_the_fitted_events": 10.192627137541422,
+       "expected": [
+        3593.4777762643566,
+        491.71746087197374
+       ],
+       "at_the_edge": false,
+       "converged": true
+      },
+      "own law after 300 days": {
+       "alpha": 1.303198198594244,
+       "error of alpha": 0.028544217856774093,
+       "alpha of the old pairs": 0.5736086398851092,
+       "error of alpha of the old pairs": 0.3856486185738141,
+       "p of the old pairs": 0.9993656638067406,
+       "background_share": 0.3455580736018459,
+       "gain_on_the_fitted_events": 4.93853720586776,
+       "expected": [
+        3783.3751720573323,
+        302.9602305754469
+       ],
+       "at_the_edge": false,
+       "converged": true
+      }
+     }
+    },
+    "second part only the north-east": {
+     "events": 2282,
+     "days": 5102.502227997686,
+     "largest magnitudes": [
+      7.394644571,
+      6.691298983,
+      6.492863618
+     ],
+     "b_value": 0.5607030110822879,
+     "complete": {
+      "alpha": 0.5741973179141203,
+      "p": 1.0387955522320822,
+      "background_share": 0.2311308289779291,
+      "log_likelihood": -27376.521716739488,
+      "sound": true
+     },
+     "forms": {
+      "own law after 10 days": {
+       "alpha": 0.47483904620374273,
+       "error of alpha": 0.06633017481772174,
+       "alpha of the old pairs": 0.9333641019377795,
+       "error of alpha of the old pairs": 0.11285886153602023,
+       "p of the old pairs": 0.9170381155564487,
+       "background_share": 0.2281821268630507,
+       "gain_on_the_fitted_events": 16.05413064762979,
+       "expected": [
+        1087.9645902088516,
+        673.3243190847045
+       ],
+       "at_the_edge": false,
+       "converged": true
+      },
+      "own law after 100 days": {
+       "alpha": 0.48259970121969964,
+       "error of alpha": 0.061514519905134506,
+       "alpha of the old pairs": 1.1718820287784688,
+       "error of alpha of the old pairs": 0.13887613858356546,
+       "p of the old pairs": 1.0660149817342484,
+       "background_share": 0.22768626984473442,
+       "gain_on_the_fitted_events": 20.813885818955896,
+       "expected": [
+        1346.6320098090036,
+        415.78797639506513
+       ],
+       "at_the_edge": true,
+       "converged": true
+      },
+      "own law after 300 days": {
+       "alpha": 0.5155023387783799,
+       "error of alpha": 0.05847179217824892,
+       "alpha of the old pairs": 1.475966504081598,
+       "error of alpha of the old pairs": 0.16489803127012306,
+       "p of the old pairs": 0.9696309311505182,
+       "background_share": 0.23148077563699165,
+       "gain_on_the_fitted_events": 15.68129600181419,
+       "expected": [
+        1512.245385746574,
+        241.51551733069442
+       ],
+       "at_the_edge": false,
+       "converged": true
+      }
+     }
+    }
+   }
+  }
+ },
+ "utc": "2026-12-25T08:20:10Z",
+ "environment": {
+  "python": "3.10.11",
+  "numpy": "1.24.3",
+  "scipy": "1.11.2",
+  "numba": "0.57.1",
+  "torch": "2.0.1+cu118",
+  "card": "NVIDIA GeForce RTX 2060 SUPER, 621.47"
+ },
+ "sources": {
+  "python/card.py": "9057fab6f2187340a1e8222a34948d3cacd96eae04398f3c7a928f1d345e6ad7",
+  "python/model.py": "2d5f2590c2cdbfb4a85d19957e9d433ec220c0cedc5aaea61285c68e4c8d6aec",
+  "experiments/common.py": "0be054b348c2da5e8878c86276aee9d34d6526336523088d5e34ac31abc26fa0",
+  "experiments/decide.py": "e391454d431f00ee7f02605b000b98d8f9f1dd0c22c7197b584cbcf6750ab890",
+  "experiments/freeze.py": "1211a9337228fbe338cc006ec680ecb054f440b70f568ab64c1ec13883721edf",
+  "experiments/run.py": "b408da6735f2aed6d4ec7616af092435a3966108136bd950442371ee0cf2f334"
+ }
+}

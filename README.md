@@ -1,61 +1,28 @@
 # Seismic Data Geosciences
 
-Independent research workspace for a seismic-data article intended for
-[Computers & Geosciences](https://www.sciencedirect.com/journal/computers-and-geosciences).
+José Manuel Villa Vargas, Eric Abraham Hurtado-Aviles and Gabriel Hurtado Avilés (corresponding author) study how software choices affect the analysis of earthquake catalogues.
 
-Authors: José Manuel Villa Vargas; Eric Abraham Hurtado-Aviles; Gabriel Hurtado Avilés (corresponding author).
+**Starting on another computer?** See the [setup and handover guide for AI assistants and collaborators](README_FOR_IAS.md) in Spanish.
 
-The observatory is one browser application for exploring preserved earthquake
-catalogues, tracing source records and comparing operational earthquake families.
-A shared navigation frame, language and appearance controls connect the catalogue,
-analysis, SQL, sequence and article-figure workspaces without replacing the page.
-Browser and Python calculations use the declared methods and frozen inputs;
-independent checks compare records, parents, classifications and numerical
-values within documented tolerances. Runtime timings retain their own scope.
+## Exact search and tests of distance and time limits
 
-The software also audits retained origin-product revisions and makes its evidence
-boundaries explicit. A current-selected ComCat pilot contains 36 events and 236
-public origin-product versions. An independent SQLite evaluation checks 4,720
-retained projections without discrepancies. Separate synthetic histories exercise
-controlled evidence omissions; they do not estimate operational error rates.
-The application does not reconstruct a complete past public catalog or estimate
-earthquake probability or damage. The manuscript presents this bounded application;
-the target journal's evaluation of its computational contribution remains separate.
+**How far away and how far back in time must we look for the parent of an earthquake? An exact index and a procedure to test limits in distance and time**
 
-## Manuscript
+Manuscript in preparation for *Earth Science Informatics* (Methodology). The authors are reviewing the text and results. The study compares unrestricted calculations with distance and time limits in five catalogues. It considers both a nearest neighbour and a probabilistic triggering model. A candidate parent is a model assignment. It does not establish physical causation or forecast an earthquake.
 
-The current author-review title is **A browser-based seismic data observatory for
-detecting and comparing earthquake sequences across North American catalogues**.
-The revised manuscript derives its case maps from the working application and
-retains all nine original figure groups. It remains an author-review document;
-publication and final human approval are separate steps.
+- [Exact parent search](research/exact_parent_search/README.md) contains the Python and JavaScript implementations, tests, protocol and recorded results. The [current proof](paper/esi/online_resource_1.md) clarifies the assumptions and analysis of rounding in the frozen text.
+- [Triggering limits](research/triggering_limits/README.md) compares complete and restricted space–time triggering models. The package includes results, tests and a procedure for evaluating limits on another catalogue.
+- [Reproduction instructions](research/exact_parent_search/REPEAT.md) explain how to restore the [catalogues](research-data/README.md), check the frozen inputs and separate new runs from the recorded results.
+- [Manuscript and supplements](paper/esi/README.md) provides the editable source, figures and build scripts. The [browser example](tests/expected_parents.py) can be checked against its [recorded results](tests/expected_parents.json) independently of a website deployment.
 
-The current manuscript is **R4**, in
-[Word](paper/manuscript/out/Seismic_CG_manuscript_R4.docx) and its
-[PDF export](paper/manuscript/out/Seismic_CG_manuscript_R4.pdf).
-The manuscript includes seven tables and thirteen figures.
-The [versioned data and code archive](https://doi.org/10.5281/zenodo.24361244)
-includes the additional analysis scripts, protocols and selected data products.
-Each of the 25 images links to its system view. The Figure 2 benchmark runs
-in the deployed observatory from commit `87dc5d3193cb4b5a229638e10ef5350d1dc8e411`. The
-[maintained source and Word workflow](paper/manuscript/README.md) document
-the figure provenance, sealed inputs and official template.
+## Earlier observatory work
 
-The preserved v0 manuscript is available as
-[editable Word](outputs/paper/Seismic_CG_manuscript.docx) and
-[PDF](outputs/paper/Seismic_CG_manuscript.pdf). This archived pair has 20 pages;
-it is retained as historical material and is not the current sequence manuscript.
-The software MIT licence does not cover manuscript files.
+The [web observatory](https://gabrielhuav.github.io/Seismic_Data_Geosciences/) lets readers filter and map catalogues, inspect records and compare earthquake families. For GeoNet, the browser filters compact data with rounded magnitudes and depths. The two studies above use the original catalogue values. The observatory does not estimate the probability of an earthquake or the damage it might cause.
 
-The [live system](https://gabrielhuav.github.io/Seismic_Data_Geosciences/) uses a
-manual Pages workflow. A code push does not deploy it; compare the workflow's
-source commit before attributing a working-tree change to the published site.
-Deployment requires separate authorization. Historical commits, routes and
-archived manuscript files remain preserved. Publication does not imply journal
-acceptance or coauthor approval.
+The [earlier manuscript](paper/manuscript/README.md) and its [R4 Word](paper/manuscript/out/Seismic_CG_manuscript_R4.docx) and [PDF](paper/manuscript/out/Seismic_CG_manuscript_R4.pdf) are historical material. The [archive of that earlier work](https://doi.org/10.5281/zenodo.24361244) covers its data and scripts. The original [Word](outputs/paper/Seismic_CG_manuscript.docx) and [PDF](outputs/paper/Seismic_CG_manuscript.pdf) are preserved.
 
-The two IJCOPI articles and systems informed the interface review; those projects
-remain unchanged.
+The Pages workflow is manual. Pushing a commit leaves the deployed site unchanged. Deployment, archival deposits and editorial submissions require separate decisions. The MIT licence covers project software and documentation. Manuscripts, maps and catalogue data retain their respective terms.
+
 
 ## Explorer and reproducibility
 

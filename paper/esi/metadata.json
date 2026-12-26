@@ -1,0 +1,51 @@
+{
+ "title": "How far away and how far back in time must we look for the parent of an earthquake? An exact index and a procedure to test limits in distance and time",
+ "authors": [
+  {
+   "name": "José Manuel Villa Vargas",
+   "lines": [
+    "Universidad Autónoma Metropolitana, Unidad Azcapotzalco, Mexico City, Mexico",
+    "E-mail: al2232801439@azc.uam.mx; ORCID 0009-0009-2401-0661"
+   ]
+  },
+  {
+   "name": "Eric Abraham Hurtado-Aviles",
+   "lines": [
+    "Instituto de Ciencias Aplicadas y Tecnología, Universidad Nacional Autónoma de México (ICAT-UNAM), Circuito Exterior S/N, Mexico City 04510, Mexico",
+    "E-mail: ericabrahamh@gmail.com; ORCID 0000-0003-1967-1499"
+   ]
+  },
+  {
+   "name": "Gabriel Hurtado Avilés",
+   "lines": [
+    "Departamento de Sistemas, Universidad Autónoma Metropolitana, Unidad Azcapotzalco, Mexico City, Mexico",
+    "Escuela Superior de Cómputo, Instituto Politécnico Nacional, Mexico City, Mexico",
+    "Corresponding author: gabrielhuav@gmail.com; gaha@azc.uam.mx; ghurtadoa@ipn.mx",
+    "ORCID 0009-0002-5686-1822"
+   ]
+  }
+ ],
+ "keywords": [
+  "Earthquake clustering",
+  "Nearest-neighbour proximity",
+  "ETAS model",
+  "Declustering",
+  "Spatial index",
+  "Graphics card"
+ ],
+ "journal": "Earth Science Informatics",
+ "acknowledgements": "We acknowledge the New Zealand GeoNet programme and its sponsors, the Natural Hazards Commission Toka Tū Ake, Earth Sciences New Zealand, Land Information New Zealand, the National Emergency Management Agency and the Ministry of Business, Innovation and Employment, for providing data used in this study. The seismological data of Mexico were obtained by the Servicio Sismológico Nacional (Mexico); we thank all its staff for maintaining the stations and for acquiring and distributing the data. We thank the Southern California Earthquake Data Center, the Southern California Seismic Network, the US Geological Survey and the networks that contribute to its catalogue, and Natural Resources Canada for their catalogues.",
+ "alternative_texts": {
+  "fig:frontier": "Three charts of magnitude against time with the same 60 events of a group under a stepped line. With one pair, the latest time and the largest magnitude, the line is far above most events and the bound is 0.11 of the minimum. The complete frontier follows the highest events and its bound is exact. With four pairs the line is almost the same and the bound is 0.99 of the minimum.",
+  "fig:procedure": "A diagram with one row for each of the six steps of the procedure: what is done, a bar for the part of the time of the catalogue that the step uses, and what it gives. Step 1 fits the first half of the time and predicts the events between 50 and 70 %. Steps 2 and 3 fit the whole time, without and with the limit. Step 4 compares these two fits. Step 5 fits the first 70 % and predicts the last 30 %. Step 6 repeats the steps on synthetic catalogues.",
+  "fig:observatory": "Two maps and two charts. The epicentres of the world follow the plate boundaries, and those around Ridgecrest form a band from north-west to south-east. In the chart of distance and time to the parent, 30.3 % of the events lie outside the frame of 100 km and one year. With these limits some of the proximities to the parent move to larger values.",
+  "fig:rules": "Three tables of percentages shaded by size, with one column for each catalogue. The horizon and the previous 5000 events change most in the regional catalogues, and 20 km in the global one. 20 years, and 500 km in the regional catalogues, change less than 1 %. The two rules that define another parent on purpose change up to 33 and up to 4 %.",
+  "fig:limits": "Three charts. The background share rises steeply when the time limit gets shorter. It changes little with distance limits from 100 km on. The change by 300 days is between 0.4 and 1.2 times the predicted one.",
+  "fig:backgrounds": "Two charts. The change of the background share by 300 days grows with the smoothing of the background, from 13 to 22 % up to 34 to 41 % in southern California and from 8 to 61 % in the global catalogue, and stays near 20 % in New Zealand. In synthetic catalogues whose law has no end, the fits with 300 days give a share that is 9 to 41 % too high, farther from the truth than the complete fits. Where the law ends, they are nearer to it in all the catalogues but QTM.",
+  "fig:ends": "Four charts of the gain in log-likelihood of the later events over the complete law. In time, every catalogue loses hundreds of units with limits of up to 300 days, and the lines cross zero between about 500 and 5000 days, except that of the global catalogue, which stays below zero. With every law scaled to the number of events that occurred, only the lines of HS2011 and GeoNet rise clearly above zero, by at most 75 units. In distance, the lines of the regional catalogues are near or above zero from 100 km on, and that of the global one from about 400 km on. In the synthetic catalogues whose law ends at 300 days the gains are mostly above zero in the four regional cases and mostly below it in the global one; in those whose law has no end they are below zero or, at 10,000 days, close to it.",
+  "fig:growth": "Three charts of time against number of events with logarithmic axes. The lines of the tree with frontier are the lowest from some thousands of events on, those of the strips are steeper, and those of the exhaustive scan are the steepest.",
+  "fig:capacity": "Two charts against the number of pairs kept in each list. With four pairs the time falls to between 0.27 and 0.46 of that with one pair, and the number of events examined to between 0.59 and 0.80; more pairs change little.",
+  "fig:conventions": "Three tables of percentages shaded by size, with one column for each catalogue. The changes are large in QTM, up to 92 %, and much smaller in the other catalogues, except the floor of 100 m, which changes more than half of the large families in HS2011 and GC2025.",
+  "fig:before": "Ten charts of the asymmetry between events after and before large events, by lag, for the five catalogues, above for the main events of all sizes and below for the largest ones. In the first days it lies between 0.2 and 1. Around all the main events it falls towards zero with the lag. Around the largest ones it is still 0.3 to 0.4 between 300 and 1000 days in the four long catalogues, above the bars of the synthetic catalogues whose law ends at 300 days."
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "catalogue": "scsn-gc2025",
+ "background": "40 neighbours",
+ "smallest_magnitude": 3.0,
+ "complete": {
+  "alpha": 1.240263902885436,
+  "p": 1.0724787725972023,
+  "background_share": 0.2202320264416178,
+  "log_likelihood": -97293.79977656233,
+  "sound": true
+ },
+ "forms": {
+  "own law after 10 days": {
+   "alpha": 1.4347777283741945,
+   "error of alpha": 0.01599432572216419,
+   "alpha of the old pairs": -0.07217300460730201,
+   "error of alpha of the old pairs": 0.09168655327361126,
+   "p of the old pairs": 1.1092860092391168,
+   "background_share": 0.21075092943132648,
+   "gain_on_the_fitted_events": 359.9445420042175,
+   "expected": [
+    7194.754528220559,
+    3434.0626291610897
+   ],
+   "at_the_edge": false,
+   "converged": true
+  },
+  "own law after 100 days": {
+   "alpha": 1.345945845468956,
+   "error of alpha": 0.016364293425148897,
+   "alpha of the old pairs": -0.39597195179434097,
+   "error of alpha of the old pairs": 0.15071892095549488,
+   "p of the old pairs": 1.1001052045113733,
+   "background_share": 0.21222450682477761,
+   "gain_on_the_fitted_events": 209.39355147986498,
+   "expected": [
+    8628.637810443695,
+    1980.3226780216914
+   ],
+   "at_the_edge": false,
+   "converged": true
+  },
+  "own law after 300 days": {
+   "alpha": 1.316077750694999,
+   "error of alpha": 0.016476170063899263,
+   "alpha of the old pairs": -0.5840741120016539,
+   "error of alpha of the old pairs": 0.2002050897200586,
+   "p of the old pairs": 1.1853269456178679,
+   "background_share": 0.21473744408065742,
+   "gain_on_the_fitted_events": 155.01959229983913,
+   "expected": [
+    9155.259080104697,
+    1419.8717651779227
+   ],
+   "at_the_edge": false,
+   "converged": true
+  }
+ },
+ "utc": "2026-12-25T07:56:55Z",
+ "environment": {
+  "python": "3.10.11",
+  "numpy": "1.24.3",
+  "scipy": "1.11.2",
+  "numba": "0.57.1",
+  "torch": "2.0.1+cu118",
+  "card": "NVIDIA GeForce RTX 2060 SUPER, 621.47"
+ },
+ "sources": {
+  "python/card.py": "9057fab6f2187340a1e8222a34948d3cacd96eae04398f3c7a928f1d345e6ad7",
+  "python/model.py": "2d5f2590c2cdbfb4a85d19957e9d433ec220c0cedc5aaea61285c68e4c8d6aec",
+  "experiments/common.py": "0be054b348c2da5e8878c86276aee9d34d6526336523088d5e34ac31abc26fa0",
+  "experiments/decide.py": "e391454d431f00ee7f02605b000b98d8f9f1dd0c22c7197b584cbcf6750ab890",
+  "experiments/freeze.py": "1211a9337228fbe338cc006ec680ecb054f440b70f568ab64c1ec13883721edf",
+  "experiments/run.py": "b408da6735f2aed6d4ec7616af092435a3966108136bd950442371ee0cf2f334"
+ }
+}

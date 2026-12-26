@@ -1,0 +1,640 @@
+{
+ "R1 time matters more than distance": {
+  "supported": true,
+  "by_region": {
+   "Mexico": true,
+   "Canada": true
+  },
+  "by_catalogue": {
+   "usgs-m35": {
+    "holds": true,
+    "sound": true,
+    "numbers": [
+     6.314562707395632,
+     -0.2935651760587743
+    ]
+   },
+   "ssn-m45": {
+    "holds": true,
+    "sound": true,
+    "numbers": [
+     4.070622653006772,
+     -0.09268760780472007
+    ]
+   },
+   "ssn-m35": {
+    "holds": true,
+    "sound": true,
+    "numbers": [
+     8.507212938202047,
+     -0.22150904235720414
+    ]
+   },
+   "nrcan-full": {
+    "holds": true,
+    "sound": true,
+    "numbers": [
+     23.058414221637413,
+     0.645886466201917
+    ]
+   }
+  }
+ },
+ "R2 100 km hardly matter": {
+  "supported": true,
+  "by_region": {
+   "Mexico": true,
+   "Canada": true
+  },
+  "by_catalogue": {
+   "usgs-m35": {
+    "holds": true,
+    "sound": true,
+    "numbers": [
+     -0.2935651760587743,
+     -0.281902722200289
+    ]
+   },
+   "ssn-m45": {
+    "holds": true,
+    "sound": true,
+    "numbers": [
+     -0.09268760780472007,
+     -1.2735329690021557
+    ]
+   },
+   "ssn-m35": {
+    "holds": true,
+    "sound": true,
+    "numbers": [
+     -0.22150904235720414,
+     -0.16793320181861526
+    ]
+   },
+   "nrcan-full": {
+    "holds": true,
+    "sound": true,
+    "numbers": [
+     0.645886466201917,
+     0.4548172137912365
+    ]
+   }
+  }
+ },
+ "R3 an integral that ignores the limit does more harm and hides a part of it": {
+  "supported": true,
+  "by_region": {
+   "Mexico": true,
+   "Canada": true
+  },
+  "by_catalogue": {
+   "usgs-m35": {
+    "holds": true,
+    "sound": true,
+    "numbers": [
+     14.061039071287396,
+     6.314562707395632,
+     7.9464344022475375,
+     2.259039744078817,
+     0.3894419734983053,
+     0.6107354391842446
+    ]
+   },
+   "ssn-m45": {
+    "holds": true,
+    "sound": true,
+    "numbers": [
+     9.382535127335089,
+     4.070622653006772,
+     5.437072247603658,
+     1.5636740643419245,
+     0.3618323512623455,
+     0.5773217851244464
+    ]
+   },
+   "ssn-m35": {
+    "holds": true,
+    "sound": true,
+    "numbers": [
+     30.35711303290811,
+     8.507212938202047,
+     18.395403417913347,
+     1.7113242036639553,
+     0.26956390319278983,
+     0.5167018520218523
+    ]
+   },
+   "nrcan-full": {
+    "holds": true,
+    "sound": true,
+    "numbers": [
+     37.46536692863989,
+     23.058414221637413,
+     25.86886874075802,
+     11.21371119223098,
+     0.30596522946367416,
+     0.4682369895869047
+    ]
+   }
+  }
+ },
+ "R4a the change by 300 days can be told from the complete fit": {
+  "supported": true,
+  "by_region": {
+   "Mexico": true,
+   "Canada": true
+  },
+  "by_catalogue": {
+   "usgs-m35": {
+    "holds": true,
+    "sound": true,
+    "numbers": [
+     0.8563767662493514,
+     0.8560593286048885,
+     0.8576868261953013,
+     0.8189695402108091,
+     0.8748676823662104,
+     0.9660126476254857,
+     1.0981075192275216,
+     1.0897642146735556
+    ]
+   },
+   "ssn-m45": {
+    "holds": true,
+    "sound": true,
+    "numbers": [
+     1.0133856250951736,
+     1.0133856250951736,
+     1.0133856250951736,
+     0.7834459601136265,
+     0.9992085767702673,
+     1.2251305996331945,
+     1.285996969174568,
+     1.2210125196915222
+    ]
+   },
+   "ssn-m35": {
+    "holds": true,
+    "sound": true,
+    "numbers": [
+     0.5504982806546974,
+     0.550147528240915,
+     0.5561107759897039,
+     0.6642408245081214,
+     0.6791490132940368,
+     0.7188751883397725,
+     0.7773348040058796,
+     0.8051854490212159
+    ]
+   },
+   "nrcan-full": {
+    "holds": true,
+    "sound": true,
+    "numbers": [
+     0.8292151535027021,
+     0.8326556761819337,
+     0.844492497197017,
+     0.8398361611302538,
+     0.8630935934925091,
+     0.8965737594946904,
+     0.9274343340561185,
+     0.9356779156029533
+    ]
+   }
+  }
+ },
+ "R4b aftershocks lost in space find another parent": {
+  "supported": false,
+  "by_region": {
+   "Mexico": true,
+   "Canada": false
+  },
+  "by_catalogue": {
+   "usgs-m35": {
+    "holds": true,
+    "sound": true,
+    "numbers": [
+     -0.2935651760587743,
+     2.760296329739768
+    ]
+   },
+   "ssn-m45": {
+    "holds": true,
+    "sound": true,
+    "numbers": [
+     -0.09268760780472007,
+     1.5004140929482352
+    ]
+   },
+   "ssn-m35": {
+    "holds": true,
+    "sound": true,
+    "numbers": [
+     -0.22150904235720414,
+     1.2789780305753657
+    ]
+   },
+   "nrcan-full": {
+    "holds": false,
+    "sound": true,
+    "numbers": [
+     0.645886466201917,
+     1.0828557702171588
+    ]
+   }
+  }
+ },
+ "R5a later events reject 300 days": {
+  "supported": false,
+  "by_region": {
+   "Mexico": false,
+   "Canada": true
+  },
+  "by_catalogue": {
+   "usgs-m35": {
+    "holds": false,
+    "sound": true,
+    "numbers": [
+     -10.716886926379061,
+     5.550285058642
+    ]
+   },
+   "ssn-m45": {
+    "holds": false,
+    "sound": true,
+    "numbers": [
+     -3.146680130581018,
+     2.330771525856326
+    ]
+   },
+   "ssn-m35": {
+    "holds": false,
+    "sound": true,
+    "numbers": [
+     -9.893665006231913,
+     16.85103326765445
+    ]
+   },
+   "nrcan-full": {
+    "holds": true,
+    "sound": true,
+    "numbers": [
+     -1197.108006733336,
+     129.4527181332227
+    ]
+   }
+  }
+ },
+ "R5b later events do not reject 100 km": {
+  "supported": false,
+  "by_region": {
+   "Mexico": true,
+   "Canada": false
+  },
+  "by_catalogue": {
+   "usgs-m35": {
+    "holds": true,
+    "sound": true,
+    "numbers": [
+     13.615177453916658,
+     3.655457026432444
+    ]
+   },
+   "ssn-m45": {
+    "holds": true,
+    "sound": true,
+    "numbers": [
+     -1.0301650596261709,
+     0.9050197710160794
+    ]
+   },
+   "ssn-m35": {
+    "holds": true,
+    "sound": true,
+    "numbers": [
+     11.609886860160259,
+     2.6713839236281713
+    ]
+   },
+   "nrcan-full": {
+    "holds": false,
+    "sound": true,
+    "numbers": [
+     -34.44242408329592,
+     15.093830923965962
+    ]
+   }
+  }
+ },
+ "R6a where the law has no end, 300 days go farther from the truth": {
+  "supported": true,
+  "by_region": {
+   "Mexico": true,
+   "Canada": true
+  },
+  "by_catalogue": {
+   "usgs-m35": {
+    "holds": true,
+    "sound": true,
+    "numbers": [
+     3.7785589869416807,
+     15.37105563869907
+    ]
+   },
+   "ssn-m45": {
+    "holds": true,
+    "sound": true,
+    "numbers": [
+     3.864694420564807,
+     19.196011621411927
+    ]
+   },
+   "ssn-m35": {
+    "holds": true,
+    "sound": true,
+    "numbers": [
+     7.8648254404491045,
+     16.376123318271905
+    ]
+   },
+   "nrcan-full": {
+    "holds": true,
+    "sound": true,
+    "numbers": [
+     12.911406854667332,
+     29.192019996229156
+    ]
+   }
+  }
+ },
+ "R6b the change by 300 days is larger where the law has no end": {
+  "supported": true,
+  "by_region": {
+   "Mexico": true,
+   "Canada": true
+  },
+  "by_catalogue": {
+   "usgs-m35": {
+    "holds": true,
+    "sound": true,
+    "numbers": [
+     3.259168014158975,
+     1.4967436822785896,
+     13.329714529477377,
+     5.782239436619396
+    ]
+   },
+   "ssn-m45": {
+    "holds": true,
+    "sound": true,
+    "numbers": [
+     2.8000092469808058,
+     2.2243221886769193,
+     17.455891863403462,
+     4.488669245881338
+    ]
+   },
+   "ssn-m35": {
+    "holds": true,
+    "sound": true,
+    "numbers": [
+     6.812005651563635,
+     2.9522678683285175,
+     14.576969680035212,
+     6.098019791309173
+    ]
+   },
+   "nrcan-full": {
+    "holds": true,
+    "sound": true,
+    "numbers": [
+     11.695025721635721,
+     4.12732244616647,
+     26.700751461215265,
+     5.7913231169187895
+    ]
+   }
+  }
+ },
+ "R6c a background that is too smooth makes a harmless limit look harmful": {
+  "supported": true,
+  "by_region": {
+   "Mexico": true,
+   "Canada": true
+  },
+  "by_catalogue": {
+   "usgs-m35": {
+    "holds": true,
+    "sound": true,
+    "numbers": [
+     1.3382022521325032,
+     6.750218690836607
+    ]
+   },
+   "ssn-m45": {
+    "holds": true,
+    "sound": true,
+    "numbers": [
+     1.930659292340109,
+     8.740959945702402
+    ]
+   },
+   "ssn-m35": {
+    "holds": true,
+    "sound": true,
+    "numbers": [
+     2.457654248004911,
+     6.656777495610666
+    ]
+   },
+   "nrcan-full": {
+    "holds": true,
+    "sound": true,
+    "numbers": [
+     3.6479909154171577,
+     7.733330105154283
+    ]
+   }
+  }
+ },
+ "R6d where the law ends, the complete fit is nearly as good as the one that ends there": {
+  "supported": false,
+  "by_region": {
+   "Mexico": true,
+   "Canada": false
+  },
+  "by_catalogue": {
+   "usgs-m35": {
+    "holds": true,
+    "sound": true,
+    "numbers": [
+     -0.5806565656715816,
+     0.21269131952792097
+    ]
+   },
+   "ssn-m45": {
+    "holds": true,
+    "sound": true,
+    "numbers": [
+     -1.260410615819163,
+     2.5379169804660155
+    ]
+   },
+   "ssn-m35": {
+    "holds": true,
+    "sound": true,
+    "numbers": [
+     -1.708224737178007,
+     -2.978667589770608
+    ]
+   },
+   "nrcan-full": {
+    "holds": false,
+    "sound": true,
+    "numbers": [
+     1.52278379082292,
+     3.0369045354327566
+    ]
+   }
+  }
+ },
+ "R7 the harm of 100 lengths grows with more small events": {
+  "supported": true,
+  "by_region": {
+   "Canada": true
+  },
+  "by_catalogue": {
+   "nrcan-full": {
+    "holds": true,
+    "sound": true,
+    "numbers": [
+     14.773709895290033,
+     3.5436235765936352
+    ]
+   }
+  }
+ },
+ "R8 with an even background 100 lengths matter": {
+  "supported": true,
+  "by_region": {
+   "Mexico": true,
+   "Canada": true
+  },
+  "by_catalogue": {
+   "usgs-m35": {
+    "holds": true,
+    "sound": true,
+    "numbers": [
+     51.373404518380596
+    ]
+   },
+   "ssn-m45": {
+    "holds": true,
+    "sound": true,
+    "numbers": [
+     30.278245202898745
+    ]
+   },
+   "ssn-m35": {
+    "holds": true,
+    "sound": true,
+    "numbers": [
+     110.12775786749876
+    ]
+   },
+   "nrcan-full": {
+    "holds": true,
+    "sound": true,
+    "numbers": [
+     165.01179211520284
+    ]
+   }
+  }
+ },
+ "R9 the smoother the background, the more 300 days matter": {
+  "supported": true,
+  "by_region": {
+   "Mexico": true,
+   "Canada": true
+  },
+  "by_catalogue": {
+   "usgs-m35": {
+    "holds": true,
+    "sound": true,
+    "numbers": [
+     6.553704566246177,
+     10.382718042158622,
+     38.86687904977462
+    ]
+   },
+   "ssn-m45": {
+    "holds": true,
+    "sound": true,
+    "numbers": [
+     6.658901451491839,
+     14.70905569555665,
+     52.75885292725682
+    ]
+   },
+   "ssn-m35": {
+    "holds": true,
+    "sound": true,
+    "numbers": [
+     8.490088972297706,
+     14.893019044836597,
+     27.560298560853468
+    ]
+   },
+   "nrcan-full": {
+    "holds": true,
+    "sound": true,
+    "numbers": [
+     18.72955202821036,
+     26.602242567112345,
+     41.54723799683187
+    ]
+   }
+  }
+ },
+ "R10 the most probable parents hardly notice": {
+  "supported": true,
+  "by_region": {
+   "Mexico": true,
+   "Canada": true
+  },
+  "by_catalogue": {
+   "usgs-m35": {
+    "holds": true,
+    "sound": true,
+    "numbers": [
+     0.1248736707395522,
+     0.3700352662913797
+    ]
+   },
+   "ssn-m45": {
+    "holds": true,
+    "sound": true,
+    "numbers": [
+     0.09321401938851745,
+     0.9014335916524155
+    ]
+   },
+   "ssn-m35": {
+    "holds": true,
+    "sound": true,
+    "numbers": [
+     0.11959172882376468,
+     0.22998909862500527
+    ]
+   },
+   "nrcan-full": {
+    "holds": true,
+    "sound": true,
+    "numbers": [
+     0.7031278930790326,
+     2.175074401493604
+    ]
+   }
+  }
+ }
+}

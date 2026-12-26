@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Exact parent search in the browser</title>
+<script src="exact-parent.js"></script>
+<script src="measure.js"></script>
+<!-- javascript.py export puts this page, its scripts and the inputs in one folder; javascript.py browser opens it and receives its text.
+     To look at it by hand, serve that folder on localhost and open browser.html?name=<catalogue>&method=index&repetitions=5 -->
+<pre id="out">running</pre>
+<script>
+  (async () => {
+    const q = new URLSearchParams(location.search), out = document.getElementById('out');
+    try {
+      const reply = await fetch(`${q.get('name')}.bin`);
+      if (!reply.ok) throw new Error(`HTTP ${reply.status}`);
+      const result = ParentMeasure.measure(ExactParent, await reply.arrayBuffer(), q.get('method') || 'index', Number(q.get('repetitions') || 5));
+      out.textContent = JSON.stringify({...result, browser: navigator.userAgent, threads: navigator.hardwareConcurrency});
+    } catch (error) {
+      out.textContent = `failed: ${error.message}`;
+    }
+    fetch('result', {method: 'POST', body: out.textContent}).catch(() => {});
+  })();
+</script>
+</html>
