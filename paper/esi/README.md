@@ -21,6 +21,12 @@ Only the post-freeze notes in Online Resources 2 and 3 have been abridged. The f
 
 In Fig. 3 of the article, the two maps link to the views used for the captures. Online Resource 4 includes the same links in the text. The file `build/observatory_links.py` places the two maps and the static charts as separate inline drawings. Word exports the map links to PDF. Keep the master image and check the panel boundaries after any change to its layout.
 
+## Follow a citation
+
+In Word, use **Ctrl+click** on a citation if required by your settings. In a PDF reader, click the citation. Each link jumps to the matching entry in that document's own reference list. Click the entry to open the publisher, DOI or public source. Access to the full text depends on the provider.
+
+Grouped citations have separate destinations even if only a year or a letter is printed. Seven inline arXiv identifiers link directly to preprints that have no separate entry in the printed lists. The entry for Zhuang (2012) prints its original DOI and opens the current publisher page because the DOI redirects to an obsolete address. The links use public addresses only.
+
 ## Build from the repository root
 
 Use a separate working copy with Python 3.10 and the [recorded dependencies](../../research/requirements-article.txt). The following commands check the 17 observatory cases and build the article and five supplements from the stored results and figures. They do not rerun the experiments.
@@ -34,7 +40,10 @@ On Windows with Microsoft Word installed, export the six PDFs after the Word bui
 
 ```powershell
 python -B -X utf8 paper/esi/build/build_all.py --only pdf
+python -B -X utf8 paper/esi/build/check_citation_links.py
 ```
+
+The [link checker](build/check_citation_links.py) checks Word bookmarks, reference addresses and PDF destinations. For a Word-only build, pass `--word-only` to the checker. It does not contact external sites.
 
 The local output directory is `paper/esi/out/`. The manuscript uses the filename stem `manuscript` and the supplements use `ESM_1` through `ESM_5`. Check every page, equation, caption, link and figure before use. A new export can have different file hashes. Keep the approved files separately.
 

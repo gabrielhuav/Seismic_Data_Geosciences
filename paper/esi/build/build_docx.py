@@ -143,10 +143,10 @@ def child(parent, tag, **attributes):
     return element
 
 
-def add_link(p, address, size=10, bold=None, label=None):
+def add_link(p, address, size=10, bold=None, label=None, underline=True):
     """Attach a native link to a label or to the printed address."""
     run = p.add_run(label or address)
-    if label:
+    if label and underline:
         run.underline = True
     set_font(run, size=size, bold=bold)
     rid = p.part.relate_to(address, RT.HYPERLINK, is_external=True)
@@ -249,36 +249,86 @@ class Builder:
                     elif piece:
                         set_font(p.add_run(piece), size=size, bold=True if strong else bold, italic=None if strong else True)
             elif part.startswith("[@"):
-                set_font(p.add_run(self.cite(part)), size=size, bold=bold)
+                for piece, key in self.cite(part):
+                    self.citation_run(p, piece, key, size, bold)
             elif part[0] == "[" and "](http" in part:
                 label, address = part[1:-1].split("](", 1)
                 add_link(p, address, size=size, bold=bold, label=label)
             elif part[0] == "@":
-                set_font(p.add_run(self.mention(part[1:])), size=size, bold=bold)
+                key = part[1:]
+                self.citation_run(p, self.mention(key), None if ":" in key else key, size, bold)
             elif part.startswith(("https://", "http://")):
                 add_link(p, part, size=size, bold=bold)
             else:
-                set_font(p.add_run(part), size=size, bold=bold)
+                self.plain_text(p, part, size, bold)
+
+    def citation_run(self, p, text, key, size, bold):
+        """Use the source key even when the visible citation is only a year or a suffix."""
+        if not text:
+            return
+        run = p.add_run(text)
+        set_font(run, size=size, bold=bold)
+        if key:
+            if key not in self.bibliography.used:
+                raise ValueError(f"missing local bibliography entry for {key}")
+            child(p._p, "w:hyperlink", w_anchor="ref_" + key,
+                  w_tooltip="References: " + self.mention(key)).append(run._r)
 
     def cite(self, part):
-        """[@a; @b, p. 3] gives (Author 2000; Other and Third 2001, p. 3); consecutive works of the same authors share the name, and
-        those of one year the year; an item without @ is printed as it is."""
-        text, previous = [], (None, None)
-        for item in part[1:-1].split(";"):
+        """Yield (text, source key), preserving the original punctuation of grouped citations."""
+        previous = None, None
+        yield "(", None
+        for i, item in enumerate(part[1:-1].split(";")):
             if not item.strip().startswith("@"):
-                text.append(item.strip())
+                yield ("; " if i else "") + item.strip(), None
                 continue
             key, _, detail = item.strip()[1:].partition(",")
-            names, year, letter = self.bibliography.names(key), str(self.bibliography.items[key]["year"]), self.bibliography.suffix.get(key, "")
-            detail = f",{detail}" if detail else ""
-            if (names, year) == previous:
-                text[-1] += f", {letter}{detail}"
-            elif names == previous[0]:
-                text[-1] += f", {year}{letter}{detail}"
-            else:
-                text.append(f"{names} {year}{letter}{detail}")
+            names, year = self.bibliography.names(key), str(self.bibliography.items[key]["year"])
+            letter = self.bibliography.suffix.get(key, "")
+            if i:
+                yield ", " if names == previous[0] else "; ", None
+            label = letter if (names, year) == previous else year + letter
+            if names != previous[0]:
+                label = names + " " + label
+            yield label + ("," + detail if detail else ""), key
             previous = names, year
-        return "(" + "; ".join(text) + ")"
+        yield ")", None
+
+    def literal_links(self):
+        """Link literal citations in the published protocols and tables without editing frozen inputs."""
+        entries = {}
+        if self.resource and self.resource[0] in {"2", "3", "4"}:
+            for key in self.bibliography.used:
+                author, year = self.bibliography.names(key), self.bibliography.year(key)
+                for label in (self.mention(key), f"{author}, {year}", f"{author} {year}"):
+                    entries[label] = [(label, key)]
+        if self.resource and self.resource[0] == "2":
+            # Part I defines the clusters. Part II classifies them by tree depth.
+            for label in ("Zaliapin and Ben-Zion, 2013", "Zaliapin and Ben-Zion (2013)"):
+                entries[label] = [(label, "zaliapin2013a")]
+            label = "Zaliapin and Ben-Zion, 2013, part II"
+            entries[label] = [(label, "zaliapin2013b")]
+            entries["Zaliapin and Ben-Zion (2013, parts I and II"] = [
+                ("Zaliapin and Ben-Zion (2013, parts I", "zaliapin2013a"), (" and ", None), ("II", "zaliapin2013b")]
+            entries["Zaliapin and Ben-Zion (2016, 2020)"] = [
+                ("Zaliapin and Ben-Zion (2016", "zaliapin2016"), (", ", None), ("2020)", "zaliapin2020")]
+        terms = [re.escape(t) for t in sorted(entries, key=len, reverse=True)]
+        terms.append(r"arXiv:\d{4}\.\d{4,5}")
+        return entries, re.compile(r"(?<!\w)(?:" + "|".join(terms) + r")(?!\w)")
+
+    def plain_text(self, p, text, size, bold):
+        start = 0
+        for m in self.literal_pattern.finditer(text):
+            self.citation_run(p, text[start:m.start()], None, size, bold)
+            label = m.group()
+            if label.startswith("arXiv:"):
+                # These inline preprint identifiers have no printed reference entry.
+                add_link(p, "https://arxiv.org/abs/" + label[6:], size, bold, label, underline=False)
+            else:
+                for piece, key in self.literal_entries[label]:
+                    self.citation_run(p, piece, key, size, bold)
+            start = m.end()
+        self.citation_run(p, text[start:], None, size, bold)
 
     def mention(self, key):
         if key.split(":")[0] in ("fig", "tbl", "eq"):
@@ -428,6 +478,7 @@ class Builder:
 
     def write(self, path):
         self.scan()
+        self.literal_entries, self.literal_pattern = self.literal_links()
         self.title_page()
         k, section = 0, ""
         while k < len(self.lines):
@@ -508,26 +559,36 @@ class Builder:
                 self.words[section] = self.words.get(section, 0) + len(re.sub(r"\$[^$]+\$", "x", text).split())
         if self.bibliography.used:
             self.document.add_heading("References", level=1)
-        for key in self.bibliography.used:
+        for index, key in enumerate(self.bibliography.used, 1):
             p = self.paragraph(spacing=1.15, after=3)
             p.paragraph_format.left_indent, p.paragraph_format.first_line_indent = Mm(7), Mm(-7)
-            self.inline_reference(p, self.bibliography.entry(key))
+            if not re.fullmatch(r"[A-Za-z0-9_]{1,36}", key):
+                raise ValueError(f"invalid Word reference bookmark: {key}")
+            child(p._p, "w:bookmarkStart", w_id=index, w_name="ref_" + key)
+            self.inline_reference(p, self.bibliography.entry(key), self.bibliography.items[key])
+            child(p._p, "w:bookmarkEnd", w_id=index)
         unresolved = re.findall(r"@(?:tbl|fig|eq):[\w-]+", self.document._element.xml)
         if unresolved:
             raise SystemExit(f"unresolved cross-references in Word output: {sorted(set(unresolved))}")
         self.document.save(path)
         return self.words
 
-    def inline_reference(self, p, text):
-        # Parentheses inside a DOI belong to the link. The access date does not.
-        start = 0
-        for match in re.finditer(r"https?://\S+", text):
-            url = match.group().rstrip(".,;")
-            set_font(p.add_run(text[start:match.start()]))
-            add_link(p, url)
-            start = match.start() + len(url)
-        if start < len(text):
-            set_font(p.add_run(text[start:]))
+    def inline_reference(self, p, text, record):
+        # Keep the printed DOI and access date. A publisher mirror can replace a stale redirect.
+        doi = record.get("doi")
+        address = ("https://doi.org/" + doi) if doi else record.get("url")
+        if not address:
+            set_font(p.add_run(text))
+            return
+        target = record.get("publisher_url", address)
+        if not target.startswith("https://"):
+            raise ValueError(f"expected a public HTTPS reference for {record['key']}")
+        label, marker, date = text.rpartition(address)
+        if not marker:
+            raise ValueError(f"missing reference address: {address}")
+        add_link(p, target, label=label + marker, underline=False)
+        if date:
+            set_font(p.add_run(date))
 
 
 def resource_tables(numbers=(4, 5)):

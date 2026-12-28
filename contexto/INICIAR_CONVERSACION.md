@@ -7,6 +7,8 @@ Lee completos AGENTS.md, MEMORIA_COMPARTIDA.md y NUEVA_PC.md antes de actuar.
 ## Estado actual
 
 <!-- metodo-esi-fase1-2026-12-22-estado start -->
+- **27 dic 2026, navegación bibliográfica.** Se verificó en GitHub el push autorizado de `946cc16` y los README. Después, Gabriel pidió enlaces de cada cita a su entrada y de esta al recurso público. La copia con navegación es `dc9a8f559c38` y su Word `826d7351ee1f`. Se conserva aparte el paquete aprobado `eecf46ecbe43` y el Word revisado en iThenticate `5d2ab38c2334`. La colección personal de referencias es privada. Verificar el estado de Git y el último commit para recuperar los cambios posteriores.
+
 - **27 dic 2026, actualización para otra PC.** Gabriel autorizó un commit y un push a main para estas fuentes, resultados y guías. Verificar el último commit local y el de GitHub antes de retomar. [README_FOR_IAS.md](../README_FOR_IAS.md) identifica el paquete aprobado y la separación entre el clon y el respaldo privado. El artículo sigue pendiente de envío.
 
 - **27 dic 2026, revisión de iThenticate completada.** Se comprobó el Word aprobado `5d2ab38c2334` y sus dos informes. Se mantiene el paquete `eecf46ecbe43` íntegro. El dictamen y los informes quedan en el respaldo privado.
@@ -1086,7 +1088,7 @@ Lee completos AGENTS.md, MEMORIA_COMPARTIDA.md y NUEVA_PC.md antes de actuar.
 ## Siguiente paso
 
 <!-- metodo-esi-fase1-2026-12-22-siguiente start -->
-- **Preparar el envío.** Mantener el Word y los cinco suplementos aprobados. Revalidar normas y tarifas de la revista, comprobar permisos, añadir la fecha real a la carta, verificar los campos y revisar la prueba del portal. Solo suscripción con total cero. Para migrar, seguir la guía del respaldo privado por separado. Pedir autorización específica para el envío y para cada operación futura de publicación, commit o push. Las excepciones de enlaces no se heredan.
+- **Preparar el envío.** Confirmar con Gabriel qué copia usar para la revista. El paquete con enlaces se conserva en `outputs/exact_parent_search/envio/citas_946cc16/` del respaldo privado. Revalidar normas, permisos y tarifas, fechar la carta y revisar campos y prueba del portal. Solo suscripción con total cero. Hace falta autorización específica para enviar, repetir iThenticate y cada operación nueva de Git o publicación. Las excepciones de enlaces no se heredan.
 
 - **Revisión de autores y migración.** Usar `outputs/exact_parent_search/envio/declaraciones_ia_2026-12-27/USO_IA_COMPLETO.md` para cotejar las frases. Resolver los cuatro recordatorios de la p. 30. Confirmar responsabilidad y aprobación de los tres autores, DOI, acceso exacto, iThenticate y normas al enviar. Siguen pausados once PDF de la bibliografía. Para el traslado aplicar antes del dictamen `Declaraciones_IA_ESI_2026-12-27.zip` y reconstruir los originales numerados de las figuras según su guía. No publicar copias privadas.
 
@@ -1304,6 +1306,8 @@ Entregar canónicosfinales .4 y mensaje corto a Gabriel para Fable; atender aqu�
 ## Bitácora
 
 <!-- metodo-esi-fase1-2026-12-22-bitacora start -->
+- **27 dic 2026, citas en Word y PDF.** Los seis documentos conservan el texto de las 130 páginas, las líneas y la posición de las figuras. La exportación de Word desplazó algunas palabras menos de 0,72 puntos en horizontal. Se comprobaron 241 citas con 129 entradas locales y siete enlaces directos a arXiv. La ficha editorial de Zhuang (2012) abre desde la entrada y conserva el DOI impreso. El control de enlaces contó 207 rutas locales y los mismos 721 destinos externos de esta sesión. Los seis destinos añadidos a los documentos respondieron directamente. Sin cambios en los originales sellados, sin otra carga ni envío a la revista.
+
 - **27 dic 2026, verificación para GitHub.** Se actualizaron la portada, las instrucciones para otra PC, la guía de construcción y la biblioteca de referencias. Ambos sellos, 114 pruebas Python, dos pruebas Node, la comprobación independiente y los 17 casos de referencia pasaron. En una copia aislada se reprodujeron los componentes internos de los seis Word. Se revisaron 205 enlaces locales, 721 destinos externos con una muestra de 352 rutas de eventos y 22 versiones citadas. El registro de DOI de Zhuang (2012) redirige a una ruta antigua. La biblioteca incluye también la página vigente de la editorial. El control de este push requiere una excepción específica por las limitaciones de acceso y muestreo.
 
 - **27 dic 2026, comprobación del Word definitivo.** Una carga autorizada en iThenticate. Se cotejaron los dos informes de la misma entrega y los fragmentos señalados, incluida la ecuación 1 y el cierre de contribuciones. No se encontraron correcciones necesarias a partir de los informes. Sin cambios en los seis documentos ni envío editorial.

@@ -28,6 +28,14 @@ Guía para asistentes de IA y colaboradores. Actualizada el 27 de diciembre de 2
 
 Gabriel Hurtado Avilés escribió el borrador original del manuscrito antes de facilitarlo a Claude. La declaración de la p. 30 reconoce la ayuda para revisar y corregir el artículo. La p. 13 recoge el uso científico y las pp. 11 y 23 identifican la ayuda con el código de las figuras 2 y 8. Los autores prepararon la bibliografía inicial y después Claude y Gemini sugirieron añadir o retirar referencias, según la p. 8 del suplemento 4. Eric Abraham Hurtado Avilés y Gabriel Hurtado Avilés usaron ChatGPT con GPT-6.3 Astra en revisiones distintas. La primera trató la demostración y la segunda incluyó el observatorio. El índice se compara con el cálculo exhaustivo bajo hipótesis explícitas. El lema del filtro del procesador no se extiende a la tarjeta gráfica. GeoNet se analiza desde los valores originales. El redondeo del sitio puede cambiar lo que se selecciona cerca de un umbral.
 
+## Citas enlazadas
+
+La nueva copia de lectura conserva las 130 páginas y el texto de la versión aprobada. Contiene 241 enlaces de las citas a 129 entradas bibliográficas en los seis documentos y siete identificadores enlazados directamente a arXiv. En Word se sigue una cita con Ctrl+clic según la configuración. En PDF basta un clic. La entrada bibliográfica abre el DOI o la página pública del recurso. La colección privada de artículos debe permanecer fuera de Git.
+
+El ZIP con enlaces tiene el prefijo SHA-256 `dc9a8f559c38` y su Word `826d7351ee1f`. Están en `outputs/exact_parent_search/envio/citas_946cc16/` del respaldo privado. El informe de iThenticate corresponde al Word aprobado `5d2ab38c2334`. Mantener las dos versiones separadas hasta decidir con Gabriel cuál se va a enviar. Las fuentes actuales generan la copia con enlaces. El commit `946cc16` conserva el generador anterior.
+
+Para comprobar los seis archivos después de generarlos, ejecutar `python -B -X utf8 paper/esi/build/check_citation_links.py` desde la raíz. Si aún no se hizo la exportación a PDF, añadir `--word-only`.
+
 ## Comprobar una copia limpia
 
 Los comandos se ejecutan desde la raíz en PowerShell. Usar Python 3.10 de 64 bits en un entorno virtual, las [versiones registradas](research/requirements-article.txt) y Node.js. La repetición de los ajustes y de las pruebas de GPU necesita una tarjeta NVIDIA compatible y la compilación de PyTorch para CUDA indicada en el archivo. Las tablas y los documentos se generan con los resultados guardados.

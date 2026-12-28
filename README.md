@@ -34,7 +34,7 @@ The observatory filters rounded GeoNet magnitudes and depths. Both analyses use 
 
 - **Read the archived results.** Open the [one-page guide](https://zenodo.org/records/25699670/files/00_Archive_guide.pdf?download=1) or [download the v1 ZIP](https://zenodo.org/records/25699670/files/earthquake_parent_search_25699670.zip?download=1) (19.7 MB). Extract it locally to browse all 2,510 files. The root README lists the external inputs and the checksums needed to restore them.
 - **Check the calculations.** Start with the [catalogue inputs](research-data/README.md), [software versions](research/requirements-article.txt) and [reproduction instructions](research/exact_parent_search/REPEAT.md). Keep both frozen protocols intact. The [ETAS guide](research/triggering_limits/README.md) distinguishes observed catalogues from simulated controls and explains the GPU requirements.
-- **Build the article.** The [editable sources and build instructions](paper/esi/README.md) use the recorded results. The generated Word and PDF files for this study stay in the local build directory.
+- **Build the article.** The [editable sources and build instructions](paper/esi/README.md) use the recorded results. In Word and PDF, [follow a citation](paper/esi/README.md#follow-a-citation) to its bibliography entry and then to the public source. The generated files stay in the local build directory.
 
 The archive ZIP has SHA-256 `b71b5d3d9c689ac9380ff2974bca52179e66e1912677b5f68025e4965f0ff5ab`. The study software uses the [MIT licence](LICENSE). The archive identifies the authors’ original protocols, figures and results under CC BY 4.0. Catalogue providers retain their own terms.
 
