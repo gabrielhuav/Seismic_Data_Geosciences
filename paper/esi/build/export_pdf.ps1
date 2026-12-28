@@ -2,6 +2,8 @@
 #   powershell -File export_pdf.ps1 -Docx <file.docx> -Pdf <file.pdf>
 param([Parameter(Mandatory = $true)][string]$Docx, [Parameter(Mandatory = $true)][string]$Pdf)
 $ErrorActionPreference = 'Stop'
+# A PowerShell 7 parent may supply a module path without the Windows PowerShell utilities.
+Import-Module -Name "$PSHOME\Modules\Microsoft.PowerShell.Utility\Microsoft.PowerShell.Utility.psd1"
 $source = [System.IO.Path]::GetFullPath($Docx)
 $target = [System.IO.Path]::GetFullPath($Pdf)
 if (-not (Test-Path -LiteralPath $source -PathType Leaf)) { throw "There is no $source" }

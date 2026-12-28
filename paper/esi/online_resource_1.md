@@ -65,7 +65,7 @@ $$L_v = \fl\left( \min_{e} \fl\left( \fl(t_i - T_e)\, F_e \right) T[\cell(c_v)] 
 
 Lemmas 1 to 4 and Assumption 1 give $L_v \le \fl\left( g_{ij}\, S(c_{ij}) \right) = \eta_{ij}$ for every candidate $j$ of $v$, because $\cell(c_v) \le \cell(c_{ij})$. A candidate has its own bound, $\fl\left( g_{ij}\, T[\cell(c_{ij})] \right) \le \eta_{ij}$.
 
-The events of a leaf are in order of time and are read from the most recent active one backwards. Let $F^{*}_o$ be the smallest weight among the events of the leaf up to and including $o$. The single pair $(t_o, F^{*}_o)$ covers the events of the leaf that have not been read when $o$ is next. Lemma 3 and Assumption 1 then give
+A leaf preserves catalogue order and is read backwards from its last active row. Let $F^{*}_o$ be the minimum weight through row $o$ of that leaf. This prefix includes preceding rows tied in time with $o$. All are strictly earlier than the query. The single pair $(t_o, F^{*}_o)$ covers the events of the leaf that have not been read when $o$ is next. Lemma 3 and Assumption 1 then give
 
 $$\fl\left( \fl\left( \fl(t_i - t_o)\, F^{*}_o \right) T[\cell(c_v)] \right) \le \eta_{ij}$$
 

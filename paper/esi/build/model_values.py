@@ -104,6 +104,8 @@
                                                                        cost: units that the true limit gains with the true background and not with one smoothed like it
 """
 import json
+
+import block_scores
 import math
 import re
 import statistics
@@ -443,6 +445,23 @@ def added(values, folder, put):
     values.update({f"implied.{days}": signed(value, 1).lstrip("+") for days, value in (implied["alpha"].items() if implied else ())})
     old_checks(values, read(folder / "old_checks.json"), read(folder / "old_parents.json"))
     before_after(values, read(folder / "strict_count.json"), read(folder / "before_after.json"))
+    demo = read(folder / "judge_demo.json")
+    if demo:
+        worlds = ("the law has no end", "the law ends at the limit")
+        if demo["draws_per_law"] != 1 or demo["limit"] != "2.5 rupture lengths, at least 1 km":
+            raise ValueError("unexpected demonstration")
+        for label, row in zip(("sample", "complete", "limited"), [demo] + [demo["synthetic"][w][0] for w in worlds]):
+            checks = [fit["sound"] for group in row["fits"].values() for fit in group.values()]
+            if len(row["choice"]) != 8 or len(checks) != 24 or not all(checks) or not row["later"]["sound"]:
+                raise ValueError(f"invalid demonstration fits: {label}")
+            values[f"demo.{label}.events"] = whole_number(row["events"])
+            values[f"demo.{label}.verdict"] = row["later"]["verdict"]
+        values["demo.fits"] = str(len(checks))
+    geometry = read(folder / "count_geometry.json")
+    if geometry:
+        values.update({f"geometry.{key}": value for key, value in geometry["values"].items()})
+    if (folder / "score_sensitivity").exists():
+        score_audit(values, folder)
     split_count(values, read(folder / "split_count.json"))
     north = read(folder / "geonet_north.json")                                    # events of GeoNet in the fit north of 34 degrees south: north.before|since[.large]
     for when in ("before", "since") if north else ():
@@ -456,6 +475,30 @@ def added(values, folder, put):
         values[f"found.{law}.{unit}.largest_gain.size"] = f"{abs(max(gain for _, gain in rows)):,.0f}"
     for law in {law for law, _ in found}:                                       # a whole number that no gain reaches, in time or in distance
         values[f"found.{law}.gain_below"] = str(math.floor(max(gain for (one, _), rows in found.items() if one == law for _, gain in rows)) + 1)
+
+
+def score_audit(values, folder):
+    """The post-protocol comparison of the two allocations of scaled gain."""
+    audit, grid = block_scores.load(folder)
+    for b, part in audit["partitions"].items():
+        for key in ("cases", "changed", "changed_days", "changed_km"):
+            values[f"audit.{b}.{key}"] = str(part[key])
+        for key, count in part["rejections_300"].items():
+            values[f"audit.{b}.reject.{key}"] = str(count)
+    for reason, count in audit["partitions"]["20"]["transitions"].items():
+        values[f"audit.20.{reason.split()[-1]}"] = str(count)
+    values["audit.direct"] = str(audit["direct_checks"])
+    values["audit.control"] = whole_number(sum(group["score_records"] for group in audit["controls"].values()))
+    for name, cat in audit["partitions"]["20"]["catalogues"].items():
+        horizon = cat["horizon_days"]["F"]
+        values[f"audit.{name}.horizon"] = whole_number(horizon) if horizon else "none"
+        for limit in ("100 km", "300 days", "1000 days"):
+            case = grid["20", name, limit]
+            for key in ("S", "spread_S", "spread_F"):
+                x = float(case[key])
+                values[f"audit.{name}.{limit}.{key}"] = signed(x, 2) if key == "S" else f"{x:.2f}"
+            values[f"audit.{name}.{limit}.F"] = case["decision_F"]
+            values[f"audit.{name}.{limit}.label"] = case["decision_S"]
 
 
 def moved_q(values, folder):

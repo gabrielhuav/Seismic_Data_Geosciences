@@ -1,0 +1,230 @@
+{
+ "protocol_rules": 15,
+ "supported": 11,
+ "direct_checks": 15,
+ "example_checks": 10,
+ "partitions": {
+  "20": {
+   "cases": 116,
+   "changed": 13,
+   "transitions": {
+    "undecided to reject": 9,
+    "undecided to prefer": 4
+   },
+   "changed_days": 9,
+   "changed_km": 4,
+   "max_abs_F_minus_S": 2.9558577807620168e-12,
+   "rejections_300": {
+    "G": 5,
+    "S": 4,
+    "F": 5
+   },
+   "catalogues": {
+    "scsn-hs2011": {
+     "cases": 24,
+     "changed": 6,
+     "horizon_days": {
+      "G": 1000,
+      "S": 300,
+      "F": 1500
+     },
+     "decision_300": {
+      "G": "reject",
+      "S": "undecided",
+      "F": "reject"
+     }
+    },
+    "scsn-gc2025": {
+     "cases": 24,
+     "changed": 4,
+     "horizon_days": {
+      "G": 3000,
+      "S": 4000,
+      "F": 5000
+     },
+     "decision_300": {
+      "G": "reject",
+      "S": "reject",
+      "F": "reject"
+     }
+    },
+    "scedc-qtm": {
+     "cases": 20,
+     "changed": 0,
+     "horizon_days": {
+      "G": 500,
+      "S": 1000,
+      "F": 1000
+     },
+     "decision_300": {
+      "G": "reject",
+      "S": "reject",
+      "F": "reject"
+     }
+    },
+    "comcat-global": {
+     "cases": 24,
+     "changed": 1,
+     "horizon_days": {
+      "G": null,
+      "S": null,
+      "F": null
+     },
+     "decision_300": {
+      "G": "reject",
+      "S": "reject",
+      "F": "reject"
+     }
+    },
+    "geonet-nz": {
+     "cases": 24,
+     "changed": 2,
+     "horizon_days": {
+      "G": 1500,
+      "S": 2000,
+      "F": 2000
+     },
+     "decision_300": {
+      "G": "reject",
+      "S": "reject",
+      "F": "reject"
+     }
+    }
+   }
+  },
+  "10": {
+   "cases": 116,
+   "changed": 26,
+   "transitions": {
+    "undecided to reject": 19,
+    "undecided to prefer": 6,
+    "prefer to undecided": 1
+   },
+   "changed_days": 19,
+   "changed_km": 7,
+   "max_abs_F_minus_S": 2.9558577807620168e-12,
+   "rejections_300": {
+    "G": 5,
+    "S": 4,
+    "F": 5
+   },
+   "catalogues": {
+    "scsn-hs2011": {
+     "cases": 24,
+     "changed": 7,
+     "horizon_days": {
+      "G": 700,
+      "S": 100,
+      "F": 700
+     },
+     "decision_300": {
+      "G": "reject",
+      "S": "undecided",
+      "F": "reject"
+     }
+    },
+    "scsn-gc2025": {
+     "cases": 24,
+     "changed": 9,
+     "horizon_days": {
+      "G": 4000,
+      "S": 700,
+      "F": 4000
+     },
+     "decision_300": {
+      "G": "reject",
+      "S": "reject",
+      "F": "reject"
+     }
+    },
+    "scedc-qtm": {
+     "cases": 20,
+     "changed": 1,
+     "horizon_days": {
+      "G": 500,
+      "S": 1000,
+      "F": 1500
+     },
+     "decision_300": {
+      "G": "reject",
+      "S": "reject",
+      "F": "reject"
+     }
+    },
+    "comcat-global": {
+     "cases": 24,
+     "changed": 2,
+     "horizon_days": {
+      "G": null,
+      "S": 10000,
+      "F": null
+     },
+     "decision_300": {
+      "G": "reject",
+      "S": "reject",
+      "F": "reject"
+     }
+    },
+    "geonet-nz": {
+     "cases": 24,
+     "changed": 7,
+     "horizon_days": {
+      "G": 1500,
+      "S": 1000,
+      "F": 2000
+     },
+     "decision_300": {
+      "G": "reject",
+      "S": "reject",
+      "F": "reject"
+     }
+    }
+   }
+  }
+ },
+ "controls": {
+  "control": {
+   "files": 200,
+   "score_records": 1920,
+   "with_G_and_S_blocks": 0,
+   "matched_to_fixed_grid": 0,
+   "max_abs_total_difference": 9.094947017729282e-13
+  },
+  "control_known": {
+   "files": 100,
+   "score_records": 480,
+   "with_G_and_S_blocks": 0,
+   "matched_to_fixed_grid": 0,
+   "max_abs_total_difference": 6.821210263296962e-13
+  },
+  "control_more": {
+   "files": 80,
+   "score_records": 1200,
+   "with_G_and_S_blocks": 800,
+   "matched_to_fixed_grid": 0,
+   "max_abs_total_difference": 2.8421709430404007e-13
+  },
+  "control_local": {
+   "files": 25,
+   "score_records": 120,
+   "with_G_and_S_blocks": 120,
+   "matched_to_fixed_grid": 0,
+   "max_abs_total_difference": 2.2737367544323206e-13
+  },
+  "control_patches": {
+   "files": 30,
+   "score_records": 144,
+   "with_G_and_S_blocks": 144,
+   "matched_to_fixed_grid": 0,
+   "max_abs_total_difference": 4.547473508864641e-13
+  },
+  "updated_background": {
+   "files": 80,
+   "score_records": 330,
+   "with_G_and_S_blocks": 0,
+   "matched_to_fixed_grid": 15,
+   "max_abs_total_difference": 7.958078640513122e-12
+  }
+ },
+ "control_scope": "Totals checked across records, including repeated draws and variants. F spreads available only for observed fixed-background matches in the grid."
+}

@@ -158,9 +158,10 @@ def timed(values, rows, derived):
     values["identity.runs"], values["identity.references"] = whole(sum(row["repetitions"] for row in counted)), whole(sum(not row["compared"] for row in counted))
     load = [seen["others_percent"] for seen in derived["still_disturbed"].values() if seen["others_percent"] is not None]
     values["disturbed.cells"], values["disturbed.largest"] = whole(len(derived["still_disturbed"])), significant(max(load, default=0), 2)
-    values["identity.parents"] = whole(sum(row["compared"] * min(row["queries"] or row["events"], row["events"]) for row in rows if row["compared"]))
-    values["identity.parents_millions"] = significant(sum(row["compared"] * min(row["queries"] or row["events"], row["events"])
-                                                          for row in rows if row["compared"]) / 1e6, 3)
+    # The separate NumPy check uses different distance arithmetic and is outside the identity comparison.
+    parents = sum(row["compared"] * min(row["queries"] or row["events"], row["events"]) for row in counted if row["compared"])
+    values["identity.parents"] = whole(parents)
+    values["identity.parents_millions"] = significant(parents / 1e6, 3)
     for series, slope in derived["slopes_from_100000_events"].items():
         if slope is not None:
             values[f"slope.{series}"] = f"{slope:.2f}"

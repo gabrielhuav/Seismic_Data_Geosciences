@@ -7,6 +7,7 @@ import json
 import pathlib
 import sys
 
+import block_scores
 import matplotlib
 import numpy as np
 
@@ -62,9 +63,9 @@ def procedure(out):
     steps = (("Choose the smoothing of the\nbackground, without a limit", (50, 70), "the background that predicts best"),
              ("Fit the model with all the pairs\nand the whole integral", (100, 100), "the reference: background share\nand most probable origins"),
              ("Fit it with the limit, and end the\nintegral where the pairs end", (100, 100), "the same quantities with the limit"),
-             ("Compare the two fits, also with\nthe other smoothings", "the fits of steps 2 and 3", "change of the share; part of the\nevents that keep their origin"),
-             ("Compare the complete law with\nthe law that ends, on later events", (70, 100), "gain and its error: the limit is\nrejected, preferred or undecided"),
-             ("Repeat steps 1 to 5 on catalogues\ndrawn from the fits of 2 and 3", "synthetic catalogues, whose\nparents and law are known", "error of the share; how often a true\nand a false limit are rejected"))
+             ("Compare the two fits, also with\nthe other smoothings", "the fits of steps 2 and 3", "change in share and fraction\nkeeping the same origin"),
+             ("Compare the complete law with\nthe law that ends, on later events", (70, 100), "gain and dispersion for valid fits,\nflag for invalid fits"),
+             ("Repeat steps 1 to 5 on catalogues\ndrawn from the fits of 2 and 3", "synthetic catalogues, whose\nparents and law are known", "error in share and rejection counts\nfor valid comparisons by law"))
     row, foot, fitted, tested = 11.0, 15.0, {"facecolor": "#46566a", "linewidth": 0}, {"facecolor": "#dfe5ec", "edgecolor": "#46566a", "linewidth": 0.6, "hatch": "////"}
     height = foot + row * len(steps) + 1
     figure = plt.figure(figsize=(174 * MM, height * MM))
@@ -199,6 +200,8 @@ def ends(folder, sets, out):
     if not file.exists():
         return print("no laws that end yet")
     table, control, patches = read(file)["catalogues"], read(known)["catalogues"] if known.exists() else None, read(finer)["catalogues"] if finer.exists() else None
+    audit_path = folder / "added" / "score_sensitivity"
+    grid = block_scores.load(audit_path.parent)[1] if audit_path.exists() else {}
     more = 4.6 if control and patches else 0                                    # mm for one more row of the legend
     height = 141 + more if control else 78
     figure = plt.figure(figsize=(174 * MM, height * MM))
@@ -217,6 +220,14 @@ def ends(folder, sets, out):
         axis.plot(x[clear], gain[clear], linestyle="none", zorder=3, **look)
         axis.plot(x[~clear], gain[~clear], linestyle="none", zorder=3, **{**look, "markerfacecolor": WHITE, "markeredgecolor": look["color"], "markeredgewidth": 1.0})
 
+        if placed and grid:
+            # Highlight changed decisions without moving the common total gain.
+            changed = [bool(int(grid["20", name, f"{lag} days"]["changed"])) for lag in x]
+            axis.plot(x[changed], gain[changed], linestyle="none", zorder=4,
+                      **{**look, "markerfacecolor": WHITE, "markeredgecolor": look["color"], "markeredgewidth": 1.0})
+            axis.plot(x[changed], gain[changed], linestyle="none", marker="o", markersize=7.7,
+                      markerfacecolor="none", markeredgecolor=INK, markeredgewidth=0.7, zorder=4)
+
     def scales(axis, ticks, names, values):
         axis.axhline(0, color=SOFT, linewidth=0.8)
         axis.set_xscale("log")
@@ -228,18 +239,21 @@ def ends(folder, sets, out):
     for name, look in dots(sets):
         for axis, unit, placed in zip(axes, ("days", "days", "km"), (False, True, False)):
             observed(axis, name, look, unit, placed=placed)
-    for axis, label, ticks in ((axes[0], "Time limit (days)", (100, 300, 1000, 3000, 10000)), (axes[1], "Time limit (days)", (100, 300, 1000, 3000, 10000)),
+    for axis, label, ticks in ((axes[0], "Time limit (days)", (100, 300, 1000, 3000, 10000)), (axes[1], "Time limit (days), score S", (100, 300, 1000, 3000, 10000)),
                                (axes[2], "Distance limit (km)", (25, 50, 100, 200, 500, 1000, 2000))):
         axis.set_yscale("symlog", linthresh=100, linscale=1.6)
         scales(axis, ticks, [f"{t:,}" if t >= 10000 else f"{t}" for t in ticks], (-3000, -1000, -300, -100, -50, 0, 50, 100, 200))
         axis.set(xlabel=label, ylim=(-6000, 260))
     for axis in axes[1:]:
         axis.tick_params(labelleft=False)
-    axes[0].set_ylabel("Gain in log-likelihood (later events)")
+    axes[0].set_ylabel("Gain on later events")
     letters(axes)
     rows = [[Line2D([], [], label=NAMES[name], **look) for name, look in dots(sets)],
-            [Line2D([], [], color=GRAY, marker="o", markersize=4.5, linestyle="none", label="differs from zero by more than twice the error"),
-             Line2D([], [], color=GRAY, marker="o", markersize=4.5, markerfacecolor=WHITE, linestyle="none", label="by less")]]
+            [Line2D([], [], color=GRAY, marker="o", markersize=4.5, linestyle="none", label="beyond two dispersions"),
+             Line2D([], [], color=GRAY, marker="o", markersize=4.5, markerfacecolor=WHITE, linestyle="none", label="undecided")]]
+    if grid:
+        rows[1].append(Line2D([], [], marker="o", markersize=7.7, markerfacecolor="none", markeredgecolor=INK,
+                              markeredgewidth=0.7, linestyle="none", label="b: decision changes from S to F"))
     if control:
         lags, kinds = (300, 1000, 3000, 10000), (("law that ends at 300 days", 0.83, "#8a8a8a"), ("law without end", 1.2, INK))
         for number, (name, look) in enumerate(dots(sets)):
@@ -261,7 +275,7 @@ def ends(folder, sets, out):
             if number == 0:
                 letters([axis])
                 axis.texts[-1].set_text("d")
-                axis.set_ylabel("Gain in log-likelihood (later events)")
+                axis.set_ylabel("Gain on later events")
             if number == 2:
                 axis.set_xlabel("Time limit (thousands of days)")
         rows.append([Line2D([], [], color=color, marker="_", markersize=7, markeredgewidth=1.2, linestyle="none", label=words)

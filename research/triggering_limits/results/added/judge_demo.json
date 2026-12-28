@@ -1,0 +1,4430 @@
+{
+ "catalogue": "scedc-qtm",
+ "events": 3234,
+ "left_out": 151,
+ "smallest_magnitude": 3.0,
+ "deepest_km": null,
+ "years": 9.968534173511292,
+ "limit": "2.5 rupture lengths, at least 1 km",
+ "seconds": 8.857498500030488,
+ "background": "3 neighbours",
+ "choice": {
+  "5 neighbours, at least 0.25 km": {
+   "pairs": 3181503.0,
+   "log_likelihood": -16717.48558292383,
+   "expected": 1975.0574233585667,
+   "turns": 54,
+   "passes": 235,
+   "seconds": 0.37253699998836964,
+   "converged": true,
+   "last": [
+    7.154969869915817e-06,
+    9.796911264722002e-07,
+    4.2066362923300213e-07
+   ],
+   "law": {
+    "k0": 13.475273278738365,
+    "alpha": 1.2059383161647614,
+    "c": 0.0033096636297924613,
+    "p": 1.0661800651595614,
+    "D": 0.28282376052651415,
+    "gamma": 0.6574030294996985,
+    "q": 0.47307739778398106
+   },
+   "background_share": 0.21717902883208112,
+   "events_where_the_background_vanishes": 0,
+   "at_the_edge_of_the_box": [],
+   "sound": true,
+   "first_events": 2523,
+   "later_events": 352,
+   "later_expected": 508.5270079120596,
+   "later_log_likelihood": -3946.7507427646306
+  },
+  "5 neighbours, at least 1 km": {
+   "pairs": 3181503.0,
+   "log_likelihood": -16731.975170644113,
+   "expected": 1984.7524796279681,
+   "turns": 33,
+   "passes": 198,
+   "seconds": 0.3161674999864772,
+   "converged": true,
+   "last": [
+    4.595916531791033e-06,
+    7.943275266568486e-07,
+    1.3764496993325545e-06
+   ],
+   "law": {
+    "k0": 13.607203412512023,
+    "alpha": 1.2016043883477985,
+    "c": 0.0032594207410572523,
+    "p": 1.063688696999375,
+    "D": 0.2820563468621322,
+    "gamma": 0.659363554731604,
+    "q": 0.4742853723465493
+   },
+   "background_share": 0.21333645178564054,
+   "events_where_the_background_vanishes": 0,
+   "at_the_edge_of_the_box": [],
+   "sound": true,
+   "first_events": 2523,
+   "later_events": 352,
+   "later_expected": 507.25504234510663,
+   "later_log_likelihood": -3943.5364903914824
+  },
+  "5 neighbours, at least 2 km": {
+   "pairs": 3181503.0,
+   "log_likelihood": -16756.037682444192,
+   "expected": 2012.3336919037372,
+   "turns": 32,
+   "passes": 182,
+   "seconds": 0.2815118000144139,
+   "converged": true,
+   "last": [
+    5.708415152128055e-06,
+    8.81932523831108e-07,
+    7.814215828402147e-08
+   ],
+   "law": {
+    "k0": 14.743329645391082,
+    "alpha": 1.1930539718915791,
+    "c": 0.0029087853323357853,
+    "p": 1.0548214314104134,
+    "D": 0.28164665482587264,
+    "gamma": 0.6590426132739959,
+    "q": 0.47261039292956225
+   },
+   "background_share": 0.2024044059412621,
+   "events_where_the_background_vanishes": 0,
+   "at_the_edge_of_the_box": [],
+   "sound": true,
+   "first_events": 2523,
+   "later_events": 352,
+   "later_expected": 503.8264521462197,
+   "later_log_likelihood": -3940.8078059330946
+  },
+  "3 neighbours": {
+   "pairs": 3181503.0,
+   "log_likelihood": -16763.187400212733,
+   "expected": 2055.3687850172387,
+   "turns": 23,
+   "passes": 147,
+   "seconds": 0.22979809995740652,
+   "converged": true,
+   "last": [
+    4.8606464559952656e-06,
+    7.499288364385891e-07,
+    4.883354703842316e-07
+   ],
+   "law": {
+    "k0": 16.912742360206142,
+    "alpha": 1.18409978963084,
+    "c": 0.002387358243797103,
+    "p": 1.0411746612214583,
+    "D": 0.2823532538094745,
+    "gamma": 0.6571142034376789,
+    "q": 0.46827284465763724
+   },
+   "background_share": 0.1853473384777647,
+   "events_where_the_background_vanishes": 0,
+   "at_the_edge_of_the_box": [],
+   "sound": true,
+   "first_events": 2523,
+   "later_events": 352,
+   "later_expected": 498.51985964903315,
+   "later_log_likelihood": -3937.288112218617
+  },
+  "5 neighbours": {
+   "pairs": 3181503.0,
+   "log_likelihood": -16800.769752872457,
+   "expected": 2060.8286824965744,
+   "turns": 22,
+   "passes": 139,
+   "seconds": 0.24891109997406602,
+   "converged": true,
+   "last": [
+    5.547730327570832e-06,
+    9.048013566729484e-07,
+    5.035744762362165e-07
+   ],
+   "law": {
+    "k0": 17.131016396504183,
+    "alpha": 1.1799300834303799,
+    "c": 0.0023444109800391483,
+    "p": 1.0393824926913373,
+    "D": 0.2848765637233851,
+    "gamma": 0.6541201899658489,
+    "q": 0.46941481796127826
+   },
+   "background_share": 0.18318330026253857,
+   "events_where_the_background_vanishes": 0,
+   "at_the_edge_of_the_box": [],
+   "sound": true,
+   "first_events": 2523,
+   "later_events": 352,
+   "later_expected": 498.1602531329577,
+   "later_log_likelihood": -3937.3698408635796
+  },
+  "10 neighbours": {
+   "pairs": 3181503.0,
+   "log_likelihood": -16872.19438295917,
+   "expected": 2075.7075660174323,
+   "turns": 22,
+   "passes": 135,
+   "seconds": 0.23227340006269515,
+   "converged": true,
+   "last": [
+    4.1213144994500794e-06,
+    6.889497690955655e-07,
+    4.7512498377939356e-07
+   ],
+   "law": {
+    "k0": 17.878096198088794,
+    "alpha": 1.170407272682727,
+    "c": 0.00221737207046579,
+    "p": 1.035152263535494,
+    "D": 0.2865698527629604,
+    "gamma": 0.6482292392025625,
+    "q": 0.46415567129319046
+   },
+   "background_share": 0.17728598341091467,
+   "events_where_the_background_vanishes": 0,
+   "at_the_edge_of_the_box": [],
+   "sound": true,
+   "first_events": 2523,
+   "later_events": 352,
+   "later_expected": 496.75866053715754,
+   "later_log_likelihood": -3947.4250458206725
+  },
+  "20 neighbours": {
+   "pairs": 3181503.0,
+   "log_likelihood": -16942.983247453434,
+   "expected": 2098.3990883877796,
+   "turns": 21,
+   "passes": 145,
+   "seconds": 0.23558439989574254,
+   "converged": true,
+   "last": [
+    4.900029327181699e-06,
+    7.810231726046914e-07,
+    5.16785040705048e-08
+   ],
+   "law": {
+    "k0": 19.080320378028496,
+    "alpha": 1.1595109283691778,
+    "c": 0.0020294322223077007,
+    "p": 1.0288193663418024,
+    "D": 0.2883870735518544,
+    "gamma": 0.6412190474316447,
+    "q": 0.45639014747992535
+   },
+   "background_share": 0.16829208339832644,
+   "events_where_the_background_vanishes": 0,
+   "at_the_edge_of_the_box": [],
+   "sound": true,
+   "first_events": 2523,
+   "later_events": 352,
+   "later_expected": 494.4462073299801,
+   "later_log_likelihood": -3963.572260600594
+  },
+  "40 neighbours": {
+   "pairs": 3181503.0,
+   "log_likelihood": -17017.98175636744,
+   "expected": 2128.3472432464623,
+   "turns": 20,
+   "passes": 144,
+   "seconds": 0.23681359994225204,
+   "converged": true,
+   "last": [
+    4.442824732997508e-06,
+    8.822205556523508e-07,
+    6.728394436453415e-08
+   ],
+   "law": {
+    "k0": 20.60856194557979,
+    "alpha": 1.1434815450146545,
+    "c": 0.0018362701250398546,
+    "p": 1.0216436208243167,
+    "D": 0.29133956114471343,
+    "gamma": 0.630601188314722,
+    "q": 0.4461517570602339
+   },
+   "background_share": 0.15642201935886346,
+   "events_where_the_background_vanishes": 0,
+   "at_the_edge_of_the_box": [],
+   "sound": true,
+   "first_events": 2523,
+   "later_events": 352,
+   "later_expected": 491.22068024662985,
+   "later_log_likelihood": -3981.3084417625405
+  }
+ },
+ "fits": {
+  "3 neighbours": {
+   "complete": {
+    "pairs": 5227761.0,
+    "log_likelihood": -24502.345812497373,
+    "expected": 2435.198117560405,
+    "turns": 29,
+    "passes": 159,
+    "seconds": 0.3042530999518931,
+    "converged": true,
+    "last": [
+     6.5691266648570945e-06,
+     9.525054159210727e-07,
+     4.900424998742356e-07
+    ],
+    "law": {
+     "k0": 20.65315553990951,
+     "alpha": 1.2624070656760764,
+     "c": 0.0014804776120194544,
+     "p": 1.0283273678531095,
+     "D": 0.2345458453548507,
+     "gamma": 0.7117290049209879,
+     "q": 0.441234463124608
+    },
+    "background_share": 0.24700124150757438,
+    "events_where_the_background_vanishes": 0,
+    "at_the_edge_of_the_box": [],
+    "sound": true
+   },
+   "matched": {
+    "pairs": 22110.0,
+    "log_likelihood": -25029.890782918254,
+    "expected": 2239.893714504691,
+    "turns": 21,
+    "passes": 122,
+    "seconds": 0.2143118999665603,
+    "converged": true,
+    "last": [
+     6.59408523606686e-06,
+     8.806374726063964e-07,
+     2.5385239033904516e-07
+    ],
+    "law": {
+     "k0": 8.926543691285266,
+     "alpha": 1.5005622078090022,
+     "c": 0.00661808347842679,
+     "p": 1.0538055136845375,
+     "D": 0.1724434361856641,
+     "gamma": 0.8364076697326875,
+     "q": 0.1827085435021632
+    },
+    "background_share": 0.3073922062046849,
+    "events_where_the_background_vanishes": 0,
+    "at_the_edge_of_the_box": [],
+    "sound": true,
+    "change_percent": 24.449660385718587,
+    "same_origin": 0.8339517625231911,
+    "mean_difference": 0.06158502791371396,
+    "background_ratio_quantiles_5_50_95": [
+     1.0414231012191044,
+     1.7961671532507828,
+     3.6687243910178062
+    ],
+    "log_likelihood_gain": -527.5449704208804,
+    "lost_percent_by_magnitude_of_the_source": {
+     "below 5": 28.785332849637257,
+     "5 to 6": 12.595274038629567,
+     "6 to 7": null,
+     "7 or more": 4.307256163371742
+    },
+    "lost_percent": 27.060678120420533,
+    "lost_percent_by_its_own_law": 50.779072721850305,
+    "predicted_change_percent": 82.49617250614081,
+    "restored_change_percent": -264.83356742112056,
+    "change_with_the_same_shapes_percent": 23.441783003220262
+   },
+   "whole integral": {
+    "pairs": 22110.0,
+    "log_likelihood": null,
+    "expected": 2207.105575315717,
+    "turns": 20,
+    "passes": 136,
+    "seconds": 0.23027379997074604,
+    "converged": true,
+    "last": [
+     7.761300431674556e-06,
+     9.575749510926536e-07,
+     9.088720128787339e-07
+    ],
+    "law": {
+     "k0": 3.51526749609855,
+     "alpha": 1.6409978968633434,
+     "c": 0.006945656879095451,
+     "p": 1.0586378075746479,
+     "D": 0.4531239012117555,
+     "gamma": 1.0617939866158832,
+     "q": 2.6606268462864406
+    },
+    "background_share": 0.31753084186518576,
+    "events_where_the_background_vanishes": 0,
+    "at_the_edge_of_the_box": [],
+    "sound": true,
+    "change_percent": 28.554350547848784,
+    "same_origin": 0.7903525046382189,
+    "mean_difference": 0.07140409277465508,
+    "background_ratio_quantiles_5_50_95": [
+     1.0531675264931404,
+     2.0317801891440572,
+     4.136884600645471
+    ],
+    "lost_percent_by_magnitude_of_the_source": {
+     "below 5": 28.785332849637257,
+     "5 to 6": 12.595274038629567,
+     "6 to 7": null,
+     "7 or more": 4.307256163371742
+    },
+    "lost_percent": 27.060678120420533,
+    "lost_percent_by_its_own_law": 2.6895652435818485,
+    "predicted_change_percent": 82.49617250614081,
+    "restored_change_percent": 28.554310749785937,
+    "change_with_the_same_shapes_percent": 26.743130817785744
+   }
+  },
+  "5 neighbours, at least 0.25 km": {
+   "complete": {
+    "pairs": 5227761.0,
+    "log_likelihood": -24351.357727860686,
+    "expected": 2287.3945026940632,
+    "turns": 30,
+    "passes": 170,
+    "seconds": 0.28726340003777295,
+    "converged": true,
+    "last": [
+     5.9470893356561305e-06,
+     8.147809566952919e-07,
+     5.032168928524145e-07
+    ],
+    "law": {
+     "k0": 14.702441156504182,
+     "alpha": 1.3009173362393651,
+     "c": 0.002396524954779243,
+     "p": 1.062479671664423,
+     "D": 0.23848234071442093,
+     "gamma": 0.7012148356245075,
+     "q": 0.44775791743485
+    },
+    "background_share": 0.2927043002025704,
+    "events_where_the_background_vanishes": 0,
+    "at_the_edge_of_the_box": [],
+    "sound": true
+   },
+   "matched": {
+    "pairs": 22110.0,
+    "log_likelihood": -24846.346624664362,
+    "expected": 2093.73987850525,
+    "turns": 20,
+    "passes": 129,
+    "seconds": 0.23060590005479753,
+    "converged": true,
+    "last": [
+     6.1810529796701985e-06,
+     7.134431440931609e-07,
+     4.5529215677394246e-07
+    ],
+    "law": {
+     "k0": 6.708777553790277,
+     "alpha": 1.543803299773955,
+     "c": 0.00946849064767864,
+     "p": 1.0971999644253698,
+     "D": 0.1721363653619773,
+     "gamma": 0.8342377293299783,
+     "q": 0.1968676295620845
+    },
+    "background_share": 0.3525851328680935,
+    "events_where_the_background_vanishes": 0,
+    "at_the_edge_of_the_box": [],
+    "sound": true,
+    "change_percent": 20.457790549739684,
+    "same_origin": 0.847247990105133,
+    "mean_difference": 0.06178153960834337,
+    "background_ratio_quantiles_5_50_95": [
+     1.0063423499968063,
+     1.380449691005159,
+     5.828743519014235
+    ],
+    "log_likelihood_gain": -494.98889680367574,
+    "lost_percent_by_magnitude_of_the_source": {
+     "below 5": 28.442049412880156,
+     "5 to 6": 12.119109652125903,
+     "6 to 7": null,
+     "7 or more": 4.017140889152593
+    },
+    "lost_percent": 26.556639825482918,
+    "lost_percent_by_its_own_law": 48.07901056297875,
+    "predicted_change_percent": 64.17192072898791,
+    "restored_change_percent": -184.35930934487308,
+    "change_with_the_same_shapes_percent": 19.461633184250672
+   },
+   "whole integral": {
+    "pairs": 22110.0,
+    "log_likelihood": null,
+    "expected": 2060.165044574161,
+    "turns": 20,
+    "passes": 127,
+    "seconds": 0.2109001000644639,
+    "converged": true,
+    "last": [
+     5.569643921177203e-06,
+     7.187301748410376e-07,
+     2.5348179009041807e-07
+    ],
+    "law": {
+     "k0": 2.761653422012624,
+     "alpha": 1.6830487074860006,
+     "c": 0.010050346427593676,
+     "p": 1.1035465270699958,
+     "D": 0.42051269164002714,
+     "gamma": 1.0522956535422663,
+     "q": 2.390889721275434
+    },
+    "background_share": 0.36296693686921405,
+    "events_where_the_background_vanishes": 0,
+    "at_the_edge_of_the_box": [],
+    "sound": true,
+    "change_percent": 24.00464790507599,
+    "same_origin": 0.813543599257885,
+    "mean_difference": 0.07159149469912836,
+    "background_ratio_quantiles_5_50_95": [
+     1.0197900781696394,
+     1.441440337801869,
+     7.192241746233273
+    ],
+    "lost_percent_by_magnitude_of_the_source": {
+     "below 5": 28.442049412880156,
+     "5 to 6": 12.119109652125903,
+     "6 to 7": null,
+     "7 or more": 4.017140889152593
+    },
+    "lost_percent": 26.556639825482918,
+    "lost_percent_by_its_own_law": 2.7807673338372974,
+    "predicted_change_percent": 64.17192072898791,
+    "restored_change_percent": 24.004635396256457,
+    "change_with_the_same_shapes_percent": 23.554528700624665
+   }
+  },
+  "5 neighbours, at least 1 km": {
+   "complete": {
+    "pairs": 5227761.0,
+    "log_likelihood": -24401.155242899604,
+    "expected": 2307.6928449590114,
+    "turns": 25,
+    "passes": 154,
+    "seconds": 0.25848459999542683,
+    "converged": true,
+    "last": [
+     7.671885128068823e-06,
+     8.898843961278505e-07,
+     2.43227360506246e-08
+    ],
+    "law": {
+     "k0": 15.667143745584816,
+     "alpha": 1.2941628887958851,
+     "c": 0.0022055904072231336,
+     "p": 1.0573570957633212,
+     "D": 0.23239591323485276,
+     "gamma": 0.7090484916580388,
+     "q": 0.4428036750872641
+    },
+    "background_share": 0.28642768888785014,
+    "events_where_the_background_vanishes": 0,
+    "at_the_edge_of_the_box": [],
+    "sound": true
+   },
+   "matched": {
+    "pairs": 22110.0,
+    "log_likelihood": -24893.899845605756,
+    "expected": 2110.2997417701627,
+    "turns": 20,
+    "passes": 127,
+    "seconds": 0.21953720005694777,
+    "converged": true,
+    "last": [
+     6.418127240337412e-06,
+     8.385027908320532e-07,
+     1.2992936861064157e-07
+    ],
+    "law": {
+     "k0": 6.935546016957533,
+     "alpha": 1.537179576839136,
+     "c": 0.009111709768755872,
+     "p": 1.0921330649205179,
+     "D": 0.16925455480821822,
+     "gamma": 0.8388096774764667,
+     "q": 0.19397373033465926
+    },
+    "background_share": 0.3474645393153913,
+    "events_where_the_background_vanishes": 0,
+    "at_the_edge_of_the_box": [],
+    "sound": true,
+    "change_percent": 21.309689249854593,
+    "same_origin": 0.8441558441558441,
+    "mean_difference": 0.06258287987833859,
+    "background_ratio_quantiles_5_50_95": [
+     1.0200460814697685,
+     1.377994782656246,
+     6.118948153596189
+    ],
+    "log_likelihood_gain": -492.74460270615236,
+    "lost_percent_by_magnitude_of_the_source": {
+     "below 5": 28.347749975242277,
+     "5 to 6": 12.322649482805815,
+     "6 to 7": null,
+     "7 or more": 4.18427551422198
+    },
+    "lost_percent": 26.51836992648471,
+    "lost_percent_by_its_own_law": 48.36289917263661,
+    "predicted_change_percent": 66.06475298824122,
+    "restored_change_percent": -192.06338846227547,
+    "change_with_the_same_shapes_percent": 20.15529156567677
+   },
+   "whole integral": {
+    "pairs": 22110.0,
+    "log_likelihood": null,
+    "expected": 2076.19892813822,
+    "turns": 20,
+    "passes": 126,
+    "seconds": 0.21403200004715472,
+    "converged": true,
+    "last": [
+     6.810669183288098e-06,
+     8.459859667395031e-07,
+     3.791231184152612e-07
+    ],
+    "law": {
+     "k0": 2.844048781118461,
+     "alpha": 1.6759724698641623,
+     "c": 0.009662133612881856,
+     "p": 1.0983711824336542,
+     "D": 0.41656474358192175,
+     "gamma": 1.0558889436547254,
+     "q": 2.383089669504589
+    },
+    "background_share": 0.3580090393749226,
+    "events_where_the_background_vanishes": 0,
+    "at_the_edge_of_the_box": [],
+    "sound": true,
+    "change_percent": 24.99107218474954,
+    "same_origin": 0.8119975262832406,
+    "mean_difference": 0.07276598228941958,
+    "background_ratio_quantiles_5_50_95": [
+     1.0306481021612761,
+     1.471822789286825,
+     6.812830180061547
+    ],
+    "lost_percent_by_magnitude_of_the_source": {
+     "below 5": 28.347749975242277,
+     "5 to 6": 12.322649482805815,
+     "6 to 7": null,
+     "7 or more": 4.18427551422198
+    },
+    "lost_percent": 26.51836992648471,
+    "lost_percent_by_its_own_law": 2.756261294079221,
+    "predicted_change_percent": 66.06475298824122,
+    "restored_change_percent": 24.991054752441034,
+    "change_with_the_same_shapes_percent": 24.397511411517424
+   }
+  },
+  "5 neighbours, at least 2 km": {
+   "complete": {
+    "pairs": 5227761.0,
+    "log_likelihood": -24453.506996661872,
+    "expected": 2358.8013582101084,
+    "turns": 29,
+    "passes": 168,
+    "seconds": 0.2879909999901429,
+    "converged": true,
+    "last": [
+     7.82062519366633e-06,
+     9.436125688898467e-07,
+     1.422230962379654e-07
+    ],
+    "law": {
+     "k0": 17.888915726073105,
+     "alpha": 1.277978214767509,
+     "c": 0.0018406446380332172,
+     "p": 1.045036686852072,
+     "D": 0.2302045588147802,
+     "gamma": 0.7122489642426874,
+     "q": 0.4388350251108244
+    },
+    "background_share": 0.27062421081025173,
+    "events_where_the_background_vanishes": 0,
+    "at_the_edge_of_the_box": [],
+    "sound": true
+   },
+   "matched": {
+    "pairs": 22110.0,
+    "log_likelihood": -24953.24057950783,
+    "expected": 2152.0423509175585,
+    "turns": 19,
+    "passes": 117,
+    "seconds": 0.20063259999733418,
+    "converged": true,
+    "last": [
+     4.847978423150323e-06,
+     6.530192356353431e-07,
+     1.6597189051054484e-07
+    ],
+    "law": {
+     "k0": 7.562419914983899,
+     "alpha": 1.5216672262067419,
+     "c": 0.008219339220799503,
+     "p": 1.0791920809805282,
+     "D": 0.16842458062660637,
+     "gamma": 0.8408519971199546,
+     "q": 0.1893474989626019
+    },
+    "background_share": 0.33455711661403703,
+    "events_where_the_background_vanishes": 0,
+    "at_the_edge_of_the_box": [],
+    "sound": true,
+    "change_percent": 23.62423731874155,
+    "same_origin": 0.8370439084724799,
+    "mean_difference": 0.06521861026455605,
+    "background_ratio_quantiles_5_50_95": [
+     1.0319252883083812,
+     1.5391445278884208,
+     4.121921349782893
+    ],
+    "log_likelihood_gain": -499.73358284595815,
+    "lost_percent_by_magnitude_of_the_source": {
+     "below 5": 28.51725487942852,
+     "5 to 6": 12.538087446599256,
+     "6 to 7": null,
+     "7 or more": 4.316256589890899
+    },
+    "lost_percent": 26.754424922560894,
+    "lost_percent_by_its_own_law": 49.17875504995411,
+    "predicted_change_percent": 72.10747971803968,
+    "restored_change_percent": -214.32065984175912,
+    "change_with_the_same_shapes_percent": 21.88884560971307
+   },
+   "whole integral": {
+    "pairs": 22110.0,
+    "log_likelihood": null,
+    "expected": 2118.732821968028,
+    "turns": 17,
+    "passes": 121,
+    "seconds": 0.2061659999890253,
+    "converged": true,
+    "last": [
+     7.368109866234818e-06,
+     9.805662805294577e-07,
+     6.655964525280423e-07
+    ],
+    "law": {
+     "k0": 3.0674439122089403,
+     "alpha": 1.6605105057098042,
+     "c": 0.008668777576816349,
+     "p": 1.0848073634083826,
+     "D": 0.42351632585521587,
+     "gamma": 1.0605196693153618,
+     "q": 2.4486241965483866
+    },
+    "background_share": 0.3448569692768573,
+    "events_where_the_background_vanishes": 0,
+    "at_the_edge_of_the_box": [],
+    "sound": true,
+    "change_percent": 27.430198593227082,
+    "same_origin": 0.8027210884353742,
+    "mean_difference": 0.07529150833204544,
+    "background_ratio_quantiles_5_50_95": [
+     1.0418179434562966,
+     1.7236799429431344,
+     4.541206580070473
+    ],
+    "lost_percent_by_magnitude_of_the_source": {
+     "below 5": 28.51725487942852,
+     "5 to 6": 12.538087446599256,
+     "6 to 7": null,
+     "7 or more": 4.316256589890899
+    },
+    "lost_percent": 26.754424922560894,
+    "lost_percent_by_its_own_law": 2.728891262911981,
+    "predicted_change_percent": 72.10747971803968,
+    "restored_change_percent": 27.430168816059307,
+    "change_with_the_same_shapes_percent": 26.102364971440494
+   }
+  },
+  "5 neighbours": {
+   "complete": {
+    "pairs": 5227761.0,
+    "log_likelihood": -24541.680954547086,
+    "expected": 2443.7337754642717,
+    "turns": 29,
+    "passes": 155,
+    "seconds": 0.2750131000066176,
+    "converged": true,
+    "last": [
+     5.674996507387675e-06,
+     8.399525075273498e-07,
+     5.811920960081512e-07
+    ],
+    "law": {
+     "k0": 20.9736991947243,
+     "alpha": 1.2568842213388,
+     "c": 0.0014521812352232466,
+     "p": 1.0266623729302542,
+     "D": 0.23648664950371892,
+     "gamma": 0.7084259086225089,
+     "q": 0.44151704414171145
+    },
+    "background_share": 0.24436189775886516,
+    "events_where_the_background_vanishes": 0,
+    "at_the_edge_of_the_box": [],
+    "sound": true
+   },
+   "matched": {
+    "pairs": 22110.0,
+    "log_likelihood": -25079.388878629463,
+    "expected": 2243.3453283888616,
+    "turns": 21,
+    "passes": 127,
+    "seconds": 0.2161574000492692,
+    "converged": true,
+    "last": [
+     6.441935457068837e-06,
+     8.361906471862325e-07,
+     8.812787884389667e-07
+    ],
+    "law": {
+     "k0": 9.139624896265872,
+     "alpha": 1.4976574505872104,
+     "c": 0.006547933684810381,
+     "p": 1.0527177483003516,
+     "D": 0.1719701231835026,
+     "gamma": 0.8352772281884477,
+     "q": 0.1785728763539422
+    },
+    "background_share": 0.30632497562250915,
+    "events_where_the_background_vanishes": 0,
+    "at_the_edge_of_the_box": [],
+    "sound": true,
+    "change_percent": 25.357094715637206,
+    "same_origin": 0.8324056895485467,
+    "mean_difference": 0.06311606981105085,
+    "background_ratio_quantiles_5_50_95": [
+     1.0547654075287645,
+     1.7878500312651628,
+     3.786009655430956
+    ],
+    "log_likelihood_gain": -537.7079240823768,
+    "lost_percent_by_magnitude_of_the_source": {
+     "below 5": 28.921669375753055,
+     "5 to 6": 12.587111355244973,
+     "6 to 7": null,
+     "7 or more": 4.277527922008762
+    },
+    "lost_percent": 27.204647096078162,
+    "lost_percent_by_its_own_law": 51.40915196819792,
+    "predicted_change_percent": 84.12468593653539,
+    "restored_change_percent": -274.9797700900655,
+    "change_with_the_same_shapes_percent": 24.4019346445546
+   },
+   "whole integral": {
+    "pairs": 22110.0,
+    "log_likelihood": null,
+    "expected": 2210.7849185524815,
+    "turns": 20,
+    "passes": 135,
+    "seconds": 0.22487319994252175,
+    "converged": true,
+    "last": [
+     7.200721320543835e-06,
+     8.826000686986226e-07,
+     6.973144919212303e-07
+    ],
+    "law": {
+     "k0": 3.541911531876808,
+     "alpha": 1.639614876176377,
+     "c": 0.006866996585313842,
+     "p": 1.0574465886684714,
+     "D": 0.4535837201667525,
+     "gamma": 1.0609910598731491,
+     "q": 2.653634319736094
+    },
+    "background_share": 0.31639311642108575,
+    "events_where_the_background_vanishes": 0,
+    "at_the_edge_of_the_box": [],
+    "sound": true,
+    "change_percent": 29.4772709341538,
+    "same_origin": 0.7891156462585034,
+    "mean_difference": 0.07285312303656347,
+    "background_ratio_quantiles_5_50_95": [
+     1.0694051419833739,
+     2.012578039819989,
+     4.234686918353097
+    ],
+    "lost_percent_by_magnitude_of_the_source": {
+     "below 5": 28.921669375753055,
+     "5 to 6": 12.587111355244973,
+     "6 to 7": null,
+     "7 or more": 4.277527922008762
+    },
+    "lost_percent": 27.204647096078162,
+    "lost_percent_by_its_own_law": 2.719247502521316,
+    "predicted_change_percent": 84.12468593653539,
+    "restored_change_percent": 29.47723840609995,
+    "change_with_the_same_shapes_percent": 27.710934764488606
+   }
+  },
+  "10 neighbours": {
+   "complete": {
+    "pairs": 5227761.0,
+    "log_likelihood": -24632.036604747394,
+    "expected": 2465.444236989926,
+    "turns": 28,
+    "passes": 178,
+    "seconds": 0.2981869000941515,
+    "converged": true,
+    "last": [
+     6.902688999943507e-06,
+     9.9190173233878e-07,
+     1.8845628016308956e-07
+    ],
+    "law": {
+     "k0": 21.876561068189186,
+     "alpha": 1.2477913004995609,
+     "c": 0.001370627457645454,
+     "p": 1.0223529166442786,
+     "D": 0.23909076585801375,
+     "gamma": 0.7032709587667502,
+     "q": 0.4387550491094315
+    },
+    "background_share": 0.23764867224874894,
+    "events_where_the_background_vanishes": 0,
+    "at_the_edge_of_the_box": [],
+    "sound": true
+   },
+   "matched": {
+    "pairs": 22110.0,
+    "log_likelihood": -25196.580770806406,
+    "expected": 2251.4830411672824,
+    "turns": 21,
+    "passes": 123,
+    "seconds": 0.2065811000065878,
+    "converged": true,
+    "last": [
+     4.711247640898364e-06,
+     6.577869747307769e-07,
+     2.465573946440543e-07
+    ],
+    "law": {
+     "k0": 9.554875694526796,
+     "alpha": 1.492572633923584,
+     "c": 0.006377373565013266,
+     "p": 1.0500685678363462,
+     "D": 0.1716933569048665,
+     "gamma": 0.8334962286728455,
+     "q": 0.17212942192065778
+    },
+    "background_share": 0.3038086091495849,
+    "events_where_the_background_vanishes": 0,
+    "at_the_edge_of_the_box": [],
+    "sound": true,
+    "change_percent": 27.839388402551556,
+    "same_origin": 0.8286951144094001,
+    "mean_difference": 0.06707732013419182,
+    "background_ratio_quantiles_5_50_95": [
+     1.0799392116744264,
+     1.7571561657958146,
+     4.040855746022678
+    ],
+    "log_likelihood_gain": -564.5441660590113,
+    "lost_percent_by_magnitude_of_the_source": {
+     "below 5": 29.348923901208536,
+     "5 to 6": 12.741676886930009,
+     "6 to 7": null,
+     "7 or more": 4.319285998337996
+    },
+    "lost_percent": 27.639140892016577,
+    "lost_percent_by_its_own_law": 52.45665243843391,
+    "predicted_change_percent": 88.66338514560607,
+    "restored_change_percent": -295.3849845973679,
+    "change_with_the_same_shapes_percent": 26.87295421461089
+   },
+   "whole integral": {
+    "pairs": 22110.0,
+    "log_likelihood": null,
+    "expected": 2218.6946876132442,
+    "turns": 20,
+    "passes": 137,
+    "seconds": 0.22298209997825325,
+    "converged": true,
+    "last": [
+     6.432700113911949e-06,
+     7.788142847129933e-07,
+     6.864437241569503e-07
+    ],
+    "law": {
+     "k0": 3.6074762223610453,
+     "alpha": 1.6359588582395481,
+     "c": 0.006687720420366454,
+     "p": 1.0547973610531243,
+     "D": 0.459430248377022,
+     "gamma": 1.0618372899392738,
+     "q": 2.6923534666167304
+    },
+    "background_share": 0.3139472964524498,
+    "events_where_the_background_vanishes": 0,
+    "at_the_edge_of_the_box": [],
+    "sound": true,
+    "change_percent": 32.10563874888324,
+    "same_origin": 0.7863327149041435,
+    "mean_difference": 0.07695994203251204,
+    "background_ratio_quantiles_5_50_95": [
+     1.0999887125663184,
+     1.987681383135559,
+     4.421103570009852
+    ],
+    "lost_percent_by_magnitude_of_the_source": {
+     "below 5": 29.348923901208536,
+     "5 to 6": 12.741676886930009,
+     "6 to 7": null,
+     "7 or more": 4.319285998337996
+    },
+    "lost_percent": 27.639140892016577,
+    "lost_percent_by_its_own_law": 2.7311883015030847,
+    "predicted_change_percent": 88.66338514560607,
+    "restored_change_percent": 32.10560695672646,
+    "change_with_the_same_shapes_percent": 30.2814670240233
+   }
+  },
+  "20 neighbours": {
+   "complete": {
+    "pairs": 5227761.0,
+    "log_likelihood": -24751.444245208088,
+    "expected": 2505.3619167663383,
+    "turns": 27,
+    "passes": 158,
+    "seconds": 0.26664369995705783,
+    "converged": true,
+    "last": [
+     5.302809685581167e-06,
+     8.816582959444342e-07,
+     7.907339005396128e-07
+    ],
+    "law": {
+     "k0": 23.629418451489936,
+     "alpha": 1.229135346317331,
+     "c": 0.0012389638499248833,
+     "p": 1.0150929727272884,
+     "D": 0.24244763429461602,
+     "gamma": 0.6941145051224642,
+     "q": 0.43133175796424283
+    },
+    "background_share": 0.22530560059786084,
+    "events_where_the_background_vanishes": 0,
+    "at_the_edge_of_the_box": [],
+    "sound": true
+   },
+   "matched": {
+    "pairs": 22110.0,
+    "log_likelihood": -25354.80685319313,
+    "expected": 2266.8817319832738,
+    "turns": 20,
+    "passes": 138,
+    "seconds": 0.22476539993658662,
+    "converged": true,
+    "last": [
+     6.1637066508524185e-06,
+     8.378951191684295e-07,
+     7.077043867196563e-07
+    ],
+    "law": {
+     "k0": 10.464212343050235,
+     "alpha": 1.4831835413357504,
+     "c": 0.006111037699379564,
+     "p": 1.0456447355439873,
+     "D": 0.17018162511795382,
+     "gamma": 0.831079841755444,
+     "q": 0.1579141649457846
+    },
+    "background_share": 0.2990471618728232,
+    "events_where_the_background_vanishes": 0,
+    "at_the_edge_of_the_box": [],
+    "sound": true,
+    "change_percent": 32.72957311282323,
+    "same_origin": 0.8191094619666048,
+    "mean_difference": 0.07440923235244133,
+    "background_ratio_quantiles_5_50_95": [
+     1.1383456865872639,
+     1.78639088299325,
+     4.465402347067834
+    ],
+    "log_likelihood_gain": -603.3626079850437,
+    "lost_percent_by_magnitude_of_the_source": {
+     "below 5": 30.19560035419072,
+     "5 to 6": 13.113500541900326,
+     "6 to 7": null,
+     "7 or more": 4.452140068121945
+    },
+    "lost_percent": 28.509012785701017,
+    "lost_percent_by_its_own_law": 54.738636105824234,
+    "predicted_change_percent": 98.02584791039699,
+    "restored_change_percent": -343.52625447788813,
+    "change_with_the_same_shapes_percent": 31.852996411488444
+   },
+   "whole integral": {
+    "pairs": 22110.0,
+    "log_likelihood": null,
+    "expected": 2233.107782599887,
+    "turns": 19,
+    "passes": 128,
+    "seconds": 0.2073866999708116,
+    "converged": true,
+    "last": [
+     6.6650418277802714e-06,
+     8.790447812166922e-07,
+     5.474843994338364e-07
+    ],
+    "law": {
+     "k0": 3.714389464058617,
+     "alpha": 1.6297363366761415,
+     "c": 0.006416276474146205,
+     "p": 1.0505250212758102,
+     "D": 0.4678477727998839,
+     "gamma": 1.0635985138840665,
+     "q": 2.7468968032376373
+    },
+    "background_share": 0.30949054439772855,
+    "events_where_the_background_vanishes": 0,
+    "at_the_edge_of_the_box": [],
+    "sound": true,
+    "change_percent": 37.36478080281995,
+    "same_origin": 0.7813852813852814,
+    "mean_difference": 0.08467025250570073,
+    "background_ratio_quantiles_5_50_95": [
+     1.1514871690145325,
+     1.989911214831448,
+     4.889096733367397
+    ],
+    "lost_percent_by_magnitude_of_the_source": {
+     "below 5": 30.19560035419072,
+     "5 to 6": 13.113500541900326,
+     "6 to 7": null,
+     "7 or more": 4.452140068121945
+    },
+    "lost_percent": 28.509012785701017,
+    "lost_percent_by_its_own_law": 2.760348324078421,
+    "predicted_change_percent": 98.02584791039699,
+    "restored_change_percent": 37.364752917635016,
+    "change_with_the_same_shapes_percent": 35.44641354478757
+   }
+  },
+  "40 neighbours": {
+   "complete": {
+    "pairs": 5227761.0,
+    "log_likelihood": -24864.25336781892,
+    "expected": 2558.0205472425027,
+    "turns": 25,
+    "passes": 153,
+    "seconds": 0.2618761999765411,
+    "converged": true,
+    "last": [
+     4.622173960910914e-06,
+     9.956844706635123e-07,
+     7.087653131329615e-07
+    ],
+    "law": {
+     "k0": 25.75538991091492,
+     "alpha": 1.209186642451478,
+     "c": 0.0011043430877252724,
+     "p": 1.0066978617175646,
+     "D": 0.24614098623776268,
+     "gamma": 0.6834995267022871,
+     "q": 0.4206305490835218
+    },
+    "background_share": 0.20902277570629105,
+    "events_where_the_background_vanishes": 0,
+    "at_the_edge_of_the_box": [],
+    "sound": true
+   },
+   "matched": {
+    "pairs": 22110.0,
+    "log_likelihood": -25530.081916771833,
+    "expected": 2288.0865725017898,
+    "turns": 19,
+    "passes": 125,
+    "seconds": 0.2107689999975264,
+    "converged": true,
+    "last": [
+     7.107086296365139e-06,
+     9.771241942368378e-07,
+     8.2623108502916e-07
+    ],
+    "law": {
+     "k0": 11.434196044789056,
+     "alpha": 1.4749680322140886,
+     "c": 0.005762429794595242,
+     "p": 1.0396295224639909,
+     "D": 0.1702709326986166,
+     "gamma": 0.8292017364856897,
+     "q": 0.14764973587904634
+    },
+    "background_share": 0.292490326140383,
+    "events_where_the_background_vanishes": 0,
+    "at_the_edge_of_the_box": [],
+    "sound": true,
+    "change_percent": 39.932275395374425,
+    "same_origin": 0.8079777365491652,
+    "mean_difference": 0.08390830957729899,
+    "background_ratio_quantiles_5_50_95": [
+     1.1975045849283201,
+     1.80407241532111,
+     4.972868249497478
+    ],
+    "log_likelihood_gain": -665.8285489529117,
+    "lost_percent_by_magnitude_of_the_source": {
+     "below 5": 31.347344892064754,
+     "5 to 6": 13.681860409761237,
+     "6 to 7": null,
+     "7 or more": 4.679162326043107
+    },
+    "lost_percent": 29.678112775557363,
+    "lost_percent_by_its_own_law": 56.55707386540456,
+    "predicted_change_percent": 112.3069540444319,
+    "restored_change_percent": -400.73087022740486,
+    "change_with_the_same_shapes_percent": 39.316440089439176
+   },
+   "whole integral": {
+    "pairs": 22110.0,
+    "log_likelihood": null,
+    "expected": 2254.847331141636,
+    "turns": 19,
+    "passes": 127,
+    "seconds": 0.21054400003049523,
+    "converged": true,
+    "last": [
+     5.674265702637626e-06,
+     7.644986509415562e-07,
+     4.96929954199373e-07
+    ],
+    "law": {
+     "k0": 3.8671418145659087,
+     "alpha": 1.622853497784298,
+     "c": 0.0060316518682506275,
+     "p": 1.0442314240862005,
+     "D": 0.4844381195247506,
+     "gamma": 1.067670440879823,
+     "q": 2.8727986104175183
+    },
+    "background_share": 0.30276835630018245,
+    "events_where_the_background_vanishes": 0,
+    "at_the_edge_of_the_box": [],
+    "sound": true,
+    "change_percent": 44.84945732689833,
+    "same_origin": 0.7690166975881262,
+    "mean_difference": 0.09403428772710248,
+    "background_ratio_quantiles_5_50_95": [
+     1.2079846983933233,
+     2.0698983318015114,
+     5.396496763994351
+    ],
+    "lost_percent_by_magnitude_of_the_source": {
+     "below 5": 31.347344892064754,
+     "5 to 6": 13.681860409761237,
+     "6 to 7": null,
+     "7 or more": 4.679162326043107
+    },
+    "lost_percent": 29.678112775557363,
+    "lost_percent_by_its_own_law": 2.763745889246394,
+    "predicted_change_percent": 112.3069540444319,
+    "restored_change_percent": 44.84942841827302,
+    "change_with_the_same_shapes_percent": 43.20358792274235
+   }
+  }
+ },
+ "later": {
+  "later_events": 359,
+  "expected_by_the_complete_law": 586.8731925143179,
+  "expected_by_the_law_that_ends": 600.8913096683432,
+  "gain": -33.17850229429503,
+  "error": 9.776661377271768,
+  "verdict": "reject the limit",
+  "gain_by_block": [
+   -4.041148641767341,
+   -0.31753313322689414,
+   0.697509740920423,
+   -4.305724811813459,
+   2.2260324863286147,
+   -0.25862480002446675,
+   -6.205595561738051,
+   -2.328929217965724,
+   -1.5531475321368204,
+   -2.0132431160585043,
+   -2.494213223136137,
+   -3.93573368895181,
+   -3.233056828967162,
+   -0.6681434589047561,
+   0.5371079918116615,
+   0.42254527047358426,
+   -1.6820943227051455,
+   -4.271686094188154,
+   0.7487942262606295,
+   -0.5016175785055201
+  ],
+  "gain_scaled": -27.634687457044922,
+  "error_scaled": 8.702130301990284,
+  "verdict_scaled": "reject the limit",
+  "expected_complete_by_block": [
+   42.114917101131596,
+   31.493107218436307,
+   14.878861887524181,
+   61.229413874941656,
+   28.373268651161652,
+   23.500867161300448,
+   34.860305336501824,
+   34.64339786583923,
+   26.14728955588089,
+   27.504456010755803,
+   15.205215909655635,
+   24.2977570919561,
+   28.963959788216016,
+   26.00061564148018,
+   24.933035197094796,
+   26.28157608172114,
+   24.45263754908592,
+   32.81938360566437,
+   28.20882488300913,
+   30.964302102961028
+  ],
+  "expected_limited_by_block": [
+   44.19959136963098,
+   32.16379032478699,
+   13.309810401851337,
+   65.34797970656564,
+   29.26424147117632,
+   23.264505589688724,
+   36.574165018726035,
+   36.31258736282416,
+   28.088576804618242,
+   28.081915186533024,
+   14.947885637207946,
+   23.631816321101724,
+   29.69612794149225,
+   25.824281083088863,
+   24.449321325097117,
+   26.395826289422075,
+   24.26444517344953,
+   33.85276580249274,
+   28.763543957708407,
+   32.45813290088108
+  ],
+  "gain_F": -27.63468745704491,
+  "error_F": 8.78526404087827,
+  "verdict_F": "reject the limit",
+  "retrospective_F_by_block": [
+   -3.025842181464869,
+   -0.023014923990016457,
+   -0.14668275702980482,
+   -2.198890388100696,
+   2.5647070979729114,
+   -0.44329572805305173,
+   -5.4430901331005765,
+   -1.5875013711157584,
+   -0.8234306367556636,
+   -1.8131732593876497,
+   -2.805709575013562,
+   -4.281961378058321,
+   -2.949880150006071,
+   -0.7929772109794581,
+   0.2733023382508791,
+   0.4186971210345606,
+   -1.8337921516149938,
+   -3.812235015116118,
+   0.9497617660429608,
+   0.14032107944038597
+  ],
+  "retrospective_S_by_block": [
+   -2.381369754053341,
+   -0.0717454076615988,
+   -1.2964371255378053,
+   -0.612054360974861,
+   2.6921099255578977,
+   -0.9198817524215747,
+   -4.916631260299225,
+   -1.0846351017661813,
+   -0.036755664184851225,
+   -1.8606793210666668,
+   -3.1764388763692106,
+   -5.026569840591572,
+   -2.9257840564763122,
+   -1.269373398081458,
+   -0.3715012609714022,
+   0.11190009738913384,
+   -2.2951820791269197,
+   -3.6631992781451674,
+   0.8786179201745233,
+   0.5909231375616716
+  ],
+  "fits": {
+   "complete": {
+    "pairs": 4131375.0,
+    "log_likelihood": -20632.783653326187,
+    "expected": 2241.862688721243,
+    "turns": 30,
+    "passes": 173,
+    "seconds": 0.31459399999585,
+    "converged": true,
+    "last": [
+     5.8958226469840724e-06,
+     8.401608971220969e-07,
+     6.690192613345773e-07
+    ],
+    "law": {
+     "k0": 18.587077397640275,
+     "alpha": 1.229185758804166,
+     "c": 0.00183615035587383,
+     "p": 1.0314083801066771,
+     "D": 0.2618149886398549,
+     "gamma": 0.6730605334533128,
+     "q": 0.4539258001988619
+    },
+    "background_share": 0.2202217299226368,
+    "events_where_the_background_vanishes": 0,
+    "at_the_edge_of_the_box": [],
+    "sound": true
+   },
+   "matched": {
+    "pairs": 20507.0,
+    "log_likelihood": -21133.425192255665,
+    "expected": 2067.7926569296724,
+    "turns": 22,
+    "passes": 133,
+    "seconds": 0.2091182000003755,
+    "converged": true,
+    "last": [
+     5.417171950128363e-06,
+     7.614518522058025e-07,
+     4.139326230632951e-07
+    ],
+    "law": {
+     "k0": 7.761277744316764,
+     "alpha": 1.4777573800083812,
+     "c": 0.008495597066914976,
+     "p": 1.059040798144916,
+     "D": 0.18955906347741105,
+     "gamma": 0.8118379792545442,
+     "q": 0.18946564478070488
+    },
+    "background_share": 0.2807678200572799,
+    "events_where_the_background_vanishes": 0,
+    "at_the_edge_of_the_box": [],
+    "sound": true
+   }
+  },
+  "sound": true
+ },
+ "seed": 1,
+ "draws_per_law": 1,
+ "step_6": "finished",
+ "synthetic": {
+  "the law has no end": [
+   {
+    "seed": [
+     1,
+     0,
+     1
+    ],
+    "background": "10 neighbours",
+    "choice": {
+     "5 neighbours, at least 0.25 km": {
+      "pairs": 631126.0,
+      "log_likelihood": -9729.858968370314,
+      "expected": 669.067895669076,
+      "turns": 14,
+      "passes": 89,
+      "seconds": 0.08271670003887266,
+      "converged": true,
+      "last": [
+       1.8056792683296408e-06,
+       5.701132443377297e-07,
+       1.8462099892838595e-07
+      ],
+      "law": {
+       "k0": 11.827887724679181,
+       "alpha": 1.3433044285856108,
+       "c": 0.0034923927878697672,
+       "p": 1.1103599407911517,
+       "D": 0.1752250187376016,
+       "gamma": 0.7989589035705618,
+       "q": 0.4135846029825879
+      },
+      "background_share": 0.4047438891936198,
+      "events_where_the_background_vanishes": 0,
+      "at_the_edge_of_the_box": [],
+      "sound": true,
+      "first_events": 1124,
+      "later_events": 486,
+      "later_expected": 459.25488294288607,
+      "later_log_likelihood": -4530.861912257689
+     },
+     "5 neighbours, at least 1 km": {
+      "pairs": 631126.0,
+      "log_likelihood": -9738.094936269968,
+      "expected": 671.7350173435386,
+      "turns": 12,
+      "passes": 83,
+      "seconds": 0.077614999958314,
+      "converged": true,
+      "last": [
+       2.468762239082878e-06,
+       6.880885072404942e-07,
+       2.74174221578434e-07
+      ],
+      "law": {
+       "k0": 11.935464580814916,
+       "alpha": 1.3408579528960574,
+       "c": 0.003436948229212187,
+       "p": 1.1078055483501352,
+       "D": 0.174872487195622,
+       "gamma": 0.7967247812314083,
+       "q": 0.41298675146675645
+      },
+      "background_share": 0.4023710173535425,
+      "events_where_the_background_vanishes": 0,
+      "at_the_edge_of_the_box": [],
+      "sound": true,
+      "first_events": 1124,
+      "later_events": 486,
+      "later_expected": 459.5804610646021,
+      "later_log_likelihood": -4528.151039607814
+     },
+     "5 neighbours, at least 2 km": {
+      "pairs": 631126.0,
+      "log_likelihood": -9757.658992522618,
+      "expected": 680.4578931926294,
+      "turns": 12,
+      "passes": 82,
+      "seconds": 0.07596129993908107,
+      "converged": true,
+      "last": [
+       2.7070838442000422e-06,
+       4.619585634846121e-07,
+       4.6547860226942844e-07
+      ],
+      "law": {
+       "k0": 12.356366213490059,
+       "alpha": 1.3372341680916469,
+       "c": 0.003211451891746765,
+       "p": 1.0983327677474255,
+       "D": 0.1765623746177456,
+       "gamma": 0.7855911700321332,
+       "q": 0.4134006112877271
+      },
+      "background_share": 0.3946104681192301,
+      "events_where_the_background_vanishes": 0,
+      "at_the_edge_of_the_box": [],
+      "sound": true,
+      "first_events": 1124,
+      "later_events": 486,
+      "later_expected": 460.58954579042984,
+      "later_log_likelihood": -4521.702511489892
+     },
+     "3 neighbours": {
+      "pairs": 631126.0,
+      "log_likelihood": -9778.6374606805,
+      "expected": 701.6019321631348,
+      "turns": 39,
+      "passes": 159,
+      "seconds": 0.14945620007347316,
+      "converged": true,
+      "last": [
+       8.983344078616895e-06,
+       9.974967791135361e-07,
+       5.340397890360814e-07
+      ],
+      "law": {
+       "k0": 13.257229473657949,
+       "alpha": 1.3372866429951944,
+       "c": 0.002791093425999788,
+       "p": 1.079772541764145,
+       "D": 0.17656502174022373,
+       "gamma": 0.770358686250992,
+       "q": 0.39935430446392767
+      },
+      "background_share": 0.3757990506296952,
+      "events_where_the_background_vanishes": 0,
+      "at_the_edge_of_the_box": [],
+      "sound": true,
+      "first_events": 1124,
+      "later_events": 486,
+      "later_expected": 462.55246568829943,
+      "later_log_likelihood": -4512.341895882922
+     },
+     "5 neighbours": {
+      "pairs": 631126.0,
+      "log_likelihood": -9785.534247698359,
+      "expected": 698.5827475300537,
+      "turns": 11,
+      "passes": 80,
+      "seconds": 0.07577990007121116,
+      "converged": true,
+      "last": [
+       5.358892122941938e-06,
+       9.231804558457961e-07,
+       6.27355054390376e-07
+      ],
+      "law": {
+       "k0": 13.279592273752968,
+       "alpha": 1.3360894942486106,
+       "c": 0.0027853876101218327,
+       "p": 1.0803777489335433,
+       "D": 0.1808668552225328,
+       "gamma": 0.7720641755724836,
+       "q": 0.4143589336973928
+      },
+      "background_share": 0.3784851723521273,
+      "events_where_the_background_vanishes": 0,
+      "at_the_edge_of_the_box": [],
+      "sound": true,
+      "first_events": 1124,
+      "later_events": 486,
+      "later_expected": 462.47445831964114,
+      "later_log_likelihood": -4510.393274336604
+     },
+     "10 neighbours": {
+      "pairs": 631126.0,
+      "log_likelihood": -9841.809221559877,
+      "expected": 713.3943560564677,
+      "turns": 11,
+      "passes": 74,
+      "seconds": 0.06875099998433143,
+      "converged": true,
+      "last": [
+       2.7252705487867956e-06,
+       5.585882492693688e-07,
+       2.8307985856864364e-07
+      ],
+      "law": {
+       "k0": 13.84889303899511,
+       "alpha": 1.3259862852442366,
+       "c": 0.0025632454533632263,
+       "p": 1.0679166231219712,
+       "D": 0.1850979357785553,
+       "gamma": 0.7628138831268447,
+       "q": 0.41146665738933885
+      },
+      "background_share": 0.36530754149283245,
+      "events_where_the_background_vanishes": 0,
+      "at_the_edge_of_the_box": [],
+      "sound": true,
+      "first_events": 1124,
+      "later_events": 486,
+      "later_expected": 464.38601768037347,
+      "later_log_likelihood": -4508.741748676182
+     },
+     "20 neighbours": {
+      "pairs": 631126.0,
+      "log_likelihood": -9895.914229499476,
+      "expected": 725.3310283255457,
+      "turns": 11,
+      "passes": 73,
+      "seconds": 0.0691749999532476,
+      "converged": true,
+      "last": [
+       0.0,
+       2.624353787895221e-07,
+       1.9876200449094975e-06
+      ],
+      "law": {
+       "k0": 14.312718090216228,
+       "alpha": 1.3225248724472707,
+       "c": 0.0023840277884858794,
+       "p": 1.0578577795927755,
+       "D": 0.18850181880867747,
+       "gamma": 0.7600440073860307,
+       "q": 0.4111740325289149
+      },
+      "background_share": 0.35468751442050456,
+      "events_where_the_background_vanishes": 0,
+      "at_the_edge_of_the_box": [],
+      "sound": true,
+      "first_events": 1124,
+      "later_events": 486,
+      "later_expected": 465.84732414436075,
+      "later_log_likelihood": -4521.766894467875
+     },
+     "40 neighbours": {
+      "pairs": 631126.0,
+      "log_likelihood": -9982.477056105889,
+      "expected": 748.3526433845038,
+      "turns": 11,
+      "passes": 75,
+      "seconds": 0.06987250002566725,
+      "converged": true,
+      "last": [
+       0.0,
+       2.2689173776864467e-07,
+       1.6696319505829178e-06
+      ],
+      "law": {
+       "k0": 15.083235365637671,
+       "alpha": 1.3095039904152976,
+       "c": 0.0021525733052971765,
+       "p": 1.042791826264976,
+       "D": 0.18902033587896142,
+       "gamma": 0.7444671517152143,
+       "q": 0.39066525210561265
+      },
+      "background_share": 0.3342056815148616,
+      "events_where_the_background_vanishes": 0,
+      "at_the_edge_of_the_box": [],
+      "sound": true,
+      "first_events": 1124,
+      "later_events": 486,
+      "later_expected": 468.6984979121528,
+      "later_log_likelihood": -4543.802962697499
+     }
+    },
+    "fits": {
+     "10 neighbours": {
+      "complete": {
+       "pairs": 3293461.0,
+       "log_likelihood": -22112.833370516688,
+       "expected": 1715.2758161791248,
+       "turns": 13,
+       "passes": 92,
+       "seconds": 0.14027360000181943,
+       "converged": true,
+       "last": [
+        3.1472247385977425e-06,
+        8.499618994708434e-07,
+        6.200649542654663e-07
+       ],
+       "law": {
+        "k0": 20.326874519789932,
+        "alpha": 1.2558672180444328,
+        "c": 0.0015632105471996478,
+        "p": 1.041042761906473,
+        "D": 0.21421823739192866,
+        "gamma": 0.7459129972902904,
+        "q": 0.4331612928485714
+       },
+       "background_share": 0.33179755967413427,
+       "events_where_the_background_vanishes": 1,
+       "at_the_edge_of_the_box": [],
+       "sound": true,
+       "error_percent": 4.506053458098491,
+       "right_origin": 0.819244253992988
+      },
+      "matched": {
+       "pairs": 4293.0,
+       "log_likelihood": -23431.360146246494,
+       "expected": 1329.994741409938,
+       "turns": 9,
+       "passes": 47,
+       "seconds": 0.07020960003137589,
+       "converged": true,
+       "last": [
+        6.137799755556728e-06,
+        7.207570214065651e-07,
+        4.504982568314542e-08
+       ],
+       "law": {
+        "k0": 22.476292736473823,
+        "alpha": 1.2991457365000902,
+        "c": 0.001609650768089507,
+        "p": 1.0353130542080318,
+        "D": 0.19049489404837727,
+        "gamma": 0.7669261731367208,
+        "q": 0.3044146577981372
+       },
+       "background_share": 0.48188751902557375,
+       "events_where_the_background_vanishes": 1,
+       "at_the_edge_of_the_box": [],
+       "sound": true,
+       "change_percent": 45.23540182117258,
+       "same_origin": 0.8570315543435918,
+       "mean_difference": 0.15013534622782423,
+       "background_ratio_quantiles_5_50_95": [
+        1.1508853631460287,
+        1.4326014049745115,
+        2.4016469665516387
+       ],
+       "log_likelihood_gain": -1318.526775729806,
+       "lost_percent_by_magnitude_of_the_source": {
+        "below 5": 27.929290573336342,
+        "5 to 6": 12.338322762956667,
+        "6 to 7": null,
+        "7 or more": 4.7677211210984005
+       },
+       "lost_percent": 26.524002914135135,
+       "lost_percent_by_its_own_law": 36.40773518372834,
+       "predicted_change_percent": 53.41631653904272,
+       "restored_change_percent": -44.16515840934571,
+       "change_with_the_same_shapes_percent": 45.70872832905748,
+       "error_percent": 51.77978666731875,
+       "right_origin": 0.724581223217764
+      },
+      "whole integral": {
+       "pairs": 4293.0,
+       "log_likelihood": null,
+       "expected": 1312.352166003139,
+       "turns": 9,
+       "passes": 56,
+       "seconds": 0.08614919998217374,
+       "converged": true,
+       "last": [
+        5.497297577150562e-06,
+        6.942420263702745e-07,
+        5.416130871050507e-08
+       ],
+       "law": {
+        "k0": 12.74228015649039,
+        "alpha": 1.4023206610567556,
+        "c": 0.0016770550276885238,
+        "p": 1.0406970904713762,
+        "D": 0.37938905906113357,
+        "gamma": 0.9411787431920421,
+        "q": 1.86038890711947
+       },
+       "background_share": 0.4887603654760273,
+       "events_where_the_background_vanishes": 1,
+       "at_the_edge_of_the_box": [],
+       "sound": true,
+       "change_percent": 47.30679934959427,
+       "same_origin": 0.8422282820412933,
+       "mean_difference": 0.15706803648551443,
+       "background_ratio_quantiles_5_50_95": [
+        1.1679976577308544,
+        1.4542793813250667,
+        2.4314609395154134
+       ],
+       "lost_percent_by_magnitude_of_the_source": {
+        "below 5": 27.929290573336342,
+        "5 to 6": 12.338322762956667,
+        "6 to 7": null,
+        "7 or more": 4.7677211210984005
+       },
+       "lost_percent": 26.524002914135135,
+       "lost_percent_by_its_own_law": 3.9598232495508645,
+       "predicted_change_percent": 53.41631653904272,
+       "restored_change_percent": 47.30679651063569,
+       "change_with_the_same_shapes_percent": 47.88074743543513,
+       "error_percent": 53.94452247570087,
+       "right_origin": 0.7195169458511882
+      }
+     },
+     "5 neighbours, at least 0.25 km": {
+      "complete": {
+       "pairs": 3293461.0,
+       "log_likelihood": -21942.92204531315,
+       "expected": 1631.9625104087258,
+       "turns": 16,
+       "passes": 105,
+       "seconds": 0.15627599996514618,
+       "converged": true,
+       "last": [
+        2.953148696249741e-06,
+        5.847148790830135e-07,
+        3.3781400114350653e-07
+       ],
+       "law": {
+        "k0": 18.276420581060023,
+        "alpha": 1.261150025176494,
+        "c": 0.0019666639636893193,
+        "p": 1.069325728165372,
+        "D": 0.20511647594665453,
+        "gamma": 0.7584877495288617,
+        "q": 0.4233355719950226
+       },
+       "background_share": 0.3642530560264455,
+       "events_where_the_background_vanishes": 1,
+       "at_the_edge_of_the_box": [],
+       "sound": true,
+       "error_percent": 14.728539241703764,
+       "right_origin": 0.8009349435138293
+      },
+      "matched": {
+       "pairs": 4293.0,
+       "log_likelihood": -23153.73660973537,
+       "expected": 1253.650143734534,
+       "turns": 10,
+       "passes": 51,
+       "seconds": 0.07642040005885065,
+       "converged": true,
+       "last": [
+        7.436266172611283e-06,
+        8.49512044670851e-07,
+        5.120706088062924e-08
+       ],
+       "law": {
+        "k0": 19.087263302472884,
+        "alpha": 1.3078539343178908,
+        "c": 0.002090632156708453,
+        "p": 1.0687909594803626,
+        "D": 0.18770580883970753,
+        "gamma": 0.7838005476291786,
+        "q": 0.32959293323344974
+       },
+       "background_share": 0.5116283189041969,
+       "events_where_the_background_vanishes": 1,
+       "at_the_edge_of_the_box": [],
+       "sound": true,
+       "change_percent": 40.45958172195863,
+       "same_origin": 0.8663809894818855,
+       "mean_difference": 0.1474574446836926,
+       "background_ratio_quantiles_5_50_95": [
+        1.035007145258127,
+        1.3040600975656544,
+        3.3734408068090898
+       ],
+       "log_likelihood_gain": -1210.8145644222204,
+       "lost_percent_by_magnitude_of_the_source": {
+        "below 5": 27.91421948888567,
+        "5 to 6": 12.792961464593343,
+        "6 to 7": null,
+        "7 or more": 5.137000711302053
+       },
+       "lost_percent": 26.505771256856537,
+       "lost_percent_by_its_own_law": 33.46391880208252,
+       "predicted_change_percent": 46.26169306040143,
+       "restored_change_percent": -26.972549777681042,
+       "change_with_the_same_shapes_percent": 40.87614863073057,
+       "error_percent": 61.14722633461025,
+       "right_origin": 0.7086092715231788
+      },
+      "whole integral": {
+       "pairs": 4293.0,
+       "log_likelihood": null,
+       "expected": 1236.0155743731812,
+       "turns": 11,
+       "passes": 61,
+       "seconds": 0.09099669998977333,
+       "converged": true,
+       "last": [
+        4.563785827471634e-06,
+        5.232477572333397e-07,
+        1.6949116154291775e-08
+       ],
+       "law": {
+        "k0": 11.381563454456979,
+        "alpha": 1.4024601402384196,
+        "c": 0.0021891653246774324,
+        "p": 1.075406917835928,
+        "D": 0.3621144715906683,
+        "gamma": 0.9461972425666539,
+        "q": 1.7936991477138373
+       },
+       "background_share": 0.518498028374052,
+       "events_where_the_background_vanishes": 1,
+       "at_the_edge_of_the_box": [],
+       "sound": true,
+       "change_percent": 42.345553399120426,
+       "same_origin": 0.8511881573821581,
+       "mean_difference": 0.15447100676978628,
+       "background_ratio_quantiles_5_50_95": [
+        1.053403204845215,
+        1.3306598116493744,
+        3.4826978367025867
+       ],
+       "lost_percent_by_magnitude_of_the_source": {
+        "below 5": 27.91421948888567,
+        "5 to 6": 12.792961464593343,
+        "6 to 7": null,
+        "7 or more": 5.137000711302053
+       },
+       "lost_percent": 26.505771256856537,
+       "lost_percent_by_its_own_law": 3.888181053781814,
+       "predicted_change_percent": 46.26169306040143,
+       "restored_change_percent": 42.3455519864101,
+       "change_with_the_same_shapes_percent": 43.284185295954416,
+       "error_percent": 63.31097409033026,
+       "right_origin": 0.7023763147643163
+      }
+     },
+     "5 neighbours, at least 1 km": {
+      "complete": {
+       "pairs": 3293461.0,
+       "log_likelihood": -21962.9749080253,
+       "expected": 1639.1852354459993,
+       "turns": 15,
+       "passes": 101,
+       "seconds": 0.14993249997496605,
+       "converged": true,
+       "last": [
+        4.290471167678334e-06,
+        8.22910833766489e-07,
+        8.898309685616748e-07
+       ],
+       "law": {
+        "k0": 18.441072162294606,
+        "alpha": 1.2605064543795044,
+        "c": 0.0019302732904831355,
+        "p": 1.0668771311431025,
+        "D": 0.20457372415186642,
+        "gamma": 0.7575907798386857,
+        "q": 0.4232707182783801
+       },
+       "background_share": 0.3614394238365171,
+       "events_where_the_background_vanishes": 1,
+       "at_the_edge_of_the_box": [],
+       "sound": true,
+       "error_percent": 13.842331409612218,
+       "right_origin": 0.8021036229061161
+      },
+      "matched": {
+       "pairs": 4293.0,
+       "log_likelihood": -23170.434650813328,
+       "expected": 1260.5465445069342,
+       "turns": 10,
+       "passes": 49,
+       "seconds": 0.07477329997345805,
+       "converged": true,
+       "last": [
+        5.328057969045119e-06,
+        6.786095035003216e-07,
+        1.9835898857646727e-07
+       ],
+       "law": {
+        "k0": 19.288442094241823,
+        "alpha": 1.3062788850705656,
+        "c": 0.002045113583496946,
+        "p": 1.065734570221263,
+        "D": 0.18749005916832642,
+        "gamma": 0.7821452985204471,
+        "q": 0.3293548097537363
+       },
+       "background_share": 0.5089417657247521,
+       "events_where_the_background_vanishes": 1,
+       "at_the_edge_of_the_box": [],
+       "sound": true,
+       "change_percent": 40.80969926372833,
+       "same_origin": 0.8659914296844565,
+       "mean_difference": 0.14756600082606097,
+       "background_ratio_quantiles_5_50_95": [
+        1.0437567068408873,
+        1.3078066290934012,
+        3.250361118440638
+       ],
+       "log_likelihood_gain": -1207.459742788029,
+       "lost_percent_by_magnitude_of_the_source": {
+        "below 5": 27.849589465914693,
+        "5 to 6": 12.74509230150107,
+        "6 to 7": null,
+        "7 or more": 5.111401451494624
+       },
+       "lost_percent": 26.446872208050497,
+       "lost_percent_by_its_own_law": 33.451900679125465,
+       "predicted_change_percent": 46.724094941378944,
+       "restored_change_percent": -27.48432082775334,
+       "change_with_the_same_shapes_percent": 41.25486568030936,
+       "error_percent": 60.301044492691894,
+       "right_origin": 0.7101675107128944
+      },
+      "whole integral": {
+       "pairs": 4293.0,
+       "log_likelihood": null,
+       "expected": 1243.046475329511,
+       "turns": 10,
+       "passes": 59,
+       "seconds": 0.08886780007742345,
+       "converged": true,
+       "last": [
+        6.462869377443781e-06,
+        7.781330611164506e-07,
+        8.083014797470466e-08
+       ],
+       "law": {
+        "k0": 11.508853971685198,
+        "alpha": 1.4010171798501156,
+        "c": 0.0021395521724706513,
+        "p": 1.0721654829194245,
+        "D": 0.36145595168759026,
+        "gamma": 0.9447428565253297,
+        "q": 1.7900263060896588
+       },
+       "background_share": 0.5157590792967558,
+       "events_where_the_background_vanishes": 1,
+       "at_the_edge_of_the_box": [],
+       "sound": true,
+       "change_percent": 42.69585587045399,
+       "same_origin": 0.8531359563693027,
+       "mean_difference": 0.15453518721737947,
+       "background_ratio_quantiles_5_50_95": [
+        1.0626273649035538,
+        1.3337263227739402,
+        3.2700240618259726
+       ],
+       "lost_percent_by_magnitude_of_the_source": {
+        "below 5": 27.849589465914693,
+        "5 to 6": 12.74509230150107,
+        "6 to 7": null,
+        "7 or more": 5.111401451494624
+       },
+       "lost_percent": 26.446872208050497,
+       "lost_percent_by_its_own_law": 3.88413252813673,
+       "predicted_change_percent": 46.724094941378944,
+       "restored_change_percent": 42.69585243396254,
+       "change_with_the_same_shapes_percent": 43.661403965802116,
+       "error_percent": 62.44828914782481,
+       "right_origin": 0.7062719127386053
+      }
+     },
+     "5 neighbours, at least 2 km": {
+      "complete": {
+       "pairs": 3293461.0,
+       "log_likelihood": -22004.162776291123,
+       "expected": 1657.113872782367,
+       "turns": 15,
+       "passes": 103,
+       "seconds": 0.1535649000434205,
+       "converged": true,
+       "last": [
+        4.910568224936185e-06,
+        8.061753427268162e-07,
+        1.0855241842337268e-06
+       ],
+       "law": {
+        "k0": 18.946710224085592,
+        "alpha": 1.25822626120891,
+        "c": 0.0018318635392735835,
+        "p": 1.0606495774920022,
+        "D": 0.2050235923849673,
+        "gamma": 0.7544031777292162,
+        "q": 0.42410345176802305
+       },
+       "background_share": 0.3544551630942291,
+       "events_where_the_background_vanishes": 1,
+       "at_the_edge_of_the_box": [],
+       "sound": true,
+       "error_percent": 11.642503516918534,
+       "right_origin": 0.8098948188546942
+      },
+      "matched": {
+       "pairs": 4293.0,
+       "log_likelihood": -23206.552493933457,
+       "expected": 1277.8126003515586,
+       "turns": 9,
+       "passes": 50,
+       "seconds": 0.07382740010507405,
+       "converged": true,
+       "last": [
+        8.050270639436974e-06,
+        9.180093138819219e-07,
+        1.4916141638036596e-07
+       ],
+       "law": {
+        "k0": 19.857782609768392,
+        "alpha": 1.3032012641549748,
+        "c": 0.0019285154040339261,
+        "p": 1.0579297120022342,
+        "D": 0.18853976513814752,
+        "gamma": 0.7777411283225389,
+        "q": 0.3291050845741133
+       },
+       "background_share": 0.5022156020233671,
+       "events_where_the_background_vanishes": 1,
+       "at_the_edge_of_the_box": [],
+       "sound": true,
+       "change_percent": 41.686637497182424,
+       "same_origin": 0.8667705492793144,
+       "mean_difference": 0.14782689148667894,
+       "background_ratio_quantiles_5_50_95": [
+        1.0517936593503927,
+        1.342623109027007,
+        3.0908315073328594
+       ],
+       "log_likelihood_gain": -1202.3897176423343,
+       "lost_percent_by_magnitude_of_the_source": {
+        "below 5": 27.791135889930306,
+        "5 to 6": 12.635301531674559,
+        "6 to 7": null,
+        "7 or more": 5.034635708829538
+       },
+       "lost_percent": 26.397250358095757,
+       "lost_percent_by_its_own_law": 33.554774513489804,
+       "predicted_change_percent": 48.075498543796414,
+       "restored_change_percent": -29.233663506080056,
+       "change_with_the_same_shapes_percent": 42.13331883783709,
+       "error_percent": 58.18250925079551,
+       "right_origin": 0.7167900272691858
+      },
+      "whole integral": {
+       "pairs": 4293.0,
+       "log_likelihood": null,
+       "expected": 1260.191443299429,
+       "turns": 10,
+       "passes": 58,
+       "seconds": 0.0877797999419272,
+       "converged": true,
+       "last": [
+        3.076188925810186e-06,
+        3.8398143404327384e-07,
+        1.310276491868168e-07
+       ],
+       "law": {
+        "k0": 11.829229243418133,
+        "alpha": 1.399248241159645,
+        "c": 0.0020141503429926193,
+        "p": 1.0640315457026297,
+        "D": 0.3636809264933557,
+        "gamma": 0.9420308573769811,
+        "q": 1.8001135972926037
+       },
+       "background_share": 0.509080090705576,
+       "events_where_the_background_vanishes": 1,
+       "at_the_edge_of_the_box": [],
+       "sound": true,
+       "change_percent": 43.623268528956686,
+       "same_origin": 0.8507985975847293,
+       "mean_difference": 0.15482124626918792,
+       "background_ratio_quantiles_5_50_95": [
+        1.0697311817378585,
+        1.3683153629559575,
+        3.1002134618669794
+       ],
+       "lost_percent_by_magnitude_of_the_source": {
+        "below 5": 27.791135889930306,
+        "5 to 6": 12.635301531674559,
+        "6 to 7": null,
+        "7 or more": 5.034635708829538
+       },
+       "lost_percent": 26.397250358095757,
+       "lost_percent_by_its_own_law": 3.8712989198378067,
+       "predicted_change_percent": 48.075498543796414,
+       "restored_change_percent": 43.62326455696166,
+       "change_with_the_same_shapes_percent": 44.4626692877772,
+       "error_percent": 60.34461261855384,
+       "right_origin": 0.7132839890923257
+      }
+     },
+     "3 neighbours": {
+      "complete": {
+       "pairs": 3293461.0,
+       "log_likelihood": -22060.78710929172,
+       "expected": 1705.5748373687857,
+       "turns": 16,
+       "passes": 104,
+       "seconds": 0.1602301000384614,
+       "converged": true,
+       "last": [
+        1.1931331868053618e-06,
+        5.251458880123309e-07,
+        4.1739194179038117e-07
+       ],
+       "law": {
+        "k0": 19.98491293549304,
+        "alpha": 1.259914408727667,
+        "c": 0.001619030671720489,
+        "p": 1.0451905573402094,
+        "D": 0.20835572625635007,
+        "gamma": 0.7492172944224638,
+        "q": 0.423032957745402
+       },
+       "background_share": 0.33557665396737224,
+       "events_where_the_background_vanishes": 1,
+       "at_the_edge_of_the_box": [],
+       "sound": true,
+       "error_percent": 5.696352237330626,
+       "right_origin": 0.8161277756135566
+      },
+      "matched": {
+       "pairs": 4293.0,
+       "log_likelihood": -23306.98303073866,
+       "expected": 1320.6865827557817,
+       "turns": 10,
+       "passes": 54,
+       "seconds": 0.08389999996870756,
+       "converged": true,
+       "last": [
+        3.513972875346383e-06,
+        3.939614509980726e-07,
+        2.03842084121656e-07
+       ],
+       "law": {
+        "k0": 21.57158318203018,
+        "alpha": 1.3032937968545448,
+        "c": 0.0016635514131257388,
+        "p": 1.0392548887028037,
+        "D": 0.19169310338265663,
+        "gamma": 0.770494273935085,
+        "q": 0.3189888884386787
+       },
+       "background_share": 0.48551362571724643,
+       "events_where_the_background_vanishes": 1,
+       "at_the_edge_of_the_box": [],
+       "sound": true,
+       "change_percent": 44.680394174396994,
+       "same_origin": 0.8593689131281652,
+       "mean_difference": 0.15002034962713037,
+       "background_ratio_quantiles_5_50_95": [
+        1.064197378265979,
+        1.4195423396802191,
+        3.1028568595115207
+       ],
+       "log_likelihood_gain": -1246.1959214469389,
+       "lost_percent_by_magnitude_of_the_source": {
+        "below 5": 28.17074155377818,
+        "5 to 6": 12.73503870289263,
+        "6 to 7": null,
+        "7 or more": 5.047139177150561
+       },
+       "lost_percent": 26.756630920246526,
+       "lost_percent_by_its_own_law": 34.91622406121889,
+       "predicted_change_percent": 52.97665983140405,
+       "restored_change_percent": -37.569760798269236,
+       "change_with_the_same_shapes_percent": 45.01586464385707,
+       "error_percent": 52.921899044929035,
+       "right_origin": 0.7238021036229061
+      },
+      "whole integral": {
+       "pairs": 4293.0,
+       "log_likelihood": null,
+       "expected": 1302.24414130929,
+       "turns": 9,
+       "passes": 57,
+       "seconds": 0.08640749996993691,
+       "converged": true,
+       "last": [
+        8.146195397351619e-06,
+        9.947510148282946e-07,
+        1.200454553121795e-07
+       ],
+       "law": {
+        "k0": 12.546069611442663,
+        "alpha": 1.4034370814190313,
+        "c": 0.001735525957057067,
+        "p": 1.044948469283395,
+        "D": 0.3765992583071272,
+        "gamma": 0.9400583108207926,
+        "q": 1.8571140378534496
+       },
+       "background_share": 0.4926980541258938,
+       "events_where_the_background_vanishes": 1,
+       "at_the_edge_of_the_box": [],
+       "sound": true,
+       "change_percent": 46.821314385534784,
+       "same_origin": 0.843786521231009,
+       "mean_difference": 0.15726666731915342,
+       "background_ratio_quantiles_5_50_95": [
+        1.0736002169435306,
+        1.4442022981838507,
+        3.1354416841564565
+       ],
+       "lost_percent_by_magnitude_of_the_source": {
+        "below 5": 28.17074155377818,
+        "5 to 6": 12.73503870289263,
+        "6 to 7": null,
+        "7 or more": 5.047139177150561
+       },
+       "lost_percent": 26.756630920246526,
+       "lost_percent_by_its_own_law": 3.8841622336621473,
+       "predicted_change_percent": 52.97665983140405,
+       "restored_change_percent": 46.8213090164725,
+       "change_with_the_same_shapes_percent": 47.31169527391494,
+       "error_percent": 55.18477361241343,
+       "right_origin": 0.7206856252434749
+      }
+     },
+     "5 neighbours": {
+      "complete": {
+       "pairs": 3293461.0,
+       "log_likelihood": -22064.51335925703,
+       "expected": 1701.2371421083565,
+       "turns": 14,
+       "passes": 107,
+       "seconds": 0.15930659999139607,
+       "converged": true,
+       "last": [
+        4.7733283112805225e-06,
+        9.672759727446986e-07,
+        3.283162149360779e-07
+       ],
+       "law": {
+        "k0": 19.961788104779874,
+        "alpha": 1.2594839347972258,
+        "c": 0.0016218537289059403,
+        "p": 1.0456384088401172,
+        "D": 0.21100360824552694,
+        "gamma": 0.7493352677172572,
+        "q": 0.43087900360350795
+       },
+       "background_share": 0.3372664269500221,
+       "events_where_the_background_vanishes": 1,
+       "at_the_edge_of_the_box": [],
+       "sound": true,
+       "error_percent": 6.228578893338255,
+       "right_origin": 0.8165173354109856
+      },
+      "matched": {
+       "pairs": 4293.0,
+       "log_likelihood": -23318.716769857227,
+       "expected": 1321.614902263926,
+       "turns": 9,
+       "passes": 49,
+       "seconds": 0.074637999990955,
+       "converged": true,
+       "last": [
+        7.661508484524404e-06,
+        8.8840441168612e-07,
+        1.558787585931132e-07
+       ],
+       "law": {
+        "k0": 21.698609201595247,
+        "alpha": 1.302235737117631,
+        "c": 0.0016583602180651105,
+        "p": 1.0388754563311473,
+        "D": 0.1915104350876562,
+        "gamma": 0.769785688788408,
+        "q": 0.31668957778073403
+       },
+       "background_share": 0.4851519922390384,
+       "events_where_the_background_vanishes": 1,
+       "at_the_edge_of_the_box": [],
+       "sound": true,
+       "change_percent": 43.84829128306053,
+       "same_origin": 0.8613167121153097,
+       "mean_difference": 0.1479571226642826,
+       "background_ratio_quantiles_5_50_95": [
+        1.0797422903746412,
+        1.4146927020553826,
+        2.826302597265019
+       ],
+       "log_likelihood_gain": -1254.2034106001956,
+       "lost_percent_by_magnitude_of_the_source": {
+        "below 5": 27.81141205234422,
+        "5 to 6": 12.400023420516815,
+        "6 to 7": null,
+        "7 or more": 4.839048902597831
+       },
+       "lost_percent": 26.404232628288284,
+       "lost_percent_by_its_own_law": 35.14727737392004,
+       "predicted_change_percent": 51.884712011318555,
+       "restored_change_percent": -38.88293514048764,
+       "change_with_the_same_shapes_percent": 44.2452441910411,
+       "error_percent": 52.807995592344994,
+       "right_origin": 0.7234125438254773
+      },
+      "whole integral": {
+       "pairs": 4293.0,
+       "log_likelihood": null,
+       "expected": 1303.2403970112478,
+       "turns": 9,
+       "passes": 57,
+       "seconds": 0.08700909989420325,
+       "converged": true,
+       "last": [
+        7.033042489723584e-06,
+        8.493113955081414e-07,
+        1.621866411183047e-07
+       ],
+       "law": {
+        "k0": 12.567076257115243,
+        "alpha": 1.4029433027182576,
+        "c": 0.0017305974921403384,
+        "p": 1.0445728357261403,
+        "D": 0.3769310100946719,
+        "gamma": 0.9402239120992449,
+        "q": 1.8571376481104653
+       },
+       "background_share": 0.49230995405103745,
+       "events_where_the_background_vanishes": 1,
+       "at_the_edge_of_the_box": [],
+       "sound": true,
+       "change_percent": 45.970637665631166,
+       "same_origin": 0.8457343202181535,
+       "mean_difference": 0.1551730292859022,
+       "background_ratio_quantiles_5_50_95": [
+        1.0950819753560723,
+        1.4404244700215645,
+        2.849848532765996
+       ],
+       "lost_percent_by_magnitude_of_the_source": {
+        "below 5": 27.81141205234422,
+        "5 to 6": 12.400023420516815,
+        "6 to 7": null,
+        "7 or more": 4.839048902597831
+       },
+       "lost_percent": 26.404232628288284,
+       "lost_percent_by_its_own_law": 3.8961569593597423,
+       "predicted_change_percent": 51.884712011318555,
+       "restored_change_percent": 45.97063199892266,
+       "change_with_the_same_shapes_percent": 46.473711209635596,
+       "error_percent": 55.06253399374395,
+       "right_origin": 0.720296065446046
+      }
+     },
+     "20 neighbours": {
+      "complete": {
+       "pairs": 3293461.0,
+       "log_likelihood": -22211.699784297725,
+       "expected": 1742.8506719357551,
+       "turns": 13,
+       "passes": 87,
+       "seconds": 0.13724970002658665,
+       "converged": true,
+       "last": [
+        2.6514323261395134e-06,
+        6.900658768404327e-07,
+        1.805374101338107e-07
+       ],
+       "law": {
+        "k0": 20.911767377321162,
+        "alpha": 1.2532608650065322,
+        "c": 0.0014686338559604596,
+        "p": 1.0331898234632806,
+        "D": 0.21638222429299334,
+        "gamma": 0.7415288799549187,
+        "q": 0.4287460939025437
+       },
+       "background_share": 0.3210554688244796,
+       "events_where_the_background_vanishes": 0,
+       "at_the_edge_of_the_box": [],
+       "sound": true,
+       "error_percent": 1.1226243524465218,
+       "right_origin": 0.8184651343981301
+      },
+      "matched": {
+       "pairs": 4293.0,
+       "log_likelihood": -23597.63431559805,
+       "expected": 1346.6657308738652,
+       "turns": 9,
+       "passes": 53,
+       "seconds": 0.08054939995054156,
+       "converged": true,
+       "last": [
+        5.048622104375511e-06,
+        6.188539710062962e-07,
+        2.445261715485032e-08
+       ],
+       "law": {
+        "k0": 23.804625650280318,
+        "alpha": 1.2988399087530236,
+        "c": 0.001512665215350762,
+        "p": 1.0281094263232216,
+        "D": 0.189234330599524,
+        "gamma": 0.7644375716428888,
+        "q": 0.28692795131595344
+       },
+       "background_share": 0.4753931714113084,
+       "events_where_the_background_vanishes": 0,
+       "at_the_edge_of_the_box": [],
+       "sound": true,
+       "change_percent": 48.0719743388657,
+       "same_origin": 0.8539150759641605,
+       "mean_difference": 0.15434590608333343,
+       "background_ratio_quantiles_5_50_95": [
+        1.231523800961989,
+        1.455367804822741,
+        2.1400918282894286
+       ],
+       "log_likelihood_gain": -1385.934531300325,
+       "lost_percent_by_magnitude_of_the_source": {
+        "below 5": 28.46594087054708,
+        "5 to 6": 12.594442638562086,
+        "6 to 7": null,
+        "7 or more": 4.877638756420721
+       },
+       "lost_percent": 27.04979191098972,
+       "lost_percent_by_its_own_law": 38.31900153837818,
+       "predicted_change_percent": 57.202913735266655,
+       "restored_change_percent": -53.43985586769706,
+       "change_with_the_same_shapes_percent": 48.7232365017106,
+       "error_percent": 49.73426638194216,
+       "right_origin": 0.7265290222049084
+      },
+      "whole integral": {
+       "pairs": 4293.0,
+       "log_likelihood": null,
+       "expected": 1328.816637962048,
+       "turns": 9,
+       "passes": 55,
+       "seconds": 0.08198570006061345,
+       "converged": true,
+       "last": [
+        4.195965536801793e-06,
+        5.75439910110357e-07,
+        3.7632135702565565e-08
+       ],
+       "law": {
+        "k0": 13.03285304899044,
+        "alpha": 1.405521789715263,
+        "c": 0.0015776276435503977,
+        "p": 1.0334576372258695,
+        "D": 0.38372046538223265,
+        "gamma": 0.9452950139872188,
+        "q": 1.8759999573947963
+       },
+       "background_share": 0.48234646654048713,
+       "events_where_the_background_vanishes": 0,
+       "at_the_edge_of_the_box": [],
+       "sound": true,
+       "change_percent": 50.23773564940737,
+       "same_origin": 0.8391118036618621,
+       "mean_difference": 0.16135799433592155,
+       "background_ratio_quantiles_5_50_95": [
+        1.2523535731479587,
+        1.4727536800565406,
+        2.1679574274250615
+       ],
+       "lost_percent_by_magnitude_of_the_source": {
+        "below 5": 28.46594087054708,
+        "5 to 6": 12.594442638562086,
+        "6 to 7": null,
+        "7 or more": 4.877638756420721
+       },
+       "lost_percent": 27.04979191098972,
+       "lost_percent_by_its_own_law": 4.0213127108784,
+       "predicted_change_percent": 57.202913735266655,
+       "restored_change_percent": 50.23773351733294,
+       "change_with_the_same_shapes_percent": 50.89779604588731,
+       "error_percent": 51.924341056371844,
+       "right_origin": 0.7234125438254773
+      }
+     },
+     "40 neighbours": {
+      "complete": {
+       "pairs": 3293461.0,
+       "log_likelihood": -22315.760999976854,
+       "expected": 1778.7037733815225,
+       "turns": 13,
+       "passes": 91,
+       "seconds": 0.13855120004154742,
+       "converged": true,
+       "last": [
+        2.8522983326340068e-06,
+        7.161000477671809e-07,
+        7.126486018302052e-07
+       ],
+       "law": {
+        "k0": 21.63923825900277,
+        "alpha": 1.2481572489588602,
+        "c": 0.0013639843909457718,
+        "p": 1.0237659948975544,
+        "D": 0.2198852651281647,
+        "gamma": 0.7359268531920792,
+        "q": 0.4240927177385146
+       },
+       "background_share": 0.3070885851097259,
+       "events_where_the_background_vanishes": 0,
+       "at_the_edge_of_the_box": [],
+       "sound": true,
+       "error_percent": -3.2765155856850914,
+       "right_origin": 0.8215816127775614
+      },
+      "matched": {
+       "pairs": 4293.0,
+       "log_likelihood": -23766.2383212972,
+       "expected": 1364.1693711771068,
+       "turns": 9,
+       "passes": 49,
+       "seconds": 0.07445009995717555,
+       "converged": true,
+       "last": [
+        6.251691371916834e-06,
+        6.5544209339828e-07,
+        2.386870384118351e-08
+       ],
+       "law": {
+        "k0": 25.356215776766028,
+        "alpha": 1.2953001591884998,
+        "c": 0.0014243298005944451,
+        "p": 1.021143469062843,
+        "D": 0.18855933892501872,
+        "gamma": 0.7600409858724942,
+        "q": 0.26951981550694243
+       },
+       "background_share": 0.46857446191673047,
+       "events_where_the_background_vanishes": 0,
+       "at_the_edge_of_the_box": [],
+       "sound": true,
+       "change_percent": 52.586089043102646,
+       "same_origin": 0.848071679002727,
+       "mean_difference": 0.16149032169625366,
+       "background_ratio_quantiles_5_50_95": [
+        1.3106781956793971,
+        1.512039214632946,
+        1.883109976417431
+       ],
+       "log_likelihood_gain": -1450.477321320348,
+       "lost_percent_by_magnitude_of_the_source": {
+        "below 5": 29.156202462829008,
+        "5 to 6": 12.904409263365812,
+        "6 to 7": null,
+        "7 or more": 5.002556217693154
+       },
+       "lost_percent": 27.731310996275294,
+       "lost_percent_by_its_own_law": 40.389846126497034,
+       "predicted_change_percent": 62.57263496891456,
+       "restored_change_percent": -64.66873384433617,
+       "change_with_the_same_shapes_percent": 53.339368691410385,
+       "error_percent": 47.586582054018066,
+       "right_origin": 0.7296455005843397
+      },
+      "whole integral": {
+       "pairs": 4293.0,
+       "log_likelihood": null,
+       "expected": 1345.1613880967868,
+       "turns": 9,
+       "passes": 55,
+       "seconds": 0.0826674000127241,
+       "converged": true,
+       "last": [
+        4.228560738894771e-06,
+        5.697301621695782e-07,
+        8.808871004121856e-08
+       ],
+       "law": {
+        "k0": 13.326480982015383,
+        "alpha": 1.406217025126107,
+        "c": 0.0014928414376529312,
+        "p": 1.0268865221568604,
+        "D": 0.3899690657288756,
+        "gamma": 0.9477122116975595,
+        "q": 1.901877053544387
+       },
+       "background_share": 0.47597919923853454,
+       "events_where_the_background_vanishes": 0,
+       "at_the_edge_of_the_box": [],
+       "sound": true,
+       "change_percent": 54.997359823212655,
+       "same_origin": 0.8332684067004286,
+       "mean_difference": 0.16895968003018846,
+       "background_ratio_quantiles_5_50_95": [
+        1.3265196063480036,
+        1.532372372054336,
+        1.918592416300424
+       ],
+       "lost_percent_by_magnitude_of_the_source": {
+        "below 5": 29.156202462829008,
+        "5 to 6": 12.904409263365812,
+        "6 to 7": null,
+        "7 or more": 5.002556217693154
+       },
+       "lost_percent": 27.731310996275294,
+       "lost_percent_by_its_own_law": 4.0682557567778606,
+       "predicted_change_percent": 62.57263496891456,
+       "restored_change_percent": 54.99736076929018,
+       "change_with_the_same_shapes_percent": 55.640014951287895,
+       "error_percent": 49.918847171204696,
+       "right_origin": 0.7265290222049084
+      }
+     }
+    },
+    "later": {
+     "later_events": 957,
+     "expected_by_the_complete_law": 941.7531505998993,
+     "expected_by_the_law_that_ends": 930.5141739693472,
+     "gain": -568.1973283100367,
+     "error": 70.09176034556027,
+     "verdict": "reject the limit",
+     "gain_by_block": [
+      -36.79260410709172,
+      -40.53710830013168,
+      -17.10213907129627,
+      -40.26979887170209,
+      -21.66702329777199,
+      -42.19823036086689,
+      -55.88312624774778,
+      -22.194283865990908,
+      -46.783351368387486,
+      -28.449812380288513,
+      -42.37574121744936,
+      0.4360160453093185,
+      -29.714225646340175,
+      -27.59239233275244,
+      -15.334875376869327,
+      -27.397455206747686,
+      -15.361766906670962,
+      -5.612327394687121,
+      -5.266929074384116,
+      -48.100153328169505
+     ],
+     "gain_scaled": -567.9466744920071,
+     "error_scaled": 78.2660114944993,
+     "verdict_scaled": "reject the limit",
+     "expected_complete_by_block": [
+      43.407946148504834,
+      35.278421326024045,
+      47.635623405538354,
+      42.616005882664695,
+      49.164449191884614,
+      49.55525930119461,
+      51.57020908928371,
+      44.924755655277295,
+      53.40664779046324,
+      49.148096758717884,
+      47.701753282138725,
+      47.26807960666656,
+      47.05812732472714,
+      44.38618066300842,
+      35.65667482858089,
+      50.64014081214873,
+      47.99826291865611,
+      48.171991648540825,
+      54.79495406735714,
+      51.36957089852149
+     ],
+     "expected_limited_by_block": [
+      44.05769431538374,
+      31.479548235774928,
+      45.94825406757877,
+      40.797583399729774,
+      46.77045873049224,
+      47.478188022220365,
+      50.865778890148704,
+      43.21433855780833,
+      51.87187445557788,
+      48.60799172018801,
+      45.52072834513547,
+      46.878886231902015,
+      43.71576031150198,
+      41.51077463578213,
+      32.87433128966359,
+      49.793785028131424,
+      47.393069767299494,
+      60.17499987284555,
+      59.99975079363139,
+      51.56037729855143
+     ],
+     "gain_F": -567.9466744920073,
+     "error_F": 69.90440575367099,
+     "verdict_F": "reject the limit",
+     "retrospective_F_by_block": [
+      -36.767595849257894,
+      -40.28569599436731,
+      -17.062497544200824,
+      -40.16481737102716,
+      -21.626033241355678,
+      -42.17105770044526,
+      -55.91975502439333,
+      -22.12071369851816,
+      -46.818885611974736,
+      -28.461389955938564,
+      -42.32286011625628,
+      0.4432179061739115,
+      -29.62038878662238,
+      -27.479051977322918,
+      -15.117039811832775,
+      -27.418628802570773,
+      -15.357379020087457,
+      -5.980953081654862,
+      -5.523341715168675,
+      -48.17180709518604
+     ],
+     "retrospective_S_by_block": [
+      -35.56657353526828,
+      -43.75969898543626,
+      -18.213226004311316,
+      -41.51193894969248,
+      -23.484731354219832,
+      -43.699019234896596,
+      -56.01127404193824,
+      -23.32841855851534,
+      -47.74184229832831,
+      -28.413635013873858,
+      -43.98048374950808,
+      0.6231050754893026,
+      -32.480310254620804,
+      -29.891515955034198,
+      -17.5409365108421,
+      -27.667528585820456,
+      -15.390677653083046,
+      6.954957351125785,
+      0.5021441733983216,
+      -47.34507040663137
+     ],
+     "fits": {
+      "complete": {
+       "pairs": 1295245.0,
+       "log_likelihood": -14296.707436283301,
+       "expected": 1029.5233296862343,
+       "turns": 12,
+       "passes": 80,
+       "seconds": 0.09061849990393966,
+       "converged": true,
+       "last": [
+        2.4860246270463904e-06,
+        6.599325410127602e-07,
+        2.1405231840933834e-07
+       ],
+       "law": {
+        "k0": 14.936830854686157,
+        "alpha": 1.321088303293195,
+        "c": 0.00218007382919775,
+        "p": 1.0507256032888845,
+        "D": 0.19677964534451517,
+        "gamma": 0.7537034507911933,
+        "q": 0.41180186151205384
+       },
+       "background_share": 0.36054454351883225,
+       "events_where_the_background_vanishes": 0,
+       "at_the_edge_of_the_box": [],
+       "sound": true
+      },
+      "matched": {
+       "pairs": 2476.0,
+       "log_likelihood": -15100.225348836966,
+       "expected": 786.077892115973,
+       "turns": 9,
+       "passes": 58,
+       "seconds": 0.063289700075984,
+       "converged": true,
+       "last": [
+        4.130640663291274e-06,
+        4.632382143034652e-07,
+        9.814375686196767e-08
+       ],
+       "law": {
+        "k0": 16.102245153679526,
+        "alpha": 1.4264809530483924,
+        "c": 0.0021231797053617813,
+        "p": 1.0455206590070738,
+        "D": 0.1708675870652643,
+        "gamma": 0.8449277631404272,
+        "q": 0.31203396239674763
+       },
+       "background_share": 0.5117528555797142,
+       "events_where_the_background_vanishes": 0,
+       "at_the_edge_of_the_box": [],
+       "sound": true
+      }
+     },
+     "sound": true
+    },
+    "events": 2567,
+    "true_background_share": 0.31749123490455783,
+    "sample_sha256": "7f46bc38aff7399ebc8e530e435242326656db0e201724bba9eae9a9c3df2efb"
+   }
+  ],
+  "the law ends at the limit": [
+   {
+    "seed": [
+     1,
+     1,
+     1
+    ],
+    "background": "3 neighbours",
+    "choice": {
+     "5 neighbours, at least 0.25 km": {
+      "pairs": 699153.0,
+      "log_likelihood": -10252.338437272956,
+      "expected": 665.8957938223805,
+      "turns": 16,
+      "passes": 112,
+      "seconds": 0.10434660001192242,
+      "converged": true,
+      "last": [
+       4.877563791083617e-06,
+       8.178493265086743e-07,
+       8.399919923307828e-07
+      ],
+      "law": {
+       "k0": 3.426695104868829,
+       "alpha": 1.6381495412164804,
+       "c": 0.009242245438612877,
+       "p": 1.1068236082374299,
+       "D": 0.3949659140053332,
+       "gamma": 1.0141608456748892,
+       "q": 1.7572685824009602
+      },
+      "background_share": 0.43711270638997957,
+      "events_where_the_background_vanishes": 0,
+      "at_the_edge_of_the_box": [],
+      "sound": true,
+      "first_events": 1183,
+      "later_events": 518,
+      "later_expected": 538.4056875785068,
+      "later_log_likelihood": -4822.558612649851
+     },
+     "5 neighbours, at least 1 km": {
+      "pairs": 699153.0,
+      "log_likelihood": -10264.233681634032,
+      "expected": 668.7523946336428,
+      "turns": 13,
+      "passes": 98,
+      "seconds": 0.09384340001270175,
+      "converged": true,
+      "last": [
+       2.3893349361259197e-06,
+       5.148918912579548e-07,
+       4.5938168959618807e-07
+      ],
+      "law": {
+       "k0": 3.447900622189575,
+       "alpha": 1.6361325862644782,
+       "c": 0.00912822287365865,
+       "p": 1.1042224077165899,
+       "D": 0.39101331002146633,
+       "gamma": 1.0112859741825466,
+       "q": 1.7344266850156045
+      },
+      "background_share": 0.43469794786064103,
+      "events_where_the_background_vanishes": 0,
+      "at_the_edge_of_the_box": [],
+      "sound": true,
+      "first_events": 1183,
+      "later_events": 518,
+      "later_expected": 538.8060184638728,
+      "later_log_likelihood": -4820.140751366909
+     },
+     "5 neighbours, at least 2 km": {
+      "pairs": 699153.0,
+      "log_likelihood": -10291.317798741215,
+      "expected": 675.5247683378691,
+      "turns": 11,
+      "passes": 81,
+      "seconds": 0.07623749994672835,
+      "converged": true,
+      "last": [
+       7.3399502040771836e-06,
+       7.996186084248196e-07,
+       8.264796614518933e-07
+      ],
+      "law": {
+       "k0": 3.513331891052926,
+       "alpha": 1.6340743645007687,
+       "c": 0.00872831448746629,
+       "p": 1.09639763778739,
+       "D": 0.3981754026321815,
+       "gamma": 1.0006566185129622,
+       "q": 1.7688747456065588
+      },
+      "background_share": 0.42897324659887337,
+      "events_where_the_background_vanishes": 0,
+      "at_the_edge_of_the_box": [],
+      "sound": true,
+      "first_events": 1183,
+      "later_events": 518,
+      "later_expected": 539.9827597545852,
+      "later_log_likelihood": -4819.299430896418
+     },
+     "3 neighbours": {
+      "pairs": 699153.0,
+      "log_likelihood": -10312.041942324877,
+      "expected": 690.0500118786185,
+      "turns": 8,
+      "passes": 66,
+      "seconds": 0.06344880000688136,
+      "converged": true,
+      "last": [
+       3.4991334194600654e-06,
+       7.694161405949719e-07,
+       3.0970299673691924e-07
+      ],
+      "law": {
+       "k0": 3.6116184511115574,
+       "alpha": 1.6462988897114195,
+       "c": 0.00788743805434545,
+       "p": 1.0796357564418595,
+       "D": 0.41815755175299185,
+       "gamma": 1.0020819296472643,
+       "q": 1.8948739878622132
+      },
+      "background_share": 0.4166948699232312,
+      "events_where_the_background_vanishes": 0,
+      "at_the_edge_of_the_box": [],
+      "sound": true,
+      "first_events": 1183,
+      "later_events": 518,
+      "later_expected": 543.2106807339958,
+      "later_log_likelihood": -4803.840579885985
+     },
+     "5 neighbours": {
+      "pairs": 699153.0,
+      "log_likelihood": -10325.677135208904,
+      "expected": 691.1981214395502,
+      "turns": 8,
+      "passes": 67,
+      "seconds": 0.06335320009384304,
+      "converged": true,
+      "last": [
+       2.956188872360599e-06,
+       6.603081012206137e-07,
+       2.5529820994087354e-07
+      ],
+      "law": {
+       "k0": 3.6348126975271633,
+       "alpha": 1.6418124142195878,
+       "c": 0.007837256371713525,
+       "p": 1.0785484312519702,
+       "D": 0.41749943265902545,
+       "gamma": 0.9963535837420007,
+       "q": 1.8705403397733062
+      },
+      "background_share": 0.41572435534766405,
+      "events_where_the_background_vanishes": 0,
+      "at_the_edge_of_the_box": [],
+      "sound": true,
+      "first_events": 1183,
+      "later_events": 518,
+      "later_expected": 543.2642869650451,
+      "later_log_likelihood": -4810.748495784969
+     },
+     "10 neighbours": {
+      "pairs": 699153.0,
+      "log_likelihood": -10369.214684828241,
+      "expected": 696.4254647183361,
+      "turns": 8,
+      "passes": 77,
+      "seconds": 0.0721236999379471,
+      "converged": true,
+      "last": [
+       8.07821440762524e-06,
+       5.922275893960375e-07,
+       1.550256859008204e-06
+      ],
+      "law": {
+       "k0": 3.675369832090773,
+       "alpha": 1.6430510437930217,
+       "c": 0.007588632561258926,
+       "p": 1.0732438820298,
+       "D": 0.4059821479237369,
+       "gamma": 0.9969278378182441,
+       "q": 1.7788623971078166
+      },
+      "background_share": 0.41130579129701234,
+      "events_where_the_background_vanishes": 0,
+      "at_the_edge_of_the_box": [],
+      "sound": true,
+      "first_events": 1183,
+      "later_events": 518,
+      "later_expected": 544.3061690911436,
+      "later_log_likelihood": -4825.577982083403
+     },
+     "20 neighbours": {
+      "pairs": 699153.0,
+      "log_likelihood": -10459.613697043453,
+      "expected": 708.2951790057969,
+      "turns": 8,
+      "passes": 74,
+      "seconds": 0.07110469997860491,
+      "converged": true,
+      "last": [
+       3.80151189816047e-06,
+       3.4815858959442017e-07,
+       6.576387570662507e-07
+      ],
+      "law": {
+       "k0": 3.767792355988553,
+       "alpha": 1.6398446747860043,
+       "c": 0.007150435046649577,
+       "p": 1.0629835945164354,
+       "D": 0.37217435595865206,
+       "gamma": 0.9876705641869938,
+       "q": 1.5111811121300998
+      },
+      "background_share": 0.4012721123319429,
+      "events_where_the_background_vanishes": 0,
+      "at_the_edge_of_the_box": [],
+      "sound": true,
+      "first_events": 1183,
+      "later_events": 518,
+      "later_expected": 546.3763553883357,
+      "later_log_likelihood": -4858.019562107631
+     },
+     "40 neighbours": {
+      "pairs": 699153.0,
+      "log_likelihood": -10527.297399303403,
+      "expected": 721.2691674743351,
+      "turns": 6,
+      "passes": 60,
+      "seconds": 0.05681189999449998,
+      "converged": true,
+      "last": [
+       7.76219696493885e-06,
+       6.604271527088275e-07,
+       7.522541001685702e-08
+      ],
+      "law": {
+       "k0": 3.8302752037667234,
+       "alpha": 1.6410284357872946,
+       "c": 0.006806832364120384,
+       "p": 1.0537653554036857,
+       "D": 0.3361695797776737,
+       "gamma": 0.9824154641125376,
+       "q": 1.2637010175590526
+      },
+      "background_share": 0.39030500801328877,
+      "events_where_the_background_vanishes": 0,
+      "at_the_edge_of_the_box": [],
+      "sound": true,
+      "first_events": 1183,
+      "later_events": 518,
+      "later_expected": 548.7085979210153,
+      "later_log_likelihood": -4881.223216339544
+     }
+    },
+    "fits": {
+     "3 neighbours": {
+      "complete": {
+       "pairs": 3459765.0,
+       "log_likelihood": -23060.439224937534,
+       "expected": 1598.190170707799,
+       "turns": 9,
+       "passes": 75,
+       "seconds": 0.11881500005256385,
+       "converged": true,
+       "last": [
+        2.96485812434355e-06,
+        6.576239187391951e-07,
+        1.7901597973221225e-07
+       ],
+       "law": {
+        "k0": 3.1670242788310357,
+        "alpha": 1.6091707480034783,
+        "c": 0.008091646350827294,
+        "p": 1.0587143985906582,
+        "D": 0.42436547326959273,
+        "gamma": 1.0019437665863211,
+        "q": 1.8799765267043411
+       },
+       "background_share": 0.39255411737951224,
+       "events_where_the_background_vanishes": 0,
+       "at_the_edge_of_the_box": [],
+       "sound": true,
+       "error_percent": 0.9589328275167786,
+       "right_origin": 0.8696313188901559
+      },
+      "matched": {
+       "pairs": 5045.0,
+       "log_likelihood": -22949.124928748268,
+       "expected": 1593.560753333652,
+       "turns": 7,
+       "passes": 109,
+       "seconds": 0.16845990007277578,
+       "converged": true,
+       "last": [
+        0.0,
+        2.477968323469198e-07,
+        9.331872019169786e-07
+       ],
+       "law": {
+        "k0": 9.524737182459482,
+        "alpha": 1.478984230747678,
+        "c": 0.008116785520864896,
+        "p": 1.0592021772050664,
+        "D": 0.17815826455826478,
+        "gamma": 0.8306163216691037,
+        "q": 0.13818777016987302
+       },
+       "background_share": 0.3943137514784667,
+       "events_where_the_background_vanishes": 0,
+       "at_the_edge_of_the_box": [],
+       "sound": true,
+       "change_percent": 0.4482526156395661,
+       "same_origin": 0.9669327251995439,
+       "mean_difference": 0.01128187177181167,
+       "background_ratio_quantiles_5_50_95": [
+        0.9472914916706414,
+        1.004106034903776,
+        1.0488047960309426
+       ],
+       "log_likelihood_gain": 111.31429618926632,
+       "lost_percent_by_magnitude_of_the_source": {
+        "below 5": 6.3228405911552095,
+        "5 to 6": 1.4517325588248253,
+        "6 to 7": null,
+        "7 or more": null
+       },
+       "lost_percent": 5.864420557545924,
+       "lost_percent_by_its_own_law": 60.50503509199212,
+       "predicted_change_percent": 9.074718526496182,
+       "restored_change_percent": -235.9248559619408,
+       "change_with_the_same_shapes_percent": 1.5196701934434342,
+       "error_percent": 1.4114838846379207,
+       "right_origin": 0.8722919042189282
+      },
+      "whole integral": {
+       "pairs": 5045.0,
+       "log_likelihood": null,
+       "expected": 1577.8772969251445,
+       "turns": 6,
+       "passes": 39,
+       "seconds": 0.06133579998277128,
+       "converged": true,
+       "last": [
+        2.404112784404333e-06,
+        4.4261054022780693e-07,
+        1.8917621709905488e-07
+       ],
+       "law": {
+        "k0": 3.07199804942099,
+        "alpha": 1.6294062844857855,
+        "c": 0.008272896543745765,
+        "p": 1.0629495260219843,
+        "D": 0.5634469307113111,
+        "gamma": 1.0370481450497557,
+        "q": 3.2069350418913447
+       },
+       "background_share": 0.40027467044660936,
+       "events_where_the_background_vanishes": 0,
+       "at_the_edge_of_the_box": [],
+       "sound": true,
+       "change_percent": 1.9667487170012432,
+       "same_origin": 0.9912580767768909,
+       "mean_difference": 0.00798316012767036,
+       "background_ratio_quantiles_5_50_95": [
+        1.0003696251704979,
+        1.0188918131024054,
+        1.0666497305650637
+       ],
+       "lost_percent_by_magnitude_of_the_source": {
+        "below 5": 6.3228405911552095,
+        "5 to 6": 1.4517325588248253,
+        "6 to 7": null,
+        "7 or more": null
+       },
+       "lost_percent": 5.864420557545924,
+       "lost_percent_by_its_own_law": 3.4819799293577036,
+       "predicted_change_percent": 9.074718526496182,
+       "restored_change_percent": 1.96675308661729,
+       "change_with_the_same_shapes_percent": 1.8631120934548218,
+       "error_percent": 2.9445413436001155,
+       "right_origin": 0.871531736982136
+      }
+     },
+     "5 neighbours, at least 0.25 km": {
+      "complete": {
+       "pairs": 3459765.0,
+       "log_likelihood": -22965.752695397947,
+       "expected": 1540.8182310715047,
+       "turns": 16,
+       "passes": 105,
+       "seconds": 0.16312240005936474,
+       "converged": true,
+       "last": [
+        3.6948628210353718e-06,
+        8.10556461839886e-07,
+        7.328586097208598e-07
+       ],
+       "law": {
+        "k0": 3.0218365412123678,
+        "alpha": 1.6099939250507884,
+        "c": 0.009222218578930134,
+        "p": 1.0810006099512148,
+        "D": 0.4154556556082748,
+        "gamma": 1.016437500604584,
+        "q": 1.8564932394500584
+       },
+       "background_share": 0.41436031520964645,
+       "events_where_the_background_vanishes": 0,
+       "at_the_edge_of_the_box": [],
+       "sound": true,
+       "error_percent": 6.567154380897344,
+       "right_origin": 0.8608893956670467
+      },
+      "matched": {
+       "pairs": 5045.0,
+       "log_likelihood": -22851.36286201721,
+       "expected": 1538.7958855728584,
+       "turns": 11,
+       "passes": 121,
+       "seconds": 0.18434949999209493,
+       "converged": true,
+       "last": [
+        5.383026298932947e-06,
+        6.609954665850091e-07,
+        5.5686907333864165e-08
+       ],
+       "law": {
+        "k0": 10.615413118166135,
+        "alpha": 1.4835297311379545,
+        "c": 0.009226005228832218,
+        "p": 1.0808261815971145,
+        "D": 0.16747270361732275,
+        "gamma": 0.8467263815680798,
+        "q": 0.1103277083518255
+       },
+       "background_share": 0.4151288891637522,
+       "events_where_the_background_vanishes": 0,
+       "at_the_edge_of_the_box": [],
+       "sound": true,
+       "change_percent": 0.185484450584239,
+       "same_origin": 0.9695933105283162,
+       "mean_difference": 0.012341751584292756,
+       "background_ratio_quantiles_5_50_95": [
+        0.9231259356148055,
+        1.0020922175286682,
+        1.059402155268074
+       ],
+       "log_likelihood_gain": 114.3898333807374,
+       "lost_percent_by_magnitude_of_the_source": {
+        "below 5": 6.341519108993188,
+        "5 to 6": 1.5924349312492536,
+        "6 to 7": null,
+        "7 or more": null
+       },
+       "lost_percent": 5.893457058063722,
+       "lost_percent_by_its_own_law": 64.6572910854984,
+       "predicted_change_percent": 8.329567787068747,
+       "restored_change_percent": -258.0403466494891,
+       "change_with_the_same_shapes_percent": 1.262137324161916,
+       "error_percent": 6.7648198817040095,
+       "right_origin": 0.8639300646142152
+      },
+      "whole integral": {
+       "pairs": 5045.0,
+       "log_likelihood": null,
+       "expected": 1520.455390321377,
+       "turns": 9,
+       "passes": 46,
+       "seconds": 0.07259819994214922,
+       "converged": true,
+       "last": [
+        4.45627806477944e-06,
+        7.344405233361613e-07,
+        1.0429792825804905e-07
+       ],
+       "law": {
+        "k0": 2.928639687827787,
+        "alpha": 1.6286611592675504,
+        "c": 0.009478466269757858,
+        "p": 1.0861775317731184,
+        "D": 0.5479277988840908,
+        "gamma": 1.0506441234064665,
+        "q": 3.1148544397725493
+       },
+       "background_share": 0.42209980603720165,
+       "events_where_the_background_vanishes": 0,
+       "at_the_edge_of_the_box": [],
+       "sound": true,
+       "change_percent": 1.8678166184035838,
+       "same_origin": 0.9908779931584949,
+       "mean_difference": 0.008081503707965058,
+       "background_ratio_quantiles_5_50_95": [
+        1.0002747931837275,
+        1.0134690349664792,
+        1.0802488038567828
+       ],
+       "lost_percent_by_magnitude_of_the_source": {
+        "below 5": 6.341519108993188,
+        "5 to 6": 1.5924349312492536,
+        "6 to 7": null,
+        "7 or more": null
+       },
+       "lost_percent": 5.893457058063722,
+       "lost_percent_by_its_own_law": 3.559356417696602,
+       "predicted_change_percent": 8.329567787068747,
+       "restored_change_percent": 1.8678184524776764,
+       "change_with_the_same_shapes_percent": 1.7211194290234877,
+       "error_percent": 8.55763340018354,
+       "right_origin": 0.8601292284302546
+      }
+     },
+     "5 neighbours, at least 1 km": {
+      "complete": {
+       "pairs": 3459765.0,
+       "log_likelihood": -22979.142156857248,
+       "expected": 1545.311851447445,
+       "turns": 13,
+       "passes": 93,
+       "seconds": 0.14756189996842295,
+       "converged": true,
+       "last": [
+        7.060630616173569e-06,
+        9.4915776414017e-07,
+        1.068244573882716e-06
+       ],
+       "law": {
+        "k0": 3.0345401286071714,
+        "alpha": 1.6079349453187632,
+        "c": 0.009158375797820651,
+        "p": 1.0795474060303156,
+        "D": 0.4135867088821896,
+        "gamma": 1.0161701388015711,
+        "q": 1.8496305519285963
+       },
+       "background_share": 0.4126524028303076,
+       "events_where_the_background_vanishes": 0,
+       "at_the_edge_of_the_box": [],
+       "sound": true,
+       "error_percent": 6.127905361343022,
+       "right_origin": 0.863549980995819
+      },
+      "matched": {
+       "pairs": 5045.0,
+       "log_likelihood": -22864.263153922544,
+       "expected": 1543.1232367178227,
+       "turns": 10,
+       "passes": 118,
+       "seconds": 0.1831155999097973,
+       "converged": true,
+       "last": [
+        7.814864216193484e-06,
+        5.379355256162841e-07,
+        2.620284344887443e-08
+       ],
+       "law": {
+        "k0": 10.485394740183015,
+        "alpha": 1.4820820796353316,
+        "c": 0.00916462513755984,
+        "p": 1.0794296214369246,
+        "D": 0.1673327788401749,
+        "gamma": 0.8469023855965891,
+        "q": 0.11245308555570072
+       },
+       "background_share": 0.413484128781115,
+       "events_where_the_background_vanishes": 0,
+       "at_the_edge_of_the_box": [],
+       "sound": true,
+       "change_percent": 0.20155606634124634,
+       "same_origin": 0.9703534777651083,
+       "mean_difference": 0.012223617172298189,
+       "background_ratio_quantiles_5_50_95": [
+        0.9260598451812648,
+        1.002384170057069,
+        1.0558715888907952
+       ],
+       "log_likelihood_gain": 114.87900293470375,
+       "lost_percent_by_magnitude_of_the_source": {
+        "below 5": 6.321489295251537,
+        "5 to 6": 1.5900040459765008,
+        "6 to 7": null,
+        "7 or more": null
+       },
+       "lost_percent": 5.876461898672702,
+       "lost_percent_by_its_own_law": 64.26736407810803,
+       "predicted_change_percent": 8.364244948948011,
+       "restored_change_percent": -255.43373838035936,
+       "change_with_the_same_shapes_percent": 1.2777934891099907,
+       "error_percent": 6.341812592679719,
+       "right_origin": 0.8658304827061953
+      },
+      "whole integral": {
+       "pairs": 5045.0,
+       "log_likelihood": null,
+       "expected": 1525.1611054461891,
+       "turns": 8,
+       "passes": 43,
+       "seconds": 0.07137959997635335,
+       "converged": true,
+       "last": [
+        3.840813903366325e-06,
+        6.404749573642528e-07,
+        7.434913850717677e-09
+       ],
+       "law": {
+        "k0": 2.9425274393947864,
+        "alpha": 1.6263843599531658,
+        "c": 0.009405338150287336,
+        "p": 1.084574895438033,
+        "D": 0.5442455878580701,
+        "gamma": 1.0500619795196298,
+        "q": 3.088857342261551
+       },
+       "background_share": 0.4203112500569612,
+       "events_where_the_background_vanishes": 0,
+       "at_the_edge_of_the_box": [],
+       "sound": true,
+       "change_percent": 1.8560045147254511,
+       "same_origin": 0.9912580767768909,
+       "mean_difference": 0.007999161524172268,
+       "background_ratio_quantiles_5_50_95": [
+        1.000303306586177,
+        1.0134386911715096,
+        1.0750060633094431
+       ],
+       "lost_percent_by_magnitude_of_the_source": {
+        "below 5": 6.321489295251537,
+        "5 to 6": 1.5900040459765008,
+        "6 to 7": null,
+        "7 or more": null
+       },
+       "lost_percent": 5.876461898672702,
+       "lost_percent_by_its_own_law": 3.5545880570335364,
+       "predicted_change_percent": 8.364244948948011,
+       "restored_change_percent": 1.8560041144215056,
+       "change_with_the_same_shapes_percent": 1.7222491977198606,
+       "error_percent": 8.097644076233124,
+       "right_origin": 0.8624097301406309
+      }
+     },
+     "5 neighbours, at least 2 km": {
+      "complete": {
+       "pairs": 3459765.0,
+       "log_likelihood": -23020.686722571558,
+       "expected": 1562.3171239938954,
+       "turns": 11,
+       "passes": 82,
+       "seconds": 0.13177819992415607,
+       "converged": true,
+       "last": [
+        4.238902230113695e-06,
+        8.234217741654591e-07,
+        5.995771870762535e-07
+       ],
+       "law": {
+        "k0": 3.0878623380988808,
+        "alpha": 1.6049177283927956,
+        "c": 0.008790884255514128,
+        "p": 1.0725645604570262,
+        "D": 0.4173544916625869,
+        "gamma": 1.0094018610155984,
+        "q": 1.864650974969013
+       },
+       "background_share": 0.40618892159590575,
+       "events_where_the_background_vanishes": 0,
+       "at_the_edge_of_the_box": [],
+       "sound": true,
+       "error_percent": 4.465596551205087,
+       "right_origin": 0.8658304827061953
+      },
+      "matched": {
+       "pairs": 5045.0,
+       "log_likelihood": -22905.681467709033,
+       "expected": 1560.0199155262114,
+       "turns": 8,
+       "passes": 114,
+       "seconds": 0.1829448000062257,
+       "converged": true,
+       "last": [
+        2.3898903296792895e-05,
+        7.783194007821649e-07,
+        3.215374799979738e-08
+       ],
+       "law": {
+        "k0": 10.05742256969263,
+        "alpha": 1.4776750688834397,
+        "c": 0.008800253679918706,
+        "p": 1.0725196121957028,
+        "D": 0.17092247602168076,
+        "gamma": 0.8388765465687832,
+        "q": 0.12216787540768394
+       },
+       "background_share": 0.4070619630929125,
+       "events_where_the_background_vanishes": 0,
+       "at_the_edge_of_the_box": [],
+       "sound": true,
+       "change_percent": 0.21493483711385597,
+       "same_origin": 0.9699733941467122,
+       "mean_difference": 0.01183365371069648,
+       "background_ratio_quantiles_5_50_95": [
+        0.9405709419032928,
+        1.002647602205993,
+        1.046168814183229
+       ],
+       "log_likelihood_gain": 115.00525486252445,
+       "lost_percent_by_magnitude_of_the_source": {
+        "below 5": 6.260933477955588,
+        "5 to 6": 1.5050899548250785,
+        "6 to 7": null,
+        "7 or more": null
+       },
+       "lost_percent": 5.815756080838441,
+       "lost_percent_by_its_own_law": 62.76389567642795,
+       "predicted_change_percent": 8.502103840078373,
+       "restored_change_percent": -245.83704503419202,
+       "change_with_the_same_shapes_percent": 1.3070875186455222,
+       "error_percent": 4.690129510992436,
+       "right_origin": 0.8688711516533637
+      },
+      "whole integral": {
+       "pairs": 5045.0,
+       "log_likelihood": null,
+       "expected": 1542.8200857334195,
+       "turns": 7,
+       "passes": 41,
+       "seconds": 0.06703339994419366,
+       "converged": true,
+       "last": [
+        2.237470930310792e-06,
+        4.0420036901933564e-07,
+        1.428163428231578e-07
+       ],
+       "law": {
+        "k0": 2.9966486452367396,
+        "alpha": 1.623581899882587,
+        "c": 0.009007597854672384,
+        "p": 1.077142678701463,
+        "D": 0.5455053698662199,
+        "gamma": 1.043587505820567,
+        "q": 3.083673496759803
+       },
+       "background_share": 0.4135993738025572,
+       "events_where_the_background_vanishes": 0,
+       "at_the_edge_of_the_box": [],
+       "sound": true,
+       "change_percent": 1.824385603018408,
+       "same_origin": 0.9908779931584949,
+       "mean_difference": 0.007731256134874085,
+       "background_ratio_quantiles_5_50_95": [
+        1.0002969003998337,
+        1.0143707468343497,
+        1.0669403022938853
+       ],
+       "lost_percent_by_magnitude_of_the_source": {
+        "below 5": 6.260933477955588,
+        "5 to 6": 1.5050899548250785,
+        "6 to 7": null,
+        "7 or more": null
+       },
+       "lost_percent": 5.815756080838441,
+       "lost_percent_by_its_own_law": 3.539404019579606,
+       "predicted_change_percent": 8.502103840078373,
+       "restored_change_percent": 1.8243820277818124,
+       "change_with_the_same_shapes_percent": 1.7131132349667233,
+       "error_percent": 6.371451854792554,
+       "right_origin": 0.8662105663245914
+      }
+     },
+     "5 neighbours": {
+      "complete": {
+       "pairs": 3459765.0,
+       "log_likelihood": -23069.6562147515,
+       "expected": 1599.4839249260567,
+       "turns": 9,
+       "passes": 72,
+       "seconds": 0.11473930010106415,
+       "converged": true,
+       "last": [
+        2.1826805545188677e-06,
+        4.58820860893801e-07,
+        2.1780995321638828e-07
+       ],
+       "law": {
+        "k0": 3.181190453104482,
+        "alpha": 1.6063196578202472,
+        "c": 0.008052189335889998,
+        "p": 1.0580305641433243,
+        "D": 0.4259267474430333,
+        "gamma": 0.9985463692611606,
+        "q": 1.8774957869488433
+       },
+       "background_share": 0.3920623852840965,
+       "events_where_the_background_vanishes": 0,
+       "at_the_edge_of_the_box": [],
+       "sound": true,
+       "error_percent": 0.8324668311298078,
+       "right_origin": 0.8692512352717597
+      },
+      "matched": {
+       "pairs": 5045.0,
+       "log_likelihood": -22957.230138979903,
+       "expected": 1594.08518183423,
+       "turns": 6,
+       "passes": 108,
+       "seconds": 0.1700674999738112,
+       "converged": true,
+       "last": [
+        5.757288061181143e-06,
+        9.369720271681661e-07,
+        5.1797402599020793e-08
+       ],
+       "law": {
+        "k0": 9.63993882799708,
+        "alpha": 1.4764734098685663,
+        "c": 0.008098647190648865,
+        "p": 1.058904069921278,
+        "D": 0.17824788445171033,
+        "gamma": 0.8286044102199404,
+        "q": 0.13654838089646554
+       },
+       "background_share": 0.3941143320111442,
+       "events_where_the_background_vanishes": 0,
+       "at_the_edge_of_the_box": [],
+       "sound": true,
+       "change_percent": 0.5233725050060256,
+       "same_origin": 0.9684530596731281,
+       "mean_difference": 0.011399250880801674,
+       "background_ratio_quantiles_5_50_95": [
+        0.9515094182604107,
+        1.0046157721698108,
+        1.0455989661325122
+       ],
+       "log_likelihood_gain": 112.42607577159652,
+       "lost_percent_by_magnitude_of_the_source": {
+        "below 5": 6.3692963754083625,
+        "5 to 6": 1.439761137482909,
+        "6 to 7": null,
+        "7 or more": null
+       },
+       "lost_percent": 5.907321959735034,
+       "lost_percent_by_its_own_law": 60.77859916738502,
+       "predicted_change_percent": 9.159979014456782,
+       "restored_change_percent": -238.95322677531894,
+       "change_with_the_same_shapes_percent": 1.5731728580361093,
+       "error_percent": 1.360196238643252,
+       "right_origin": 0.8719118206005321
+      },
+      "whole integral": {
+       "pairs": 5045.0,
+       "log_likelihood": null,
+       "expected": 1578.6791341924436,
+       "turns": 6,
+       "passes": 39,
+       "seconds": 0.06624339998234063,
+       "converged": true,
+       "last": [
+        2.2971950730532598e-06,
+        3.5991762861230856e-07,
+        7.34084313018998e-08
+       ],
+       "law": {
+        "k0": 3.0804037093159846,
+        "alpha": 1.6277509326110946,
+        "c": 0.00824767747349432,
+        "p": 1.0625246054697535,
+        "D": 0.564794079206238,
+        "gamma": 1.0358758176138727,
+        "q": 3.2090467573759014
+       },
+       "background_share": 0.3999699298713581,
+       "events_where_the_background_vanishes": 0,
+       "at_the_edge_of_the_box": [],
+       "sound": true,
+       "change_percent": 2.0169097786648438,
+       "same_origin": 0.9908779931584949,
+       "mean_difference": 0.008171900006739657,
+       "background_ratio_quantiles_5_50_95": [
+        1.0008196104462543,
+        1.019398181647162,
+        1.063907620362396
+       ],
+       "lost_percent_by_magnitude_of_the_source": {
+        "below 5": 6.3692963754083625,
+        "5 to 6": 1.439761137482909,
+        "6 to 7": null,
+        "7 or more": null
+       },
+       "lost_percent": 5.907321959735034,
+       "lost_percent_by_its_own_law": 3.4969903519648238,
+       "predicted_change_percent": 9.159979014456782,
+       "restored_change_percent": 2.016907870407092,
+       "change_with_the_same_shapes_percent": 1.917337462616131,
+       "error_percent": 2.8661667147158454,
+       "right_origin": 0.8719118206005321
+      }
+     },
+     "10 neighbours": {
+      "complete": {
+       "pairs": 3459765.0,
+       "log_likelihood": -23106.652312869217,
+       "expected": 1604.4472251940226,
+       "turns": 9,
+       "passes": 68,
+       "seconds": 0.11651630001142621,
+       "converged": true,
+       "last": [
+        1.7118443400576666e-06,
+        3.226071798799212e-07,
+        8.545420155807387e-08
+       ],
+       "law": {
+        "k0": 3.1985083097976523,
+        "alpha": 1.603938722196884,
+        "c": 0.007979304467114007,
+        "p": 1.0564347350359786,
+        "D": 0.4193038980994061,
+        "gamma": 0.9945401766983932,
+        "q": 1.8147602389992177
+       },
+       "background_share": 0.39017589979621803,
+       "events_where_the_background_vanishes": 0,
+       "at_the_edge_of_the_box": [],
+       "sound": true,
+       "error_percent": 0.3472915311681035,
+       "right_origin": 0.8684910680349677
+      },
+      "matched": {
+       "pairs": 5045.0,
+       "log_likelihood": -22994.49875596368,
+       "expected": 1596.2767158023235,
+       "turns": 6,
+       "passes": 108,
+       "seconds": 0.17156350007280707,
+       "converged": true,
+       "last": [
+        3.6317123819351593e-06,
+        7.645335029145705e-07,
+        8.773507461376935e-08
+       ],
+       "law": {
+        "k0": 9.784242960891257,
+        "alpha": 1.474508757592819,
+        "c": 0.008053641646275988,
+        "p": 1.0580285811308305,
+        "D": 0.17833361319159638,
+        "gamma": 0.826990167859135,
+        "q": 0.1345772889167829
+       },
+       "background_share": 0.39328136257872104,
+       "events_where_the_background_vanishes": 0,
+       "at_the_edge_of_the_box": [],
+       "sound": true,
+       "change_percent": 0.7959135313393206,
+       "same_origin": 0.9707335613835044,
+       "mean_difference": 0.012003933936866749,
+       "background_ratio_quantiles_5_50_95": [
+        0.9614190042143724,
+        1.006656361679297,
+        1.0515528221430557
+       ],
+       "log_likelihood_gain": 112.1535569055377,
+       "lost_percent_by_magnitude_of_the_source": {
+        "below 5": 6.61993835714918,
+        "5 to 6": 1.5279186851098858,
+        "6 to 7": null,
+        "7 or more": null
+       },
+       "lost_percent": 6.144440114705596,
+       "lost_percent_by_its_own_law": 61.114493319811025,
+       "predicted_change_percent": 9.603431852565393,
+       "restored_change_percent": -243.59403511796535,
+       "change_with_the_same_shapes_percent": 1.8184547319634703,
+       "error_percent": 1.1459692027971702,
+       "right_origin": 0.8726719878373242
+      },
+      "whole integral": {
+       "pairs": 5045.0,
+       "log_likelihood": null,
+       "expected": 1581.1661401274155,
+       "turns": 6,
+       "passes": 39,
+       "seconds": 0.06558769999537617,
+       "converged": true,
+       "last": [
+        1.9245195508332813e-06,
+        2.7585861777378646e-07,
+        2.0133314136594823e-08
+       ],
+       "law": {
+        "k0": 3.0890641024340537,
+        "alpha": 1.627041687021537,
+        "c": 0.008198375290334809,
+        "p": 1.0615508434180214,
+        "D": 0.5675631085722367,
+        "gamma": 1.0360309961619842,
+        "q": 3.2277444500781955
+       },
+       "background_share": 0.3990246512241376,
+       "events_where_the_background_vanishes": 0,
+       "at_the_edge_of_the_box": [],
+       "sound": true,
+       "change_percent": 2.267887748203079,
+       "same_origin": 0.9889775750665146,
+       "mean_difference": 0.009126363327872405,
+       "background_ratio_quantiles_5_50_95": [
+        1.0020782355798068,
+        1.02280565596136,
+        1.0638132169048569
+       ],
+       "lost_percent_by_magnitude_of_the_source": {
+        "below 5": 6.61993835714918,
+        "5 to 6": 1.5279186851098858,
+        "6 to 7": null,
+        "7 or more": null
+       },
+       "lost_percent": 6.144440114705596,
+       "lost_percent_by_its_own_law": 3.503314382542422,
+       "predicted_change_percent": 9.603431852565393,
+       "restored_change_percent": 2.2678879919195927,
+       "change_with_the_same_shapes_percent": 2.1706804931756363,
+       "error_percent": 2.623055461457091,
+       "right_origin": 0.870771569745344
+      }
+     },
+     "20 neighbours": {
+      "complete": {
+       "pairs": 3459765.0,
+       "log_likelihood": -23207.287059278267,
+       "expected": 1617.8770456689476,
+       "turns": 8,
+       "passes": 81,
+       "seconds": 0.1460036999778822,
+       "converged": true,
+       "last": [
+        4.8922473414592105e-06,
+        9.343239294880792e-07,
+        1.3511034251348775e-07
+       ],
+       "law": {
+        "k0": 3.226769747781936,
+        "alpha": 1.6043786076769337,
+        "c": 0.007774902174368005,
+        "p": 1.0520244669903043,
+        "D": 0.4047882648089399,
+        "gamma": 0.9904280206409344,
+        "q": 1.694236409674789
+       },
+       "background_share": 0.3850714489679638,
+       "events_where_the_background_vanishes": 0,
+       "at_the_edge_of_the_box": [],
+       "sound": true,
+       "error_percent": -0.9654953827260226,
+       "right_origin": 0.8681109844165716
+      },
+      "matched": {
+       "pairs": 5045.0,
+       "log_likelihood": -23098.11877537708,
+       "expected": 1603.2998933732047,
+       "turns": 6,
+       "passes": 102,
+       "seconds": 0.1766119000967592,
+       "converged": true,
+       "last": [
+        2.330859953048048e-06,
+        6.585366225339159e-07,
+        7.122286540935406e-08
+       ],
+       "law": {
+        "k0": 9.982076348521353,
+        "alpha": 1.4752352597109606,
+        "c": 0.007908820283356306,
+        "p": 1.0552002264413427,
+        "D": 0.17856592672607954,
+        "gamma": 0.8261561195166438,
+        "q": 0.13221318505897034
+       },
+       "background_share": 0.3906119716096143,
+       "events_where_the_background_vanishes": 0,
+       "at_the_edge_of_the_box": [],
+       "sound": true,
+       "change_percent": 1.4388297695141272,
+       "same_origin": 0.9707335613835044,
+       "mean_difference": 0.013532983080494604,
+       "background_ratio_quantiles_5_50_95": [
+        0.9751824484187699,
+        1.0126344288760127,
+        1.0603487089877666
+       ],
+       "log_likelihood_gain": 109.16828390118826,
+       "lost_percent_by_magnitude_of_the_source": {
+        "below 5": 7.142235914119488,
+        "5 to 6": 1.7545952611678128,
+        "6 to 7": null,
+        "7 or more": null
+       },
+       "lost_percent": 6.638953094217969,
+       "lost_percent_by_its_own_law": 61.53684402913451,
+       "predicted_change_percent": 10.601881332772487,
+       "restored_change_percent": -251.74904196926465,
+       "change_with_the_same_shapes_percent": 2.408337898916102,
+       "error_percent": 0.4594425517981726,
+       "right_origin": 0.8726719878373242
+      },
+      "whole integral": {
+       "pairs": 5045.0,
+       "log_likelihood": null,
+       "expected": 1588.5701254548428,
+       "turns": 6,
+       "passes": 46,
+       "seconds": 0.08048609993420541,
+       "converged": true,
+       "last": [
+        0.0,
+        1.956319447216331e-07,
+        1.8471961168634518e-06
+       ],
+       "law": {
+        "k0": 3.103506472836334,
+        "alpha": 1.6291129723882336,
+        "c": 0.008047213314084773,
+        "p": 1.0585834469353506,
+        "D": 0.5723983085803224,
+        "gamma": 1.0360422117013017,
+        "q": 3.25998532480572
+       },
+       "background_share": 0.3962106952854173,
+       "events_where_the_background_vanishes": 0,
+       "at_the_edge_of_the_box": [],
+       "sound": true,
+       "change_percent": 2.8927738858095076,
+       "same_origin": 0.9866970733561383,
+       "mean_difference": 0.011398249891176928,
+       "background_ratio_quantiles_5_50_95": [
+        1.0047784199126104,
+        1.0282207303809607,
+        1.0686310780452104
+       ],
+       "lost_percent_by_magnitude_of_the_source": {
+        "below 5": 7.142235914119488,
+        "5 to 6": 1.7545952611678128,
+        "6 to 7": null,
+        "7 or more": null
+       },
+       "lost_percent": 6.638953094217969,
+       "lost_percent_by_its_own_law": 3.5110964785173504,
+       "predicted_change_percent": 10.601881332772487,
+       "restored_change_percent": 2.8927280127236,
+       "change_with_the_same_shapes_percent": 2.77492439867153,
+       "error_percent": 1.8993489047832712,
+       "right_origin": 0.8700114025085519
+      }
+     },
+     "40 neighbours": {
+      "complete": {
+       "pairs": 3459765.0,
+       "log_likelihood": -23355.586135252048,
+       "expected": 1646.2217415725045,
+       "turns": 8,
+       "passes": 70,
+       "seconds": 0.11243029998149723,
+       "converged": true,
+       "last": [
+        4.209594708370901e-06,
+        5.191033919308952e-07,
+        6.137853762218449e-07
+       ],
+       "law": {
+        "k0": 3.274470107811221,
+        "alpha": 1.6065831595510351,
+        "c": 0.007411644445699206,
+        "p": 1.0436356331174703,
+        "D": 0.37354314157216456,
+        "gamma": 0.9863144446540202,
+        "q": 1.4646568347893363
+       },
+       "background_share": 0.3742981508546896,
+       "events_where_the_background_vanishes": 0,
+       "at_the_edge_of_the_box": [],
+       "sound": true,
+       "error_percent": -3.736223372562242,
+       "right_origin": 0.8662105663245914
+      },
+      "matched": {
+       "pairs": 5045.0,
+       "log_likelihood": -23254.987803488206,
+       "expected": 1618.0405661778468,
+       "turns": 6,
+       "passes": 102,
+       "seconds": 0.16690730000846088,
+       "converged": true,
+       "last": [
+        3.4322003075182295e-06,
+        3.6531905630407854e-07,
+        5.236533174325058e-08
+       ],
+       "law": {
+        "k0": 10.59057647379562,
+        "alpha": 1.4805941272461016,
+        "c": 0.007634801430077494,
+        "p": 1.0496213307483582,
+        "D": 0.17700111484955872,
+        "gamma": 0.8303512206108017,
+        "q": 0.12349645234930953
+       },
+       "background_share": 0.3850092929807332,
+       "events_where_the_background_vanishes": 0,
+       "at_the_edge_of_the_box": [],
+       "sound": true,
+       "change_percent": 2.861660444109937,
+       "same_origin": 0.9699733941467122,
+       "mean_difference": 0.017264121355051096,
+       "background_ratio_quantiles_5_50_95": [
+        0.9945212471479501,
+        1.02842368139873,
+        1.086522545340781
+       ],
+       "log_likelihood_gain": 100.598331763842,
+       "lost_percent_by_magnitude_of_the_source": {
+        "below 5": 8.347090321368677,
+        "5 to 6": 2.3750829165303577,
+        "6 to 7": null,
+        "7 or more": null
+       },
+       "lost_percent": 7.787739217403655,
+       "lost_percent_by_its_own_law": 62.96936005097966,
+       "predicted_change_percent": 13.018506283998832,
+       "restored_change_percent": -276.53353962152346,
+       "change_with_the_same_shapes_percent": 3.783880275083895,
+       "error_percent": -0.9814809548085002,
+       "right_origin": 0.87115165336374
+      },
+      "whole integral": {
+       "pairs": 5045.0,
+       "log_likelihood": null,
+       "expected": 1603.5276132451102,
+       "turns": 5,
+       "passes": 44,
+       "seconds": 0.07425389997661114,
+       "converged": true,
+       "last": [
+        4.5060870590418745e-06,
+        8.801014885962773e-07,
+        8.242655004236984e-08
+       ],
+       "law": {
+        "k0": 3.120883422038973,
+        "alpha": 1.6355689275927616,
+        "c": 0.007780877545272623,
+        "p": 1.0530598288261763,
+        "D": 0.5777156525636828,
+        "gamma": 1.0414130092886806,
+        "q": 3.3105946591806013
+       },
+       "background_share": 0.3905254160889643,
+       "events_where_the_background_vanishes": 0,
+       "at_the_edge_of_the_box": [],
+       "sound": true,
+       "change_percent": 4.335384825498223,
+       "same_origin": 0.9817559863169898,
+       "mean_difference": 0.016443440289455533,
+       "background_ratio_quantiles_5_50_95": [
+        1.0119318695129427,
+        1.0416762830046977,
+        1.097484475667665
+       ],
+       "lost_percent_by_magnitude_of_the_source": {
+        "below 5": 8.347090321368677,
+        "5 to 6": 2.3750829165303577,
+        "6 to 7": null,
+        "7 or more": null
+       },
+       "lost_percent": 7.787739217403655,
+       "lost_percent_by_its_own_law": 3.523428067642276,
+       "predicted_change_percent": 13.018506283998832,
+       "restored_change_percent": 4.335386554295706,
+       "change_with_the_same_shapes_percent": 4.179237034206595,
+       "error_percent": 0.4371817917952159,
+       "right_origin": 0.8696313188901559
+      }
+     }
+    },
+    "later": {
+     "later_events": 930,
+     "expected_by_the_complete_law": 894.1161449173374,
+     "expected_by_the_law_that_ends": 896.3800942613357,
+     "gain": 44.56530897803243,
+     "error": 8.344454823535326,
+     "verdict": "prefer the limit",
+     "gain_by_block": [
+      0.8678374085544909,
+      5.537376763315854,
+      4.657623203317595,
+      3.5146462075838136,
+      0.2755958908689341,
+      2.9331621926579152,
+      1.7522757484285305,
+      5.156501844735287,
+      2.2543190541266256,
+      3.3320989820780276,
+      2.7453088269357817,
+      -0.5115903933822987,
+      2.0428596729583886,
+      -1.4237205024547066,
+      3.3886853225776288,
+      1.6254588945319703,
+      1.5454255100193932,
+      0.001836668883842263,
+      3.679149312559047,
+      1.1904583697363096
+     ],
+     "gain_scaled": 44.477425387779434,
+     "error_scaled": 8.198850796357021,
+     "verdict_scaled": "prefer the limit",
+     "expected_complete_by_block": [
+      49.32226998857959,
+      45.137330486778865,
+      36.40590621205547,
+      47.220530287245765,
+      49.599306537076245,
+      35.210922123833825,
+      39.35837515312846,
+      48.644673855827705,
+      36.1156311267232,
+      42.17495952573017,
+      56.84117047930431,
+      50.778463220059166,
+      44.87227482195476,
+      43.5008997950581,
+      45.74814008333033,
+      53.29672282155343,
+      56.152530050374025,
+      47.8845305596933,
+      36.548539966538556,
+      29.302967822492064
+     ],
+     "expected_limited_by_block": [
+      49.502201247894845,
+      46.04099898863046,
+      36.379282710706775,
+      47.14442605652948,
+      49.673052954444074,
+      35.08258716388991,
+      39.10591001275884,
+      48.45875086980209,
+      36.08606214459769,
+      41.712630932509,
+      56.70671980334464,
+      50.71961721199159,
+      45.09003123467073,
+      44.4973952957389,
+      46.24340878722569,
+      53.519586744778735,
+      56.49773409827685,
+      48.089177768378704,
+      36.56863257635223,
+      29.26188765881443
+     ],
+     "gain_F": 44.477425387779434,
+     "error_F": 8.337798075799668,
+     "verdict_F": "prefer the limit",
+     "retrospective_F_by_block": [
+      0.8718034084301459,
+      5.503204129844298,
+      4.635404752727209,
+      3.5226938388558526,
+      0.2842722726537602,
+      2.9116193150471545,
+      1.7462839807171406,
+      5.172409626595457,
+      2.2314485189483504,
+      3.3413776429231876,
+      2.7833472924279263,
+      -0.49231443780758527,
+      2.0362456137786578,
+      -1.4631448185762415,
+      3.373963718869452,
+      1.6407844717163527,
+      1.5636648261235395,
+      0.003627546026856887,
+      3.658082267686328,
+      1.1526514207915914
+     ],
+     "retrospective_S_by_block": [
+      0.9289125948484409,
+      6.322189192146151,
+      4.512143628947597,
+      3.319685903846227,
+      0.23048623521545974,
+      2.685971159692697,
+      1.3809545350376053,
+      4.851722785688368,
+      2.1058939989798104,
+      2.7509143158355505,
+      2.4945309305722825,
+      -0.6867636218537034,
+      2.144288865270531,
+      -0.5435522221777407,
+      3.767626806069163,
+      1.7319955973534464,
+      1.7743023375183902,
+      0.0901566571654146,
+      3.58291470196889,
+      1.0330509856548469
+     ],
+     "fits": {
+      "complete": {
+       "pairs": 1445850.0,
+       "log_likelihood": -15059.10275430998,
+       "expected": 988.2746057474898,
+       "turns": 8,
+       "passes": 70,
+       "seconds": 0.08993349992670119,
+       "converged": true,
+       "last": [
+        6.275814522282985e-06,
+        9.627468618066536e-07,
+        1.7327040264479183e-07
+       ],
+       "law": {
+        "k0": 3.003635283557434,
+        "alpha": 1.5988898423457811,
+        "c": 0.009288521816576622,
+        "p": 1.074445936412965,
+        "D": 0.4296732547675026,
+        "gamma": 1.0160353224948344,
+        "q": 2.0091233733746297
+       },
+       "background_share": 0.41900377538937156,
+       "events_where_the_background_vanishes": 0,
+       "at_the_edge_of_the_box": [],
+       "sound": true
+      },
+      "matched": {
+       "pairs": 2658.0,
+       "log_likelihood": -14991.161298809078,
+       "expected": 985.9295000707959,
+       "turns": 6,
+       "passes": 100,
+       "seconds": 0.12803170003462583,
+       "converged": true,
+       "last": [
+        2.0236385100513843e-05,
+        8.990047484075726e-07,
+        7.358766010681004e-08
+       ],
+       "law": {
+        "k0": 7.870638138180437,
+        "alpha": 1.493698272765882,
+        "c": 0.009250226398702741,
+        "p": 1.0744062858775065,
+        "D": 0.16904815675550494,
+        "gamma": 0.8860185501504174,
+        "q": 0.16127583625425723
+       },
+       "background_share": 0.4203824007956011,
+       "events_where_the_background_vanishes": 0,
+       "at_the_edge_of_the_box": [],
+       "sound": true
+      }
+     },
+     "sound": true
+    },
+    "events": 2631,
+    "true_background_share": 0.3888255416191562,
+    "sample_sha256": "1321759e935cdc1cece0f304e47881280bfb48b039be24fec8814f7750e1bed6"
+   }
+  ]
+ },
+ "synthetic_summary": {
+  "the law has no end": {
+   "requested": 1,
+   "failed_draws": 0,
+   "valid_comparisons": 1,
+   "excluded": 0,
+   "verdict": {
+    "reject the limit": 1,
+    "prefer the limit": 0,
+    "do not decide": 0
+   },
+   "verdict_scaled": {
+    "reject the limit": 1,
+    "prefer the limit": 0,
+    "do not decide": 0
+   },
+   "verdict_F": {
+    "reject the limit": 1,
+    "prefer the limit": 0,
+    "do not decide": 0
+   }
+  },
+  "the law ends at the limit": {
+   "requested": 1,
+   "failed_draws": 0,
+   "valid_comparisons": 1,
+   "excluded": 0,
+   "verdict": {
+    "reject the limit": 0,
+    "prefer the limit": 1,
+    "do not decide": 0
+   },
+   "verdict_scaled": {
+    "reject the limit": 0,
+    "prefer the limit": 1,
+    "do not decide": 0
+   },
+   "verdict_F": {
+    "reject the limit": 0,
+    "prefer the limit": 1,
+    "do not decide": 0
+   }
+  }
+ },
+ "utc": "2026-12-26T21:21:26Z",
+ "environment": {
+  "python": "3.10.11",
+  "numpy": "1.24.3",
+  "scipy": "1.11.2",
+  "numba": "0.57.1",
+  "torch": "2.0.1+cu118",
+  "card": "NVIDIA GeForce RTX 2060 SUPER, 621.47"
+ },
+ "sources": {
+  "python/card.py": "9057fab6f2187340a1e8222a34948d3cacd96eae04398f3c7a928f1d345e6ad7",
+  "python/model.py": "2d5f2590c2cdbfb4a85d19957e9d433ec220c0cedc5aaea61285c68e4c8d6aec",
+  "experiments/common.py": "0be054b348c2da5e8878c86276aee9d34d6526336523088d5e34ac31abc26fa0",
+  "experiments/decide.py": "e391454d431f00ee7f02605b000b98d8f9f1dd0c22c7197b584cbcf6750ab890",
+  "experiments/freeze.py": "1211a9337228fbe338cc006ec680ecb054f440b70f568ab64c1ec13883721edf",
+  "experiments/run.py": "b408da6735f2aed6d4ec7616af092435a3966108136bd950442371ee0cf2f334"
+ },
+ "added_sources": {
+  "added/judge_limit.py": "fe575059496059be616ac14c5424c46e3d6f6003219c451fa2e195d2c91a5b5c",
+  "added/later_blocks.py": "a0ad2b6e6935ff446abd746f59807ed77a6d39b46e3f5ca174653049148ba4cd"
+ }
+}

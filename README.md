@@ -1,28 +1,48 @@
 # Seismic Data Geosciences
 
-José Manuel Villa Vargas, Eric Abraham Hurtado-Aviles and Gabriel Hurtado Avilés (corresponding author) study how software choices affect the analysis of earthquake catalogues.
+**How far away and how far back in time must we look for the parent of an earthquake?**
+*An exact index and a procedure to test limits in distance and time*
 
-**Starting on another computer?** See the [setup and handover guide for AI assistants and collaborators](README_FOR_IAS.md) in Spanish.
+José Manuel Villa Vargas, Eric Abraham Hurtado Avilés and Gabriel Hurtado Avilés (corresponding author)
 
-## Exact search and tests of distance and time limits
+[Manuscript and five supplements](paper/esi/README.md) · [Research archive on Zenodo](https://doi.org/10.5281/zenodo.25699670) · [Web observatory](https://gabrielhuav.github.io/Seismic_Data_Geosciences/) · [Retomar el proyecto en otra PC](README_FOR_IAS.md)
 
-**How far away and how far back in time must we look for the parent of an earthquake? An exact index and a procedure to test limits in distance and time**
+**Status on 27 December 2026.** The three authors approved the manuscript for submission to *Earth Science Informatics* as a Methodology article. Submission is pending. DOI [10.5281/zenodo.25699670](https://doi.org/10.5281/zenodo.25699670) identifies the research materials for this study. The manuscript has no journal DOI.
 
-Manuscript in preparation for *Earth Science Informatics* (Methodology). The authors are reviewing the text and results. The study compares unrestricted calculations with distance and time limits in five catalogues. It considers both a nearest neighbour and a probabilistic triggering model. A candidate parent is a model assignment. It does not establish physical causation or forecast an earthquake.
+## What changes when we limit the search?
 
-- [Exact parent search](research/exact_parent_search/README.md) contains the Python and JavaScript implementations, tests, protocol and recorded results. The [current proof](paper/esi/online_resource_1.md) clarifies the assumptions and analysis of rounding in the frozen text.
-- [Triggering limits](research/triggering_limits/README.md) compares complete and restricted space–time triggering models. The package includes results, tests and a procedure for evaluating limits on another catalogue.
-- [Reproduction instructions](research/exact_parent_search/REPEAT.md) explain how to restore the [catalogues](research-data/README.md), check the frozen inputs and separate new runs from the recorded results.
-- [Manuscript and supplements](paper/esi/README.md) provides the editable source, figures and build scripts. The [browser example](tests/expected_parents.py) can be checked against its [recorded results](tests/expected_parents.json) independently of a website deployment.
+An earthquake catalogue can contain millions of events. A program that looks for an earlier event to call the *parent* can save time by ignoring distant or older candidates. We tested what that choice changes in five catalogues. A parent is a statistical assignment. The link alone cannot establish physical causation or predict an earthquake.
+
+| Question | Result | Evidence |
+|---|---|---|
+| Can we find the nearest neighbour without a cutoff? | Under the stated rounding assumptions, the index returns the same parent as exhaustive search. One CPU thread processed 1.8 million events in 4.87 s in the reported benchmark. | [Proof](paper/esi/online_resource_1.md) · [Code and tests](research/exact_parent_search/README.md) · [Results](paper/esi/online_resource_4.md) |
+| How do limits affect the estimated share of background events in the ETAS model? | With the best of eight smoothed backgrounds, a 100 km limit changed the share by at most 1.2% relative to the complete fit. A 300-day limit raised it by 8.2% to 31.1%. | [Method and checks](research/triggering_limits/README.md) · [Complete results](paper/esi/online_resource_5.md) |
+
+The 300-day model scored worse on later events in all five catalogues. Simulations with known parents showed that persistent local activity could produce a similar loss even when triggering ended at 300 days. Test a proposed limit against both a complete calculation and simulations before interpreting it.
+
+## Explore Figure 3
+
+Select a map to open the same catalogue and filters used for the figure. The two links also work in the Word and PDF versions of the article.
+
+| [Worldwide · ComCat, 1980–2025](<https://gabrielhuav.github.io/Seismic_Data_Geosciences/index.html?workspace=large&lang=en>) | [Ridgecrest · GC2025, 4 July–31 December 2019, M ≥ 1.5](<https://gabrielhuav.github.io/Seismic_Data_Geosciences/index.html?workspace=large&catalogue=scsn-gc2025&from=2019-07-04&to=2019-12-31&mmin=1.5&unknown=0&area=35.3,-118.1,36.3,-117.1&lang=en>) |
+|---|---|
+| [![Worldwide distribution of ComCat earthquakes](paper/esi/figures/captures/observatory_world.png)](<https://gabrielhuav.github.io/Seismic_Data_Geosciences/index.html?workspace=large&lang=en>) | [![Ridgecrest sequence in southern California](paper/esi/figures/captures/observatory_ridgecrest.png)](<https://gabrielhuav.github.io/Seismic_Data_Geosciences/index.html?workspace=large&catalogue=scsn-gc2025&from=2019-07-04&to=2019-12-31&mmin=1.5&unknown=0&area=35.3,-118.1,36.3,-117.1&lang=en>) |
+
+The observatory filters rounded GeoNet magnitudes and depths. Both analyses use the original catalogue values, so records near a filter boundary can differ. The [17 reference cases](tests/expected_parents.json) for the parents and families example in Supplement 4 can be [checked locally](tests/expected_parents.py) independently of the live site.
+
+## Reproduce the study
+
+- **Read the archived results.** Open the [one-page guide](https://zenodo.org/records/25699670/files/00_Archive_guide.pdf?download=1) or [download the v1 ZIP](https://zenodo.org/records/25699670/files/earthquake_parent_search_25699670.zip?download=1) (19.7 MB). Extract it locally to browse all 2,510 files. The root README lists the external inputs and the checksums needed to restore them.
+- **Check the calculations.** Start with the [catalogue inputs](research-data/README.md), [software versions](research/requirements-article.txt) and [reproduction instructions](research/exact_parent_search/REPEAT.md). Keep both frozen protocols intact. The [ETAS guide](research/triggering_limits/README.md) distinguishes observed catalogues from simulated controls and explains the GPU requirements.
+- **Build the article.** The [editable sources and build instructions](paper/esi/README.md) use the recorded results. The generated Word and PDF files for this study stay in the local build directory.
+
+The archive ZIP has SHA-256 `b71b5d3d9c689ac9380ff2974bca52179e66e1912677b5f68025e4965f0ff5ab`. The study software uses the [MIT licence](LICENSE). The archive identifies the authors’ original protocols, figures and results under CC BY 4.0. Catalogue providers retain their own terms.
 
 ## Earlier observatory work
 
-The [web observatory](https://gabrielhuav.github.io/Seismic_Data_Geosciences/) lets readers filter and map catalogues, inspect records and compare earthquake families. For GeoNet, the browser filters compact data with rounded magnitudes and depths. The two studies above use the original catalogue values. The observatory does not estimate the probability of an earthquake or the damage it might cause.
+The observatory lets readers filter and map catalogues, inspect records and compare earthquake sequences. The [earlier manuscript](paper/manuscript/README.md) and its [R4 Word](paper/manuscript/out/Seismic_CG_manuscript_R4.docx) and [PDF](paper/manuscript/out/Seismic_CG_manuscript_R4.pdf) are historical material. The [earlier archive, DOI 10.5281/zenodo.24361244](https://doi.org/10.5281/zenodo.24361244), covers that study's data and scripts. The original [Word](outputs/paper/Seismic_CG_manuscript.docx) and [PDF](outputs/paper/Seismic_CG_manuscript.pdf) are preserved.
 
-The [earlier manuscript](paper/manuscript/README.md) and its [R4 Word](paper/manuscript/out/Seismic_CG_manuscript_R4.docx) and [PDF](paper/manuscript/out/Seismic_CG_manuscript_R4.pdf) are historical material. The [archive of that earlier work](https://doi.org/10.5281/zenodo.24361244) covers its data and scripts. The original [Word](outputs/paper/Seismic_CG_manuscript.docx) and [PDF](outputs/paper/Seismic_CG_manuscript.pdf) are preserved.
-
-The Pages workflow is manual. Pushing a commit leaves the deployed site unchanged. Deployment, archival deposits and editorial submissions require separate decisions. The MIT licence covers project software and documentation. Manuscripts, maps and catalogue data retain their respective terms.
-
+The Pages workflow is manual. Pushing a commit leaves the deployed site unchanged. Deployment, archival deposits and editorial submissions require separate decisions.
 
 ## Explorer and reproducibility
 

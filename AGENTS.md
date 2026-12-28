@@ -15,7 +15,7 @@ Bitácora al cerrar. Habla con Gabriel en español y sé breve.
   committers, coautores, trailers, firmas ni créditos automáticos de commits o PR.
   Autor y committer: Gabriel Hurtado <gabrielhurtadoaviles@gmail.com>.
   Conservar licencias, créditos humanos y la declaración académica veraz de asistencia de IA.
-- Autores decididos: José Manuel Villa Vargas primero; Eric Abraham Hurtado-Aviles segundo
+- Autores decididos: José Manuel Villa Vargas primero; Eric Abraham Hurtado Avilés segundo
   (Gabriel lo añadió el 24 dic 2026); Gabriel Hurtado Avilés tercero y de correspondencia.
   Preguntar antes de cambiar autores. No inventar roles ni aprobaciones.
 - Destino: Earth Science Informatics (Springer), artículo de método (tipo Methodology), vía

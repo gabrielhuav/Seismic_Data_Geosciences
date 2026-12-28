@@ -35,7 +35,7 @@ def main():
         print("no pictures")
         return
     with pymupdf.open(options.pdf) as document:
-        places = [(page, image) for page in document for image in sorted(page.get_image_info(xrefs=True), key=lambda one: one["bbox"][1])]
+        places = [(page, image) for page in document for image in sorted(page.get_image_info(xrefs=True), key=lambda one: (round(one["bbox"][1], 1), one["bbox"][0]))]
         if len(places) != len(sources):
             raise SystemExit(f"{options.pdf.name}: {len(places)} pictures in the PDF and {len(sources)} in the Word file")
         for (page, image), data in zip(places, sources):

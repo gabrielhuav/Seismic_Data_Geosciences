@@ -1,33 +1,41 @@
 # Article for Earth Science Informatics
 
-Title: *How far away and how far back in time must we look for the parent of an earthquake? An exact index and a procedure to test limits in distance and time*
+*How far away and how far back in time must we look for the parent of an earthquake? An exact index and a procedure to test limits in distance and time*
 
-| File | What it is |
-|---|---|
-| `manuscript.md` | the only source of the text, with the tables and captions; every measured number is written as `{{name}}` |
-| `values.json` | the values of those names, collected from the result files; never edited by hand |
-| `metadata.json`, `references.json` | title page and references |
-| `online_resource_1.md` | the proof that the search is exact |
-| `online_resource_4_text.md`, `online_resource_5_text.md` | text of the fourth online resource, and a section of the fifth; their tables come from the results |
-| `figures/` | the figures; `figures/captures/` holds the four captures of the web observatory, two maps and two charts |
-| `online_resource_2_note.md`, `online_resource_3_note.md` | what is printed before the text of each protocol |
-| `online_resource_4.md`, `online_resource_5.md` | made by the programs of `build/` from the results; not edited by hand |
-| `build/` | the programs that build everything |
+The authors approved the manuscript and all five supplementary documents for submission. As of 27 December 2026, the journal submission is pending. The [Zenodo record](https://doi.org/10.5281/zenodo.25699670) archives the two studies' protocols, software and results. See its [one-page guide](https://zenodo.org/records/25699670/files/00_Archive_guide.pdf?download=1) for the contents and external inputs.
 
-Online Resources 2 and 3 are the frozen protocols: `research/exact_parent_search/PROTOCOL.md` and `research/triggering_limits/PROTOCOL.md`. Online Resource 5
-is made from the results, with the section of `online_resource_5_text.md`.
+## Read the sources
 
-## Build
+| Document | Source | Purpose |
+|---|---|---|
+| Article | [Main text](manuscript.md) · [Metadata](metadata.json) · [References](references.json) | Main results, interpretation and declarations |
+| Online Resource 1 | [Proof](online_resource_1.md) | Exact nearest-neighbour search and rounding assumptions |
+| Online Resource 2 | [Editorial note](online_resource_2_note.md) · [Frozen protocol](../../research/exact_parent_search/PROTOCOL.md) | Design of the exact search study |
+| Online Resource 3 | [Editorial note](online_resource_3_note.md) · [Frozen protocol](../../research/triggering_limits/PROTOCOL.md) | Design of the triggering limits study |
+| Online Resource 4 | [Further results](online_resource_4.md) · [Editable text](online_resource_4_text.md) | Exact search, observatory example and use of language models |
+| Online Resource 5 | [Complete results](online_resource_5.md) · [Editable text](online_resource_5_text.md) | ETAS fits, simulated controls and sensitivity analyses |
 
+The build replaces `{{name}}` in the manuscript with numbers collected in [values.json](values.json). It assembles Online Resources 4 and 5 from their editable text and the result files. Edit the sources and regenerate the derived files. The [reference library](../references/README.md) preserves its earlier numbering.
+
+Only the post-freeze notes in Online Resources 2 and 3 have been abridged. The function `publication_protocol` in `build/build_docx.py` shortens two attributions per resource in memory and keeps the frozen text and the source files intact.
+
+In Fig. 3 of the article, the two maps link to the views used for the captures. Online Resource 4 includes the same links in the text. The file `build/observatory_links.py` places the two maps and the static charts as separate inline drawings. Word exports the map links to PDF. Keep the master image and check the panel boundaries after any change to its layout.
+
+## Build from the repository root
+
+Use a separate working copy with Python 3.10 and the [recorded dependencies](../../research/requirements-article.txt). The following commands check the 17 observatory cases and build the article and five supplements from the stored results and figures. They do not rerun the experiments.
+
+```powershell
+python -B -X utf8 tests/expected_parents.py --check
+python -B -X utf8 paper/esi/build/build_all.py --only values tables word
 ```
-python build/build_all.py            values, figures, tables, Word files and their PDF, in out/
-python build/build_all.py --draft    the same while some results are missing; their names stay in the text
-python build/place_floats.py --write moves figures and tables by whole paragraphs where that leaves less empty space; run it last
-python build/time_fits.py --model ../../research/triggering_limits      times of the complete fits; needs the graphics card and an idle computer
+
+On Windows with Microsoft Word installed, export the six PDFs after the Word build completes.
+
+```powershell
+python -B -X utf8 paper/esi/build/build_all.py --only pdf
 ```
 
-Online Resource 4 uses the checked cases in `../../tests/expected_parents.json`. To repeat all 17 cases and compare the source hashes, run `python -B -X utf8 tests/expected_parents.py --check` from the repository root. The default build reads this file directly. From this directory, `python -B -X utf8 build/build_all.py --only values tables word pdf` reuses the stored figures. Use `--only values tables word` on a computer without Microsoft Word.
+The local output directory is `paper/esi/out/`. The manuscript uses the filename stem `manuscript` and the supplements use `ESM_1` through `ESM_5`. Check every page, equation, caption, link and figure before use. A new export can have different file hashes. Keep the approved files separately.
 
-It needs Python with the versions of `../../research/requirements-article.txt`, and Microsoft Word on Windows for the PDF (every font inside; `sharpen_pdf.py` then restores the original pixels of the Word images without lossy compression, because Word reduces them to 200 dots per inch). No program here measures or fits anything
-except `time_fits.py`; the experiments are run in the two folders of `research/`, whose README files give the commands. A build stops if a value, a
-citation, a figure, a table or an equation of the text does not exist.
+The [build driver](build/build_all.py) also accepts `--only figures` to regenerate artwork from recorded data. Its default run includes figure generation and Word PDF export. Timing new fits is a separate GPU experiment. See the [exact search](../../research/exact_parent_search/REPEAT.md) and [triggering model](../../research/triggering_limits/README.md) instructions before starting a new run.

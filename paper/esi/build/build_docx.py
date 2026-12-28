@@ -29,13 +29,14 @@ from docx.shared import Mm, Pt, RGBColor
 from PIL import ImageFont
 
 import omml
+from observatory_links import map_figure
 from collect_values import name
 from model_values import commas
 
 HERE = pathlib.Path(__file__).resolve().parent.parent
 BODY, MONO = "Times New Roman", "Courier New"
 TEXT_WIDTH = 170                                                                       # mm: A4 with margins of 20 mm
-INLINE = re.compile(r"(\$[^$]+\$|\^[a-z]\^|`[^`]+`|\*\*[^*]+\*\*|\*[^*]+\*|\[@[^\]]+\]|(?<!\w)@[A-Za-z][\w:-]*\w(?:/[a-z])?|https?://[^\s)]+[^\s).,;:])")
+INLINE = re.compile(r"(\$[^$]+\$|\^[a-z]\^|`[^`]+`|\*\*[^*]+\*\*|\*[^*]+\*|\[@[^\]]+\]|\[[^\]\n]+\]\(https?://[^\s)]+\)|(?<!\w)@[A-Za-z][\w:-]*\w(?:/[a-z])?|https?://[^\s)]+[^\s).,;:])")
 
 
 # ------------------------------------------------------------------ width of the columns of a table
@@ -142,9 +143,11 @@ def child(parent, tag, **attributes):
     return element
 
 
-def add_link(p, address, size=10, bold=None):
-    """Keep the printed address and attach a native link in the editable file."""
-    run = p.add_run(address)
+def add_link(p, address, size=10, bold=None, label=None):
+    """Attach a native link to a label or to the printed address."""
+    run = p.add_run(label or address)
+    if label:
+        run.underline = True
     set_font(run, size=size, bold=bold)
     rid = p.part.relate_to(address, RT.HYPERLINK, is_external=True)
     child(p._p, "w:hyperlink", r_id=rid).append(run._r)
@@ -247,6 +250,9 @@ class Builder:
                         set_font(p.add_run(piece), size=size, bold=True if strong else bold, italic=None if strong else True)
             elif part.startswith("[@"):
                 set_font(p.add_run(self.cite(part)), size=size, bold=bold)
+            elif part[0] == "[" and "](http" in part:
+                label, address = part[1:-1].split("](", 1)
+                add_link(p, address, size=size, bold=bold, label=label)
             elif part[0] == "@":
                 set_font(p.add_run(self.mention(part[1:])), size=size, bold=bold)
             elif part.startswith(("https://", "http://")):
@@ -310,6 +316,9 @@ class Builder:
         p = self.paragraph(align=WD_ALIGN_PARAGRAPH.CENTER, keep=True, after=4, spacing=1.0)
         if self.draft and not path.exists():
             p.add_run(f"[{file}]")
+        elif key == "fig:observatory":
+            lower = self.paragraph(align=WD_ALIGN_PARAGRAPH.CENTER, keep=True, after=4, spacing=1.0)
+            map_figure(p, lower, path, min(width, TEXT_WIDTH), self.metadata["alternative_texts"][key])
         else:
             p.add_run().add_picture(str(path), width=Mm(min(width, TEXT_WIDTH)))
             properties = p._p.find(".//" + qn("wp:docPr"))
@@ -406,7 +415,13 @@ class Builder:
         for author in meta["authors"]:
             p = self.paragraph(after=2, spacing=1.15)
             set_font(p.add_run(author["name"]), bold=True)
-            set_font(p.add_run("".join(f"\n{line}" for line in author["lines"])))
+            for line in author["lines"]:
+                prefix, marker, identifier = line.partition("ORCID ")
+                set_font(p.add_run("\n" + prefix + marker))
+                if marker:
+                    if not re.fullmatch(r"\d{4}-\d{4}-\d{4}-\d{3}[\dX]", identifier):
+                        raise ValueError(f"Invalid ORCID for {author['name']}")
+                    add_link(p, f"https://orcid.org/{identifier}", label=identifier)
         core = self.document.core_properties
         core.title, core.author = meta["title"], "; ".join(a["name"] for a in meta["authors"])
         core.last_modified_by, core.comments, core.keywords = meta["authors"][-1]["name"], "", ", ".join(meta["keywords"])
@@ -425,6 +440,8 @@ class Builder:
                     raise SystemExit(f"too many levels of headings: {line}")
                 section = line.lstrip("# ") if level == 1 else section
                 heading = self.document.add_heading(level=level)
+                if not self.resource and line == "# Supplementary Information":
+                    heading.paragraph_format.page_break_before = True  # Keep the five resource descriptions together.
                 self.inline(heading, line.lstrip("# "), {1: 12, 2: 11, 3: 10}[level], bold=True)
                 k += 1
                 if section == "Keywords":
@@ -485,7 +502,9 @@ class Builder:
                     k += 1
                 text = " ".join(block)
                 following = next((n for n in self.lines[k:] if n.strip()), "")
-                self.paragraph(text, keep=following.startswith("$$"))                         # an equation stays with the text that introduces it
+                p = self.paragraph(text, keep=following.startswith("$$"))                     # keep introductory text with its equation
+                if section == "Use of language models":
+                    p.paragraph_format.keep_together = True
                 self.words[section] = self.words.get(section, 0) + len(re.sub(r"\$[^$]+\$", "x", text).split())
         if self.bibliography.used:
             self.document.add_heading("References", level=1)
@@ -493,6 +512,9 @@ class Builder:
             p = self.paragraph(spacing=1.15, after=3)
             p.paragraph_format.left_indent, p.paragraph_format.first_line_indent = Mm(7), Mm(-7)
             self.inline_reference(p, self.bibliography.entry(key))
+        unresolved = re.findall(r"@(?:tbl|fig|eq):[\w-]+", self.document._element.xml)
+        if unresolved:
+            raise SystemExit(f"unresolved cross-references in Word output: {sorted(set(unresolved))}")
         self.document.save(path)
         return self.words
 
@@ -550,6 +572,36 @@ def with_values(source, path, draft):
     return re.sub(r"\{\{([^{}]+)\}\}", lambda found: str(values.get(name(found[1]), f"[{found[1]}]")), source)
 
 
+def publication_protocol(source, number):
+    """Condense four tool attributions only in the post-freeze logs of the publication copies."""
+    if number == "2":
+        heading = "## 10. Changes after freezing"
+        edits = (
+            ("Two other language models (OpenAI GPT and Google Gemini) read the programs at the request of the authors and ran their own tests.",
+             "OpenAI GPT and Google Gemini independently tested the code."),
+            ("OpenAI GPT read a draft of the article at the request of the authors.",
+             "OpenAI GPT reviewed the draft."),
+        )
+    elif number == "3":
+        heading = "## 9. Changes after the freeze"
+        edits = (
+            ("Two other language models (OpenAI GPT and Google Gemini) read the programs at the request of the authors.",
+             "OpenAI GPT and Google Gemini reviewed the code."),
+            ("OpenAI GPT and Google Gemini read a draft of the article, as reviewers would, at the request of the authors.",
+             "OpenAI GPT and Google Gemini reviewed the draft."),
+        )
+    else:
+        return source
+    frozen, marker, notes = source.partition("\n" + heading + "\n")
+    if not marker or source.count(marker) != 1:
+        raise ValueError(f"Cannot identify post-freeze notes for Online Resource {number}")
+    for original, shorter in edits:
+        if notes.count(original) != 1:
+            raise ValueError(f"Check the post-freeze attribution in Online Resource {number}: {original}")
+        notes = notes.replace(original, shorter)
+    return frozen + marker + notes
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", type=pathlib.Path, required=True)
@@ -561,6 +613,7 @@ def main():
     metadata = json.loads((HERE / "metadata.json").read_text(encoding="utf-8"))
     source = (HERE / options.source).read_text(encoding="utf-8")
     if options.resource:
+        source = publication_protocol(source, options.resource.split()[0])
         note = commas(with_values(options.note.read_text(encoding="utf-8"), HERE / "values.json", options.draft)) if options.note else ""
         source = f"Resource: {options.resource}\n{note}\n" + re.sub(r"^#(#+ )", r"\1", re.sub(r"\A# .*\n", "", source), flags=re.M)
     else:

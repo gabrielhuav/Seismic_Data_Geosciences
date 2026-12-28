@@ -1,23 +1,24 @@
-"""Added after the freeze: the procedure of the article, all its steps, for any catalogue and any limit.
+"""Added after the freeze. Test a time limit, a distance limit, or both, on a catalogue.
 
-    python judge_limit.py catalogue.csv --days 300 [--km 100 | --lengths 100] [--magnitude 2.5] [--deepest 70] [--draws 3] [--out report.json]
+    python judge_limit.py catalogue.csv [--days 300] [--km 100 | --lengths 2.5] [--magnitude 2.5] [--deepest 70] [--draws 3] [--out report.json]
 
 The first line of the file names its columns, among them time (ISO 8601, UTC), latitude, longitude and magnitude; the files that the ComCat and GeoNet services give
 can be read as they come. The name of a prepared catalogue, such as ssn-m45, can stand in place of the file. ``--lengths`` is a number of rupture lengths of the
-earlier event. Without ``--magnitude`` the events from the most frequent magnitude plus 0.2 on are used.
+earlier event. Only 2.5 lengths has a minimum of 1 km. Without --magnitude the events from the most frequent magnitude plus 0.2 on are used.
 
 1. The background that predicts best is chosen among the eight of the study, by the events between 50 and 70 % of the time.
 2. The model is fitted with all the pairs.
 3. It is fitted with the limit, with an integral that ends where the pairs end (matched) and with the whole integral.
 4. The background share and the most probable origins are compared, also with the other seven backgrounds.
 5. The complete law and the one that ends are fitted to the first 70 % of the time and compared on the later events.
-6. Catalogues are drawn from both fits and go through the same steps: there the true share is known, and so is the law.
+6. Catalogues drawn from the complete and matched fits repeat steps 1 to 5. The true share and law are known. Use --draws 0 to skip this step.
 
-A few minutes for some tens of thousands of events. It needs the graphics card, as the rest of this folder. The numbers say what the limit does to this model on
+Like the other programs in this folder this one needs an NVIDIA graphics card. The numbers say what the limit does to this model on
 this catalogue. A rejected limit is no proof that triggering goes on: small places that stay active for years have the same effect."""
 import argparse
+from contextlib import closing
 import csv
-import json
+from dataclasses import dataclass
 import pathlib
 import sys
 import time
@@ -29,10 +30,36 @@ sys.path[:0] = [str(PACKAGE / "experiments"), str(PACKAGE / "added")]
 import common                                                                 # noqa: E402
 import run                                                                    # noqa: E402
 from later_blocks import BLOCKS, error                                        # noqa: E402
+from model import RADIUS_KM, _moved                                           # noqa: E402
 
 COLUMNS = {"time": ("time", "origintime", "datetime"), "latitude": ("latitude", "lat"), "longitude": ("longitude", "lon"), "magnitude": ("magnitude", "mag"),
            "depth": ("depth", "depth_km"), "kind": ("type", "eventtype", "event_type")}
 NEEDED = ("time", "latitude", "longitude", "magnitude")
+SMOOTHINGS = tuple(name for name, spec in common.SMOOTHINGS.items() if spec)
+LIMITED = ("matched", "whole integral")
+REJECT, PREFER, UNDECIDED = "reject the limit", "prefer the limit", "do not decide"
+
+
+@dataclass(frozen=True)
+class Rule:
+    """One rule for fitting, scoring, drawing offspring and refitting synthetic catalogues."""
+    days: float = np.inf
+    km: float | None = None
+    lengths: float | None = None
+
+    def __call__(self, events):
+        if self.lengths is None:
+            reach = np.inf if self.km is None else float(common.chord2(self.km))
+        else:
+            reach = common.lengths(events, self.lengths)
+            if self.lengths == 2.5:  # common.limits, "2.5 lengths, matched"
+                reach = np.maximum(reach, float(common.chord2(1)))
+        return common.Limit(reach, self.days, True)
+
+    def __str__(self):
+        parts = [(self.days, "days"), (self.km, "km"), (self.lengths, "rupture lengths")]
+        words = [f"{value:g} {unit}" for value, unit in parts if value is not None and np.isfinite(value)]
+        return " and ".join(words) + (", at least 1 km" if self.lengths == 2.5 else "")
 
 
 def read(path, deepest):
@@ -40,20 +67,26 @@ def read(path, deepest):
     that are no earthquakes are left out."""
     with open(path, newline="", encoding="utf-8-sig") as file:
         lines = csv.reader(file)
-        head = [name.strip().lower() for name in next(lines)]
+        head = [name.strip().lower() for name in next(lines, [])]
         place = {what: next((head.index(name) for name in names if name in head), None) for what, names in COLUMNS.items()}
         absent = [what for what in (*NEEDED, *["depth"] * (deepest is not None)) if place[what] is None]
         if absent:
             raise SystemExit(f"{path} has no column for {', '.join(absent)}; its columns are {', '.join(head)}")
         rows = []
         for number, line in enumerate(lines, 2):
-            if not line or not line[place["magnitude"]].strip() or place["kind"] is not None and line[place["kind"]].strip().lower() not in ("", "earthquake", "eq"):
-                continue
             try:
+                if not line or not line[place["magnitude"]].strip():
+                    continue
+                if place["kind"] is not None and line[place["kind"]].strip().lower() not in ("", "earthquake", "eq"):
+                    continue
                 when = np.datetime64(line[place["time"]].strip().replace(" ", "T").removesuffix("Z").removesuffix("+00:00"), "us").astype(np.int64)
                 latitude, longitude, magnitude = (float(line[place[what]]) for what in ("latitude", "longitude", "magnitude"))
+                if not np.isfinite(magnitude):
+                    continue
+                if when == np.iinfo(np.int64).min or not np.isfinite([latitude, longitude]).all() or abs(latitude) > 90:
+                    raise ValueError("invalid time or location")
                 depth = float(line[place["depth"]] or "nan") if deepest is not None else 0.0
-            except ValueError as reason:
+            except (IndexError, ValueError) as reason:
                 raise SystemExit(f"{path}, line {number}: {reason}")
             if not depth > (np.inf if deepest is None else deepest):            # an event without a depth stays
                 rows.append((when, latitude, longitude, magnitude))
@@ -75,68 +108,217 @@ def prepared(t, latitude, longitude, magnitude, floor):
     return common.catalogue(*(x[~again] for x in (t, latitude, longitude, magnitude))), int(again.sum())
 
 
-def on_later_events(plain, smoothing, limit):
-    """Step 5: the gain of the law that ends over the complete one, with its error, as they stand and scaled to the number of events that occurred."""
-    early = common.smoothed(run.until(plain, 0.7 * plain.span), smoothing)
-    day = plain.day[len(early.m):]
-    blocks = np.array_split(np.arange(len(day)), BLOCKS)                        # consecutive blocks with the same number of events
-    edges = np.array([early.span] + [(day[a[-1]] + day[b[0]]) / 2 for a, b in zip(blocks, blocks[1:])] + [plain.span])
-    card, both, here = common.on_card(early), run.with_later(plain, early), limit(early)
-    whole = common.fit(card, early)
-    card.keep(here.reach2, here.longest)
-    ended = common.fit(card, early, here, whole)
-    (usual, usual_count), (log, count) = run.score(both, plain, early, whole, run.NONE, edges), run.score(both, plain, early, ended, limit(plain), edges)
-    card.close(), both.close()
-    gains = np.array([(log - usual)[block].sum() for block in blocks]) - (count - usual_count)
-    scaled = log - usual - np.log(count.sum() / usual_count.sum())
-    placed = np.array([scaled[block].sum() for block in blocks])
-    return {"later_events": len(day), "expected_by_the_complete_law": float(usual_count.sum()), "expected_by_the_law_that_ends": float(count.sum()),
-            "gain": float(gains.sum()), "error": error(gains), "gain_scaled": float(placed.sum()), "error_scaled": error(placed),
-            "sound": run.sound(run.parts(whole)) and run.sound(run.parts(ended))}
+def diagnostics(result):
+    """The same convergence and boundary criteria as run.sound. Keep unsuccessful fits for inspection."""
+    row = run.parts(result)
+    row["sound"] = bool(run.sound(row) and np.isfinite([row["log_likelihood"], row["background_share"], *result["law"]]).all())
+    return row
 
 
-def judged(plain, limit, others):
-    """Steps 1 to 5. Returns the numbers, and the events with the chosen background, the complete fit and the one with the limit, for step 6."""
-    best = run.by_later_events(plain)[0]
-    body, sources = {"background": best, "fits": {}}, None
-    for smoothing in (best, *(key for key in run.SMOOTHINGS if others and key != best)):
-        events = common.smoothed(plain, smoothing)
-        card = common.on_card(events)
-        whole = common.fit(card, events)
-        ended, matched = run.cut(card, events, limit(events), whole)
-        body["fits"][smoothing] = {"complete": run.parts(whole), "matched": matched, "whole integral": run.cut(card, events, limit(events)._replace(match=False), whole)[1]}
-        card.close()
-        sources = sources or (events, whole, ended)
-    return {**body, "later": on_later_events(plain, best, limit)}, sources
+def choose(plain):
+    """Step 1, as in run.by_later_events. Keep all eight diagnostics even if none can be chosen."""
+    first, seen = run.until(plain, 0.5 * plain.span), run.until(plain, 0.7 * plain.span)
+    rows = {}
+    for smoothing in SMOOTHINGS:
+        early = common.smoothed(first, smoothing)
+        with closing(common.on_card(early)) as card:
+            result = common.fit(card, early)
+        row = rows[smoothing] = diagnostics(result)
+        if row["sound"]:
+            with closing(run.with_later(seen, early)) as both:
+                log, count = run.score(both, seen, early, result, run.NONE, (early.span, seen.span))
+            score = float(log.sum() - count.sum())
+            if np.isfinite(score):
+                row.update(first_events=len(early.m), later_events=len(log), later_expected=float(count.sum()), later_log_likelihood=score)
+    eligible = [name for name, row in rows.items() if "later_log_likelihood" in row]
+    return max(eligible, key=lambda name: rows[name]["later_log_likelihood"], default=None), rows
 
 
 def verdict(gain, error_of_it):
-    """The rule of the article; it says nothing about two laws that are practically the same."""
-    return "do not tell the two laws apart" if abs(gain) < 0.5 else "reject the limit" if gain < -2 * error_of_it else "prefer the limit" if gain > 2 * error_of_it else "do not decide"
+    """Apply the strict two-dispersion rule to unrounded numbers. None has no place in a verdict count."""
+    if not np.isfinite([gain, error_of_it]).all() or error_of_it < 0:
+        return None
+    return REJECT if gain < -2 * error_of_it else PREFER if gain > 2 * error_of_it else UNDECIDED
+
+
+def invalid(reason, **details):
+    return {**details, "sound": False, "reason": reason, "verdict": None, "verdict_scaled": None, "verdict_F": None}
+
+
+def on_later_events(plain, smoothing, limit):
+    """Step 5. Use ordinary likelihood blocks and, separately, the retrospective per-event score S."""
+    early = common.smoothed(run.until(plain, 0.7 * plain.span), smoothing)
+    day = plain.day[len(early.m):]
+    if len(day) < BLOCKS:
+        return invalid(f"fewer than {BLOCKS} later events", later_events=len(day))
+    blocks = np.array_split(np.arange(len(day)), BLOCKS)
+    edges = np.array([early.span] + [(day[a[-1]] + day[b[0]]) / 2 for a, b in zip(blocks, blocks[1:])] + [plain.span])
+    here = limit(early)
+    with closing(common.on_card(early)) as card:
+        whole = common.fit(card, early)
+        fits = {"complete": diagnostics(whole)}
+        if not fits["complete"]["sound"]:
+            return invalid("invalid early complete fit", later_events=len(day), fits=fits)
+        card.keep(here.reach2, here.longest)
+        ended = common.fit(card, early, here, whole)
+        fits["matched"] = diagnostics(ended)
+        if not fits["matched"]["sound"]:
+            return invalid("invalid early matched fit", later_events=len(day), fits=fits)
+    with closing(run.with_later(plain, early)) as both:
+        usual, usual_count = run.score(both, plain, early, whole, run.NONE, edges)
+        log, count = run.score(both, plain, early, ended, limit(plain), edges)
+    if not all(np.isfinite(v).all() for v in (usual, usual_count, log, count)) or min(count.sum(), usual_count.sum()) <= 0:
+        return invalid("invalid later rate or expectation", later_events=len(day), fits=fits)
+    gains = np.array([(log - usual)[block].sum() for block in blocks]) - (count - usual_count)
+    scaled = log - usual - np.log(count.sum() / usual_count.sum())
+    placed = np.array([scaled[block].sum() for block in blocks])
+    gain, spread, gain_s, spread_s = float(gains.sum()), error(gains), float(placed.sum()), error(placed)
+    # Keep the two block integrals so that the rescaled likelihood can be checked later.
+    integrated = placed - len(day) * (count / count.sum() - usual_count / usual_count.sum())
+    gain_f, spread_f = float(integrated.sum()), error(integrated)
+    if not np.isfinite([gain, spread, gain_s, spread_s, gain_f, spread_f]).all():
+        return invalid("invalid block totals or dispersions", later_events=len(day), fits=fits)
+    if not np.isclose(gain_s, gain_f, rtol=1e-12, atol=1e-8):
+        return invalid("rescaled totals differ", later_events=len(day), fits=fits)
+    return {"later_events": len(day), "expected_by_the_complete_law": float(usual_count.sum()), "expected_by_the_law_that_ends": float(count.sum()),
+            "gain": gain, "error": spread, "verdict": verdict(gain, spread), "gain_by_block": gains.tolist(),
+            "gain_scaled": gain_s, "error_scaled": spread_s, "verdict_scaled": verdict(gain_s, spread_s),
+            "expected_complete_by_block": usual_count.tolist(), "expected_limited_by_block": count.tolist(),
+            "gain_F": gain_f, "error_F": spread_f, "verdict_F": verdict(gain_f, spread_f),
+            "retrospective_F_by_block": integrated.tolist(), "retrospective_S_by_block": placed.tolist(), "fits": fits, "sound": True}
+
+
+def fitted(events, limit, parent):
+    """Steps 2 to 4 for one smoothing. Never interpret a comparison with an invalid fit."""
+    with closing(common.on_card(events)) as card:
+        whole = common.fit(card, events)
+        rows = {"complete": diagnostics(whole)}
+        if not rows["complete"]["sound"]:
+            return rows, None
+        sources = {"complete": whole}
+        here = limit(events)
+        for label in LIMITED:
+            end = here._replace(match=label == "matched")
+            card.keep(end.reach2, end.longest)
+            result = common.fit(card, events, end, whole)
+            row = rows[label] = diagnostics(result)
+            if label == "whole integral":
+                row["log_likelihood"] = None
+            if row["sound"]:
+                row.update(run.compared(events, end, result, whole, card))
+                sources[label] = result
+        if parent is not None:
+            truth = float((parent < 0).mean())
+            for label, result in sources.items():
+                rows[label].update(error_percent=100 * (rows[label]["background_share"] / truth - 1),
+                                   right_origin=float((result["origin"] == parent).mean()))
+    generators = (events, whole, sources["matched"]) if "matched" in sources else None
+    return rows, generators
+
+
+def judged(plain, limit, parent=None):
+    """Run the same steps 1 to 5 for input and simulated data. Only the chosen fits can generate draws."""
+    body = {"background": None, "choice": {}, "fits": {}}
+    first, seen = (len(run.until(plain, frac * plain.span).m) for frac in (0.5, 0.7))
+    if first <= max(common.SMOOTHINGS[name][0] for name in SMOOTHINGS) or seen == first:
+        return {**body, "later": invalid("too few events to choose the smoothing")}, None
+    if 0.7 * plain.span <= limit.days < np.inf:
+        return {**body, "later": invalid("time limit outside the fitting interval")}, None
+    best, body["choice"] = choose(plain)
+    if best is None:
+        return {**body, "later": invalid("no valid smoothing on the first half")}, None
+    body["background"] = best
+    for smoothing in (best, *(key for key in SMOOTHINGS if key != best)):
+        rows, fits = fitted(common.smoothed(plain, smoothing), limit, parent)
+        body["fits"][smoothing] = rows
+        if smoothing == best:
+            sources = fits
+    body["later"] = on_later_events(plain, best, limit) if sources else invalid("invalid selected complete or matched fit")
+    return body, sources
+
+
+def simulate_lengths(events, result, seed, limit, most=4):
+    """Adapt model.simulate to variable radii without changing the sealed generator.
+
+    Each generation has its own source magnitudes. Use its radii both in the
+    offspring mean and in the conditional spatial distribution of each child.
+    The same seed and a constant radius reproduce model.simulate.
+    """
+    rng = np.random.default_rng(seed)
+    law, share, least = result["law"], result["share"], events.magnitude.min()
+    _, _, c, p, D, g, q = law
+    count = rng.poisson(share.sum())
+    centre = rng.choice(len(share), count, p=share / share.sum())
+    offset = rng.standard_normal((count, 2)) * events.width[centre, None]
+    place = _moved(events.place[centre], np.hypot(*offset.T), np.arctan2(offset[:, 1], offset[:, 0]))
+    day, magnitude = rng.random(count) * events.span, rng.choice(events.magnitude, count)
+    parts, base, at = [(day, place, magnitude, np.full(count, -1))], 0, count
+    while len(day):
+        left = events.span - day
+        # common.lengths uses only the absolute parent magnitudes in this generation.
+        end = limit(events._replace(magnitude=magnitude))
+        children = rng.poisson(common.expected(law, magnitude - least, left, end))
+        if at + children.sum() > most * len(share):
+            raise RuntimeError(f"more than {most} times the events of the original catalogue")
+        who = np.repeat(np.arange(len(day)), children)
+        x = np.minimum(left[who], end.longest) / c
+        u = rng.random(len(who))
+        lag = c * (np.expm1(u * np.log1p(x)) if abs(p - 1) < 1e-6 else np.expm1(np.log1p(u * np.expm1((1 - p) * np.log1p(x))) / (1 - p)))
+        s2 = (D * np.exp(g * (magnitude[who] - least))) ** 2
+        reach2 = np.broadcast_to(end.reach2, magnitude.shape)[who]
+        inside = -np.expm1(-q * np.log1p(reach2 / s2))
+        r = np.sqrt(np.minimum(s2 * np.expm1(-np.log1p(-rng.random(len(who)) * inside) / q), reach2))
+        place = _moved(place[who], 2 * RADIUS_KM * np.arcsin(r / (2 * RADIUS_KM)), 2 * np.pi * rng.random(len(who)))
+        day, magnitude = day[who] + lag, rng.choice(events.magnitude, len(who))
+        parts.append((day, place, magnitude, who + base))
+        base, at = at, at + len(who)
+    day, place, magnitude, parent = (np.concatenate(x) for x in zip(*parts))
+    order = np.argsort(day, kind="stable")
+    rank = np.empty(len(order), np.int64)
+    rank[order] = np.arange(len(order))
+    parent = np.where(parent >= 0, rank[parent], -1)[order]
+    latitude, longitude = np.degrees(np.arcsin(place[:, 2] / RADIUS_KM)), np.degrees(np.arctan2(place[:, 1], place[:, 0]))
+    return np.rint(day[order] * 86_400e6).astype(np.int64), latitude[order], longitude[order], magnitude[order], parent
 
 
 def drawn(sources, limit, draws, seed):
-    """Step 6: catalogues drawn from the complete law and, if the reach of the limit is the same for every event, from the law that ends. A sequence that does not die out gives
-    no catalogue."""
+    """Step 6. Each requested draw has a record, even if simulation or a fit failed."""
     (events, whole, ended), rows = sources, {}
-    kinds = {"the law has no end": (whole, run.NONE)}
-    if np.ndim(limit(events).reach2) == 0:
-        kinds["the law ends at the limit"] = ended, limit(events)
+    kinds = {"the law has no end": (whole, run.NONE), "the law ends at the limit": (ended, limit(events))}
     for number, (kind, (source, end)) in enumerate(kinds.items()):
         rows[kind] = []
         for draw in range(1, draws + 1):
+            keys = [seed, number, draw]
+            row = {"seed": keys}
+            rows[kind].append(row)
             try:
-                t, latitude, longitude, magnitude, parent = run.simulate(events, source, [seed, number, draw], min(end.reach2, run.WHOLE), end.longest)
+                if np.ndim(end.reach2):
+                    sample = simulate_lengths(events, source, keys, limit)
+                else:
+                    sample = run.simulate(events, source, keys, min(end.reach2, run.WHOLE), end.longest)
             except RuntimeError as reason:
+                row["failed"] = str(reason)
                 run.say(f"no catalogue, {kind}:", draw, "of", draws, reason)
                 continue
-            body = judged(common.catalogue(t, latitude, longitude, magnitude), limit, False)[0]
-            fits, truth = body["fits"][body["background"]], float((parent < 0).mean())
-            rows[kind].append({"events": len(t), "true_background_share": truth, "background": body["background"], "later": body["later"],
-                               **{f"error_percent, {label}": 100 * (fits[label]["background_share"] / truth - 1) for label in ("complete", "matched", "whole integral")},
-                               **{f"change_percent, {label}": fits[label]["change_percent"] for label in ("matched", "whole integral")}})
+            *columns, parent = sample
+            if len(parent) < 2:
+                row["failed"] = "fewer than two simulated events"
+                continue
+            synthesis, _ = judged(common.catalogue(*columns), limit, parent)
+            row.update(synthesis, events=len(parent), true_background_share=float((parent < 0).mean()),
+                       sample_sha256=common.digest(*sample))
             run.say(f"drawn, {kind}:", draw, "of", draws)
     return rows
+
+
+def summary(rows):
+    """Count only comparisons with valid fits. Use the same rule as in the observed catalogue."""
+    valid = [row["later"] for row in rows if row.get("later", {}).get("sound")]
+    out = {"requested": len(rows), "failed_draws": sum("failed" in row for row in rows),
+           "valid_comparisons": len(valid), "excluded": len(rows) - len(valid)}
+    for field in ("verdict", "verdict_scaled", "verdict_F"):
+        out[field] = {decision: sum(row[field] == decision for row in valid) for decision in (REJECT, PREFER, UNDECIDED)}
+    return out
 
 
 def signed(x, digits=1):
@@ -145,90 +327,137 @@ def signed(x, digits=1):
 
 
 def span(values):
+    if not values:
+        return "no valid fits"
     return f"{signed(min(values))} to {signed(max(values))} %" if len(values) > 1 else f"{signed(values[0])} %"
 
 
 def difference(gain, error_of_it):
-    digits = 0 if abs(gain) >= 10 else 2
-    return f"{signed(gain, digits)} \u00b1 {error_of_it:.{digits}f}, they {verdict(gain, error_of_it)}"
+    return f"{gain:+.6g} ± {error_of_it:.6g}, they {verdict(gain, error_of_it)}"
 
 
 def tell(body):
-    """Steps 1 to 5 in words."""
-    best, later = body["fits"][body["background"]], body["later"]
-    lines = [f"{body['events']:,} events from magnitude {body['smallest_magnitude']:g} on, in {body['years']:.1f} years ({body['left_out']:,} more were left out, with exactly the epicentre of another one); limit: {body['limit']}",
-             f"1  background that predicts best: {body['background']}",
-             f"2  complete fit: background share {100 * best['complete']['background_share']:.1f} %, p = {best['complete']['law']['p']:.2f}, alpha = {best['complete']['law']['alpha']:.2f}"]
-    for label in ("matched", "whole integral"):
-        row = best[label]
-        lines.append(f"3  limit, {label}: background share {100 * row['background_share']:.1f} %, a change of {signed(row['change_percent'])} % (predicted {signed(row['predicted_change_percent'])} %); "
-                     f"{100 * row['same_origin']:.1f} % of the events keep their most probable origin")
-    lines.append("4  the same change with the eight backgrounds: " + "; ".join(f"{label}, {span([fits[label]['change_percent'] for fits in body['fits'].values()])}" for label in ("matched", "whole integral")))
-    lines.append(f"5  {later['later_events']:,} later events, {later['expected_by_the_complete_law']:,.0f} expected by the complete law: gain of the law that ends "
-                 f"{difference(later['gain'], later['error'])}; scaled to the number that occurred {difference(later['gain_scaled'], later['error_scaled'])}")
-    if not all(run.sound(fits[label]) for fits in body["fits"].values() for label in fits) or not later["sound"]:
-        lines.append("   Some fit did not converge or touched the edge of the range of a constant: see \"converged\" and \"at_the_edge_of_the_box\" in the file of --out")
+    """Steps 1 to 5 in words. Never turn invalid fits into a reported effect or verdict."""
+    best, later = body["fits"].get(body["background"], {}), body["later"]
+    lines = [f"{body['events']:,} events from magnitude {body['smallest_magnitude']:g} on, in {body['years']:.1f} years "
+             f"({body['left_out']:,} repeated epicentres left out). Limit of {body['limit']}",
+             f"1  chosen background {body['background']}"]
+    if best:
+        full = best["complete"]
+        if full["sound"]:
+            lines.append(f"2  complete fit, background share {100 * full['background_share']:.1f} %, "
+                         f"p = {full['law']['p']:.2f}, alpha = {full['law']['alpha']:.2f}")
+        else:
+            lines.append("2  invalid complete fit")
+        for label in LIMITED:
+            row = best.get(label)
+            if row and row["sound"]:
+                lines.append(f"3  limit, {label}, background share {100 * row['background_share']:.1f} %, a change of {signed(row['change_percent'])} % "
+                             f"(predicted {signed(row['predicted_change_percent'])} %). {100 * row['same_origin']:.1f} % keep their most probable origin")
+            else:
+                lines.append(f"3  {label}, invalid or unavailable")
+        for label in LIMITED:
+            values = [fits[label]["change_percent"] for fits in body["fits"].values() if fits.get(label, {}).get("sound")]
+            lines.append(f"4  {label}, change across {len(values)} of {len(SMOOTHINGS)} valid comparisons, {span(values)}")
+    if later["sound"]:
+        lines.append(f"5  {later['later_events']:,} later events, {later['expected_by_the_complete_law']:,.0f} expected by the complete law. "
+                     f"Gain of the law that ends {difference(later['gain'], later['error'])}. "
+                     f"Retrospective per-event score S {difference(later['gain_scaled'], later['error_scaled'])}. "
+                     f"Rescaled block likelihood F {difference(later['gain_F'], later['error_F'])}")
+    else:
+        lines.append(f"5  no verdict ({later['reason']})")
     return "\n".join(lines)
 
 
 def tell_synthetic(synthetic):
-    """Step 6 in words."""
+    """Step 6 in words. Share errors require valid full-period fits, verdicts also require valid early fits."""
     lines = []
-    for kind, rows in ((kind, rows) for kind, rows in synthetic.items() if rows):
-        no = sum(row["later"]["gain"] < -2 * row["later"]["error"] for row in rows)
-        lines.append(f"6  {len(rows)} synthetic {'catalogue' if len(rows) == 1 else 'catalogues'} in which {kind}: error of the share {span([row['error_percent, complete'] for row in rows])} without the limit, "
-                     f"{span([row['error_percent, matched'] for row in rows])} with it (matched); the later events reject the limit, which is {'false' if 'no end' in kind else 'true'} there, in {no}")
+    for kind, rows in synthetic.items():
+        counts = summary(rows)
+        lines.append(f"6  {kind}, requested draws {counts['requested']}, {counts['failed_draws']} failed, "
+                     f"{counts['excluded']} excluded in total. Valid comparisons {counts['valid_comparisons']}, "
+                     f"rejections {counts['verdict'][REJECT]}, retrospective S rejections {counts['verdict_scaled'][REJECT]}, "
+                     f"retrospective F rejections {counts['verdict_F'][REJECT]}")
+        for label in ("complete", *LIMITED):
+            fits = [row["fits"][row["background"]].get(label, {}) for row in rows if row.get("background")]
+            errors = [fit["error_percent"] for fit in fits if fit.get("sound")]
+            lines.append(f"   {label}, valid fits {len(errors)}, share error {span(errors)}")
     return "\n".join(lines)
+
+
+def finite_report(value):
+    """Use JSON null for undefined diagnostics, e.g. a magnitude class with zero exposure."""
+    if isinstance(value, dict):
+        return {key: finite_report(item) for key, item in value.items()}
+    if isinstance(value, (tuple, list)):
+        return [finite_report(item) for item in value]
+    if isinstance(value, (float, np.floating)) and not np.isfinite(value):
+        return None
+    return value
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("catalogue", help="a CSV file, or the name of a prepared catalogue")
-    parser.add_argument("--days", type=float, default=np.inf)
+    parser.add_argument("--days", type=float)
     reach = parser.add_mutually_exclusive_group()
     reach.add_argument("--km", type=float)
-    reach.add_argument("--lengths", type=float)
+    reach.add_argument("--lengths", type=float, help="multiple of parent rupture length, with a 1 km minimum only for 2.5")
     parser.add_argument("--magnitude", type=float)
     parser.add_argument("--deepest", type=float, help="km")
-    parser.add_argument("--draws", type=int, default=3)
+    parser.add_argument("--draws", type=int, default=3, help="catalogues per law (default 3, use 0 to skip step 6)")
     parser.add_argument("--seed", type=int, default=1)
     parser.add_argument("--out", type=pathlib.Path)
     options = parser.parse_args()
-    if np.isinf(options.days) and options.km is None and options.lengths is None:
+    if options.draws < 0 or options.seed < 0:
+        parser.error("--draws and --seed must be nonnegative")
+    for value in (options.km, options.lengths, options.days):
+        if value is not None and (not np.isfinite(value) or value <= 0):
+            parser.error("limits must be finite and positive")
+    if options.days is None and options.km is None and options.lengths is None:
         parser.error("give a limit: --days, --km or --lengths")
+    if options.days is None:
+        options.days = np.inf
     if (common.PREPARED / f"{options.catalogue}.npz").exists():
         with np.load(common.PREPARED / f"{options.catalogue}.npz") as data:
             known = np.isfinite(data["mag"]) & (True if options.deepest is None else ~(data["depth"] > options.deepest))
             columns = [data[key][known] for key in ("t_us", "lat", "lon", "mag")]
     else:
         columns = read(options.catalogue, options.deepest)
+    if not len(columns[0]):
+        parser.error("no events with a magnitude")
     floor = complete_from(columns[3]) if options.magnitude is None else options.magnitude
+    if not (columns[3] >= floor - 1e-9).any():
+        parser.error("no events at or above the magnitude threshold")
     plain, left_out = prepared(*columns, floor)
     if len(plain.m) < 1000:
         raise SystemExit(f"{len(plain.m)} events from magnitude {floor:g} on: too few for this procedure")
     if 0.7 * plain.span <= options.days < np.inf:
         raise SystemExit(f"the laws are fitted to the first 70 % of {plain.span:.0f} days: this limit leaves nothing out there")
 
-    def limit(events):
-        """The limit for these events; a reach in rupture lengths has one value for each of them."""
-        return common.Limit(common.lengths(events, options.lengths) if options.lengths else np.inf if options.km is None else float(common.chord2(options.km)), options.days, True)
-
-    run.SMOOTHINGS = {key: value for key, value in run.SMOOTHINGS.items() if value}                       # the even background cannot be chosen
+    limit = Rule(options.days, options.km, options.lengths)
     run.say("steps 1 to 5")
     begin = time.perf_counter()
-    body, sources = judged(plain, limit, True)
-    words = [f"{value:g} {unit}" for value, unit in ((options.days, "days"), (options.km, "km"), (options.lengths, "rupture lengths")) if value is not None and np.isfinite(value)]
-    body = {"catalogue": pathlib.Path(options.catalogue).name, "events": len(plain.m), "left_out": left_out, "smallest_magnitude": floor, "years": plain.span / 365.25, "limit": " and ".join(words),
-            "seconds": time.perf_counter() - begin, **body, "synthetic": {}}
+    body, sources = judged(plain, limit)
+    state = "not requested" if not options.draws else "pending" if sources else "invalid source fits"
+    body = {"catalogue": pathlib.Path(options.catalogue).name, "events": len(plain.m), "left_out": left_out,
+            "smallest_magnitude": floor, "deepest_km": options.deepest, "years": plain.span / 365.25, "limit": str(limit),
+            "seconds": time.perf_counter() - begin, **body, "seed": options.seed, "draws_per_law": options.draws,
+            "step_6": state, "synthetic": {}, "synthetic_summary": {}}
     print(tell(body), flush=True)
-    if options.out:                                                             # step 6 takes longer: what is known is kept first
-        common.write_json(options.out, {**body, **common.stamp()})
-    if options.draws:
+    if options.out:  # Step 6 takes longer. Save the first five steps before starting it.
+        body.update(common.stamp(), added_sources=common.hashes([pathlib.Path(__file__).resolve(), PACKAGE / "added" / "later_blocks.py"]))
+        common.write_json(options.out, finite_report(body))
+    if options.draws and sources:
         run.say("step 6")
         body["synthetic"] = drawn(sources, limit, options.draws, options.seed)
+        body["synthetic_summary"] = {kind: summary(rows) for kind, rows in body["synthetic"].items()}
+        body["step_6"] = "finished"
         print(tell_synthetic(body["synthetic"]))
         if options.out:
-            common.write_json(options.out, {**body, **common.stamp()})
+            common.write_json(options.out, finite_report(body))
+    elif options.draws:
+        run.say("step 6 skipped, invalid source fits")
 
 
 if __name__ == "__main__":

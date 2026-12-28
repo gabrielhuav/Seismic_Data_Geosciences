@@ -43,18 +43,74 @@ draw many synthetic catalogues (`chance.py`, `control.py`, `control_known.py`, `
 
 ## Judge a limit on your own catalogue
 
-`added/judge_limit.py` takes a catalogue and a limit through the six steps of the procedure of the article and prints what it finds; `--out` keeps every number.
+`added/judge_limit.py` applies the six steps to a catalogue and a limit. These two examples run from `research/triggering_limits`.
 
 ```
 python added/judge_limit.py catalogue.csv --days 300 --magnitude 2.5 --out report.json
 python added/judge_limit.py catalogue.csv --km 100 --magnitude 2.5 --deepest 70
 ```
 
-The first line of the file names its columns: time (ISO 8601, UTC), latitude, longitude and magnitude, and depth if `--deepest` is used. The files of the ComCat and GeoNet
-services can be read as they come. `--magnitude` should be a magnitude from which the catalogue is complete; without it the program takes the most frequent one plus 0.2, which
-is only a rough rule. The program asks for at least 1000 events and for a time limit shorter than the first 70 % of the catalogue, to which the laws are fitted. Steps 1 to 5 choose the background, fit the model with and without the limit, repeat it with the other seven backgrounds and compare both laws on the
-later events. Step 6 draws catalogues from both fits (`--draws`, three of each by default) and takes them through the same steps: there the true share is known, and so is
-whether the limit is true. For the five catalogues of the article, with 300 days and with 100 km, the program gives the numbers of its tables (`results/added/judge_limit/`).
+The CSV header must identify time (ISO 8601, UTC), latitude, longitude, magnitude and, for `--deepest`, depth in km.
+The program also accepts the name of a prepared catalogue. Set `--magnitude` to a threshold of completeness.
+The default, the most frequent magnitude plus 0.2, is only a rough guide. At least 1000 input events must remain after
+selection and removal of repeated epicentres. A time limit must be shorter than 70 % of the catalogue duration.
+The separate grid in `added/ends.py` and `added/later_ends.py` also examines lags up to, but excluding, 95 %.
+Lags at or above 70 % can affect evaluation without limiting any pair in the early fit.
+Use `--days` alone or combine it with one distance rule, `--km` or `--lengths`. Both distance rules also work alone.
+The latter multiplies the earlier event's rupture length in km, 10^(0.59 M − 2.44). Only `--lengths 2.5` has a 1 km minimum.
+
+1. Fit eight smoothings on the first 50 % of the time and select the valid one with the highest log-likelihood over the next 20 %.
+2. Fit the complete model over the full time span.
+3. Refit with the limit, once with the integral ending at the limit (matched) and once with the whole integral.
+4. Compare background shares and most probable origins. Repeat steps 2 and 3 with the seven other smoothings.
+5. With the chosen smoothing, fit the complete and matched models on the first 70 % of the time and score the last 30 %.
+   The gain is matched minus complete. Reject below −2 dispersions, prefer above +2 and leave the result undecided otherwise.
+   Each dispersion is the sample standard deviation of 20 consecutive block sums times √20. The separate retrospective
+   score S subtracts the log ratio of the two total expected counts from each event's log rate ratio before summing by block.
+6. Draw catalogues from the complete and matched full-period fits at the chosen smoothing, each with its own fitted
+   background, constant in time. Every simulated parent gets a radius based on its own magnitude when using `--lengths`.
+   Repeat steps 1 to 5, including the background selection and all eight smoothings, and compare the fitted shares and
+   origins with the known ones. `--draws` defaults to three per law. Zero omits step 6.
+
+The JSON report retains the fit diagnostics. Fits that fail to converge or reach a parameter boundary are invalid.
+Only valid comparisons enter the sensitivity ranges. A verdict requires valid complete and matched fits for both the
+full period and the first 70 % with the selected smoothing. The generators also require valid full-period source fits.
+For each law, `synthetic_summary` reports requested draws, failed draws, exclusions, valid comparisons and verdict counts.
+Use the valid count as the denominator. The report separates decisions for G, S and F. For F the program also
+subtracts the difference between the two rescaled block expectations and stores both original block integrals.
+The new example includes all three scores for both simulations. The historical control files report G and S only.
+
+### Reproduce the post-protocol checks
+
+From the repository root with the prepared catalogues, run
+
+```
+python -B -X utf8 research/triggering_limits/added/count_geometry.py --check
+python -B -X utf8 research/triggering_limits/added/test_score_sensitivity.py
+python -B -X utf8 research/triggering_limits/added/score_sensitivity.py
+```
+
+The score comparison writes to `outputs/triggering_limits/added/score_sensitivity/`. Compare the four files
+with `results/added/score_sensitivity/` in this package. The reference files supply the added comparisons of
+Online Resource 5. The original protocol uses G, with the difference of expected counts in every block.
+S and F are retrospective diagnostics with the same total and different allocations to blocks.
+Only the main grid of the observed catalogues has enough archived information to reconstruct all three series.
+The control check compares totals. See the module docstring for the equations.
+
+### Reproduce the six-step example
+
+From the repository root, after preparing QTM, run the following commands. The tests can also run without a GPU or catalogue files.
+
+```
+python -B -X utf8 research/triggering_limits/added/test_judge_limit.py
+python -B -X utf8 research/triggering_limits/added/judge_limit.py scedc-qtm --magnitude 3 --lengths 2.5 --draws 1 --seed 1 --out outputs/repeat/judge_demo.json
+```
+
+The post-freeze example in `results/added/judge_demo.json` uses QTM at M ≥ 3 and one draw per law to exercise both
+generators. A single draw cannot estimate a rejection frequency. Compare the event counts, selected backgrounds, fits,
+sample hashes and verdicts. Run times and timestamps vary. The ten older reports in `results/added/judge_limit/`
+cover steps 1 to 5 for 100 km and 300 days with the earlier program. The article's larger simulation experiments use
+the separate programs listed above.
 
 ## Use the model in your own program
 

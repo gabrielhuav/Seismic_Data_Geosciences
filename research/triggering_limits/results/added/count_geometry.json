@@ -1,0 +1,122 @@
+{
+  "window": "300 <= |lag| < 1000 days",
+  "main_events": "at least 3 magnitude units above the main threshold",
+  "catalogues": {
+    "scsn-hs2011": {
+      "mean": 0.4158547155249354,
+      "error": 0.1317501192920913,
+      "events": 17,
+      "years": 14,
+      "after": 917,
+      "before": 420,
+      "ring_km": [
+        100,
+        300
+      ],
+      "radii_reaching_ring": 0,
+      "pairs_in_both": 0
+    },
+    "scsn-gc2025": {
+      "mean": 0.4415906448489367,
+      "error": 0.13444384035901366,
+      "events": 17,
+      "years": 14,
+      "after": 1513,
+      "before": 842,
+      "ring_km": [
+        100,
+        300
+      ],
+      "radii_reaching_ring": 0,
+      "pairs_in_both": 0
+    },
+    "scedc-qtm": {
+      "mean": 0.10243521910188574,
+      "error": 0.29198354343136523,
+      "events": 8,
+      "years": 5,
+      "after": 170,
+      "before": 333,
+      "ring_km": [
+        100,
+        300
+      ],
+      "radii_reaching_ring": 0,
+      "pairs_in_both": 0
+    },
+    "comcat-global": {
+      "mean": 0.2886028782232961,
+      "error": 0.07562701624050686,
+      "events": 30,
+      "years": 22,
+      "after": 1185,
+      "before": 551,
+      "ring_km": [
+        300,
+        1000
+      ],
+      "radii_reaching_ring": 6,
+      "pairs_in_both": 255
+    },
+    "geonet-nz": {
+      "mean": 0.2771670594357106,
+      "error": 0.0992358385640875,
+      "events": 31,
+      "years": 19,
+      "after": 3296,
+      "before": 1558,
+      "ring_km": [
+        100,
+        300
+      ],
+      "radii_reaching_ring": 2,
+      "pairs_in_both": 606
+    }
+  },
+  "GeoNet split at 2012-01-01 UTC": {
+    "before": {
+      "mean": 0.5169485734978941,
+      "error": 0.04992796837464799,
+      "events": 14,
+      "years": 11,
+      "after": 1318,
+      "before": 437,
+      "ring_km": [
+        100,
+        300
+      ],
+      "radii_reaching_ring": 0,
+      "pairs_in_both": 0
+    },
+    "since": {
+      "mean": -0.02330083055555436,
+      "error": 0.16538810906769655,
+      "events": 12,
+      "years": 5,
+      "after": 685,
+      "before": 544,
+      "ring_km": [
+        100,
+        300
+      ],
+      "radii_reaching_ring": 1,
+      "pairs_in_both": 218
+    }
+  },
+  "values": {
+    "comcat-global.radii": "6",
+    "comcat-global.pairs": "255",
+    "geonet-nz.radii": "2",
+    "geonet-nz.pairs": "606",
+    "before.events": "14",
+    "before.years": "11",
+    "before.mean": "+0.517",
+    "before.error": "0.050",
+    "since.events": "12",
+    "since.years": "5",
+    "since.mean": "−0.023",
+    "since.error": "0.165",
+    "identifiers": "12",
+    "close": "11"
+  }
+}
