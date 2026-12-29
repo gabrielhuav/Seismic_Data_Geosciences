@@ -3,6 +3,9 @@ import csv
 import json
 import math
 
+# The archived files keep the words of the protocol; the article gives the position against the descriptive band, without a decision.
+POSITIONS = {"reject": "below the band", "undecided": "within the band", "prefer": "above the band"}
+
 
 def load(folder):
     """Index the two partitions by block count, catalogue and limit."""

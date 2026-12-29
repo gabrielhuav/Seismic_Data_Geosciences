@@ -1,13 +1,13 @@
 # Seismic Data Geosciences
 
 **How far away and how far back in time must we look for the parent of an earthquake?**
-*An exact index and a procedure to test limits in distance and time*
+*An exact index and a procedure to measure what limits in distance and time change*
 
 José Manuel Villa Vargas, Eric Abraham Hurtado Avilés and Gabriel Hurtado Avilés (corresponding author)
 
 [Manuscript and five supplements](paper/esi/README.md) · [Research archive on Zenodo](https://doi.org/10.5281/zenodo.25699670) · [Web observatory](https://gabrielhuav.github.io/Seismic_Data_Geosciences/) · [Retomar el proyecto en otra PC](README_FOR_IAS.md)
 
-**Status on 27 December 2026.** The three authors approved the manuscript for submission to *Earth Science Informatics* as a Methodology article. Submission is pending. DOI [10.5281/zenodo.25699670](https://doi.org/10.5281/zenodo.25699670) identifies the research materials for this study. The manuscript has no journal DOI.
+**Status on 28 December 2026.** The manuscript was revised after an internal review, with 200 new simulations and a new title. The approval that the three authors gave on 27 December covers the earlier version; this one still needs theirs. It is meant for *Earth Science Informatics* as a Methodology article and has not been submitted. DOI [10.5281/zenodo.25699670](https://doi.org/10.5281/zenodo.25699670) identifies the research materials for this study. The manuscript has no journal DOI.
 
 ## What changes when we limit the search?
 

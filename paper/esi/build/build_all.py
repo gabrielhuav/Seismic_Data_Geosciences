@@ -1,6 +1,6 @@
 """Everything of the article from the result files, in one command:
 
-    python build_all.py [--draft] [--no-pdf] [--only values figures tables word pdf] [--demonstration FILE]
+    python build_all.py [--out FOLDER] [--draft] [--no-pdf] [--only values figures tables word pdf] [--demonstration FILE]
 
 values: values.json, every number of the text; figures: the figures and the artwork of the submission; tables: the text of Online Resources 4 and 5;
 word: the manuscript and the five online resources in ../out; pdf: their PDF, with Microsoft Word on Windows. Nothing is measured or fitted here. With
@@ -19,7 +19,7 @@ RESOURCES = {1: ("online_resource_1.md", None), 2: (EXACT / "PROTOCOL.md", "2 Pr
              3: (MODEL / "PROTOCOL.md", "3 Protocol of the study of limits in the triggering model"), 4: ("online_resource_4.md", None), 5: ("online_resource_5.md", None)}
 
 
-def steps(draft, demonstration):
+def steps(draft, demonstration, OUT):
     python = lambda name, *rest: [sys.executable, "-B", "-X", "utf8", str(BUILD / name), *map(str, rest)]                                  # noqa: E731
     results = EXACT / "results"
     yield "values", python("collect_values.py", "--results", results, "--registry", EXACT / "data" / "CATALOGS.json", "--model", MODEL, "--out", ARTICLE / "values.json",
@@ -51,9 +51,10 @@ def main():
     parser.add_argument("--no-pdf", action="store_true")
     parser.add_argument("--only", nargs="*", choices=("values", "figures", "tables", "word", "pdf"))
     parser.add_argument("--demonstration", type=pathlib.Path, default=BUILD.parents[2] / "tests" / "expected_parents.json")
+    parser.add_argument("--out", type=pathlib.Path, default=OUT, help="folder of the Word and PDF files")
     options = parser.parse_args()
-    OUT.mkdir(exist_ok=True)
-    for part, command, ready in steps(options.draft, options.demonstration.resolve()):
+    options.out.mkdir(parents=True, exist_ok=True)
+    for part, command, ready in steps(options.draft, options.demonstration.resolve(), options.out.resolve()):
         if (options.only and part not in options.only) or (part == "pdf" and options.no_pdf):
             continue
         label = " ".join(pathlib.Path(word).name if ("/" in word or "\\" in word) else word for word in command[4:])

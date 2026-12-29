@@ -106,6 +106,7 @@
 import json
 
 import block_scores
+import calibration_values
 import math
 import re
 import statistics
@@ -455,7 +456,7 @@ def added(values, folder, put):
             if len(row["choice"]) != 8 or len(checks) != 24 or not all(checks) or not row["later"]["sound"]:
                 raise ValueError(f"invalid demonstration fits: {label}")
             values[f"demo.{label}.events"] = whole_number(row["events"])
-            values[f"demo.{label}.verdict"] = row["later"]["verdict"]
+            values[f"demo.{label}.position"] = {"reject the limit": "below the band", "do not decide": "within the band", "prefer the limit": "above the band"}[row["later"]["verdict"]]  # words of the archived report
         values["demo.fits"] = str(len(checks))
     geometry = read(folder / "count_geometry.json")
     if geometry:
@@ -497,8 +498,8 @@ def score_audit(values, folder):
             for key in ("S", "spread_S", "spread_F"):
                 x = float(case[key])
                 values[f"audit.{name}.{limit}.{key}"] = signed(x, 2) if key == "S" else f"{x:.2f}"
-            values[f"audit.{name}.{limit}.F"] = case["decision_F"]
-            values[f"audit.{name}.{limit}.label"] = case["decision_S"]
+            values[f"audit.{name}.{limit}.F"] = block_scores.POSITIONS[case["decision_F"]]
+            values[f"audit.{name}.{limit}.label"] = block_scores.POSITIONS[case["decision_S"]]
 
 
 def moved_q(values, folder):
@@ -973,6 +974,7 @@ def control(values, found, observed, known, put):
 
 
 def collect(values, folder, sets):
+    widest = {}                                                                 # limit -> changes with the eight Gaussian backgrounds of every catalogue
     numbers = {}                                                                # key without the catalogue -> its numbers, for the spans
     timed = (read(folder / "timing.json") or {"fits": {}})["fits"]                # by time_fits.py, on the idle computer
 
@@ -1086,6 +1088,7 @@ def collect(values, folder, sets):
                     if limit == "300 days, matched" and short != "even":
                         ratios.append(fit["change_percent"] / fit["predicted_change_percent"])
         for limit, changes in gaussians.items():
+            widest.setdefault(limit, []).extend(changes)
             if min(changes) > 0:
                 put(name, f"gaussians.{name}.{limit}.factor", max(changes) / min(changes), f"{max(changes) / min(changes):.1f}")
             for end, x in (("least", min(changes)), ("most", max(changes))):
@@ -1230,6 +1233,9 @@ def collect(values, folder, sets):
     for law, limit in {(law, limit) for _, law, _, limit in known}:
         means = [statistics.mean(row[1] for row in rows) for (_, one, _, other), rows in known.items() if (one, other) == (law, limit)]
         values[f"known.all.{law}.{limit}.least"], values[f"known.all.{law}.{limit}.most"] = f"{min(means):.1f}", f"{max(means):.1f}"
+    for limit, changes in widest.items():
+        values[f"gaussians.{limit}.least"], values[f"gaussians.{limit}.most"] = f"{min(changes):.1f}", f"{max(changes):.1f}"
+    calibration_values.collect(values, folder.parent)
     every, same_origin = {}, {}
     for path in [path for part in ("limits", "smoothings", "others") for path in sorted((folder / part).rglob("*.json"))] + [folder / "added" / "strict_detections.json"]:
         body = read(path)

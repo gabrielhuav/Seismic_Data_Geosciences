@@ -15,6 +15,7 @@ known before the evaluation; it was frozen (`FREEZE.json`) before any model was 
 | `experiments/freeze.py` | seals the protocol, the programs, the tests and the catalogues; `--check` compares them |
 | `tests/` | 32 tests; they need the card and take about three minutes in all |
 | `added/` | analyses added after the freeze, each one explained in section 9 of the protocol; their results are in `results/added` |
+| `calibration/` | two laws and narrow sources that change in time, planned and drawn on 28 December 2026; see its README |
 | `results/` | one small JSON file for every fit, with date, versions and hashes; `decisions.json`; `timing.json`, the times on an idle computer, by `../../paper/esi/build/time_fits.py`; the rehearsal is in `results/development` |
 
 ## Use
@@ -64,7 +65,8 @@ The latter multiplies the earlier event's rupture length in km, 10^(0.59 M − 2
 3. Refit with the limit, once with the integral ending at the limit (matched) and once with the whole integral.
 4. Compare background shares and most probable origins. Repeat steps 2 and 3 with the seven other smoothings.
 5. With the chosen smoothing, fit the complete and matched models on the first 70 % of the time and score the last 30 %.
-   The gain is matched minus complete. Reject below −2 dispersions, prefer above +2 and leave the result undecided otherwise.
+   The gain is matched minus complete. It is below the band under −2 dispersions, above it over +2 and within it otherwise.
+   The band is descriptive and has no calibrated error rate. The report also gives what each law loses by the number of events that it expects.
    Each dispersion is the sample standard deviation of 20 consecutive block sums times √20. The separate retrospective
    score S subtracts the log ratio of the two total expected counts from each event's log rate ratio before summing by block.
 6. Draw catalogues from the complete and matched full-period fits at the chosen smoothing, each with its own fitted
@@ -73,10 +75,10 @@ The latter multiplies the earlier event's rupture length in km, 10^(0.59 M − 2
    origins with the known ones. `--draws` defaults to three per law. Zero omits step 6.
 
 The JSON report retains the fit diagnostics. Fits that fail to converge or reach a parameter boundary are invalid.
-Only valid comparisons enter the sensitivity ranges. A verdict requires valid complete and matched fits for both the
+Only valid comparisons enter the sensitivity ranges. A score requires valid complete and matched fits for both the
 full period and the first 70 % with the selected smoothing. The generators also require valid full-period source fits.
-For each law, `synthetic_summary` reports requested draws, failed draws, exclusions, valid comparisons and verdict counts.
-Use the valid count as the denominator. The report separates decisions for G, S and F. For F the program also
+For each law, `synthetic_summary` reports requested draws, failed draws, exclusions, valid comparisons and counts of positions.
+Use the valid count as the denominator. The report separates positions for G, S and F. For F the program also
 subtracts the difference between the two rescaled block expectations and stores both original block integrals.
 The new example includes all three scores for both simulations. The historical control files report G and S only.
 
@@ -107,8 +109,9 @@ python -B -X utf8 research/triggering_limits/added/judge_limit.py scedc-qtm --ma
 ```
 
 The post-freeze example in `results/added/judge_demo.json` uses QTM at M ≥ 3 and one draw per law to exercise both
-generators. A single draw cannot estimate a rejection frequency. Compare the event counts, selected backgrounds, fits,
-sample hashes and verdicts. Run times and timestamps vary. The ten older reports in `results/added/judge_limit/`
+generators. A single draw cannot estimate a frequency. Compare the event counts, selected backgrounds, fits,
+sample hashes and positions. The archived report says reject, prefer and undecided for below, above and within the band
+(see `LATER_WORK.md`). Run times and timestamps vary. The ten older reports in `results/added/judge_limit/`
 cover steps 1 to 5 for 100 km and 300 days with the earlier program. The article's larger simulation experiments use
 the separate programs listed above.
 

@@ -1,4 +1,4 @@
-"""Added after the freeze. Test a time limit, a distance limit, or both, on a catalogue.
+"""Added after the freeze. Compare a time limit, a distance limit, or both, with the complete model on a catalogue.
 
     python judge_limit.py catalogue.csv [--days 300] [--km 100 | --lengths 2.5] [--magnitude 2.5] [--deepest 70] [--draws 3] [--out report.json]
 
@@ -14,7 +14,12 @@ earlier event. Only 2.5 lengths has a minimum of 1 km. Without --magnitude the e
 6. Catalogues drawn from the complete and matched fits repeat steps 1 to 5. The true share and law are known. Use --draws 0 to skip this step.
 
 Like the other programs in this folder this one needs an NVIDIA graphics card. The numbers say what the limit does to this model on
-this catalogue. A rejected limit is no proof that triggering goes on: small places that stay active for years have the same effect."""
+this catalogue. The scores are descriptive. They are compared with a band of two dispersions of 20 blocks, which has no known error rate: in synthetic
+catalogues with small places that stay active for years, the limit with which the catalogue was made falls below the band as well. A score below the band
+says that the limited law predicted these later events worse; it does not say that triggering goes on after the limit.
+
+The version archived before 28 December 2026 wrote "reject the limit", "prefer the limit" and "do not decide" in the fields verdict, verdict_scaled and
+verdict_F. The rule and the numbers are the same; the reports in results/added keep the old words."""
 import argparse
 from contextlib import closing
 import csv
@@ -37,7 +42,8 @@ COLUMNS = {"time": ("time", "origintime", "datetime"), "latitude": ("latitude", 
 NEEDED = ("time", "latitude", "longitude", "magnitude")
 SMOOTHINGS = tuple(name for name, spec in common.SMOOTHINGS.items() if spec)
 LIMITED = ("matched", "whole integral")
-REJECT, PREFER, UNDECIDED = "reject the limit", "prefer the limit", "do not decide"
+BELOW, ABOVE, WITHIN = "below the band", "above the band", "within the band"
+POSITIONS = {"G": "position", "S": "position_S", "F": "position_F"}
 
 
 @dataclass(frozen=True)
@@ -134,15 +140,20 @@ def choose(plain):
     return max(eligible, key=lambda name: rows[name]["later_log_likelihood"], default=None), rows
 
 
-def verdict(gain, error_of_it):
-    """Apply the strict two-dispersion rule to unrounded numbers. None has no place in a verdict count."""
+def position(gain, error_of_it):
+    """Place unrounded numbers against the descriptive band of two dispersions. None has no place in a count."""
     if not np.isfinite([gain, error_of_it]).all() or error_of_it < 0:
         return None
-    return REJECT if gain < -2 * error_of_it else PREFER if gain > 2 * error_of_it else UNDECIDED
+    return BELOW if gain < -2 * error_of_it else ABOVE if gain > 2 * error_of_it else WITHIN
+
+
+def number_cost(expected, happened):
+    """Log-likelihood that a law loses because it expects another number of events than there were, against itself scaled to that number."""
+    return float(expected - happened - happened * np.log(expected / happened))
 
 
 def invalid(reason, **details):
-    return {**details, "sound": False, "reason": reason, "verdict": None, "verdict_scaled": None, "verdict_F": None}
+    return {**details, "sound": False, "reason": reason, **dict.fromkeys(POSITIONS.values())}
 
 
 def on_later_events(plain, smoothing, limit):
@@ -181,10 +192,11 @@ def on_later_events(plain, smoothing, limit):
     if not np.isclose(gain_s, gain_f, rtol=1e-12, atol=1e-8):
         return invalid("rescaled totals differ", later_events=len(day), fits=fits)
     return {"later_events": len(day), "expected_by_the_complete_law": float(usual_count.sum()), "expected_by_the_law_that_ends": float(count.sum()),
-            "gain": gain, "error": spread, "verdict": verdict(gain, spread), "gain_by_block": gains.tolist(),
-            "gain_scaled": gain_s, "error_scaled": spread_s, "verdict_scaled": verdict(gain_s, spread_s),
+            "number_cost_of_the_complete_law": number_cost(usual_count.sum(), len(day)), "number_cost_of_the_law_that_ends": number_cost(count.sum(), len(day)),
+            "gain": gain, "error": spread, "position": position(gain, spread), "gain_by_block": gains.tolist(),
+            "gain_scaled": gain_s, "error_scaled": spread_s, "position_S": position(gain_s, spread_s),
             "expected_complete_by_block": usual_count.tolist(), "expected_limited_by_block": count.tolist(),
-            "gain_F": gain_f, "error_F": spread_f, "verdict_F": verdict(gain_f, spread_f),
+            "gain_F": gain_f, "error_F": spread_f, "position_F": position(gain_f, spread_f),
             "retrospective_F_by_block": integrated.tolist(), "retrospective_S_by_block": placed.tolist(), "fits": fits, "sound": True}
 
 
@@ -316,8 +328,8 @@ def summary(rows):
     valid = [row["later"] for row in rows if row.get("later", {}).get("sound")]
     out = {"requested": len(rows), "failed_draws": sum("failed" in row for row in rows),
            "valid_comparisons": len(valid), "excluded": len(rows) - len(valid)}
-    for field in ("verdict", "verdict_scaled", "verdict_F"):
-        out[field] = {decision: sum(row[field] == decision for row in valid) for decision in (REJECT, PREFER, UNDECIDED)}
+    for field in POSITIONS.values():
+        out[field] = {place: sum(row[field] == place for row in valid) for place in (BELOW, ABOVE, WITHIN)}
     return out
 
 
@@ -333,11 +345,11 @@ def span(values):
 
 
 def difference(gain, error_of_it):
-    return f"{gain:+.6g} ± {error_of_it:.6g}, they {verdict(gain, error_of_it)}"
+    return f"{gain:+.6g} (dispersion {error_of_it:.6g}), {position(gain, error_of_it)}"
 
 
 def tell(body):
-    """Steps 1 to 5 in words. Never turn invalid fits into a reported effect or verdict."""
+    """Steps 1 to 5 in words. Never turn invalid fits into a reported effect or score."""
     best, later = body["fits"].get(body["background"], {}), body["later"]
     lines = [f"{body['events']:,} events from magnitude {body['smallest_magnitude']:g} on, in {body['years']:.1f} years "
              f"({body['left_out']:,} repeated epicentres left out). Limit of {body['limit']}",
@@ -360,24 +372,24 @@ def tell(body):
             values = [fits[label]["change_percent"] for fits in body["fits"].values() if fits.get(label, {}).get("sound")]
             lines.append(f"4  {label}, change across {len(values)} of {len(SMOOTHINGS)} valid comparisons, {span(values)}")
     if later["sound"]:
-        lines.append(f"5  {later['later_events']:,} later events, {later['expected_by_the_complete_law']:,.0f} expected by the complete law. "
+        lines.append(f"5  {later['later_events']:,} later events, {later['expected_by_the_complete_law']:,.0f} expected by the complete law and "
+                     f"{later['expected_by_the_law_that_ends']:,.0f} by the law that ends (cost {later['number_cost_of_the_complete_law']:.0f} and {later['number_cost_of_the_law_that_ends']:.0f}). "
                      f"Gain of the law that ends {difference(later['gain'], later['error'])}. "
                      f"Retrospective per-event score S {difference(later['gain_scaled'], later['error_scaled'])}. "
                      f"Rescaled block likelihood F {difference(later['gain_F'], later['error_F'])}")
     else:
-        lines.append(f"5  no verdict ({later['reason']})")
+        lines.append(f"5  no score ({later['reason']})")
     return "\n".join(lines)
 
 
 def tell_synthetic(synthetic):
-    """Step 6 in words. Share errors require valid full-period fits, verdicts also require valid early fits."""
+    """Step 6 in words. Share errors require valid full-period fits, scores also require valid early fits."""
     lines = []
     for kind, rows in synthetic.items():
         counts = summary(rows)
         lines.append(f"6  {kind}, requested draws {counts['requested']}, {counts['failed_draws']} failed, "
                      f"{counts['excluded']} excluded in total. Valid comparisons {counts['valid_comparisons']}, "
-                     f"rejections {counts['verdict'][REJECT]}, retrospective S rejections {counts['verdict_scaled'][REJECT]}, "
-                     f"retrospective F rejections {counts['verdict_F'][REJECT]}")
+                     f"below the band {counts['position'][BELOW]} (G), {counts['position_S'][BELOW]} (S), {counts['position_F'][BELOW]} (F)")
         for label in ("complete", *LIMITED):
             fits = [row["fits"][row["background"]].get(label, {}) for row in rows if row.get("background")]
             errors = [fit["error_percent"] for fit in fits if fit.get("sound")]

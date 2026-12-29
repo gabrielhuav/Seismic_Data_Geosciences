@@ -26,6 +26,6 @@ version from SCEDC for any other purpose. No endorsement by SCEDC, Caltech or US
 
 - Ross ZE, Trugman DT, Hauksson E, Shearer PM (2019) Searching for hidden earthquakes in Southern California. Science
   364(6442):767-771. https://doi.org/10.1126/science.aaw6888
-- SCEDC (2013) Southern California Earthquake Center. Caltech. Dataset. https://doi.org/10.7909/C3WD3xH1
+- SCEDC (2013) Southern California Earthquake Data Center. Caltech. Dataset. https://doi.org/10.7909/C3WD3xH1
 - California Institute of Technology and United States Geological Survey Pasadena (1926) Southern California Seismic Network.
   International Federation of Digital Seismograph Networks. https://doi.org/10.7914/SN/CI

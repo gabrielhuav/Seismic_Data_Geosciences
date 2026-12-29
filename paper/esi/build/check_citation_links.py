@@ -15,7 +15,7 @@ from docx.oxml.ns import qn
 
 HERE = Path(__file__).resolve().parents[1]
 # Number of citation links, bibliography entries and standalone arXiv identifiers.
-COUNTS = {"manuscript": (160, 88, 3), "ESM_1": (2, 2, 0), "ESM_2": (30, 8, 0),
+COUNTS = {"manuscript": (159, 88, 3), "ESM_1": (2, 2, 0), "ESM_2": (30, 8, 0),
           "ESM_3": (14, 7, 0), "ESM_4": (25, 15, 0), "ESM_5": (10, 9, 4)}
 
 

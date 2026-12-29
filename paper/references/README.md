@@ -67,7 +67,7 @@ publishers, and the MIT licence of the repository does not cover them. The other
 | 56 | US Geological Survey (2017) Advanced National Seismic System (ANSS) Comprehensive Catalog of Earthquake Events and Products. Dataset. https://doi.org/10.5066/F7MS3QZH. Accessed 22 December 2026 | Data, no PDF |
 | 57 | GNS Science (1970) New Zealand Earthquake Catalogue. GNS Science, GeoNet. Dataset. https://doi.org/10.21420/0S8P-TZ38. Accessed 22 December 2026 | Data, no PDF |
 | 58 | SSN (2026) Catálogo de sismos. Servicio Sismológico Nacional, Instituto de Geofísica, Universidad Nacional Autónoma de México, México. Dataset. https://doi.org/10.21766/SSNMX/EC/MX. Accessed 6 November 2026 | Data, no PDF |
-| 59 | Natural Resources Canada (n.d.) Earthquakes in Canada. Open Government Portal. Dataset. https://open.canada.ca/data/en/dataset/4cedd37e-0023-41fe-8eff-bea45385e469. Accessed 14 November 2026 | Data, no PDF |
+| 59 | Natural Resources Canada (n.d.) Earthquakes in Canada. Open Government Portal. Dataset. https://open.canada.ca/data/en/dataset/4cedd37e-0023-41fe-8eff-bea45385e469. Accessed 6 November 2026 | Data, no PDF |
 | 60 | SCEDC (2013) Southern California Earthquake Data Center. Caltech. Dataset. https://doi.org/10.7909/C3WD3xH1. Accessed 22 December 2026 | Data, no PDF |
 | 61 | California Institute of Technology, United States Geological Survey Pasadena (1926) Southern California Seismic Network. International Federation of Digital Seismograph Networks. Dataset. https://doi.org/10.7914/SN/CI | Data, no PDF |
 | 62 | Gu C, Schumann AY, Baiesi M, Davidsen J (2013) Triggering cascades and statistical properties of aftershocks. J Geophys Res Solid Earth 118(8):4278–4295. https://doi.org/10.1002/jgrb.50306 | Not here: only by the link |

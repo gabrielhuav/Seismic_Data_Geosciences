@@ -1,0 +1,327 @@
+{
+ "utc": "2026-12-29T01:12:01Z",
+ "environment": {
+  "python": "3.10.11",
+  "machine": "AMD64",
+  "system": "Windows",
+  "node": "v22.12.0",
+  "v8": "12.4.254.21-node.21"
+ },
+ "columns": [
+  "events",
+  "other parents",
+  "other bits of eta"
+ ],
+ "exponent_of_the_distance": 1.6,
+ "distinct_catalogues": 48,
+ "events_of_the_distinct_catalogues": 8160,
+ "parents_with_an_infinite_power": 0,
+ "cases": {
+  "times: integers; floor: zero": {
+   "floor_m": 0.0,
+   "comparisons": 36,
+   "python": [
+    7680,
+    0,
+    0
+   ],
+   "javascript": [
+    7680,
+    0,
+    0
+   ]
+  },
+  "times: integers; floor: below the range, power zero": {
+   "floor_m": 1e-300,
+   "comparisons": 36,
+   "python": [
+    7680,
+    0,
+    0
+   ],
+   "javascript": [
+    7680,
+    0,
+    0
+   ]
+  },
+  "times: integers; floor: below the range, power subnormal": {
+   "floor_m": 5.21303054514055e-195,
+   "comparisons": 36,
+   "python": [
+    7680,
+    0,
+    0
+   ],
+   "javascript": [
+    7680,
+    0,
+    0
+   ]
+  },
+  "times: integers; floor: least of the range": {
+   "floor_m": 5.213551848195064e-193,
+   "comparisons": 36,
+   "python": [
+    7680,
+    0,
+    0
+   ],
+   "javascript": [
+    7680,
+    0,
+    0
+   ]
+  },
+  "times: integers; floor: 0.1 m": {
+   "floor_m": 0.1,
+   "comparisons": 36,
+   "python": [
+    7680,
+    0,
+    0
+   ],
+   "javascript": [
+    7680,
+    0,
+    0
+   ]
+  },
+  "times: integers; floor: 10 m": {
+   "floor_m": 10.0,
+   "comparisons": 36,
+   "python": [
+    7680,
+    0,
+    0
+   ],
+   "javascript": [
+    7680,
+    0,
+    0
+   ]
+  },
+  "times: integers; floor: farther than the antipode": {
+   "floor_m": 30000000.0,
+   "comparisons": 36,
+   "python": [
+    7680,
+    0,
+    0
+   ],
+   "javascript": [
+    7680,
+    0,
+    0
+   ]
+  },
+  "times: integers; floor: near the largest of the range": {
+   "floor_m": 2.9583767293394223e+186,
+   "comparisons": 36,
+   "python": [
+    7680,
+    0,
+    0
+   ],
+   "javascript": [
+    7680,
+    0,
+    0
+   ]
+  },
+  "times: integers; floor: above the range, power infinite": {
+   "floor_m": 1e+300,
+   "comparisons": 36,
+   "python": [
+    7680,
+    0,
+    0
+   ],
+   "javascript": [
+    7680,
+    0,
+    0
+   ]
+  },
+  "times: not integers; floor: zero": {
+   "floor_m": 0.0,
+   "comparisons": 36,
+   "python": [
+    7680,
+    0,
+    0
+   ],
+   "javascript": [
+    7680,
+    0,
+    0
+   ]
+  },
+  "times: not integers; floor: below the range, power zero": {
+   "floor_m": 1e-300,
+   "comparisons": 36,
+   "python": [
+    7680,
+    0,
+    0
+   ],
+   "javascript": [
+    7680,
+    0,
+    0
+   ]
+  },
+  "times: not integers; floor: below the range, power subnormal": {
+   "floor_m": 5.21303054514055e-195,
+   "comparisons": 36,
+   "python": [
+    7680,
+    0,
+    0
+   ],
+   "javascript": [
+    7680,
+    0,
+    0
+   ]
+  },
+  "times: not integers; floor: least of the range": {
+   "floor_m": 5.213551848195064e-193,
+   "comparisons": 36,
+   "python": [
+    7680,
+    0,
+    0
+   ],
+   "javascript": [
+    7680,
+    0,
+    0
+   ]
+  },
+  "times: not integers; floor: 0.1 m": {
+   "floor_m": 0.1,
+   "comparisons": 36,
+   "python": [
+    7680,
+    0,
+    0
+   ],
+   "javascript": [
+    7680,
+    0,
+    0
+   ]
+  },
+  "times: not integers; floor: 10 m": {
+   "floor_m": 10.0,
+   "comparisons": 36,
+   "python": [
+    7680,
+    0,
+    0
+   ],
+   "javascript": [
+    7680,
+    0,
+    0
+   ]
+  },
+  "times: not integers; floor: farther than the antipode": {
+   "floor_m": 30000000.0,
+   "comparisons": 36,
+   "python": [
+    7680,
+    0,
+    0
+   ],
+   "javascript": [
+    7680,
+    0,
+    0
+   ]
+  },
+  "times: not integers; floor: near the largest of the range": {
+   "floor_m": 2.9583767293394223e+186,
+   "comparisons": 36,
+   "python": [
+    7680,
+    0,
+    0
+   ],
+   "javascript": [
+    7680,
+    0,
+    0
+   ]
+  },
+  "times: not integers; floor: above the range, power infinite": {
+   "floor_m": 1e+300,
+   "comparisons": 36,
+   "python": [
+    7680,
+    0,
+    0
+   ],
+   "javascript": [
+    7680,
+    0,
+    0
+   ]
+  }
+ },
+ "accepted_without_an_error": {
+  "python": {
+   "times that are not integers": true,
+   "a span of 2^53 ticks or more": false,
+   "the same span, times in floating point": true,
+   "a floor whose power is zero": true,
+   "a floor whose power is infinite": true,
+   "d above 3": false,
+   "a negative floor": false,
+   "events out of order": false,
+   "an inversion lost by rounding": false
+  },
+  "javascript": {
+   "times that are not integers": true,
+   "a span of 2^53 ticks or more": false,
+   "a floor whose power is zero": true,
+   "a floor whose power is infinite": true,
+   "d above 3": false,
+   "a negative floor": false,
+   "events out of order": false,
+   "an inversion lost by rounding": true
+  }
+ },
+ "times_that_javascript_makes_equal": {
+  "times": [
+   -1.0,
+   0.0,
+   1e-17
+  ],
+  "python": {
+   "index": [
+    -1,
+    0,
+    1
+   ],
+   "definition": [
+    -1,
+    0,
+    1
+   ]
+  },
+  "javascript": {
+   "index": [
+    -1,
+    0,
+    0
+   ],
+   "definition": [
+    -1,
+    0,
+    0
+   ]
+  }
+ }
+}

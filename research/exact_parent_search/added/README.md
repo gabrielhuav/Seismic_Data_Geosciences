@@ -1,6 +1,6 @@
 # Programs added after the freeze
 
-Section 10 of `../PROTOCOL.md` says when and why each one was added. None of them changes a frozen file or a rule; their results are in `../results/added`.
+Section 10 of `../PROTOCOL.md` says when and why each one was added, except `domain_checks.py`, added after that record (see `../../triggering_limits/LATER_WORK.md`). None of them changes a frozen file or a rule; their results are in `../results/added`.
 
 | Program | What it does |
 |---|---|
@@ -10,6 +10,7 @@ Section 10 of `../PROTOCOL.md` says when and why each one was added. None of the
 | `original_differences.py` | says which events get another parent, and what the ellipsoid and the depths change |
 | `code_review.py` | what the remarks of two outside reviews of the programs change in the audit |
 | `strips_without_floor.py` | times our version of the strips without a least distance, as the program of Kasahara (2016) was timed, beside the index |
+| `domain_checks.py` | (28 December 2026) compares index and definition in both programs with ties, equal times, one-leaf trees and arguments outside the hypotheses of the proof |
 | `proof_review.py` | runs inside the programs the examples of a review of the proof, and measures the errors that the corrected proof allows for |
 
 `original_differences.py` reads what the two programs before it leave in the folder `--work`, so the order of the table is the order of the runs.
@@ -36,6 +37,7 @@ python added/original_differences.py --work WORK --out results/added
 python added/code_review.py --out results/added
 python added/strips_without_floor.py --out results/added
 python added/proof_review.py --out results/added
+python added/domain_checks.py
 ```
 
 `unchanged.exe` is the source as it is, compiled with the same options and `-ffp-contract=off`, and linked with the files of `src/` of GeographicLib (these with `-std=c++17`).

@@ -12,6 +12,7 @@ import sys
 import numpy as np
 
 import block_scores
+import calibration_values
 from model_values import SHORT, commas, interval, signed, together
 
 NAMES = {"scsn-hs2011": "HS2011", "scsn-gc2025": "GC2025", "scedc-qtm": "QTM", "comcat-global": "ComCat", "geonet-nz": "GeoNet",
@@ -29,7 +30,7 @@ HEAD = """Resource: 5 Complete results of the limits in the triggering model
 
 *Share* is the background share in per cent. *Change* is the relative change of the background share against the complete fit of the same catalogue, in per cent. A limit is *matched* if the integral of the law covers the region of the pairs that are kept, and *whole* if the integral covers everything. *Same*: events that keep their most probable origin (background or a given parent), in per cent. *Lost*: share of the expected direct aftershocks that lie beyond the limit, in per cent, according to the complete law. *Own*: the same according to the limited law. *Predicted*: change that Eq. 5 of the article gives. *Shapes*: change when only one factor on the background and one on the triggering are fitted again. *Restored* gives the percentage change from the complete background share to the residual $1-\\sum_j N_j(\\infty,\\infty)/n$ for the fitted parameters of the limited law, extended without refitting. This count balance can be negative if the expected offspring exceed the observed events. It is not a fitted probability. *Gain*: log-likelihood minus that of the complete fit; a dash where the fit does not maximize the likelihood of a law. *Pairs*: pairs kept, in per cent of all. Lengths are subsurface rupture lengths, log10 L = 0.59 M − 2.44. The protocol (Online Resource 3) defines every quantity. An asterisk marks a fit that did not converge or that touched the edge of the range allowed for a constant. The ranges are −12 to 9 for $\\ln k_0$ ($k_0$ per day), −2 to 6 for $\\alpha$, −14 to 4 for $\\ln c$ ($c$ in days), 0.3 to 3 for $p$, −9 to 8 for $\\ln D$ ($D$ in km), −2 to 3 for $\\gamma$ and −4 to 3 for $\\ln q$. The distance limit for HIST-PPM is 2 × (1.67 × $10^{0.5M - 2}$ + 33.3) km.
 
-For later events, *gain* without scaling uses the fitted intensities and their integrals in each block (G). An *error* on a gain is a descriptive dispersion across blocks. Throughout these tables, *scaled*, *by place and time* and the second count in a pair of rejection counts refer to the retrospective sum of normalized event log ratios (S), unless F is specified. F also subtracts the difference of the rescaled expected counts in each block. Only G uses the originally fitted rates without normalizing to the observed total. All three scores are defined below.
+For later events, *gain* without scaling uses the fitted intensities and their integrals in each block (G). The number after ± on a gain is its *dispersion*, the sample standard deviation of the 20 block gains times the square root of 20. The protocol and the programs call it error. A gain is *below the band* if it is less than minus twice its dispersion, *above the band* if it is more than twice the dispersion, and *within the band* otherwise. The band describes the scores. It has no calibrated error rate, and a position is no decision on whether triggering ends at the limit. The protocol, its programs and the archived files say reject, prefer and undecided for the three positions. Throughout these tables, *scaled*, *by place and time* and the second number in a pair of counts below the band refer to the retrospective sum of normalized event log ratios (S), unless F is specified. F also subtracts the difference of the rescaled expected counts in each block. Only G uses the originally fitted rates without normalizing to the observed total. All three scores are defined below.
 
 On an observed catalogue a change is not an error: nobody knows the true share, and the complete fit is only the reference. The names of some rules in the first table speak of harm; they are the names that the frozen program gives them.
 
@@ -52,9 +53,9 @@ def guide(tables):
         text += (f" The calculations that were added after the results were known follow. {at('chosen')} gives the choice of the background in the synthetic catalogues, and {at('compared')} the same limit in them and in "
                  f"the observed ones. Laws that end at each lag or distance are in {at('ends-later')} for the later events, in {at('ends-place')} by place and time only, in {at('ends')} for the whole catalogues, and in "
                  f"{at('ends-known-endless')} and {at('ends-known-ends')} for synthetic ones. {at('parts')}, {at('terms')}, {at('blocks')} and {at('worst')} give the later events in more detail, {at('finer')} finer backgrounds, {at('forms')} other forms of "
-                 f"the model and {at('chance')} the effect of chance. {at('control')} says how often later events reject an end that is true, and {at('control-endless')} how often one that is false; the former is repeated in {at('control-more')} for ComCat with 100 catalogues, in {at('control-local')} for backgrounds that change in time and in {at('control-patches')} for backgrounds that are finer than those of the fits, whose width is judged in {at('closeness')}. {at('scales')} gives the fits a second, finer scale, {at('learned')} lets the background learn from the later events, {at('learned-synthetic')} does the same in synthetic catalogues, and {at('fitted')} compares the same laws on the events of the fit. {at('before')} counts the events after large ones and before them by lag, {at('before-largest')} does so for the largest ones, {at('before-distance')} by distance and {at('before-choices')} with other choices. {at('old')} asks whether the magnitude of an old event counts as much as that of a recent one, {at('old-synthetic')} asks the same of synthetic catalogues, {at('old-parts')} repeats it in parts of the observed ones and with other backgrounds, and {at('growing')} lets $p$ grow with the magnitude. {at('windows')} leaves out the days after large events, {at('region')} cuts the integrals at the borders of the regions, {at('halves')} divides every "
+                 f"the model and {at('chance')} the effect of chance. {at('control')} says how often a true end falls below the band of the later-event score, and {at('control-endless')} how often a false one does; the former is repeated in {at('control-more')} for ComCat with 100 catalogues, in {at('control-local')} for backgrounds that change in time and in {at('control-patches')} for backgrounds that are finer than those of the fits, whose width is judged in {at('closeness')}. {at('scales')} gives the fits a second, finer scale, {at('learned')} lets the background learn from the later events, {at('learned-synthetic')} does the same in synthetic catalogues, and {at('fitted')} compares the same laws on the events of the fit. {at('before')} counts the events after large ones and before them by lag, {at('before-largest')} does so for the largest ones, {at('before-distance')} by distance and {at('before-choices')} with other choices. {at('old')} asks whether the magnitude of an old event counts as much as that of a recent one, {at('old-synthetic')} asks the same of synthetic catalogues, {at('old-parts')} repeats it in parts of the observed ones and with other backgrounds, and {at('growing')} lets $p$ grow with the magnitude. {at('windows')} leaves out the days after large events, {at('region')} cuts the integrals at the borders of the regions, {at('halves')} divides every "
                  f"catalogue into two parts, and {at('first')} and {at('first-ends')} keep the first event of every epicentre. {at('strict')} is on the stricter version of QTM, {at('both')} gives the nearest neighbour the same limits, and "
-                 f"{at('checks')} looks at the arithmetic again. {at('programs')} lists the programs that we read. {at('score-grid')} and {at('score-changes')} compare the dispersions of scaled gains. After the tables, a section gives details of the later events and of the synthetic catalogues, and the last one specifies the fit, with an example in {at('example')} and the turns of a fit in {at('turns')}.")
+                 f"{at('checks')} looks at the arithmetic again. {at('programs')} lists the programs that we read. {at('score-grid')} and {at('score-changes')} compare the dispersions of scaled gains, and {at('dependence')} gives the cost of the count and four ways to treat the dependence between blocks. {at('calibration-scores')}, {at('calibration-bias')} and {at('calibration-sources')} are on the synthetic catalogues of 28 December 2026, drawn under two laws. After the tables, a section gives details of the later events and of the synthetic catalogues, and the last one specifies the fit, with an example in {at('example')} and the turns of a fit in {at('turns')}.")
     return text
 
 
@@ -210,7 +211,7 @@ def later(folder, sets):
                 other = body["other_backgrounds"].get(version)
                 row.append(signed(other["300 days, matched; with its limit"]["gain"] - other["complete; without a limit"]["gain"], 0) if other else "chosen")
             rows.append(row)
-    return table("Later events: log-likelihood of the last 30 % of the time minus that of the complete law, with its error, for laws and backgrounds fitted on the first "
+    return table("Later events: log-likelihood of the last 30 % of the time minus that of the complete law, with its dispersion, for laws and backgrounds fitted on the first "
                  "70 %. The last rows repeat the comparison of 300 days with other backgrounds, always against the complete law with the same background", "later",
                  ["Law; how it is used", *(NAMES[name] for name in sets)], rows, [60] + [112 // len(sets)] * len(sets))
 
@@ -328,9 +329,9 @@ def later_parts(folder, sets):
                          *([MISSING] * 6 if first else [*score_fields(row["gain"], row["error_from_20_blocks"], row["error_from_10_blocks"]), signed(row["correlation_of_neighbouring_blocks"], 2),
                                                        signed(row["gain_by_the_number_of_events"], 0), score(row['gain_by_place_and_time'], row['error_of_the_gain_by_place_and_time'])])])
     counts = "; ".join(f"{NAMES[name]} {found[name]['later_events']:,}" for name in sets)
-    return table("The comparison by later events in more detail: later events that each law expects, gain against the complete law, its error from 20 and from 10 consecutive blocks, the correlation between the gains of neighbouring blocks (of 20), and the gain in two parts. "
+    return table("The comparison by later events in more detail: later events that each law expects, gain against the complete law, its dispersion from 20 and from 10 consecutive blocks, the correlation between the gains of neighbouring blocks (of 20), and the gain in two parts. "
                  "The first part comes from the number of events that the law expects; the second one, by place and time, remains when the rate of each law is multiplied by one number so that it expects as many "
-                 "events as there were. The errors from 10 blocks, the correlations and the two parts were added after the results were known", "parts",
+                 "events as there were. The dispersions from 10 blocks, the correlations and the two parts were added after the results were known", "parts",
                  ["Catalogue and law", "Expected", "Gain", "Error, 20", "Error, 10", "Correlation", "By number", "By place and time"], rows, [54, 17, 16, 15, 15, 19, 17, 23], [f"Later events observed: {counts}. Laws that end (matched) are used with their limit."])
 
 
@@ -398,7 +399,7 @@ def ends(folder, sets, later):
                               and all(abs(found[name]["observed"][other]["change_percent"]) < 1 for other in found[name]["observed"] if other.endswith("days") and float(other.split()[0]) >= float(label.split()[0])))
     under = "; ".join(f"{NAMES[name]} {shown_end(small(name))} ({abs(found[name]['observed'][small(name)]['change_percent']):.2f} %)" for name in sets)
     if later:
-        return table("Laws that end at one lag or at one distance, matched, against the law without an end: difference of the log-likelihood of the later events with its error, for laws and backgrounds fitted "
+        return table("Laws that end at one lag or at one distance, matched, against the law without an end: difference of the log-likelihood of the later events with its dispersion, for laws and backgrounds fitted "
                      "on the first 70 % of the time. Positive if the law that ends predicts better. These fits were added after the results were known", "ends-later", head, rows, widths)
     return table("The same laws fitted to the whole catalogue: difference of the log-likelihood and, in brackets, change of the background share in per cent, both against the law without an end", "ends", head, rows, widths,
                  [f"The change becomes smaller than 1 %, before rounding, from these time limits on: {under}."])
@@ -490,7 +491,7 @@ def control(folder, sets, world):
         return table(f"The same as @tbl:control for the {body['draws']} synthetic catalogues made from each observed one whose law has no end, so that every law that ends is false. Calculated after the results were known", "control-endless",
                      head, rows, [26] + [42] * len(versions) + [28], (note + ".",))
     return table(f"The test with later events in synthetic catalogues whose law ends at 300 days: the {body['draws']} of @tbl:chance for each observed catalogue, taken through all the steps of the observed ones. For each law that ends (matched "
-                 "limits): number of catalogues in which the later events reject it, that is, it loses more than twice the error, as the laws stand and, after the comma, with retrospective event scores S; in "
+                 "limits): number of catalogues in which its gain is below the band, that is, it loses more than twice the dispersion, as the laws stand and, after the comma, with retrospective event scores S; in "
                  "brackets, range of its gain as the laws stand. The background is the one that the events of each synthetic catalogue between 50 and 70 % of the time chose; one with the neighbour and least width of the background from "
                  "which the catalogue was drawn; or the generating centres, weights and widths held fixed with the chord approximation described under Background. Calculated after the results were known", "control",
                  head, rows, [22] + [39] * len(versions) + [25],
@@ -645,7 +646,7 @@ def verdicts(folder, sets):
             one = row["by_catalogue"].get(name)
             cells.append(MISSING if one is None else "yes" if one["holds"] else "no" if one["sound"] else "?")
         rows.append([rule, "yes" if row["supported"] else "no", *cells])
-    return table("Rules of the protocol: whether each one is supported and holds in each catalogue. A question mark: a fit that cannot carry a verdict", "verdicts",
+    return table("Rules of the protocol: whether each one is supported and holds in each catalogue. A question mark: a fit that did not converge or touched the edge of a range, so that the rule cannot be evaluated", "verdicts",
                  ["Rule", "Supported", *(NAMES[name] for name in sets)], rows, [78, 21] + [75 // len(sets)] * len(sets), failures(decided))
 
 
@@ -678,12 +679,12 @@ def score_grid(folder, sets):
             changes = [sum(int(row["changed"]) for (n, cat, end), row in cases.items()
                            if n == b and cat == name and end.endswith(unit)) for unit in ("days", "km")]
             rows.append([NAMES[name], b, *horizons, *map(str, changes)])
-    return table("First tested time limit from which no longer tested limit is rejected, including the limit itself (days). "
-                 "Changes count decisions that differ between S and F over the full grid of time and distance limits. Added after the protocol",
+    return table("First tested time limit from which no longer tested limit is below the band, including the limit itself (days). "
+                 "Changes count positions that differ between S and F over the full grid of time and distance limits. Added after the protocol",
                  "score-grid", ["Catalogue", "Blocks", "G", "S", "F", "Changed, time", "Changed, distance"],
                  rows, [29, 19, 20, 20, 20, 30, 34],
                  ["The 10 blocks join consecutive pairs of the original 20. Both partitions use the same events. "
-                  "None means that even the longest available lag is rejected. The grid stops at 3000 days for QTM and 10,000 days elsewhere."])
+                  "None means that even the longest available lag is below the band. The grid stops at 3000 days for QTM and 10,000 days elsewhere."])
 
 
 def score_changes(folder, sets):
@@ -692,13 +693,13 @@ def score_changes(folder, sets):
     for (b, name, limit), r in grid.items():
         if b == "20" and name in sets and int(r["changed"]):
             rows.append([NAMES[name], limit, signed(float(r["S"]), 2), number(float(r["spread_S"]), 2),
-                         number(float(r["spread_F"]), 2), r["decision_S"], r["decision_F"]])
-    return table("All changes of classification between S and F with 20 blocks at the main magnitude threshold and fixed chosen background. "
-                 "The two scores have the same total. Decisions use unrounded values. Added after the protocol",
-                 "score-changes", ["Catalogue", "Limit", "Gain", "Spread S", "Spread F", "Decision S", "Decision F"],
+                         number(float(r["spread_F"]), 2), block_scores.POSITIONS[r["decision_S"]], block_scores.POSITIONS[r["decision_F"]]])
+    return table("All changes of position between S and F with 20 blocks at the main magnitude threshold and fixed chosen background. "
+                 "The two scores have the same total. Positions use unrounded values. Added after the protocol",
+                 "score-changes", ["Catalogue", "Limit", "Gain", "Dispersion S", "Dispersion F", "Position S", "Position F"],
                  rows, [25, 25, 21, 22, 22, 28, 28],
-                 ["Spread is the sample standard deviation of block scores times the square root of the number of blocks. "
-                  "Reject and prefer refer to the limited law relative to the complete one. The two decisions differ only through the spread."])
+                 ["The dispersion is the sample standard deviation of block scores times the square root of the number of blocks. "
+                  "Above the band, the limited law predicted better than the complete one, and below it worse. The two positions differ only through the dispersion."])
 
 
 def blocks(folder, sets):
@@ -748,12 +749,12 @@ def more(folder):
                 cells += [str(lost), " to ".join(interval(lost, n))]
             gains = [gain for gain, _ in parts["raw"]]
             rows.append([words[0].upper() + words[1:], *cells, f"{signed(min(gains), 0)} to {signed(max(gains), 0)}", signed(seen[limit]["gain"], 0)])
-    return table("The test with later events in 100 synthetic catalogues made from ComCat whose law ends at 300 days: the 20 of @tbl:control and 80 more, a number that was fixed before they were drawn. Number of catalogues in which the later events reject "
-                 "each law, that is, it loses more than twice the error, with the exact 95 % interval of the proportion in per cent; the same with retrospective event scores S; range of the gain; and gain in the observed "
+    return table("The test with later events in 100 synthetic catalogues made from ComCat whose law ends at 300 days: the 20 of @tbl:control and 80 more, a number that was fixed before they were drawn. Number of catalogues in which "
+                 "each law is below the band, that is, it loses more than twice the dispersion, with the exact 95 % interval of the proportion in per cent; the same with retrospective event scores S; range of the gain; and gain in the observed "
                  "catalogue. Calculated after the results were known", "control-more",
-                 ["Background of the fit", "Rejected", "Interval, %", "Scaled", "Interval, %", "Gain", "Observed"], rows, [58, 17, 21, 15, 21, 23, 18],
-                 ["Only the first line of each group can be used with an observed catalogue. The interval says how well 100 catalogues give the frequency with which the test is wrong in this model; it does not say how likely a limit is in the observed one. "
-                  "The laws that end later than 300 days are false too, but nearer to the true one than the law without an end, against which they are compared."])
+                 ["Background of the fit", "Below", "Interval, %", "Scaled", "Interval, %", "Gain", "Observed"], rows, [58, 17, 21, 15, 21, 23, 18],
+                 ["Only the first line of each group can be used with an observed catalogue. The interval says how well 100 catalogues give the frequency with which a true limit falls below the band in this model; it does not say how likely a limit is in the observed one. "
+                  "The laws that end later than 300 days leave out no true pair and are not the generating law either, but they are nearer to it than the law without an end, against which they are compared."])
 
 
 CHANGING = {"control_local": ("control-local", "whose background changes in time", "Every Gaussian of the background is multiplied by one in time around its event, of 2, 5 or 10 years, the width that fits the observed catalogue best. The catalogues "
@@ -776,7 +777,7 @@ def changing(folder, sets, part):
         years, span = body["width in time (years)"], lambda x, digits=1: f"{signed(min(x), digits)} to {signed(max(x), digits)}"                                  # noqa: E731
         rows.append(group(f"{NAMES[name]}, {'constant in time' if years is None else f'width in time {years:g} years'}: error {span(body['error_percent'])}, rise {span(body['limits']['300 days, matched'])}; "
                           f"gain observed with 300 days {signed(seen[name]['laws']['300 days']['gain'], 0)}", len(shown) + 1))
-        lost, gains = ["Rejected"], ["Gain"]
+        lost, gains = ["Below the band"], ["Gain"]
         for limit, _ in shown:
             one = body["test"].get(f"{limit}, matched")
             lost.append(", ".join(str(sum(x < -2 * e for x, e in zip(one[a], one[b]))) for a, b in (("gain", "error"), ("gain_by_place_and_time", "error_of_the_gain_by_place_and_time"))) if one else MISSING)
@@ -784,8 +785,8 @@ def changing(folder, sets, part):
         rows += [lost, gains]
     drawn, each = {body["catalogues"] for _, body in bodies}, f"{found['draws']} {'of each kind ' if len(bodies) > len(sets) else ''}made from each observed catalogue"
     assert drawn == {found["draws"]}, drawn
-    return table(f"The test with later events in synthetic catalogues whose law ends at 300 days and {words}: {each}. {how} For *error* and *rise*, full-period fits used one starting point and the smoothing chosen for the observed catalogue. For *rejected* and *gain*, we chose the smoothing anew for each simulation. *Error*: of the share in the complete fit, in per cent of the "
-                 "true one; *rise*: by a matched limit of 300 days, in per cent; ranges over the catalogues. *Rejected*: number of catalogues in which the later events reject the law that ends there, as the laws stand and, after the comma, with event scores S after scaling to the number "
+    return table(f"The test with later events in synthetic catalogues whose law ends at 300 days and {words}: {each}. {how} For *error* and *rise*, full-period fits used one starting point and the smoothing chosen for the observed catalogue. For *below the band* and *gain*, we chose the smoothing anew for each simulation. *Error*: of the share in the complete fit, in per cent of the "
+                 "true one; *rise*: by a matched limit of 300 days, in per cent; ranges over the catalogues. *Below the band*: number of catalogues in which the law that ends there is below the band, as the laws stand and, after the comma, with event scores S after scaling to the number "
                  "of events that occurred; *gain*: its range as the laws stand. Calculated after the results were known", key,
                  ["Law that ends at", *(head for _, head in shown)], rows, [30, 28, 28, 28, 28, 28], [note])
 
@@ -1033,7 +1034,7 @@ def growing(folder, sets):
                 row.append(f"{score(r['gain'], r['error'])} ({score(r['gain_by_place_and_time'], r['error_of_the_gain_by_place_and_time'])})")
             rows.append(row)
     return table("A decay that depends on the magnitude of the parent, $p_j$ = $p_0$ + $\\kappa m_j$: growth $\\kappa$ per unit of magnitude with its error, and gain of the log-likelihood of the fitted events over the complete law of the article. Then the gain on the "
-                 "later events, with its error, of this law and of two laws in which the pairs above 10 or 300 days have a law of their own, all of them fitted on the first 70 % of the time, against the law of the article; in brackets, with event scores S after scaling to the "
+                 "later events, with its dispersion, of this law and of two laws in which the pairs above 10 or 300 days have a law of their own, all of them fitted on the first 70 % of the time, against the law of the article; in brackets, with event scores S after scaling to the "
                  "number of events that occurred. Calculated after the results were known", "growing",
                  ["Catalogue", "$\\kappa$", "Fitted", "Later, growing $p$", "Later, above 10 days", "Later, above 300 days"], rows, [32, 26, 16, 34, 34, 34])
 
@@ -1077,9 +1078,9 @@ def learned_synthetic(folder, sets):
                 one = body["laws"]["300 days, matched"][kind]
                 cells += [f"{signed(min(one['gain']), 0)} to {signed(max(one['gain']), 0)}", str(sum(a < -2 * b for a, b in zip(one["gain"], one["error"])))]
             rows.append([NAMES[name], str(body["catalogues"]), *cells])
-    return table("The same comparison in synthetic catalogues, for the law that ends at 300 days: number of catalogues, range of its gain against the complete law, and number of catalogues in which the later events reject it. In the first group this limit is false, in the "
+    return table("The same comparison in synthetic catalogues, for the law that ends at 300 days: number of catalogues, range of its gain against the complete law, and number of catalogues in which it is below the band. In the first group this limit is false, in the "
                  "others it is the true one. The background has the neighbour and least width that the events of each catalogue chose. Calculated after the results were known", "learned-synthetic",
-                 ["Made from", "Number", "Gain, kept", "Rejected, kept", "Gain, learning", "Rejected, learning"], rows, [32, 18, 36, 26, 36, 26])
+                 ["Made from", "Number", "Gain, kept", "Below, kept", "Gain, learning", "Below, learning"], rows, [32, 18, 36, 26, 36, 26])
 
 
 def fitted(folder, sets):
@@ -1113,9 +1114,9 @@ def first_ends(folder, sets):
             row.append(MISSING if one is None else score(one["gain"], one["error"]) + ("" if one["sound"] else "*"))
         rows.append(row)
     days = lambda key: "; ".join(f"{NAMES[name]} {found[name][key] or 'none'}" for name in sets)                                                                                                                                     # noqa: E731
-    return table("The laws of @tbl:ends-later fitted and tested with the first event of every epicentre instead of the largest one, a choice that depends only on the past: difference of the log-likelihood of the later events with its error, against the law without "
+    return table("The laws of @tbl:ends-later fitted and tested with the first event of every epicentre instead of the largest one, a choice that depends only on the past: difference of the log-likelihood of the later events with its dispersion, against the law without "
                  "an end. These fits were added after the results were known", "first-ends", ["End", *(NAMES[name] for name in sets)], rows, [25] + [29] * len(sets),
-                 [f"Shortest time limit, in days, from which on the later events reject none: {days('shortest_end_not_rejected_days')}. The same with retrospective event scores S: "
+                 [f"Shortest time limit, in days, from which on none is below the band: {days('shortest_end_not_rejected_days')}. The same with retrospective event scores S: "
                   f"{days('shortest_end_not_rejected_by_place_and_time_days')}."])
 
 
@@ -1157,7 +1158,7 @@ This section, added after the results were known, gives what is needed to progra
 
 **Background.** The width $h_j$ of a Gaussian is the chord from event $j$ to its $k$-th nearest event, or the least width if that is larger. At the epicentre of event $i$ the background is the sum of Eq. 6 over the other events, divided by the length of the catalogue; the sum is never taken below $10^{{-30}}$ per km². $B$ is the sum of the probabilities. The integral of a Gaussian over the sphere counts as 1. With chords it is $1 - \\exp(-2 R_E^2 / h_j^2)$, and for the widest Gaussian of the chosen backgrounds ({wide[1]['widest_gaussian_km']:,.0f} km, in {NAMES[wide[0]]}) the difference is {scientific(wide[1]['part_missing'], 0)}.
 
-The mass difference above concerns normalization only. To simulate background events, the program draws a planar Gaussian offset and uses its length as a great-circle arc. Equation 6 evaluates the kernel at the chord. Even when the generating centres, weights and widths are supplied in the controls, this kernel only approximates the generating density. We have not measured the effect of the distinction on decisions. For triggered offspring the simulated chord is converted to an arc before displacement.
+The mass difference above concerns normalization only. To simulate background events, the program draws a planar Gaussian offset and uses its length as a great-circle arc. Equation 6 evaluates the kernel at the chord. Even when the generating centres, weights and widths are supplied in the controls, this kernel only approximates the generating density. We have not measured the effect of the distinction on the scores. For triggered offspring the simulated chord is converted to an arc before displacement.
 
 **One turn.** (1) The background follows from the latest probabilities. (2) The law is fitted with that background held. In the first turn this is done by L-BFGS-B, with at most 40 iterations, or 6 if the fit starts from another one. In the next turns it is done by at most 12 Newton steps. The second derivatives are differences of the analytic gradient, with steps of $10^{{-3}}$ in each constant, made symmetric; an eigenvalue is replaced by its absolute value, or by $10^{{-4}}$ if that is larger. They are kept from one turn to the next and computed again after a step that leaves more than 0.3 of the largest slope. A step is shortened so that no constant moves by more than 0.3, and cut at the edges of the ranges. A constant at an edge whose slope points outwards is held. Before each step we stop if the largest absolute free slope per event is below 2 × $10^{{-6}}$. (3) The rates are computed again, and the probabilities are $\\varphi_i = \\mu_i / \\lambda_i$.
 
@@ -1234,7 +1235,7 @@ def main():
         tables += [(chosen_backgrounds, folder), (like_for_like, folder), (ends, folder, sets, True), (ends_by_place, folder, sets), (ends, folder, sets, False),
                    (ends_known, folder, sets, "without end", "has no end"), (ends_known, folder, sets, "that ends", "ends at 300 days and 100 km"),
                    (later_parts, folder, sets), (terms, folder, sets), (blocks, folder, sets), (worst, folder, sets), (finer, folder), (other_models, folder), (chance, folder, sets), (control, folder, sets, "law that ends at 300 days"), (control, folder, sets, "law without end"), (more, folder), (changing, folder, sets, "control_local"), (changing, folder, sets, "control_patches"), (closeness, folder, sets), (two_scales, folder, sets), (learned, folder, sets), (learned_synthetic, folder, sets), (fitted, folder, sets), (before_after, folder, sets), (before_largest, folder, sets), (before_distance, folder, sets), (before_choices, folder, sets), (old_pairs, folder, sets), (old_synthetic, folder, sets), (old_parts, folder, sets), (growing, folder, sets), (windows, folder, sets), (region, folder, sets), (halves, folder, sets), (first_of_repeats, folder, sets), (first_ends, folder, sets),
-                   (strict, folder), (both, folder, sets), (checks, folder, sets), (programs,), (score_grid, folder, sets), (score_changes, folder, sets), (details,), (specification, folder)]
+                   (strict, folder), (both, folder, sets), (checks, folder, sets), (programs,), (score_grid, folder, sets), (score_changes, folder, sets), (calibration_values.dependence_table, table, options.model), (calibration_values.calibration_table, table, options.model), (calibration_values.bias_table, table, options.model), (calibration_values.sources_table, table, options.model), (details,), (specification, folder)]
     parts = [HEAD]
     for make, *arguments in tables:
         try:

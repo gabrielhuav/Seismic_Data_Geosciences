@@ -1,8 +1,8 @@
 # Article for Earth Science Informatics
 
-*How far away and how far back in time must we look for the parent of an earthquake? An exact index and a procedure to test limits in distance and time*
+*How far away and how far back in time must we look for the parent of an earthquake? An exact index and a procedure to measure what limits in distance and time change*
 
-The authors approved the manuscript and all five supplementary documents for submission. As of 27 December 2026, the journal submission is pending. The [Zenodo record](https://doi.org/10.5281/zenodo.25699670) archives the two studies' protocols, software and results. See its [one-page guide](https://zenodo.org/records/25699670/files/00_Archive_guide.pdf?download=1) for the contents and external inputs.
+The manuscript and its supplements were revised on 28 December 2026. The approval that the three authors gave on 27 December covers the earlier version, and this one still needs theirs. It has not been submitted. Version 1 of the [Zenodo record](https://doi.org/10.5281/zenodo.25699670) archives the two studies' protocols, software and results. See its [one-page guide](https://zenodo.org/records/25699670/files/00_Archive_guide.pdf?download=1) for the contents and external inputs.
 
 ## Read the sources
 

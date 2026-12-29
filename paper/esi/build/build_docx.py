@@ -621,7 +621,7 @@ def with_values(source, path, draft):
     """Put the computed values in the text; a missing one stops the script, except in a draft."""
     values = {**(json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}), **resource_tables()}
     check(source, values, draft)
-    source = re.sub(r"(?m)^<!--.*?-->[ \t]*|[ \t]*<!--.*?-->", "", source, flags=re.S)
+    source = re.sub(r"(?m)^(?:<!--.*?-->[ \t]*)+|[ \t]*<!--.*?-->", "", source, flags=re.S)
     wanted = {name(key) for key in re.findall(r"\{\{([^{}]+)\}\}", source)}
     if wanted - set(values):
         message = f"values without a result: {sorted(wanted - set(values))}"

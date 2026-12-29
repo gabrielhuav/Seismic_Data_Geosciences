@@ -154,7 +154,13 @@ def timed(values, rows, derived):
     counted = [row for row in rows if row["id"] != "hs2011-m2.numpy-rows"]                                            # the array rows are no search of the package
     if len(counted) != identity["cells"] or sum(bool(row["compared"]) for row in counted) != identity["compared"]:
         raise SystemExit("two counts of the measured combinations")
-    values["identity.combinations"] = whole(len({json.dumps(row["cell"], sort_keys=True) for row in counted}))              # some stand in two plans
+    plain = [json.dumps({key: x for key, x in (row["cell"] if isinstance(row["cell"], dict) else json.loads(row["cell"])).items() if key != "memory"}, sort_keys=True) for row in counted]
+    values["identity.combinations"] = whole(len(set(plain)))                                                           # some stand in two plans
+    memory = [text for row, text in zip(counted, plain) if '"memory": true' in json.dumps(row["cell"]).replace('\\', "")]
+    timed = {text for row, text in zip(counted, plain) if '"memory": true' not in json.dumps(row["cell"]).replace('\\', "")}
+    if not set(memory) <= timed:
+        raise SystemExit("a run for the memory repeats no timed combination")
+    values["identity.memory"] = whole(len(memory))
     values["identity.runs"], values["identity.references"] = whole(sum(row["repetitions"] for row in counted)), whole(sum(not row["compared"] for row in counted))
     load = [seen["others_percent"] for seen in derived["still_disturbed"].values() if seen["others_percent"] is not None]
     values["disturbed.cells"], values["disturbed.largest"] = whole(len(derived["still_disturbed"])), significant(max(load, default=0), 2)
@@ -448,6 +454,7 @@ def triggering(values, folder):
     sys.path.insert(0, str(folder / "experiments"))
     import common
     model_values.collect(values, folder / "results", common.EXTERNAL)
+    model_values.calibration_values.domain(values, folder.parent / "exact_parent_search")
 
 
 def reviewed(values, folder):

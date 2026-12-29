@@ -64,8 +64,8 @@ def procedure(out):
              ("Fit the model with all the pairs\nand the whole integral", (100, 100), "the reference: background share\nand most probable origins"),
              ("Fit it with the limit, and end the\nintegral where the pairs end", (100, 100), "the same quantities with the limit"),
              ("Compare the two fits, also with\nthe other smoothings", "the fits of steps 2 and 3", "change in share and fraction\nkeeping the same origin"),
-             ("Compare the complete law with\nthe law that ends, on later events", (70, 100), "gain and dispersion for valid fits,\nflag for invalid fits"),
-             ("Repeat steps 1 to 5 on catalogues\ndrawn from the fits of 2 and 3", "synthetic catalogues, whose\nparents and law are known", "error in share and rejection counts\nfor valid comparisons by law"))
+             ("Compare the complete law with\nthe law that ends, on later events", (70, 100), "gain, dispersion and cost of the\ncount, for valid fits"),
+             ("Repeat steps 1 to 5 on catalogues\ndrawn from the fits of 2 and 3", "synthetic catalogues, whose\nparents and law are known", "error in share, and how often each\nlaw falls below the band"))
     row, foot, fitted, tested = 11.0, 15.0, {"facecolor": "#46566a", "linewidth": 0}, {"facecolor": "#dfe5ec", "edgecolor": "#46566a", "linewidth": 0.6, "hatch": "////"}
     height = foot + row * len(steps) + 1
     figure = plt.figure(figsize=(174 * MM, height * MM))
@@ -221,7 +221,7 @@ def ends(folder, sets, out):
         axis.plot(x[~clear], gain[~clear], linestyle="none", zorder=3, **{**look, "markerfacecolor": WHITE, "markeredgecolor": look["color"], "markeredgewidth": 1.0})
 
         if placed and grid:
-            # Highlight changed decisions without moving the common total gain.
+            # Highlight changed positions without moving the common total gain.
             changed = [bool(int(grid["20", name, f"{lag} days"]["changed"])) for lag in x]
             axis.plot(x[changed], gain[changed], linestyle="none", zorder=4,
                       **{**look, "markerfacecolor": WHITE, "markeredgecolor": look["color"], "markeredgewidth": 1.0})
@@ -250,10 +250,10 @@ def ends(folder, sets, out):
     letters(axes)
     rows = [[Line2D([], [], label=NAMES[name], **look) for name, look in dots(sets)],
             [Line2D([], [], color=GRAY, marker="o", markersize=4.5, linestyle="none", label="beyond two dispersions"),
-             Line2D([], [], color=GRAY, marker="o", markersize=4.5, markerfacecolor=WHITE, linestyle="none", label="undecided")]]
+             Line2D([], [], color=GRAY, marker="o", markersize=4.5, markerfacecolor=WHITE, linestyle="none", label="within two dispersions")]]
     if grid:
         rows[1].append(Line2D([], [], marker="o", markersize=7.7, markerfacecolor="none", markeredgecolor=INK,
-                              markeredgewidth=0.7, linestyle="none", label="b: decision changes from S to F"))
+                              markeredgewidth=0.7, linestyle="none", label="b: position changes from S to F"))
     if control:
         lags, kinds = (300, 1000, 3000, 10000), (("law that ends at 300 days", 0.83, "#8a8a8a"), ("law without end", 1.2, INK))
         for number, (name, look) in enumerate(dots(sets)):

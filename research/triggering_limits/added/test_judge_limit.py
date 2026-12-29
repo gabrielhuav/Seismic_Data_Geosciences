@@ -92,16 +92,16 @@ class Radii(unittest.TestCase):
             self.assertEqual(judge.summary(rows)["valid_comparisons"], 0)
 
 
-class Decision(unittest.TestCase):
+class Band(unittest.TestCase):
     def test_threshold_is_strict_and_has_no_absolute_floor(self):
-        self.assertEqual(judge.verdict(0.01, 0.001), judge.PREFER)
-        self.assertEqual(judge.verdict(-0.01, 0.001), judge.REJECT)
-        self.assertEqual(judge.verdict(0, 0), judge.UNDECIDED)
+        self.assertEqual(judge.position(0.01, 0.001), judge.ABOVE)
+        self.assertEqual(judge.position(-0.01, 0.001), judge.BELOW)
+        self.assertEqual(judge.position(0, 0), judge.WITHIN)
         for sign in (1, -1):
-            self.assertEqual(judge.verdict(sign * 0.02, 0.01), judge.UNDECIDED)
-        self.assertIsNone(judge.verdict(np.nan, 1))
+            self.assertEqual(judge.position(sign * 0.02, 0.01), judge.WITHIN)
+        self.assertIsNone(judge.position(np.nan, 1))
 
-    def test_failed_selection_cannot_produce_a_verdict_or_a_generator(self):
+    def test_failed_selection_cannot_produce_a_score_or_a_generator(self):
         events, _ = fixture()
         with patch.object(judge.common, "on_card"), patch.object(judge.common, "fit", return_value=fit_result(edge=True)), \
                 patch.object(judge.run, "score") as score:
@@ -111,7 +111,7 @@ class Decision(unittest.TestCase):
         self.assertIsNone(sources)
         self.assertIsNone(body["background"])
         self.assertFalse(body["later"]["sound"])
-        self.assertIsNone(body["later"]["verdict"])
+        self.assertIsNone(body["later"]["position"])
 
     def test_full_period_invalid_fits_cannot_generate_or_enter_a_sensitivity(self):
         events, _ = fixture()
@@ -133,16 +133,16 @@ class Decision(unittest.TestCase):
                 later = judge.on_later_events(events, judge.SMOOTHINGS[0], judge.Rule(km=100))
             score.assert_not_called()
             self.assertFalse(later["sound"])
-            self.assertIsNone(later["verdict"])
-            self.assertIsNone(later["verdict_scaled"])
-            valid = {"sound": True, "verdict": judge.verdict(-0.01, 0.001), "verdict_scaled": judge.verdict(0.1, 0.1), "verdict_F": judge.PREFER}
+            self.assertIsNone(later["position"])
+            self.assertIsNone(later["position_S"])
+            valid = {"sound": True, "position": judge.position(-0.01, 0.001), "position_S": judge.position(0.1, 0.1), "position_F": judge.ABOVE}
             summary = judge.summary([{"later": later}, {"later": valid}, {"failed": "size"}])
             self.assertEqual(summary["valid_comparisons"], 1)
             self.assertEqual(summary["excluded"], 2)
-            self.assertEqual(summary["verdict"][judge.REJECT], 1)
-            self.assertEqual(summary["verdict_scaled"][judge.UNDECIDED], 1)
-            self.assertIsNone(later["verdict_F"])
-            self.assertEqual(summary["verdict_F"][judge.PREFER], 1)
+            self.assertEqual(summary["position"][judge.BELOW], 1)
+            self.assertEqual(summary["position_S"][judge.WITHIN], 1)
+            self.assertIsNone(later["position_F"])
+            self.assertEqual(summary["position_F"][judge.ABOVE], 1)
 
     def test_unequal_expectations_use_retrospective_per_event_S(self):
         events, _ = fixture(121)
@@ -165,6 +165,21 @@ class Decision(unittest.TestCase):
         self.assertAlmostEqual(later["gain_F"], later["gain_scaled"])
         self.assertAlmostEqual(later["error_F"], np.std(full, ddof=1) * np.sqrt(judge.BLOCKS))
         self.assertNotAlmostEqual(later["error_F"], later["error_scaled"])
+        costs = later["number_cost_of_the_complete_law"] - later["number_cost_of_the_law_that_ends"]
+        self.assertAlmostEqual(later["gain"] - later["gain_scaled"], costs)
+
+    def test_reports_never_speak_of_a_decision(self):
+        events, _ = fixture(121)
+        counts = np.arange(1, judge.BLOCKS + 1, dtype=float)
+        n = len(events.m) - len(judge.run.until(events, 0.7 * events.span).m)
+        with patch.object(judge.common, "on_card"), patch.object(judge.common, "fit", return_value=fit_result()), \
+                patch.object(judge.run, "with_later"), patch.object(judge.run, "score", side_effect=[(np.zeros(n), counts), (np.zeros(n) - 1, counts)]):
+            later = judge.on_later_events(events, judge.SMOOTHINGS[0], judge.Rule(km=100))
+        body = {"events": 121, "smallest_magnitude": 3, "years": 1, "left_out": 0, "limit": "100 km", "background": None, "fits": {}, "later": later}
+        text = judge.tell(body) + judge.tell_synthetic({"the law has no end": [{"later": later, "fits": {}, "background": None}]})
+        self.assertIn("below the band", text)
+        for word in ("reject", "prefer", "decide", "verdict"):
+            self.assertNotIn(word, text.lower())
 
 
 class Interface(unittest.TestCase):

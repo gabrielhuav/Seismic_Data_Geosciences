@@ -25,6 +25,6 @@ version from SCEDC for any other purpose. No endorsement by SCEDC, Caltech or US
 
 - Hauksson E, Yang W, Shearer PM (2012) Waveform relocated earthquake catalog for southern California (1981 to June 2011).
   Bull Seismol Soc Am 102(5):2239-2244. https://doi.org/10.1785/0120120010
-- SCEDC (2013) Southern California Earthquake Center. Caltech. Dataset. https://doi.org/10.7909/C3WD3xH1
+- SCEDC (2013) Southern California Earthquake Data Center. Caltech. Dataset. https://doi.org/10.7909/C3WD3xH1
 - California Institute of Technology and United States Geological Survey Pasadena (1926) Southern California Seismic Network.
   International Federation of Digital Seismograph Networks. https://doi.org/10.7914/SN/CI
