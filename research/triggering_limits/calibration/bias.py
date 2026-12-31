@@ -1,4 +1,4 @@
-"""Errors of the background share with the smoothing chosen in each catalogue.   python bias.py --draws DIR --out FILE.json
+"""Errors of the background share with the smoothing chosen in each catalogue.   python bias.py --draws DIR --summary FILE.json --out FILE.json
 
 Written after the draws, outside the seal. In the sealed summary.py, bias() stores the list of smoothings under the key "chosen", where it had stored the errors with the
 smoothing chosen: summary.json has only the list there. No draw, count, score or interval is touched. This program repeats that part with the same formulas and keeps both. It stops unless
@@ -23,9 +23,13 @@ def errors(bodies, which):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--draws", type=pathlib.Path, required=True)
+    parser.add_argument("--summary", type=pathlib.Path, help="summary.py output for these draws (default: summary.json beside the draws folder)")
     parser.add_argument("--out", type=pathlib.Path, required=True)
     options = parser.parse_args()
-    sealed = json.loads((pathlib.Path(__file__).resolve().parent / "results" / "summary.json").read_text(encoding="utf-8"))["catalogues"]
+    reference = options.summary or options.draws.parent / "summary.json"
+    if options.out.resolve() == reference.resolve():
+        parser.error("--out would overwrite the input summary")
+    expected = json.loads(reference.read_text(encoding="utf-8"))["catalogues"]
     result = {}
     for name in summary.NAMES:
         for law in summary.LAWS:
@@ -34,9 +38,9 @@ def main():
             row = {which: errors(bodies, which) for which in ("chosen", "right")}
             row["smoothings_chosen"] = [body["chosen"] for body in bodies if "failed" not in body]
             row["smoothing_of_the_source_chosen"] = sum(body["chosen"] == body["right"] for body in bodies if "failed" not in body)
-            old = sealed[name]["laws"][law]["bias"]
+            old = expected[name]["laws"][law]["bias"]
             if (old["right"], old["chosen"], old["smoothing_of_the_source_chosen"]) != (row["right"], row["smoothings_chosen"], row["smoothing_of_the_source_chosen"]):
-                raise SystemExit(f"{name}, {law}: differs from summary.json")
+                raise SystemExit(f"{name}, {law}: differs from {reference}")
             result.setdefault(name, {})[law] = row
     options.out.write_text(json.dumps(result, indent=1) + "\n", encoding="utf-8", newline="\n")
 

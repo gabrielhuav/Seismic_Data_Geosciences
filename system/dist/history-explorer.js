@@ -7,6 +7,7 @@
   const magType=e=>(e.magType??e.mag_type)||MISSING;
   // The texts of a table {en, es} in the language of the page, which can be another one of i18n.js, and the name of a place there.
   const own=(table,lang)=>globalThis.SeismicI18n?.words?.(table,lang)??(table[lang]||table.en),listed=items=>globalThis.SeismicI18n?.list?.(items,'; ')??items.join('; ');
+  const placeLabel=(text,lang)=>globalThis.SeismicI18n?.placeLabel?.(text,lang)??text;
   const placeName=(id,{en,es},lang)=>globalThis.SeismicI18n?.nameOf?.(id,en,es,lang)??(lang==='es'?es:en);
   const year=e=>Number.isInteger(e.year)?e.year:Number(String(e.time??'').slice(0,4));
   const radians=d=>d*Math.PI/180;
@@ -419,7 +420,7 @@
       catch(error){pending=true;result=null;destroyMap();q('.history-output').innerHTML='';const years=datasets.flatMap(d=>d.catalog.years);q('.history-status').textContent=tools.invalid(chosen()?.years||[Math.min(...years),Math.max(...years)],error,tx().invalid);}
     }
     function scopeTitle(){return filters.scope==='footprint'?tx().footprint:filters.scope==='NA'?tx().north:(label(large()?.countries.find(c=>c.id===filters.scope),lang())||countryName(filters.scope,lang()))+(filters.admin1?' / '+regionLabel(filters.admin1):'');}
-    function place(row){return row.place||large()&&originals.get(row)?.place||regionLabel(row.admin1_id)||row.country_id||tx().unassigned;}
+    function place(row){return placeLabel(row.place,lang())||large()&&originals.get(row)?.place||regionLabel(row.admin1_id)||row.country_id||tx().unassigned;}
     function openRecord(row){const data=datasets.find(d=>d.catalog.id===row.catalogue_id),original=data?.large?originals.get(row):data?.events.find(e=>rowKey(e)===row.source_record_key);if(original)options.onOpenRecord?.(original,data.catalog.id);}
     function render(){
       if(!result)return;destroyMap();const t=tx(),l=tools.l(),c=chosen(),rows=result.ranked_records,notes=c?[t.mixed,/^(footprint|outside|boundary)$/.test(filters.scope)?'':l.ashore,tools.leftOut(l.left,result.left_out),givesPlace(large())?'':l.town]:[t.mixed,t.overlap];
@@ -548,7 +549,7 @@
     }
     function scopeTitle(){const f=result.filters;return (f.scope==='footprint'?data.large?tools.l().whole:t().footprint:f.scope==='NA'?t().north:placeName(f.scope))+(f.admin1?' / '+regionLabel(f.admin1):'');}
     function placeName(id){return data.large&&label(data.countries.find(c=>c.id===id),lang())||countryName(id,lang());}
-    function recordPlace(e){return e.place||data.large&&originals.get(e)?.place||(e.admin1_id&&!String(e.admin1_id).startsWith('admin1-')?regionLabel(e.admin1_id):NA.includes(e.country_id)?countryName(e.country_id,lang()):t().unassigned);}
+    function recordPlace(e){return placeLabel(e.place,lang())||data.large&&originals.get(e)?.place||(e.admin1_id&&!String(e.admin1_id).startsWith('admin1-')?regionLabel(e.admin1_id):NA.includes(e.country_id)?countryName(e.country_id,lang()):t().unassigned);}
     function tableRows(rows,rank=false){return '<div class="history-table-scroll" tabindex="0"><table><thead><tr>'+(rank?'<th>'+t().rank+'</th>':'')+'<th>'+t().date+'</th><th>'+t().mag+'</th><th>'+(givesPlace(data)?t().place:tools.l().nearest)+'</th><th>'+t().record+'</th></tr></thead><tbody>'+rows.map(e=>'<tr>'+(rank?'<td class="history-rank">'+e.rank+'</td>':'')+'<td>'+esc(e.time?.replace('T',' ').replace(/Z$/,'')||'—')+'</td><td class="history-mag">'+n(e.reported_magnitude)+' <small>'+esc(e.magnitude_type||t().missing)+'</small></td><td>'+esc(recordPlace(e))+'</td><td><button class="history-record-link" data-open-record="'+esc(e.record_key)+'">'+esc(e.record_key)+'</button></td></tr>').join('')+'</tbody></table></div>';}
     function rankChart(rows){return '<div class="history-rank-chart" role="img" aria-label="'+esc(t().topTitle)+'">'+rows.map(e=>'<div><span>'+String(e.rank).padStart(2,'0')+'</span><div><b>'+esc(recordPlace(e))+'</b><small>'+esc(String(e.time||'').slice(0,10))+'</small><i style="width:'+Math.max(0,e.reported_magnitude/10*100)+'%"></i></div><strong>'+n(e.reported_magnitude)+'</strong></div>').join('')+'</div>';}
     function render(){

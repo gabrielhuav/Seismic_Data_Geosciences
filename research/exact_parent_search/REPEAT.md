@@ -1,5 +1,17 @@
 # How to repeat this work from a copy of the repository
 
+### Additional checks of the search domain
+
+The theorem in Online Resource 1 is conditional. Do not treat a successful call as a certificate that the inputs,
+platform or library meet every assumption. Before applying the routines to other catalogues, check the time span,
+finite positive weights, coordinate and distance ranges, rounding behaviour and library errors against that resource.
+The bound below 420 units in Lemma 6 tightens the original estimate below 700 in the frozen scan comment.
+The margin in the code is unchanged. From the repository root, with Node and Python available, run
+`python -I -B -X utf8 research/exact_parent_search/added/check_frontier_edges.py` for comparisons against the exhaustive
+scan with distinct but very close sites, underflow to zero, increasing weights and small capacities.
+These are post-protocol tests and do not extend the proof to other domains.
+
+
 `README.md` is one of the files that `FREEZE.json` seals, so it stays as it was when the protocol was frozen. This page adds what it does not say.
 
 ## From an empty copy
@@ -49,4 +61,27 @@ corrected proof.
 | `EXACTNESS.md`, Assumption 2 | seems to ask for the error of the arcsine only where the power is a normal number | none |
 | `EXACTNESS.md`, Lemma 5, last sentence | bounds the rounding of both squares by the distance to the edge, but the event can be much farther away; and the 6.5 units of the positions are 6.51 | none; the lemma holds, with another ending |
 | `EXACTNESS.md`, merged pair and capacity | gives the factor of a merged pair without its rounding, and speaks of the largest magnitude where the programs compare weights | none; the factor only chooses the pair |
+| `python/exact_parent/scan.py`, comment on GUARD | the earlier estimate is preserved in the frozen code | see Lemma 6 of Online Resource 1 for the bound below 420 units under the stated assumptions, versus a margin of 2048 |
 | `EXACTNESS.md`, exhaustive scan | gives as true for computed numbers an inequality that can fail in the last bits, and an error of 700 units without a derivation | none; the new proof gives 420 units and the margin is 2048 |
+
+## Additional CPU checks of 30 December 2026
+
+After catalogue preparation, run the following from the repository root.
+
+```text
+python -I -B -X utf8 research/exact_parent_search/added/strips12.py --check
+python -I -B -X utf8 research/exact_parent_search/added/check_scalar_math.py
+```
+
+The first compares both output hashes against the exhaustive scans and recomputes the summaries from
+the 60 archived measurements (five catalogues, two weights, two designs and three runs each).
+The second checks a fresh local compilation for scalar asin and pow and for SVML symbols. This does not
+identify the libraries actually loaded by earlier processes or prove bounds on rounding errors.
+
+To repeat the added timings in a separate directory on an otherwise idle machine, use
+`python -I -B -X utf8 research/exact_parent_search/added/strips12.py --measure outputs/new12`.
+Check the new directory with `--check outputs/new12`. Report the load record as well as the times.
+A five-run pilot using the original 5 % pre-run threshold was stopped and excluded. The complete new series
+uses a pre-run threshold of 10 % and the original rules for load during the run. The ratios compare the
+median total for the improved strips with that for the frontier tree in this new series. The original
+plan, thresholds and results are unchanged.

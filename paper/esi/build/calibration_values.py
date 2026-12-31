@@ -1,5 +1,5 @@
-"""Values and tables of the work of 28 December 2026: the simulations under two laws (research/triggering_limits/calibration), the dependence between blocks, the cost of the count,
-the domain of the two programs of the index and the types of magnitude. Used by model_values.py, collect_values.py and model_tables.py.
+"""Values and tables of the additional calculations from 28 December 2026 onwards, including the HS2011 and GeoNet catalogue checks.
+Used by model_values.py, collect_values.py and model_tables.py.
 
     cost.<catalogue>.complete|limited, cost.regional.<which>.least|most      log-likelihood lost by the number of events that a law expects (300 days, matched)
     dep.<G|S|F>.<20|10|5|ar1>.days|below|within|above|times.least|most       catalogues below the band at 300 days; positions of the 116 comparisons; loss over dispersion
@@ -8,8 +8,12 @@ the domain of the two programs of the index and the types of magnitude. Used by 
     cal.<catalogue>.<ends|endless>.gain.least|gain.most|scatter|1000.below|1000.of        range of G at 300 days, its scatter over the dispersion, draws below the band at 1000 days
     cal.<catalogue>.<ends|endless>.<complete|limited>.error|error.least|error.most          error of the background share with the smoothing chosen (%, mean and range)
     cal.<catalogue>.<G|S|F>.separation[.low|.high]; cal.<catalogue>.reach.<ends|endless>    separation of the two laws; draws with a G at or below the observed one
+    re.*                                                                     HS2011 with and without the events coded as regional
+    re.<all|le|re>.counterparts|matched|total                                per cent, numerator and denominator for the same HS2011 to GC2025 comparison
+    geo.<main|core|extra>.*                                                  GeoNet with the main selection, without the north-east or with two extra event types
     domain.*, types.*, choice.<catalogue>.margin                             see the programs that write those files"""
 import json
+from datetime import date
 
 import numpy as np
 
@@ -33,8 +37,50 @@ def percent(pair):
     return tuple(f"{100 * x:.0f}" if x in (0, 1) else f"{100 * x:.1f}" for x in pair)
 
 
+def score_diagnostics(values, model):
+    """Descriptive checks made after seeing the results, for Online Resource 5."""
+    body = read(model / "results" / "added" / "score_diagnostics.json")
+    later = read(model / "results" / "added" / "count_geometry.json")["GeoNet split at 2012-01-01 UTC"]["since"]
+    for key in ("after", "before"):
+        values["diag.pooled." + key] = str(later[key])
+    audit = read(model / "results" / "added" / "code_review.json")["catalogues"]
+    lost = {name: audit[name]["simultaneous"]["among_the_ten_nearest"] for name in SETS}
+    if any(n for k, n in lost.items() if k not in ("scsn-hs2011", "scsn-gc2025")):
+        raise ValueError("check simultaneous candidates")
+    values["diag.ties.hs"] = str(lost["scsn-hs2011"])
+    values["diag.ties.gc"] = str(lost["scsn-gc2025"])
+    controls = body["stationary"]
+    varying = body["varying"]
+    if len(controls) != 10 or len(varying) != 10 or set(body["best"]) != set(SETS):
+        raise ValueError("unexpected score diagnostic groups")
+
+    def span(key, numbers, digits):
+        numbers = list(numbers)
+        values["diag." + key] = f"{min(numbers):.{digits}f} to {max(numbers):.{digits}f}"
+
+    span("loss", (-v for v in body["best"].values()), 0)
+    span("scatter", (r["300 days, matched"] for r in controls.values()), 1)
+    span("rise", (r["rise_sd"] for r in controls.values()), 1)
+    span("endless", (v for k, r in controls.items() if k.endswith("law without end") for v in r["ratio_range"]), 2)
+    span("ends", (v for k, r in controls.items() if k.endswith("ends at 300 days") for v in r["ratio_range"]), 2)
+    span("varying", (v for k, r in varying.items() if not k.startswith("comcat-") for v in r["ratio_range"]), 2)
+    for law, key in (("ends at 300 days", "ends"), ("has no end", "endless")):
+        cell = varying["comcat-global / " + law]
+        values["diag.comcat." + key] = f"{cell['scatter']:.1f}"
+        if set(cell["by_choice"]) != {"3 neighbours", "5 neighbours"}:
+            raise ValueError("unexpected ComCat smoothings")
+        for neighbour in ("3", "5"):
+            _, g = cell["by_choice"][neighbour + " neighbours"]
+            values[f"diag.{key}.{neighbour}"] = f"{g:.0f}".replace("-", "−")
+    more = body["comcat_extension"]
+    values["diag.mean"] = f"{more['mean']:.2f}".replace("-", "−")
+    values["diag.sd"] = f"{more['sd']:.2f}"
+    values["diag.below"] = str(more["n_below"])
+
+
 def collect(values, model):
     """``model`` is research/triggering_limits."""
+    score_diagnostics(values, model)
     results = model / "results"
     for name in SETS:
         found = read(results / "choice" / f"{name}.json")
@@ -75,7 +121,196 @@ def collect(values, model):
                 decades[year[:3]][key] += count
         x = [share(row, ("mb",)) for row in decades.values()]
         values["types.comcat-global.mb.least"], values["types.comcat-global.mb.most"] = f"{min(x):.0f}", f"{max(x):.0f}"
+    coded_regional(values, model)
+    geonet_values(values, model)
     calibration(values, calibration_body(model), read(model / "calibration" / "results" / "sources.json"), read(model / "calibration" / "results" / "offsets.json"), observed_rise(model), block_lengths(model))
+
+
+def coded_regional(values, model):
+    """re.*: scsn-hs2011 with and without the events coded as regional (added/regional_events.py)."""
+    body = read(model / "results" / "added" / "regional_events.json")
+    if not body:
+        return
+    for key, name in (("hs", "scsn-hs2011"), ("gc", "scsn-gc2025")):
+        seen = body["codes"][name]["events"]["2.5"]
+        values[f"re.{key}.events"], values[f"re.{key}.all"], values[f"re.{key}.percent"] = f"{seen['re']:,}", f"{sum(seen.values()):,}", f"{100 * seen['re'] / sum(seen.values()):.1f}"
+    codes = body["codes"]["scsn-hs2011"]
+    values["re.latitude"], values["re.longitude"] = f"{codes['re']['median_latitude']:.1f}", f"{-codes['re']['median_longitude']:.1f}"
+    for code in ("le", "re"):
+        values[f"re.{code}.mode"], values[f"re.{code}.threshold"] = f"{codes[code]['mode']:.1f}", f"{codes[code]['mode'] + 0.2:.1f}"
+    matches = body["counterparts_in_scsn_gc2025"]
+    rule = matches["criteria"]
+    if (rule["smallest_magnitude_in_both"], rule["seconds"], rule["kilometres"]) != (2.5, 2, 10):
+        raise ValueError("The HS2011 to GC2025 counterpart criteria have changed")
+    for field in ("events", "with_a_counterpart"):
+        if matches["all"][field] != matches["le"][field] + matches["re"][field]:
+            raise ValueError(f"Inconsistent HS2011 counterpart counts for {field}")
+    for code in ("all", "le", "re"):
+        row = matches[code]
+        matched, total = row["with_a_counterpart"], row["events"]
+        values[f"re.{code}.counterparts"] = f"{100 * matched / total:.0f}"
+        values[f"re.{code}.matched"], values[f"re.{code}.total"] = f"{matched:,}", f"{total:,}"
+    apart = body["largest_main_events"]
+    if set(apart["shared"]) != {"le"} or set(apart["only_in_hs2011"]) != {"re"}:
+        raise ValueError("the largest events of HS2011 that GC2025 lacks are not just the regional ones")
+    values["re.largest.only"] = {5: "five"}[apart["only_in_hs2011"]["re"]]
+    moved, loss, later = [], [], []
+    for key, which in (("with", "every event"), ("without", "without regional events")):
+        one = body[which]
+        if not (one["fits"]["complete"]["converged"] and one["later"]["sound"] and all(row["sound"] for row in one["later"]["limits"].values())):
+            raise ValueError("unsound fit")
+        values[f"re.{key}.share"] = f"{100 * one['fits']['complete']['background_share']:.1f}"
+        gain = one["later"]["limits"][MAIN]["G"]
+        loss.append(-gain["total"])
+        later.append(one["later"]["later_events"])
+        values[f"re.{key}.loss"] = f"{loss[-1]:,.0f}"
+        values[f"re.{key}.times"] = f"{loss[-1] / gain['dispersion']:.1f}"
+        for limit in ("100 km", "300 days", "1000 days"):
+            values[f"re.{key}.{limit}"] = signed(one["fits"][f"{limit}, matched"]["change_percent"], 1)
+        moved.append({(limit, score): row[score]["position"] for limit, row in one["later"]["limits"].items() for score in "GSF"})
+    if not (loss[0] > loss[1] > 0 and later[0] > later[1] > 0):
+        raise ValueError("the comparison of HS2011 losses and later events has changed")
+    values["re.loss.fall"] = f"{100 * (1 - loss[1] / loss[0]):.0f}"
+    values["re.later.fall"] = f"{100 * (1 - later[1] / later[0]):.1f}"
+    if body["every event"]["smoothing"] != body["without regional events"]["smoothing"]:
+        raise ValueError("another smoothing was chosen")
+    differ = [key for key in moved[0] if moved[0][key] != moved[1][key]]
+    if differ != [("1000 days, matched", "F")] or (moved[0][differ[0]], moved[1][differ[0]]) != ("below", "within"):
+        raise ValueError("the text on the positions without the regional events no longer holds")
+
+
+def regional_table(table, model):
+    """The main results of HS2011 with and without the events coded as regional."""
+    body = read(model / "results" / "added" / "regional_events.json")
+    both, rows = [body["every event"], body["without regional events"]], []
+    add = lambda label, show: rows.append([label, *(show(one) for one in both)])                                                            # noqa: E731
+    gain = lambda row: f"{signed(row['total'], 1)} \u00b1 {row['dispersion']:.1f}, {row['position']}"                                          # noqa: E731
+    mean = lambda row: f"{signed(row['mean'], 2)} \u00b1 {row['error']:.2f} ({row['events']})"                                                # noqa: E731
+    rows.append(group("Triggering model, whole catalogue", 3))
+    add("Events of the fit", lambda one: f"{one['events']:,}")
+    add("Smoothing chosen", lambda one: one["smoothing"])
+    add("Background share of the complete fit (%)", lambda one: f"{100 * one['fits']['complete']['background_share']:.1f}")
+    for label in ("100 km, matched", "300 days, matched", "1000 days, matched", "300 days, whole"):
+        add(f"Change by {label} (%)", lambda one, label=label: signed(one["fits"][label]["change_percent"], 1))
+    rows.append(group("Later events, 20 blocks: gain, dispersion and position", 3))
+    add("Later events", lambda one: f"{one['later']['later_events']:,}")
+    add("Intensity integral of the complete law over their number", lambda one: f"{one['later']['integral_of_the_complete_law'] / one['later']['later_events']:.2f}")
+    for label in ("100 km", "300 days", "1000 days"):
+        for score in "GSF":
+            add(f"{label}, {score}", lambda one, label=label, score=score: gain(one["later"]["limits"][f"{label}, matched"][score]))
+    rows.append(group("Nearest neighbour", 3))
+    add("Events without a strong link (%)", lambda one: f"{100 * one['nearest_neighbour']['share_without_a_strong_link']:.1f}")
+    for label in ("100 km", "300 days"):
+        add(f"Change of their number by {label} (%)", lambda one, label=label: signed(one["nearest_neighbour"]["limits"][f"{label}, matched"]["change_percent"], 1))
+        add(f"Strong links changed by {label} (%)", lambda one, label=label: f"{100 * one['nearest_neighbour']['limits'][f'{label}, matched']['strong_links_changed']:.1f}")
+    rows.append(group("Count before and after, 300 to 1000 days: asymmetry and main events", 3))
+    add("Main events of all sizes", lambda one: mean(one["count_300_to_1000_days"]["1.5"]))
+    add("The largest ones", lambda one: mean(one["count_300_to_1000_days"]["3"]))
+    return table("HS2011 at $M$ ≥ 2.5 with every event, as in the main analysis, and without the events coded as regional. Calculated on 29 December 2026, after the main results were known", "regional-events",
+                 ["Quantity", "Every event", "Without regional events"], rows, [80, 47, 47],
+                 ["The programs and the choice of the smoothing are those of the other tables, and the first column gives their results again. The position is that against the band of two dispersions. The threshold of the strong links was fitted again. "
+                  "The 200 synthetic catalogues of @tbl:calibration-scores were drawn from the fits with every event and were not repeated."])
+
+
+GEONET_CASES = {"main": "every event", "core": "without the north-east", "extra": "with the two extra types"}
+GEONET_MATCHED = ("100 km, matched", MAIN, "1000 days, matched")
+
+
+def geonet_results(model):
+    """Check the positions from the unrounded blocks before using them in the article or the table."""
+    body = read(model / "results" / "added" / "geonet_sensitivity.json")
+    if not body:
+        raise ValueError("missing GeoNet sensitivity results")
+    if (body["catalogue"], body["smallest_magnitude"], body["depth_limit_km"]) != ("geonet-nz", 3, 70):
+        raise ValueError("the GeoNet selection has changed")
+    cases = {key: body[name] for key, name in GEONET_CASES.items()}
+    outside, other = "outside of network interest", "other"
+    main, core, extra = cases.values()
+    if (main["events"] - core["events"] != main["north_east"] or core["north_east"] != 0
+            or extra["events"] - main["events"] != extra["event_types"][outside] + extra["event_types"][other]):
+        raise ValueError("the GeoNet selections no longer reproduce the stated event counts")
+    if len({(case["first_utc"], case["last_utc"]) for case in cases.values()}) != 1:
+        raise ValueError("the GeoNet fits no longer cover the same period")
+    positions = {}
+    for key, case in cases.items():
+        later = case["later"]
+        counts = np.array(later["events_by_block"])
+        if counts.shape != (20,) or counts.sum() != later["later_events"] or later["later_events"] + later["first_events"] != case["events"]:
+            raise ValueError(f"invalid GeoNet block counts in {key}")
+        if not case["selection"][case["smoothing"]]["sound"] or not later["sound"] or not all(case["fits"][label]["sound"] for label in ("complete", *GEONET_MATCHED, "300 days, whole")):
+            raise ValueError(f"unsound GeoNet fit in {key}")
+        for label in GEONET_MATCHED:
+            rule = later["limits"][label]
+            if not rule["sound"]:
+                raise ValueError(f"unsound GeoNet scoring fit in {key}, {label}")
+            for score in "GSF":
+                row = rule[score]
+                blocks = np.array(row["blocks"])
+                if blocks.shape != (20,) or not np.allclose([blocks.sum(), blocks.std(ddof=1) * np.sqrt(20)],
+                                                          [row["total"], row["dispersion"]], rtol=0, atol=1e-8):
+                    raise ValueError(f"inconsistent GeoNet blocks in {key}, {label}, {score}")
+                value, width = row["total"], 2 * row["dispersion"]
+                if not np.isfinite([value, width]).all() or width < 0:
+                    raise ValueError(f"invalid GeoNet score in {key}, {label}, {score}")
+                where = "below" if value < -width else "above" if value > width else "within"
+                if where != row["position"] or where != positions.setdefault((label, score), where):
+                    raise ValueError(f"check the GeoNet band positions in {key}, {label}, {score}")
+    return date.fromisoformat(body["local_date"]), cases
+
+
+def geonet_values(values, model):
+    """The three selections at the main GeoNet threshold, and the differences in their sizes."""
+    if not (model / "results" / "added" / "geonet_sensitivity.json").exists():
+        return
+    _, cases = geonet_results(model)
+    for key, case in cases.items():
+        complete = case["fits"]["complete"]
+        values[f"geo.{key}.events"] = f"{case['events']:,}"
+        values[f"geo.{key}.later"] = f"{case['later']['later_events']:,}"
+        values[f"geo.{key}.alpha"] = f"{complete['law']['alpha']:.2f}"
+        values[f"geo.{key}.share"] = f"{100 * complete['background_share']:.1f}"
+        for label in GEONET_MATCHED:
+            limit = label.split(",")[0]
+            values[f"geo.{key}.{limit}"] = signed(case["fits"][label]["change_percent"], 1)
+    main = cases["main"]["events"]
+    removed = main - cases["core"]["events"]
+    values["geo.ne.events"] = f"{removed:,}"
+    values["geo.ne.percent"] = f"{100 * removed / main:.1f}"
+    values["geo.extra.added"] = f"{cases['extra']['events'] - main:,}"
+
+
+def geonet_table(table, model):
+    """ETAS only. Nineteen rows so that the three selections and the nine band comparisons stay on the same page."""
+    when, cases = geonet_results(model)
+    rows = []
+
+    def add(label, show):
+        rows.append([label, *(show(case) for case in cases.values())])
+
+    def score_cell(row):
+        return f"{signed(row['total'], 1)} ± {row['dispersion']:.1f}, {row['position']}"
+
+    add("Events of the fit", lambda one: f"{one['events']:,}")
+    add("Smoothing chosen", lambda one: one["smoothing"])
+    add(r"Complete fit, $\alpha$, $q$, $\gamma$", lambda one: ", ".join(f"{one['fits']['complete']['law'][k]:.2f}" for k in ("alpha", "q", "gamma")))
+    add("Complete background share (%)", lambda one: f"{100 * one['fits']['complete']['background_share']:.1f}")
+    for label in (*GEONET_MATCHED, "300 days, whole"):
+        add(f"Change by {label} (%)", lambda one, label=label: signed(one["fits"][label]["change_percent"], 1))
+    add("Later events", lambda one: f"{one['later']['later_events']:,}")
+    add("Integral per later event", lambda one: f"{one['later']['integral_of_the_complete_law'] / one['later']['later_events']:.2f}")
+    for label in GEONET_MATCHED:
+        for score in "GSF":
+            add(f"{label.split(',')[0]}, {score}", lambda one, label=label, score=score: score_cell(one["later"]["limits"][label][score]))
+    caption = (f"GeoNet triggering model at $M$ ≥ 3.0, depth up to 70 km. Exploratory fits on {when.day} {when:%B %Y} (local date), after the main results were known. "
+               "Each change is relative to the complete fit of the same selection")
+    extra = cases["extra"]["event_types"]
+    notes = ["The main selection keeps records classified as earthquakes or left untyped. The second column of results removes the north-east of @tbl:old-parts "
+             f"(north of 36.5° S or east of 180°). The third adds {extra['outside of network interest']:,} records coded “outside of network interest” and {extra['other']:,} coded “other” to the main selection. "
+             "These counts retain the largest event at each epicentre. All three selections span the same period. We selected the smoothing anew for each as in @tbl:choices.",
+             "The integral is that of the complete law over the last 30 % of the time divided by the event count in that interval. "
+             "The last nine rows give the matched limits, with each score ± its dispersion over 20 blocks and its position relative to the band of two dispersions. "
+             "All nine positions were unchanged in both variants. The nearest-neighbour analysis and simulations were not repeated."]
+    return "# Sensitivity to event selection in GeoNet\n\n" + table(caption, "geonet-sensitivity", ["Quantity", "Main selection", "Without north-east", "Two types added"], rows, [51, 41, 41, 41], notes)
 
 
 def domain(values, exact):
@@ -210,7 +445,7 @@ def dependence_table(table, model):
     rows, seen = [], {name: body["observed"][name]["300 days"] for name in SETS}
     rows.append(["Later events", *(f"{seen[name]['events']:,.0f}" for name in SETS)])
     for which, words in (("complete", "complete law"), ("limited", "law that ends")):
-        rows.append([f"Expected, {words}", *(f"{seen[name][f'expected_{which}']:,.0f}" for name in SETS)])
+        rows.append([f"Intensity integral, {words}", *(f"{seen[name][f'expected_{which}']:,.0f}" for name in SETS)])
     for which, words in (("complete", "complete law"), ("limited", "law that ends")):
         rows.append([f"Cost of the count, {words}", *(f"{seen[name]['number_cost'][which]:,.1f}" for name in SETS)])
     names = {"G": "G, fitted rates", "S": "S, event scores after scaling", "F": "F, block likelihood after scaling"}
@@ -223,8 +458,8 @@ def dependence_table(table, model):
         counts = {way: body["counts"][f"{score}, {way}"]["all"] for way in ("20", "10", "5", "ar1")}
         rows.append(group("All 116 comparisons, below, within and above the band: " + "; ".join(f"{label} {', '.join(str(counts[way][where]) for where in WHERE.values())}"
                                                                                                for way, label in (("20", "20 blocks"), ("10", "10"), ("5", "5"), ("ar1", "correlated"))), 6))
-    return table("The law that ends at 300 days, matched, against the complete law on the later events, with four ways to treat the dependence between blocks. The *cost of the count* is $X-N-N\\ln(X/N)$ for a law that expects $X$ events when $N$ "
-                 "occurred. The gain G is that of S or F plus the first cost minus the second. Calculated after the results were known", "dependence", ["Quantity", *SETS.values()], rows, [54, 24, 24, 24, 24, 24],
+    return table("The law that ends at 300 days, matched, against the complete law on the later events, with four ways to treat the dependence between blocks. The *cost of the count* is $X-N-N\\ln(X/N)$ for integrated conditional intensity $X$ along the observed history and $N$ "
+                 "observed events. The gain G is that of S or F plus the first cost minus the second. Calculated after the results were known", "dependence", ["Quantity", *SETS.values()], rows, [54, 24, 24, 24, 24, 24],
                  ["*Correlated*: the dispersion of 20 blocks multiplied by $\\sqrt{(1+r)/(1-r)}$, the factor for a long first-order autoregressive series, with the autocorrelation $r$ observed at one block, if positive. The autocorrelation is divided by the sum of squares of the 20 "
                   "blocks around their common mean; @tbl:parts gives the same coefficient. It mixes a trend of the expected gain with dependence, so that the enlarged dispersion is a sensitivity calculation. The 116 comparisons are the 13 time limits (nine in QTM) and 11 distances of @tbl:ends-later. "
                   "They share events, reference and catalogue, and no correction was made for their number."])
@@ -258,9 +493,9 @@ def calibration_table(table, model):
         rows.append([f"G at or below the observed one, law that {words}" if law == "ends" else "The same, law without an end",
                      *(" of ".join(map(str, found[name]["comparison"]["G"]["simulated_at_or_below_observed"][words])) for name in SETS)])
     return table("The later-event score under two laws, with a background of narrow sources that change in time. For each catalogue and score, number of synthetic catalogues in which the law that ends falls below the band, with the exact 95 % interval of the "
-                 "proportion in per cent. Under the first law the limit of 300 days is true, and under the second one it is false. Planned on 28 December 2026, after all the other results were known", "calibration-scores",
+                 "proportion in per cent. Under the first law the limit of 300 days is true, and under the second one it is false. Planned on 28 December 2026, after the main results were known", "calibration-scores",
                  ["Quantity", *SETS.values()], rows, [50, 25, 25, 25, 25, 25],
-                 ["*Separation*: probability that the score is higher in a catalogue whose law ends than in one whose law does not, with a bootstrap interval; one half means that the score does not tell the two laws apart. *Scatter*: standard deviation of the gain between "
+                 ["*Separation*: probability that a draw with a true limit scores higher than one without a limit (ties count half), with a bootstrap interval. At 0.5 neither law tends to rank higher. *Scatter*: standard deviation of the gain between "
                   "catalogues over the mean dispersion from blocks; it would be near one if the blocks measured the uncertainty of the gain. The laws, constants and background come from the observed catalogue, so that the last two rows are no $p$-values. A limit of "
                   "1000 days leaves out no true pair under the first law, although it is not the generating law, and is false under the second one; one of 100 km is false under both, because neither law ends in space. Their positions for S and F are in the file calibration/results/summary.json. The interval that holds for "
                   f"the ten cells of G with 20 blocks at once is {' to '.join(percent(found['scsn-hs2011']['laws'][LAWS['ends']]['tests'][MAIN]['scores']['G']['partitions']['20'][WHERE['below']]['interval_simultaneous']))} % in each of them."])

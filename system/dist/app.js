@@ -230,7 +230,7 @@ function getSQLContext(){
 function ensureSQLPanel(){
   if(!sqlPanel && window.SeismicSQLPanel && $('sqlWorkspace'))sqlPanel=window.SeismicSQLPanel.mount($('sqlWorkspace'),{getContext:getSQLContext,getLanguage:()=>I.language,isVisible:()=>state.tab==='sql',
     // Names for the codes that the tables have.
-    getName:(column,id)=>column==='country_id'?regionLabel(id):column==='admin1_id'?admin1Label(id):column==='catalogue_id'?catalogLabel(definitionOf(id)):catalogues().find(c=>c.provider===id)?.provider_name,
+    getName:(column,id)=>column==='country_id'?regionLabel(id):column==='admin1_id'?admin1Label(id):column==='catalogue_id'?catalogLabel(definitionOf(id)):I.providerName(catalogues().find(c=>c.provider===id)),
     // Null when there is nothing to wait for: the large catalogues bring the states of their records.
     loadStates:()=>isLarge()||state.admin1?null:ensureAdmin1()});
   return sqlPanel;
@@ -501,12 +501,16 @@ async function ensureSequencePanel(){
 state.largeQuery='workspace=large';
 let largePanel=null;
 function isLargeLocation(href=location.href){return new URL(href).searchParams.get('workspace')==='large';}
-function largeURL(){const url=new URL(location.href);url.search=state.largeQuery+'&lang='+I.language;url.hash='';return url.href;}
+function largeURL(){
+  const url=new URL(location.href), appearance=state.largeAppearance;
+  url.search=state.largeQuery+'&lang='+I.language+(appearance?'&'+new URLSearchParams(appearance):'');
+  url.hash='';return url.href;
+}
 function ensureLargePanel(){
   largePanel||=window.SeismicLargeCatalogues.mount($('largeWorkspace'),{query:state.largeQuery,getLanguage:()=>I.language,onStateChange:(query,{push})=>{
     state.largeQuery=query;
     if(state.tab!=='large'||state.routing)return;
-    if(push)state.locationRequest++;
+    if(push){state.locationRequest++;state.largeAppearance=null;}
     if(largeURL()!==location.href)history[push?'pushState':'replaceState'](null,'',largeURL());
   }});
 }
@@ -727,7 +731,7 @@ function populateCatalogControls() {
   const selected = state.catalog || definitionOf(V.catalogFromURL(location.href, choices())) || state.registry.catalogs[0];
   const append = (id, value, text) => {const option = document.createElement('option');option.value = value;option.textContent = text;$(id).append(option);};
   const ssnActive = selected.id === V.legacyCatalog && state.applied.unmOnly === true;
-  const providers=new Map();for(const c of catalogues())if(!providers.has(c.provider))providers.set(c.provider,c.large ? t({scedc:'providerScedc',geonet:'providerGeonet'}[c.provider]) : c.provider_name);
+  const providers=new Map();for(const c of catalogues())if(!providers.has(c.provider))providers.set(c.provider,c.large ? t({scedc:'providerScedc',geonet:'providerGeonet'}[c.provider]) : I.providerName(c));
   $('providerSelect').replaceChildren();for (const [id, name] of providers) append('providerSelect', id, name);
   append('providerSelect', 'all', t('allSources'));
   append('providerSelect', 'ssn-unam', t('ssnSource'));
@@ -898,7 +902,7 @@ function appearanceChanged() {
 }
 function renderTable() {
   const start = state.page * state.size, rows = state.filtered.slice(start, start + state.size);
-  $('records').innerHTML = rows.length ? rows.map(e => `<tr class="${e.id===state.highlightedEvent ? 'record-selected' : ''}"><td>${esc(date(e.time))}</td><td><span class="mag">${e.mag === null ? esc(t('withoutMagnitude')) : value(e.mag, packFor(e)?.entry?.magnitude_decimals ?? 1)}</span><span class="type">${esc(e.magType || (e.mag===null ? '' : t('notReported')))}</span></td><td>${eventDepthKnown(e) ? value(e.depth, 1) : esc(e.raw_depth || t('notReported'))}</td><td>${esc(e.place)}<small>${esc(e.id)}</small><small>${esc(regionLabel(e.country_id))}</small></td><td>${esc(packFor(e)?.catalog.provider_name || state.catalog.provider_name)}<small>${esc(e.locationSource || t('notReported'))}</small>${e.shared_event_id ? '<small>'+esc(t('sharedUsgsId'))+'</small>' : ''}</td><td><div class="record-actions"><button data-event="${esc(e.id)}" aria-label="${esc(t('inspectId', {id: e.id}))}">${esc(t('inspect'))}</button><button data-locate-event="${esc(e.id)}" aria-label="${esc(t('locateId',{id:e.id}))}">${esc(t('seeOnMap'))}</button></div></td></tr>`).join('') : `<tr><td colspan="6">${esc(t('noRecords'))}</td></tr>`;
+  $('records').innerHTML = rows.length ? rows.map(e => `<tr class="${e.id===state.highlightedEvent ? 'record-selected' : ''}"><td>${esc(date(e.time))}</td><td><span class="mag">${e.mag === null ? esc(t('withoutMagnitude')) : value(e.mag, packFor(e)?.entry?.magnitude_decimals ?? 1)}</span><span class="type">${esc(e.magType || (e.mag===null ? '' : t('notReported')))}</span></td><td>${eventDepthKnown(e) ? value(e.depth, 1) : esc(e.raw_depth || t('notReported'))}</td><td>${esc(I.placeLabel(e.place))}<small>${esc(e.id)}</small><small>${esc(regionLabel(e.country_id))}</small></td><td>${esc(I.providerName(packFor(e)?.catalog || state.catalog))}<small>${esc(e.locationSource || t('notReported'))}</small>${e.shared_event_id ? '<small>'+esc(t('sharedUsgsId'))+'</small>' : ''}</td><td><div class="record-actions"><button data-event="${esc(e.id)}" aria-label="${esc(t('inspectId', {id: e.id}))}">${esc(t('inspect'))}</button><button data-locate-event="${esc(e.id)}" aria-label="${esc(t('locateId',{id:e.id}))}">${esc(t('seeOnMap'))}</button></div></td></tr>`).join('') : `<tr><td colspan="6">${esc(t('noRecords'))}</td></tr>`;
   $('pageLabel').textContent = rows.length ? t('page', {first: fmt(start + 1), last: fmt(start + rows.length), total: fmt(state.filtered.length)}) : t('zeroRecords');
   $('prev').disabled = state.page === 0;$('next').disabled = start + state.size >= state.filtered.length;
 }
@@ -911,7 +915,7 @@ function renderSearchSuggestions() {
   for(const event of state.filtered){
     if(!isLarge() && !normal(event.id+' '+event.place).includes(query))continue;
     const option=document.createElement('option');option.value=event.id;
-    option.label=event.place+' · '+(event.mag===null ? t('withoutMagnitude') : 'M '+value(event.mag,2)+(event.magType ? ' '+event.magType : ''))+' · '+date(event.time);
+    option.label=I.placeLabel(event.place)+' · '+(event.mag===null ? t('withoutMagnitude') : 'M '+value(event.mag,2)+(event.magType ? ' '+event.magType : ''))+' · '+date(event.time);
     $('searchSuggestions').append(option);if(++n===8)break;
   }
 }
@@ -940,7 +944,7 @@ function renderSources() {
   }
   $('sourceInventoryRows').innerHTML=listed.map(c=>{
     const known=c.provider==='usgs' || c.depth_unit==='km', data=c.large ? `<a href="${esc(safeURL(c.entry.source_page))}" target="_blank" rel="noopener">${esc(t('providerPage'))}</a>` : `<a href="${esc(safeURL(c.events_url))}" download>${esc(t('packagedData'))}</a>`;
-    return `<tr><td><strong>${esc(catalogLabel(c))}</strong><small>${esc(c.id)}</small></td><td>${esc(c.provider_name)}</td><td>${c.years[0]}–${c.years[1]}<small>${esc(c.large ? window.SeismicSourceWorkbench.magnitudes(c,I.language) : 'M ≥ '+value(c.minimum_magnitude,1))}</small></td><td>${fmt(c.event_count)}</td><td>${esc(t(c.identifier_kind==='derived_row_key' ? 'derivedId' : 'officialId'))}<small>${esc(t(known ? 'documentedDepth' : 'unknownDepthUnit'))}</small></td><td><button data-source-catalog="${esc(c.id)}">${esc(t('openThisCatalog'))}</button><div class="source-links">${data}<a href="${esc(safeURL(c.manifest_url))}" download>${esc(t('fieldManifest'))}</a></div><details><summary>${esc(t('sourceHash'))}</summary><code class="hash">${esc(c.sha256)}</code></details></td></tr>`;
+    return `<tr><td><strong>${esc(catalogLabel(c))}</strong><small>${esc(c.id)}</small></td><td>${esc(I.providerName(c))}</td><td>${c.years[0]}–${c.years[1]}<small>${esc(c.large ? window.SeismicSourceWorkbench.magnitudes(c,I.language) : 'M ≥ '+value(c.minimum_magnitude,1))}</small></td><td>${fmt(c.event_count)}</td><td>${esc(t(c.identifier_kind==='derived_row_key' ? 'derivedId' : 'officialId'))}<small>${esc(t(known ? 'documentedDepth' : 'unknownDepthUnit'))}</small></td><td><button data-source-catalog="${esc(c.id)}">${esc(t('openThisCatalog'))}</button><div class="source-links">${data}<a href="${esc(safeURL(c.manifest_url))}" download>${esc(t('fieldManifest'))}</a></div><details><summary>${esc(t('sourceHash'))}</summary><code class="hash">${esc(c.sha256)}</code></details></td></tr>`;
   }).join('');
 }
 // The first and the last origin of a catalogue: those of its rows, or those that its entry declares.
@@ -1296,7 +1300,7 @@ function detail(id, persist = true) {
   const sourceId=e.source_event_id || e.id;
   const sourceDerived=sourceCatalog.identifier_kind==='derived_row_key' || sourceManifest.identifier_kind==='derived_row_key';
   const sourceDepth=eventDepthKnown(e);
-  const spec = sourceManifest.files.find(f => f.path === e.file);state.selectedEvent = id;$('detailTitle').textContent = e.place;
+  const spec = sourceManifest.files.find(f => f.path === e.file);state.selectedEvent = id;$('detailTitle').textContent = I.placeLabel(e.place);
   state.highlightedEvent=id;state.map?.highlight?.(id);renderTable();
   const nativeSsn = sourceCatalog.provider === 'ssn';
   const fields = [[sourceDerived ? 'localRecordKey' : 'eventId',sourceId],...(isJoint(state.catalog.id) ? [['internalRecordKey',e.id]] : []),['countryLocation',regionLabel(e.country_id)],['dataProvider',sourceCatalog.provider_name],['dataCatalog',catalogLabel(sourceCatalog)],['originTime',date(e.time)],['reportedMagnitude',value(e.mag,2) + ' ' + (e.magType || t('unknownType'))],['eventType',e.event_type || (sourceCatalog.provider === 'usgs' ? 'earthquake' : t('notReported'))],['latLon',value(e.latitude,4) + ' / ' + value(e.longitude,4)],[sourceDepth ? 'depthKm' : 'reportedDepth',sourceDepth ? value(e.depth,3) : e.raw_depth],['network',e.net],['originAuthor',e.locationSource],['magAuthor',e.magSource],['horizontalError',value(e.horizontalError)],['depthError',value(e.depthError)],['magnitudeError',value(e.magError)],[nativeSsn ? 'sourceStatus' : 'reviewStatus',e.status],['summaryUpdated',date(e.updated)],...(e.source_record !== undefined ? [['sourceRow',e.source_record]] : []),['sourceFile',e.file],['rawHash',spec?.sha256 || t('notReported')]];
@@ -1309,9 +1313,10 @@ function detail(id, persist = true) {
   const links = [eventURL ? `<a target="_blank" rel="noopener" href="${esc(eventURL)}">${esc(t(sourceDerived ? 'sourcePage' : 'currentEvent'))}</a>` : '', sourceURL ? `<a target="_blank" rel="noopener" href="${esc(sourceURL)}">${esc(t('ssnCatalogue'))}</a>` : '', doiURL ? `<a target="_blank" rel="noopener" href="${esc(doiURL)}">${esc(t('sourceDoi'))}</a>` : '', publicRawURL ? `<a target="_blank" rel="noopener" href="${esc(publicRawURL)}">${esc(t('preservedCsv'))}</a>` : '', rawDirect ? `<a target="_blank" rel="noopener" href="${esc(rawURL)}">${esc(t('rawCsv'))}</a>` : '', `<a href="${esc(safeURL(sourceCatalog.manifest_url))}" download>${esc(t('recordManifest'))}</a>`].filter(Boolean).join(' · ');
   const rawNames = {raw_utc_date:'rawUtcDate',raw_utc_time:'rawUtcTime',raw_local_date:'rawLocalDate',raw_local_time:'rawLocalTime',raw_magnitude:'rawMagnitude',raw_depth:'rawDepth',raw_status:'rawStatus'};
   const rawFields = nativeSsn ? Object.entries(e).filter(([key])=>key.startsWith('raw_')) : [];
+  if (nativeSsn && I.placeLabel(e.place) !== e.place) {rawNames.place='ssnRawPlace';rawFields.push(['place',e.place]);}
   const rawDetails = rawFields.length ? `<details><summary>${esc(t('sourceRawFields'))}</summary><dl>${rawFields.map(([key,v])=>`<dt>${esc(rawNames[key] ? t(rawNames[key]) : key)} <small>(${esc(key)})</small></dt><dd>${esc(v ?? t('notReported'))}</dd>`).join('')}</dl></details>` : '';
   const included=isLarge() ? state.filtered.includes(e) : state.filtered.some(row=>row.id===id);
-  const feature=`<section class="record-feature"><p class="record-topline">${esc(sourceCatalog.provider_name)} · ${esc(catalogLabel(sourceCatalog))}</p><p class="record-time">${esc(date(e.time))}</p><div class="record-metrics"><div><span>${esc(t('reportedMagnitude'))}</span><strong>${value(e.mag,2)} <small>${esc(e.magType || t('notReported'))}</small></strong></div><div><span>${esc(t('depthKm'))}</span><strong>${sourceDepth ? value(e.depth,3)+' km' : '—'}</strong></div><div><span>${esc(t('latLon'))}</span><strong>${value(e.latitude,4)}<br>${value(e.longitude,4)}</strong></div></div><p class="record-key">${esc(sourceId)}</p>${!sourceDepth ? `<p class="small">${esc(t('depthUnitUnknown'))}</p>` : ''}</section>`;
+  const feature=`<section class="record-feature"><p class="record-topline">${esc(I.providerName(sourceCatalog))} · ${esc(catalogLabel(sourceCatalog))}</p><p class="record-time">${esc(date(e.time))}</p><div class="record-metrics"><div><span>${esc(t('reportedMagnitude'))}</span><strong>${value(e.mag,2)} <small>${esc(e.magType || t('notReported'))}</small></strong></div><div><span>${esc(t('depthKm'))}</span><strong>${sourceDepth ? value(e.depth,3)+' km' : '—'}</strong></div><div><span>${esc(t('latLon'))}</span><strong>${value(e.latitude,4)}<br>${value(e.longitude,4)}</strong></div></div><p class="record-key">${esc(sourceId)}</p>${!sourceDepth ? `<p class="small">${esc(t('depthUnitUnknown'))}</p>` : ''}</section>`;
   const exactGroup=state.applied.exactCopies?state.exactGrouping.groups.find(g=>g.representative_key===id):null;
   const memberEvidence=exactGroup?'<details open><summary>'+esc(t('exactMembers'))+'</summary><ul>'+exactGroup.members.map(m=>'<li>'+esc(m.record_key)+' · '+esc(m.source_file)+' · '+esc(m.source_file_sha256)+'</li>').join('')+'</ul></details>':'';
   $('detailContent').innerHTML = feature + `<p class="detail-actions"><button data-locate-event="${esc(id)}" ${included ? '' : 'disabled'}>${esc(t('seeOnMap'))}</button>${links}</p>` + memberEvidence + (!included ? `<p class="small">${esc(t('outsideFilters'))}</p>` : '') + '<details class="record-metadata"><summary>'+esc(t('recordEvidence'))+'</summary><dl>' + fields.map(([k,v]) => `<dt>${esc(t(k))}</dt><dd class="${k === 'rawHash' ? 'hash' : ''}">${esc(v || t('notReported'))}</dd>`).join('') + '</dl>' + rawDetails + '</details>' + `<p class="small">${esc(t(sourceDerived ? 'derivedKeyNote' : 'detailNote'))}</p>` + (nativeSsn ? `<p class="small">${esc(t('ssnStatusNote'))}</p>` : '');
@@ -1331,7 +1336,7 @@ function detailOfLarge(e, persist = true) {
     ...given('net','network'),...given('locationSource','originAuthor'),...given('magSource','magAuthor'),...error('horizontalError','horizontalError',' km'),...error('depthError','depthError',' km'),...error('magError','magnitudeError',''),
     ...given('depth_type','depthType'),...given('evaluation_method','evaluationMethod'),...given('evaluation_status','evaluationStatus'),[t('sourceFile'),e.file]];
   const links=[e.event_url ? `<a target="_blank" rel="noopener" href="${esc(safeURL(e.event_url))}">${esc(t('eventPage'))}</a>` : '',`<a target="_blank" rel="noopener" href="${esc(safeURL(entry.source_page))}">${esc(t('providerPage'))}</a>`,`<a href="${esc(safeURL(c.manifest_url))}" download>${esc(t('recordManifest'))}</a>`].filter(Boolean).join(' · ');
-  const feature=`<section class="record-feature" style="--catalogue-color:${s.color}"><p class="record-topline"><i class="source-swatch shape-${s.shape}" aria-hidden="true"></i> ${esc(c.provider_name)} · ${esc(catalogLabel(c))}</p><p class="record-time">${esc(date(e.time))}</p><div class="record-metrics"><div><span>${esc(t('reportedMagnitude'))}</span><strong>${esc(magnitude)} <small>${esc(e.mag===null ? '' : e.magType || t('notReported'))}</small></strong></div><div><span>${esc(t('depthKm'))}</span><strong>${value(e.depth,3)} km</strong></div><div><span>${esc(t('latLon'))}</span><strong>${value(e.latitude,4)}<br>${value(e.longitude,4)}</strong></div></div><p class="record-key">${esc(e.source_event_id)}</p></section>`;
+  const feature=`<section class="record-feature" style="--catalogue-color:${s.color}"><p class="record-topline"><i class="source-swatch shape-${s.shape}" aria-hidden="true"></i> ${esc(I.providerName(c))} · ${esc(catalogLabel(c))}</p><p class="record-time">${esc(date(e.time))}</p><div class="record-metrics"><div><span>${esc(t('reportedMagnitude'))}</span><strong>${esc(magnitude)} <small>${esc(e.mag===null ? '' : e.magType || t('notReported'))}</small></strong></div><div><span>${esc(t('depthKm'))}</span><strong>${value(e.depth,3)} km</strong></div><div><span>${esc(t('latLon'))}</span><strong>${value(e.latitude,4)}<br>${value(e.longitude,4)}</strong></div></div><p class="record-key">${esc(e.source_event_id)}</p></section>`;
   $('detailContent').innerHTML=feature+`<p class="detail-actions"><button data-locate-event="${esc(id)}" ${included ? '' : 'disabled'}>${esc(t('seeOnMap'))}</button>${links}</p>`+(included ? '' : `<p class="small">${esc(t('outsideFilters'))}</p>`)
     +'<details class="record-metadata"><summary>'+esc(t('recordEvidence'))+'</summary><dl>'+fields.map(([name,v])=>`<dt>${esc(name)}</dt><dd>${esc(v || t('notReported'))}</dd>`).join('')+`<dt>${esc(t('packedHash'))}</dt><dd class="hash">${esc(pack.hashes.events)}</dd></dl></details>`
     +`<p class="small">${esc((pack.references ? '' : t('nearestTown')+' ')+t('largeDetailNote'))}</p><details><summary>${esc(t('citeAs'))} · ${esc(t('dataTerms'))}</summary><p class="small">${entry.citation.map(esc).join('<br>')}</p><p class="small">${esc(words(entry.terms))}</p></details>`;
@@ -1548,8 +1553,12 @@ $('activeFilters').addEventListener('click',event=>{
   const place=[...$('activeFilters').children].indexOf(button);removeFilter(button.dataset.removeFilter);
   const left=[...$('activeFilters').children];(left[Math.min(Math.max(place,0),left.length-1)] || $('reset')).focus?.();
 });
-$('theme').addEventListener('change',()=>window.SeismicPreferences?.set({theme:$('theme').value}));
-$('appearance').addEventListener('change',()=>window.SeismicPreferences?.set({mode:$('appearance').value}));
+function chooseAppearance(next) {
+  window.SeismicPreferences?.set(next);
+  if (state.largeAppearance) {state.largeAppearance=null;if(state.tab==='large')syncURL();}
+}
+$('theme').addEventListener('change',()=>chooseAppearance({theme:$('theme').value}));
+$('appearance').addEventListener('change',()=>chooseAppearance({mode:$('appearance').value}));
 window.SeismicPreferences?.subscribe(appearanceChanged);appearanceChanged();
 $('expandMap').addEventListener('click',()=>setExpanded(!state.expanded));
 $('largeMapKey').addEventListener('click',()=>{const large=$('mapCard').classList.toggle('map-key-large');$('largeMapKey').setAttribute('aria-pressed',String(large));state.map?.resize();});
@@ -1717,7 +1726,11 @@ async function restoreLocation() {
     }
     const params=new URL(href).searchParams;
     if(isLargeLocation(href)){
-      const mounted=largePanel;params.delete('lang');state.largeQuery=params.toString().replace(/%2C/g,',');applyLanguage(new URL(href).searchParams.get('lang')||I.language);setTab('large',false);
+      const mounted=largePanel, lang=params.get('lang')||I.language;
+      state.largeAppearance=window.SeismicPreferences?.linkedAppearance?.(new URL(href));
+      if (state.largeAppearance) window.SeismicPreferences.show(state.largeAppearance);
+      for (const key of ['lang','theme','mode']) params.delete(key);
+      state.largeQuery=params.toString().replace(/%2C/g,',');applyLanguage(lang);setTab('large',false);
       mounted?.setState(state.largeQuery);return;
     }
     if(['figures','help'].includes(params.get('tab'))||params.get('workspace')==='figures'){applyLanguage(params.get('lang')||I.language);setTab(params.get('tab')==='help'?'help':'figures',false);return;}

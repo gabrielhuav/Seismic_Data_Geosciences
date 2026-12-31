@@ -1,0 +1,122 @@
+{
+ "mass": "Excluded parent rates / full rate at each observed target. Each limit is applied separately.",
+ "summary": "Equal weights for all targets including zeros. Quantiles use linear interpolation.",
+ "renormalization": "Relative change in mean background probability after dropping parents and renormalizing, without refitting.",
+ "catalogues": {
+  "scsn-hs2011": {
+   "smallest_magnitude": 2.5,
+   "events": 39730,
+   "background": "5 neighbours, at least 2 km",
+   "E1_arrays_sha256": "edbc13c023a33f3ee83d59b7c1f6103b9270b1be072da94a66c68fa3cf768ec1",
+   "ordered_day_lat_lon_magnitude_sha256": "982a0434f8a25c5b744f1c3c3bfe7d39059f55b4017bf74e00a601fcd99e04c8",
+   "background_sha256": "f81e73fcbe9f4a04c2a10cab501f540571e553e9f3ad85a7862917bc3809f8b6",
+   "complete_background_share": 0.22796570188736703,
+   "limits": {
+    "100 km": {
+     "mean_percent": 0.4565163977723286,
+     "median_percent": 0.0013827279130636133,
+     "p95_percent": 1.1773832284322823,
+     "renormalized_background_change_percent": 1.4169534390882754
+    },
+    "300 days": {
+     "mean_percent": 7.788485893275801,
+     "median_percent": 0.03526391384785097,
+     "p95_percent": 55.16833026061908,
+     "renormalized_background_change_percent": 21.72048062166818
+    }
+   }
+  },
+  "scsn-gc2025": {
+   "smallest_magnitude": 2.5,
+   "events": 44660,
+   "background": "5 neighbours, at least 2 km",
+   "E1_arrays_sha256": "d74cbdf969da6d7540ab8262f2303ee2bb377dba65d13254b4c8818734000379",
+   "ordered_day_lat_lon_magnitude_sha256": "8559a93ad7a7f2a8423652425603017db7e4557b79f3c320ff1703b73c45b0db",
+   "background_sha256": "d4007b8fe8ca64e08f6034decbce75f49912611b631cc00275a9028af9e199e0",
+   "complete_background_share": 0.2091104727623607,
+   "limits": {
+    "100 km": {
+     "mean_percent": 0.24136672065758233,
+     "median_percent": 0.00027802672100370575,
+     "p95_percent": 0.4760930114535333,
+     "renormalized_background_change_percent": 0.8144944955015054
+    },
+    "300 days": {
+     "mean_percent": 8.824074637771625,
+     "median_percent": 0.012104363041169339,
+     "p95_percent": 70.60953696709731,
+     "renormalized_background_change_percent": 27.49182425534926
+    }
+   }
+  },
+  "scedc-qtm": {
+   "smallest_magnitude": 1.5,
+   "events": 58459,
+   "background": "5 neighbours, at least 0.25 km",
+   "E1_arrays_sha256": "75c8bf1329a7f209cb93d48d8f8439cec299891229caacb02f78d08d6c69e3be",
+   "ordered_day_lat_lon_magnitude_sha256": "d92c09bf4571882c000537798fd7332b6648db17b230b0ac35b6945082f13bba",
+   "background_sha256": "d0c2aa452f8b87971a5aa813d406786e3b0ab84e8a53788d9fe0d49f2bbf690f",
+   "complete_background_share": 0.2758721834754549,
+   "limits": {
+    "100 km": {
+     "mean_percent": 0.179372322735795,
+     "median_percent": 0.0002782557840443129,
+     "p95_percent": 0.420849634124326,
+     "renormalized_background_change_percent": 0.48376195159045565
+    },
+    "300 days": {
+     "mean_percent": 5.33739461590759,
+     "median_percent": 0.027701250937686064,
+     "p95_percent": 35.42812611233999,
+     "renormalized_background_change_percent": 12.525464967008816
+    }
+   }
+  },
+  "comcat-global": {
+   "smallest_magnitude": 5.0,
+   "events": 61556,
+   "background": "3 neighbours",
+   "E1_arrays_sha256": "f143a351f5ad566ece0e803f95dec891ce4ad173ec5072080bd2035238b70df6",
+   "ordered_day_lat_lon_magnitude_sha256": "dcbd8327183f86b6e7b0b2192736ec3a81a79a47bfcc1815f317ded93db22ec4",
+   "background_sha256": "88429903077e3d27daacd18de34cb809512e39498eaacf6fca84247c507c747f",
+   "complete_background_share": 0.5469573899891171,
+   "limits": {
+    "100 km": {
+     "mean_percent": 1.370939169329812,
+     "median_percent": 0.03211507554657814,
+     "p95_percent": 3.4394400034314168,
+     "renormalized_background_change_percent": 1.328570372297011
+    },
+    "300 days": {
+     "mean_percent": 4.748895448240757,
+     "median_percent": 1.0494974758736155,
+     "p95_percent": 20.945088609112748,
+     "renormalized_background_change_percent": 7.855621358763321
+    }
+   }
+  },
+  "geonet-nz": {
+   "smallest_magnitude": 3.0,
+   "events": 72463,
+   "background": "5 neighbours",
+   "E1_arrays_sha256": "19012da4212450d74830d213fc8d210010a976103b63bf7358d5a399eaabe9eb",
+   "ordered_day_lat_lon_magnitude_sha256": "d3ad451cdb6f4a365d87634c25f2073f8708520342a2584fa3c7757dba6b6e69",
+   "background_sha256": "202329268ee9eefeb9fb404e1e2033d5e02493ac70d4e2f134237234202093f7",
+   "complete_background_share": 0.3136120349835775,
+   "limits": {
+    "100 km": {
+     "mean_percent": 0.5019824441626429,
+     "median_percent": 0.02088661868541522,
+     "p95_percent": 1.4817070688978218,
+     "renormalized_background_change_percent": 1.0645815343304221
+    },
+    "300 days": {
+     "mean_percent": 9.219359509585523,
+     "median_percent": 1.143909134550281,
+     "p95_percent": 49.869779935234746,
+     "renormalized_background_change_percent": 19.523629856481485
+    }
+   }
+  }
+ }
+}

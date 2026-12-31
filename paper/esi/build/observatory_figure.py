@@ -4,8 +4,8 @@
 
 The windows were 460 and 440 pixels wide, so that the letters stay readable in print. The buttons and the attribution of the maps, and the titles and readings of
 the charts, were hidden: the caption gives them. The observatory opens the two maps from their addresses:
-    index.html?workspace=large&lang=en
-    index.html?workspace=large&catalogue=scsn-gc2025&from=2019-07-04&to=2019-12-31&mmin=1.5&unknown=0&area=35.3,-118.1,36.3,-117.1&lang=en
+    index.html?workspace=large&lang=en&theme=blue&mode=light
+    index.html?workspace=large&catalogue=scsn-gc2025&from=2019-07-04&to=2019-12-31&mmin=1.5&unknown=0&area=35.3,-118.1,36.3,-117.1&lang=en&theme=blue&mode=light
 """
 import argparse
 import pathlib

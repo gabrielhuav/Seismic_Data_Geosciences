@@ -26,6 +26,7 @@ The names are systematic, so that a reader can find where a number of the text c
     conventions.latest.types                 most events whose type changes if the parent is the last of equal candidates, in any run and with any threshold;
     conventions.types.<catalogue>            largest change of the event types by the conventions that question 5 judges (%), each with its own threshold;
                                              conventions.types.reference_threshold.*: with the threshold of the reference;  .but.<catalogue>: in the others
+    conventions.qtm.coincident.refitted|fixed  type changes (%) in all QTM events for coincident epicentres set 0.1 m apart, with each threshold
     load.card|repeated|script|original.above|of     runs above the limits of the protocol after three attempts;  load.card.w1.*: those with w = 1
     disturbed.*                              cells measured while other programs used more than 5 per cent of the computer
     identity.*, counts.*                     whole numbers;  review.*: what the remarks of an outside review change in the audit
@@ -129,6 +130,22 @@ def setting(values, rows, derived):
 
 def timed(values, rows, derived):
     table = {(row["plan"], row["id"]): row for row in rows}
+    # Q3 separates the controlled ablation from the two separately tuned designs.
+    common = []
+    leaves = set()
+    for name in sorted({r["catalogue"] for r in rows if r["plan"] == "ablation"}):
+        pairs = (table["ablation", name + ".cap1"], table["ablation", name + ".cap4"],
+                 table["designs", name + ".w1.tree-maxima"], table["designs", name + ".w1." + MAIN])
+        if any(r["repetitions"] != 3 or r["options"]["threads"] != 1 or r["options"]["w"] != 1 for r in pairs):
+            raise ValueError(f"Non-comparable timings for Q3: {name}")
+        a, b = pairs[:2]
+        common.append(a["total_s"] / b["total_s"])
+        leaves.add(tuple(r["options"]["leaf"] for r in pairs))
+    if len(common) != 5 or leaves != {(128, 128, 512, 128)}:
+        raise ValueError("Q3 leaf capacities changed")
+    values["frontier.shared.least"] = ratio(min(common))
+    values["frontier.shared.most"] = ratio(max(common))
+    values["frontier.maxima.leaf"] = str(next(iter(leaves))[2])
     total = lambda row: row.get("scaled_total_s", row["total_s"])                                                    # noqa: E731
     main = {row["problem"]: total(row) for row in rows if row["plan"] == "designs" and row["id"].endswith("." + MAIN)}
     for (plan, cell), row in table.items():
@@ -246,6 +263,7 @@ def judged(values, folder, decisions):
     verdicts = decisions["Q4_harmless"]
     rules = list(verdicts[next(iter(verdicts))])
     linked, types, one = {rule: 0.0 for rule in rules}, {}, {}
+    qtm = {}
     for path in sorted(folder.glob("audit-*.json")):
         audit = read(path)
         if audit["metric"]["d"] != 1.6 or audit["min_magnitude"] is not None:
@@ -258,7 +276,16 @@ def judged(values, folder, decisions):
             for threshold, found in (("refitted", types), ("mixture", one)):                                               # its own threshold, or that of the reference
                 body = result["at_thresholds"].get(threshold)
                 if body and rule in JUDGED:
-                    found[audit["catalogue"]] = max(found.get(audit["catalogue"], 0.0), body["types_changed"] / max(1, body["exact"]["events"]))
+                    share = body["types_changed"] / body["exact"]["events"]
+                    found[audit["catalogue"]] = max(found.get(audit["catalogue"], 0.0), share)
+                    if audit["catalogue"] == "scedc-qtm" and audit["metric"]["w"] == 1:
+                        qtm[rule, threshold] = share
+    # The maxima in QTM come from different conventions. Compare the same 0.1 m rule under both thresholds.
+    coincident = "coincident at 0.1 m"
+    if qtm[coincident, "refitted"] != types["scedc-qtm"] or qtm["skipped", "mixture"] != one["scedc-qtm"]:
+        raise ValueError("Check which conventions change the most event types in QTM")
+    values["conventions.qtm.coincident.refitted"] = f"{100 * qtm[coincident, 'refitted']:.2f}"
+    values["conventions.qtm.coincident.fixed"] = f"{100 * qtm[coincident, 'mixture']:.2f}"
     for catalogue, body in verdicts.items():
         for rule in rules:
             values[f"harmless.{catalogue}.{rule}"] = "yes" if body[rule]["harmless"] else "no"
@@ -448,12 +475,63 @@ def original(values, folder, rows):
         values[f"{label}.share"] = percent(of_author[part]["different"], of_author[part]["compared"])
 
 
+def coverage(values, folder):
+    """Added catalogue diagnostics. Magnitude cutoffs are descriptive, before collapsing epicentres."""
+    body = read(folder / "catalogue_coverage.json")
+    if not body:
+        return
+    gc, nz, periods = body["gc2025"], body["geonet"], body["periods"]
+    if gc["other_codes_at_lowest_threshold"] or sum(gc["codes"][k] for k in ("e", "ex", "ts")) != gc["other_codes_n"]:
+        raise ValueError("Revisit the GC2025 text on codes below the lowest fitted threshold")
+    raw = nz["raw_types"]
+    recent = nz["since_2012"]
+    outside = raw["outside of network interest"]
+    counts = {"gc.total": gc["other_codes_n"], "blank.n": raw["blank"]["n"], "blank.year": raw["blank"]["first_year"],
+              "outside.n": outside["n"], "outside.year": outside["first_year"], "other.n": raw["other"]["n"],
+              "blank.auto": recent["2.5"]["automatic_blank"], "blank.low.n": recent["2.5"]["blank"],
+              "extra.ne": nz["added"]["north_east"]}
+    for code in ("e", "ex", "ts"):
+        counts["gc." + code] = gc["codes"][code]
+    for group, sample in (("main", nz["main"]), ("extra", nz["added"])):
+        for cutoff in ("m5", "m6"):
+            counts[group + "." + cutoff] = sample[cutoff]
+    for key, number in counts.items():
+        values["coverage." + key] = whole(number)
+    values["coverage.gc.max"] = f"{gc['other_codes_max_m']:.2f}"
+    for key, floor in (("low", "2.5"), ("main", "3.0")):
+        values["coverage.blank." + key] = f"{recent[floor]['blank_percent']:.1f}"
+    california = {periods[c]["1986"]["all"]["mc"] for c in ("scsn-hs2011", "scsn-gc2025")}
+    global_periods = [periods["comcat-global"][str(t)] for t in (1980, 1985, 1990)]
+    world = {row["all"]["mc"] for row in global_periods}
+    south = [row["south"]["mc"] for row in global_periods]
+    geo = periods["geonet-nz"]
+    first = geo["1987"]["north_east"]
+    if first["n"] >= 200 or "mc" in first:
+        raise ValueError("Recheck eligibility of the first GeoNet period")
+    values["coverage.ne.initial"] = whole(first["n"])
+    ne = [geo[str(t)]["north_east"]["mc"] for t in range(1992, 2023, 5)]
+    if len(california) != 1 or len(world) != 1 or min(ne) <= 3 or geo["2022"]["last_year"] != 2025:
+        raise ValueError("Recheck the period and regional comparisons")
+    mc = {"ca": california.pop(), "world": world.pop(), "south.low": min(south), "south.high": max(south),
+          "nz.first": geo["1992"]["all"]["mc"], "nz.second": geo["1997"]["all"]["mc"],
+          "ne.low": min(ne), "ne.high": max(ne)}
+    for key, estimate in mc.items():
+        values["coverage." + key] = f"{estimate:.1f}"
+    check = read(folder / "geonet_sensitivity.json")
+    if check:
+        for label, count in (("every event", nz["main"]["n"]), ("without the north-east", nz["main"]["n"] - nz["main"]["north_east"]),
+                             ("with the two extra types", nz["combined"]["n"])):
+            if check[label]["events"] != count:
+                raise ValueError(f"GeoNet catalogue totals disagree for {label}")
+
+
 def triggering(values, folder):
     """The results of the triggering model; its own list of catalogues says which ones belong to the evaluation."""
     import model_values
     sys.path.insert(0, str(folder / "experiments"))
     import common
     model_values.collect(values, folder / "results", common.EXTERNAL)
+    coverage(values, folder / "results" / "added")
     model_values.calibration_values.domain(values, folder.parent / "exact_parent_search")
 
 
@@ -503,6 +581,32 @@ def demonstration(values, file):
                 values[f"{key}.{label}"], values[f"{key}.{label}.share"] = whole(part), percent(part, total)
 
 
+def parallel_times(values, directory):
+    """Additional experiment. Ratios use two contemporaneous medians."""
+    report = read(directory / "strips12" / "summary.json")
+    assert report["runs"] == 60 and len(report["cells"]) == 10
+    for weight in (0, 1):
+        rows = []
+        for cat in ("scsn-hs2011", "scsn-gc2025", "scedc-qtm", "comcat-global", "geonet-nz"):
+            cell = f"{cat}.w{weight}"
+            row = report["cells"][cell]
+            rows.append(row)
+            fast, slow = ("tree", "strips") if weight else ("strips", "tree")
+            assert row[fast + "_range_s"][1] < row[slow + "_range_s"][0]
+            for design in ("tree", "strips"):
+                values[f"extra12.{cell}.{design}"] = f"{row[design + '_s']:.4f}"
+        assert all((row["strips_s"] < row["tree_s"]) == (weight == 0) for row in rows)
+        for tag, func in (("low", min), ("high", max)):
+            prefix = f"extra12.w{weight}." + tag
+            values[prefix] = f"{func(r['strips_s'] / r['tree_s'] for r in rows):.2f}"
+            values[prefix + ".build"] = f"{100 * func(r['tree_build_s'] / r['tree_s'] for r in rows):.1f}"
+    load = report["load"]
+    values["extra12.load"] = str(len(load["disturbed"]))
+    values["extra12.brief"] = str(len(load["subsecond_above_5_percent"]))
+    values["extra12.before"] = f"{load['load_before_percent']['max']:.1f}"
+    values["extra12.during"] = f"{load['others_percent']['max']:.1f}"
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--results", type=pathlib.Path, required=True)
@@ -530,6 +634,7 @@ def main():
         loaded(values, options.results)
         original(values, options.results / "added", summary[0])
         reviewed(values, options.results / "added")
+        parallel_times(values, options.results / "added")
         proof_checked(values, options.results / "added")
     elif options.draft:
         print("no results of the exact search yet")

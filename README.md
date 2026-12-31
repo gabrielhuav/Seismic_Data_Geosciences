@@ -5,9 +5,9 @@
 
 José Manuel Villa Vargas, Eric Abraham Hurtado Avilés and Gabriel Hurtado Avilés (corresponding author)
 
-[Manuscript and five supplements](paper/esi/README.md) · [Research archive on Zenodo](https://doi.org/10.5281/zenodo.25699670) · [Web observatory](https://gabrielhuav.github.io/Seismic_Data_Geosciences/) · [Retomar el proyecto en otra PC](README_FOR_IAS.md)
+[Manuscript and supplementary materials](paper/esi/README.md) · [Research archive on Zenodo](https://doi.org/10.5281/zenodo.25699670) · [Web observatory](https://gabrielhuav.github.io/Seismic_Data_Geosciences/) · [Retomar el proyecto en otra PC](README_FOR_IAS.md)
 
-**Status on 28 December 2026.** The manuscript was revised after an internal review, with 200 new simulations and a new title. The approval that the three authors gave on 27 December covers the earlier version; this one still needs theirs. It is meant for *Earth Science Informatics* as a Methodology article and has not been submitted. DOI [10.5281/zenodo.25699670](https://doi.org/10.5281/zenodo.25699670) identifies the research materials for this study. The manuscript has no journal DOI.
+**Status on 31 December 2026.** This repository contains the sources for revision 16b, including the 200 simulations and the subsequent sensitivity analyses. The authors approved an earlier version on 27 December. This revision awaits their confirmation before submission to *Earth Science Informatics* as a Methodology article. [Zenodo v1](https://doi.org/10.5281/zenodo.25699670) covers the earlier research materials. The manuscript has no journal DOI.
 
 ## What changes when we limit the search?
 
@@ -16,7 +16,7 @@ An earthquake catalogue can contain millions of events. A program that looks for
 | Question | Result | Evidence |
 |---|---|---|
 | Can we find the nearest neighbour without a cutoff? | Under the stated rounding assumptions, the index returns the same parent as exhaustive search. One CPU thread processed 1.8 million events in 4.87 s in the reported benchmark. | [Proof](paper/esi/online_resource_1.md) · [Code and tests](research/exact_parent_search/README.md) · [Results](paper/esi/online_resource_4.md) |
-| How do limits affect the estimated share of background events in the ETAS model? | With the best of eight smoothed backgrounds, a 100 km limit changed the share by at most 1.2% relative to the complete fit. A 300-day limit raised it by 8.2% to 31.1%. | [Method and checks](research/triggering_limits/README.md) · [Complete results](paper/esi/online_resource_5.md) |
+| How do limits affect the estimated share of background events in the ETAS model? | At the main magnitude thresholds and with the best of eight smoothed backgrounds, a 100 km limit changed the share by at most 1.2% relative to the complete fit. A 300-day limit raised it by 8.2% to 31.1%. | [Method and checks](research/triggering_limits/README.md) · [Complete results](paper/esi/online_resource_5.md) |
 
 The 300-day model scored worse on later events in all five catalogues. Simulations with known parents showed that persistent local activity could produce a similar loss even when triggering ended at 300 days. Test a proposed limit against both a complete calculation and simulations before interpreting it.
 
@@ -24,9 +24,9 @@ The 300-day model scored worse on later events in all five catalogues. Simulatio
 
 Select a map to open the same catalogue and filters used for the figure. The two links also work in the Word and PDF versions of the article.
 
-| [Worldwide · ComCat, 1980–2025](<https://gabrielhuav.github.io/Seismic_Data_Geosciences/index.html?workspace=large&lang=en>) | [Ridgecrest · GC2025, 4 July–31 December 2019, M ≥ 1.5](<https://gabrielhuav.github.io/Seismic_Data_Geosciences/index.html?workspace=large&catalogue=scsn-gc2025&from=2019-07-04&to=2019-12-31&mmin=1.5&unknown=0&area=35.3,-118.1,36.3,-117.1&lang=en>) |
+| [Worldwide · ComCat, 1980–2025](<https://gabrielhuav.github.io/Seismic_Data_Geosciences/index.html?workspace=large&lang=en&theme=blue&mode=light>) | [Ridgecrest · GC2025, 4 July–31 December 2019, M ≥ 1.5](<https://gabrielhuav.github.io/Seismic_Data_Geosciences/index.html?workspace=large&catalogue=scsn-gc2025&from=2019-07-04&to=2019-12-31&mmin=1.5&unknown=0&area=35.3,-118.1,36.3,-117.1&lang=en&theme=blue&mode=light>) |
 |---|---|
-| [![Worldwide distribution of ComCat earthquakes](paper/esi/figures/captures/observatory_world.png)](<https://gabrielhuav.github.io/Seismic_Data_Geosciences/index.html?workspace=large&lang=en>) | [![Ridgecrest sequence in southern California](paper/esi/figures/captures/observatory_ridgecrest.png)](<https://gabrielhuav.github.io/Seismic_Data_Geosciences/index.html?workspace=large&catalogue=scsn-gc2025&from=2019-07-04&to=2019-12-31&mmin=1.5&unknown=0&area=35.3,-118.1,36.3,-117.1&lang=en>) |
+| [![Worldwide distribution of ComCat earthquakes](paper/esi/figures/captures/observatory_world.png)](<https://gabrielhuav.github.io/Seismic_Data_Geosciences/index.html?workspace=large&lang=en&theme=blue&mode=light>) | [![Ridgecrest sequence in southern California](paper/esi/figures/captures/observatory_ridgecrest.png)](<https://gabrielhuav.github.io/Seismic_Data_Geosciences/index.html?workspace=large&catalogue=scsn-gc2025&from=2019-07-04&to=2019-12-31&mmin=1.5&unknown=0&area=35.3,-118.1,36.3,-117.1&lang=en&theme=blue&mode=light>) |
 
 The observatory filters rounded GeoNet magnitudes and depths. Both analyses use the original catalogue values, so records near a filter boundary can differ. The [17 reference cases](tests/expected_parents.json) for the parents and families example in Supplement 4 can be [checked locally](tests/expected_parents.py) independently of the live site.
 

@@ -47,6 +47,61 @@ dates above. The review knew the results, and so did we.
 - `added/magnitude_types.py`: types of magnitude in ComCat and GeoNet.
 - `../exact_parent_search/added/domain_checks.py`: ties, equal times, trees of one leaf, times that are not integers and distance floors outside the hypotheses of the proof, in the two programs of the index.
 
+## 29 December 2026
+
+A second internal review with language models found that HS2011 holds events that its authors code as regional (`re`), outside the reporting area of the network, and that the article did not say so.
+
+- `added/regional_events.py`: counts of the codes in the original files, counterparts in GC2025 by code, and the main results of HS2011 at M ≥ 2.5 with and without the regional events (fits, scores G, S and F, nearest neighbour,
+  count before and after). It was written after all the results were known and is exploratory. It uses the functions of the sealed programs without changes, and stops if the stored results do not come out again with every event.
+- Result: the smoothing chosen is the same and the changes by the limits move by at most 1.3 percentage points. Of the nine positions of the scores, one changes: F at 1000 days goes from below the band to within it.
+- On 29 December the cross-catalogue comparison was recalculated with M ≥ 2.5 in both catalogues throughout.
+  The earlier breakdown by event code admitted GC2025 events below that threshold. The uniform criterion gives
+  33,346 matches in 39,741 HS2011 events, comprising 33,283 in 35,075 local events and 63 in 4,666 regional events.
+  Only the counterpart section of the regional result was updated. The original fit metadata still describe the fits.
+- The sealed results keep the regional events. The other limits and the 200 synthetic catalogues were not repeated without them.
+
+## 29 December 2026 · Catalogue coverage and GeoNet
+
+- `added/catalogue_coverage.py` reads the catalogue types, counts GC2025 codes and applies the descriptive mode plus
+  0.2 rule by period and area before reducing repeated epicentres. A sample of at least 200 magnitudes is required for
+  this exploratory comparison. The last GeoNet period covers only 2022–2025.
+- `added/geonet_sensitivity.py` first repeats the original GeoNet analysis at magnitude 3.0, then excludes the
+  north-east or adds the two event types outside of network interest and other to the original selection. Each
+  comparison repeats the smoothing choice, the whole-catalogue fits and the later-event scores at 20 blocks.
+  The north-east is defined within this catalogue by latitude above −36.5 degrees or negative longitude after
+  converting longitudes above 180 degrees to the negative branch. The boundary is exploratory.
+- The two changes of selection test sensitivity to coverage and classification. They do not correct the locations
+  of distant events or establish that every record represents an earthquake. The simulations, the nearest-neighbour
+  search and the before-and-after counts were not repeated for these selections.
+
+## 29 December 2026 · Descriptive checks of the scores
+
+The block scores, conditional counts, changes in share and smoothing choices are from existing fits.
+`added/score_diagnostics.py` reads the 200 stationary controls, the 80 further ComCat controls, the
+200 full-period comparisons with fixed smoothing, the 200 calibration draws and the five observed
+later-event comparisons. It does not refit the models. The separate maxima over smoothings were
+computed on the scoring events themselves. They have no independent test set. Ranges for expected
+counts divided by observed counts are across draws and distinguish the two generating laws.
+For ComCat, grouping by a smoothing selected from the data does not identify a causal effect.
+
+## 30 December 2026 · Concentration of losses and catalogue regimes
+
+After inspecting where the log rates differed, we tabulated the signed rate term by zone and repeated the matched
+300-day comparison after geographical exclusions. The five main cases and the HS2011 case without regional events
+serve as checks. The additional selections include ten dispersed withdrawals and both catalogue and rounded
+coordinates at Darfield. We report the reselected smoothing and retain scores at the original choice where they
+differ. The spatial integral still covers the sphere. These are sample changes, not fits conditional on an
+observation window. We also combined the HS2011 regional, southern and Hector Mine exclusions and removed the
+union of discs around the five largest events in each whole sample. The two lists use the fitting period and
+the whole sample respectively. The latter is retrospective and may count events before their assigned centre.
+A third version restricts the same whole-sample centres to those strictly earlier than the event being counted.
+The archive includes both block partitions for every comparison. The CPU checks described in README.md
+distinguish arithmetic on archived event log ratios from fresh evaluation of rates at fixed parameters. See
+[the program](added/zone_sensitivity.py) and [the results](results/added/zone_sensitivity.json).
+[The counts](results/added/catalogue_regimes.json) from [catalogue_regimes.py](added/catalogue_regimes.py)
+describe GeoNet on each side of 2012, depth conventions and overlap of Mexican development events with ComCat.
+These checks change none of the sealed rules. No new synthetic catalogues were drawn.
+
 ## Words
 
 | Archived files | Article | Meaning |
@@ -60,4 +115,4 @@ The band has no calibrated error rate, and no position says whether triggering e
 
 ## What the Zenodo record holds
 
-Version 1 (10.5281/zenodo.25699670) has the protocols, programs and results up to 27 December and lists 138 external files with hashes. It has nothing of 28 December.
+Version 1 (10.5281/zenodo.25699670) has the protocols, programs and results up to 27 December and lists 138 external files with hashes. It excludes the additions of 28–30 December. Online Resource 6 includes them with the earlier study software and results.

@@ -1,0 +1,332 @@
+[
+ {
+  "id": "scsn-hs2011.w0.strips-improved-12",
+  "cell": {
+   "catalogue": "scsn-hs2011",
+   "method": "strips",
+   "options": {
+    "w": 0.0,
+    "r_min": 10.0,
+    "factor": 1.0,
+    "running": true,
+    "stop_outward": true,
+    "threads": 12
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "scsn-hs2011.w0.tree-frontier-12",
+  "cell": {
+   "catalogue": "scsn-hs2011",
+   "method": "index",
+   "options": {
+    "w": 0.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 12
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "scsn-hs2011.w1.strips-improved-12",
+  "cell": {
+   "catalogue": "scsn-hs2011",
+   "method": "strips",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "factor": 1.0,
+    "running": true,
+    "stop_outward": false,
+    "threads": 12
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "scsn-hs2011.w1.tree-frontier-12",
+  "cell": {
+   "catalogue": "scsn-hs2011",
+   "method": "index",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 12
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "scsn-gc2025.w0.strips-improved-12",
+  "cell": {
+   "catalogue": "scsn-gc2025",
+   "method": "strips",
+   "options": {
+    "w": 0.0,
+    "r_min": 10.0,
+    "factor": 1.0,
+    "running": true,
+    "stop_outward": true,
+    "threads": 12
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "scsn-gc2025.w0.tree-frontier-12",
+  "cell": {
+   "catalogue": "scsn-gc2025",
+   "method": "index",
+   "options": {
+    "w": 0.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 12
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "scsn-gc2025.w1.strips-improved-12",
+  "cell": {
+   "catalogue": "scsn-gc2025",
+   "method": "strips",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "factor": 1.0,
+    "running": true,
+    "stop_outward": false,
+    "threads": 12
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "scsn-gc2025.w1.tree-frontier-12",
+  "cell": {
+   "catalogue": "scsn-gc2025",
+   "method": "index",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 12
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "scedc-qtm.w0.strips-improved-12",
+  "cell": {
+   "catalogue": "scedc-qtm",
+   "method": "strips",
+   "options": {
+    "w": 0.0,
+    "r_min": 10.0,
+    "factor": 1.0,
+    "running": true,
+    "stop_outward": true,
+    "threads": 12
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "scedc-qtm.w0.tree-frontier-12",
+  "cell": {
+   "catalogue": "scedc-qtm",
+   "method": "index",
+   "options": {
+    "w": 0.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 12
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "scedc-qtm.w1.strips-improved-12",
+  "cell": {
+   "catalogue": "scedc-qtm",
+   "method": "strips",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "factor": 1.0,
+    "running": true,
+    "stop_outward": false,
+    "threads": 12
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "scedc-qtm.w1.tree-frontier-12",
+  "cell": {
+   "catalogue": "scedc-qtm",
+   "method": "index",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 12
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "comcat-global.w0.strips-improved-12",
+  "cell": {
+   "catalogue": "comcat-global",
+   "method": "strips",
+   "options": {
+    "w": 0.0,
+    "r_min": 10.0,
+    "factor": 1.0,
+    "running": true,
+    "stop_outward": true,
+    "threads": 12
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "comcat-global.w0.tree-frontier-12",
+  "cell": {
+   "catalogue": "comcat-global",
+   "method": "index",
+   "options": {
+    "w": 0.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 12
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "comcat-global.w1.strips-improved-12",
+  "cell": {
+   "catalogue": "comcat-global",
+   "method": "strips",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "factor": 1.0,
+    "running": true,
+    "stop_outward": false,
+    "threads": 12
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "comcat-global.w1.tree-frontier-12",
+  "cell": {
+   "catalogue": "comcat-global",
+   "method": "index",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 12
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "geonet-nz.w0.strips-improved-12",
+  "cell": {
+   "catalogue": "geonet-nz",
+   "method": "strips",
+   "options": {
+    "w": 0.0,
+    "r_min": 10.0,
+    "factor": 1.0,
+    "running": true,
+    "stop_outward": true,
+    "threads": 12
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "geonet-nz.w0.tree-frontier-12",
+  "cell": {
+   "catalogue": "geonet-nz",
+   "method": "index",
+   "options": {
+    "w": 0.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 12
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "geonet-nz.w1.strips-improved-12",
+  "cell": {
+   "catalogue": "geonet-nz",
+   "method": "strips",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "factor": 1.0,
+    "running": true,
+    "stop_outward": false,
+    "threads": 12
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ },
+ {
+  "id": "geonet-nz.w1.tree-frontier-12",
+  "cell": {
+   "catalogue": "geonet-nz",
+   "method": "index",
+   "options": {
+    "w": 1.0,
+    "r_min": 10.0,
+    "leaf": 128,
+    "cap": 4,
+    "threads": 12
+   }
+  },
+  "repetitions": 3,
+  "reference": false
+ }
+]

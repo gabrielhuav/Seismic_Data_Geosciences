@@ -10,6 +10,8 @@
                                                                        mark (the footnote letter b if the fit cannot carry a verdict, else nothing),
                                                                        shapes_over_predicted (%), moved (events that change side, two figures), own_over_lost
                                                                        (%, what the limited fit sees of the share lost)
+    mass.<catalogue>.<100 km or 300 days>.mean|renormalized             mean excluded parent probability and relative change in background share at fixed rates (%)
+    model.<catalogue>.main.<100 km or 300 days>, matched.share         background share after the matched refit (%)
     background.<catalogue>.<version>.share|<limit>                     every background: share (%) and change (signed, %); .chosen: its name
     gaussians.<catalogue>.<limit>.least|most[.size]                    change by the limit (%): smallest and largest one over the eight Gaussian backgrounds
     choice.<catalogue>.<version>                                       later log-likelihood below that of the chosen background
@@ -17,6 +19,11 @@
                                                                        .logs|saved[.size]: the two terms of the gain, the change of the sum of the log rates and the events that
                                                                        the law does not expect; .worst|rest[.size]: the first term of the one per cent of the events with the
                                                                        largest losses and that of the others; .worst_of_logs: the former in per cent of the first term
+    later.<catalogue>.300 days, matched.lower[.fine]|median|trimmed    later events with a lower rate under the limited law (%, whole or one decimal), median
+                                                                       log rate ratio and sum after removing floor(n/20) events from each end of the ordered ratios
+    later.<catalogue>.300 days, matched.tail|without_losses             events removed per tail and sum when only the lower tail is removed
+    later.<catalogue>.300 days, matched.crossover[.percent]             losses removed in descending order of size until the sum first becomes positive (events and %)
+    later.but.scsn-hs2011.300 days, matched.trimmed.smallest|largest   range of the trimmed sum outside HS2011
     ratio.<catalogue>.least|most                                       measured change by 300 days over the predicted one, over the Gaussian backgrounds
     rough.<catalogue>.300|1000[.times]                                 share lost of the formula without a fit (%), and over that of the complete law
     later.others.300 days, matched.least|most                          loss by 300 days with the other seven Gaussian backgrounds, over the five catalogues
@@ -107,6 +114,9 @@ import json
 
 import block_scores
 import calibration_values
+import mass_values
+import score_table_revision
+import zone_values
 import math
 import re
 import statistics
@@ -400,6 +410,13 @@ def added(values, folder, put):
             same += body["background_chosen"] == body["background_of_the_study"]
             law = rows["later"]["laws"]["300 days, matched"]
             rejected += law["gain"] < -2 * law["error"]
+            change = rows["limits"]["300 days, matched"]
+            if not (law["sound"] and change["sound"]):
+                raise ValueError(f"Unreliable first-occurrence control for {name}")
+            values[f"first.{name}.rise"] = f"{change['change_percent']:.2f}"
+            values[f"first.{name}.original"] = f"{change['change_percent_of_the_study']:.2f}"
+            values[f"first.{name}.gain"] = signed(law["gain"], 0)
+            values[f"first.{name}.error"] = f"{law['error']:.0f}"
             early = body["left_out"]["0.7"]                                      # of the events used to fit the laws that later events test
             values[f"first.{name}.before"], values[f"first.{name}.removed"] = f"{early['events_before']:,}", str(early["left_out_because_of_a_later_event"])
         values["first.moved"], values["first.same_background"], values["first.rejected"] = f"{max(apart):.1f}", str(same), str(rejected)
@@ -421,6 +438,17 @@ def added(values, folder, put):
     larger = together(folder)                                                 # the control of ComCat with more catalogues
     if larger:
         seen = read(folder / "later_ends.json")["catalogues"]["comcat-global"]["laws"]
+        # ComCat was extended after the first draws. Report the second stage on its own.
+        initial = int(read(folder / "control.json")["draws"])
+        extension = read(folder / "control_more.json")["catalogues"]["comcat-global"]["law that ends at 300 days"]
+        ordered = larger["with the background chosen", "300 days"]["raw"]
+        if extension["draws"] != [initial + 1, len(ordered)] or len(ordered) != initial + extension["catalogues"]:
+            raise ValueError("Unexpected draw ranges in the two ComCat stages")
+        for stage, sample in enumerate((ordered[:initial], ordered[initial:]), start=1):
+            k = sum(gain < -2 * dispersion for gain, dispersion in sample)
+            values[f"comcat.stage{stage}.k"] = str(k)
+            if stage == 2:
+                values["comcat.stage2.low"], values["comcat.stage2.high"] = interval(k, len(sample))
         for (which, limit), parts_ in larger.items():
             short = {"with the background chosen": "chosen", "with the right background": "right", "with the true background": "known"}[which]
             for part, rows in parts_.items():
@@ -973,6 +1001,44 @@ def control(values, found, observed, known, put):
     values["control.regional.chosen.100 km.of"] = str(sum(len(one["gain"]) for one in regional))
 
 
+def later_event_terms(name, key, base, later, logs, put):
+    """Summarise log(rate under the 300-day law / rate under the complete law) without refitting."""
+    ratios = base["log_ratio_by_event"]
+    n = len(ratios)
+    if (not base["catalogue"] == name == later["catalogue"] or base["smoothing"] != later["background"] or
+            any(base[field] != later[field] for field in ("smallest_magnitude", "first_events", "later_events")) or
+            n != later["later_events"] or not n or not all(map(math.isfinite, ratios))):
+        raise ValueError(f"Invalid later log rate ratios for {name}")
+    total = math.fsum(ratios)
+    if not all(math.isclose(total, x, rel_tol=0, abs_tol=1e-7) for x in (base["D"], logs)):
+        raise ValueError(f"Later log rate ratios do not reproduce the rate term for {name}")
+
+    ordered = sorted(ratios)
+    losses = sum(x < 0 for x in ordered)
+    lower = 100 * losses / n
+    median = statistics.median(ordered)
+    tail = n // 20
+    trimmed = math.fsum(ordered[tail:n - tail])
+    without_losses = math.fsum(ordered[tail:])
+    put(name, f"{key}.lower", lower, f"{lower:.0f}")
+    put(name, f"{key}.lower.fine", lower, f"{lower:.1f}")
+    put(name, f"{key}.median", median, signed(median, 4))
+    put(name, f"{key}.tail", tail, whole_number(tail))
+    put(name, f"{key}.trimmed", trimmed, signed(trimmed, 0))
+    put(name, f"{key}.without_losses", without_losses, signed(without_losses, 0))
+    if total < 0 < ordered[-1]:
+        # Keep every gain. The remaining sum increases with each successive loss removed.
+        low, high = 0, losses
+        while high - low > 1:
+            mid = (low + high) // 2
+            if math.fsum(ordered[mid:]) > 0:
+                high = mid
+            else:
+                low = mid
+        put(name, f"{key}.crossover", high, whole_number(high))
+        put(name, f"{key}.crossover.percent", 100 * high / n, f"{100 * high / n:.2f}")
+
+
 def collect(values, folder, sets):
     widest = {}                                                                 # limit -> changes with the eight Gaussian backgrounds of every catalogue
     numbers = {}                                                                # key without the catalogue -> its numbers, for the spans
@@ -986,6 +1052,7 @@ def collect(values, folder, sets):
         name, floor = path.parent.name.rsplit("-", 1)
         values[f"model.{name}.{floor}.events"] = f"{read(path)['events']:,}"
     losses, california = [], []                                                # by 300 days: with every Gaussian background but the chosen one; with at least 5 km
+    event_rows = zone_values.load(folder.parent)["catalogues"]
     for name, floors in sets.items():
         main, counts = floors[min(1, len(floors) - 1)], []
         for floor in floors:
@@ -1117,6 +1184,8 @@ def collect(values, folder, sets):
                 put(name, f"{key}.per_thousand", 1000 * row["gain"] / later["later_events"], signed(1000 * row["gain"] / later["later_events"]))
                 saved = later["scores"]["complete; without a limit"]["later_expected"] - row["later_expected"]     # expected by the complete law and not by this one
                 logs, worst = row["gain"] - saved, row["gain_of_the_worst_percent_of_the_events"]
+                if label == "300 days, matched; with its limit":
+                    later_event_terms(name, key, event_rows.pop(name), later, logs, put)
                 for term, x in (("logs", logs), ("saved", saved), ("worst", worst), ("rest", logs - worst)):
                     put(name, f"{key}.{term}", x, signed(x, 0))
                     put(name, f"{key}.{term}.size", abs(x), f"{abs(x):,.0f}")
@@ -1136,6 +1205,11 @@ def collect(values, folder, sets):
                         key = f"others.{name}.{label}" + ("" if limit == "complete" else f".{limit}")
                         put(name, key, row["change_percent"], signed(row["change_percent"]))
                         put(name, f"{key}.size", abs(row["change_percent"]), f"{abs(row['change_percent']):.1f}")
+    if event_rows:
+        raise ValueError(f"Missing 300-day scores for {sorted(event_rows)}")
+    trimmed = [pair for name, pair in numbers["later.300 days, matched.trimmed"].items() if name != "scsn-hs2011"]
+    values["later.but.scsn-hs2011.300 days, matched.trimmed.smallest"] = min(trimmed)[1]
+    values["later.but.scsn-hs2011.300 days, matched.trimmed.largest"] = max(trimmed)[1]
     for name, row in (read(folder / "added" / "worst_events.json") or {"catalogues": {}})["catalogues"].items():
         origin, share = row["older_origins_of_the_worst"], row["most_probable_origin_older_than_300_days_percent"]
         put(name, f"worst.{name}.old", share["worst"], f"{share['worst']:.0f}")
@@ -1156,6 +1230,7 @@ def collect(values, folder, sets):
     if same:
         values["same.main.least"] = str(math.floor(100 * min(same)))
     added(values, folder / "added", put)
+    mass_values.collect(folder, sets, put)
     moved_q(values, folder)
     times = [x for name, (x, _) in numbers.get("blocks.300 days, matched.place_times", {}).items() if name != "scsn-hs2011"]
     if times:                                                                   # in HS2011 it is just below two
@@ -1236,6 +1311,8 @@ def collect(values, folder, sets):
     for limit, changes in widest.items():
         values[f"gaussians.{limit}.least"], values[f"gaussians.{limit}.most"] = f"{min(changes):.1f}", f"{max(changes):.1f}"
     calibration_values.collect(values, folder.parent)
+    zone_values.collect(values, folder.parent)
+    score_table_revision.collect(values, folder)
     every, same_origin = {}, {}
     for path in [path for part in ("limits", "smoothings", "others") for path in sorted((folder / part).rglob("*.json"))] + [folder / "added" / "strict_detections.json"]:
         body = read(path)
@@ -1268,6 +1345,13 @@ def collect(values, folder, sets):
     decided = read(folder / "decisions.json") or {}
     if decided:
         values["rules.all"], values["rules.supported"] = str(len(decided)), str(sum(row["supported"] for row in decided.values()))
+        names = set(next(iter(decided.values()))["by_catalogue"])
+        if len(names) != 5 or any(set(row["by_catalogue"]) != names for row in decided.values()):
+            raise ValueError("Inconsistent coverage in rule counts")
+        values["rules.unanimous"] = str(sum(all(x["holds"] for x in row["by_catalogue"].values())
+                                             for row in decided.values()))
+        for name in sorted(names):
+            values[f"rules.{name}"] = str(sum(row["by_catalogue"][name]["holds"] for row in decided.values()))
     for rule, row in decided.items():
         start = f"rule.{rule.split()[0]}"
         values[f"{start}.supported"] = "yes" if row["supported"] else "no"

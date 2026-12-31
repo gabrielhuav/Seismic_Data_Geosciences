@@ -50,6 +50,7 @@
     loadingCatalog:'Cargando y verificando {label}…', loadingSize:'Paquete de {size} MB, bajo demanda.',
     ssnRawScope:'El CSV de origen contiene {raw} registros en todas las magnitudes; {missing} sin magnitud calculable quedan fuera del mapa.',
     ssnCatalogue:'Abrir consulta oficial SSN ↗', ssnTerms:'Datos SSN/UNAM: crédito y términos de libre uso',
+    ssnProvider:'Servicio Sismológico Nacional / Instituto de Geofísica, UNAM', ssnRawPlace:'Referencia de localidad original del SSN',
     sourceStatus:'Estatus literal de la fuente', sourceRow:'Fila original de datos (desde 1)', recordManifest:'Manifiesto y hashes del catálogo', sourceDoi:'DOI del catálogo oficial ↗', preservedCsv:'CSV íntegro conservado ↗',
     sourceRawFields:'Campos crudos conservados del CSV', rawUtcDate:'Fecha UTC cruda', rawUtcTime:'Hora UTC cruda', rawLocalDate:'Fecha local cruda', rawLocalTime:'Hora local cruda', rawMagnitude:'Magnitud cruda', rawDepth:'Profundidad cruda (km)', rawStatus:'Estatus crudo',
     ssnStatusNote:'El estatus es el literal observado del SSN; no equivale al estado reviewed de ComCat ni prueba una transición de revisión. UTC y hora local se conservan como columnas distintas del CSV. Esta captura no contiene un historial de cambios ni garantiza completitud temporal o regional.',
@@ -101,6 +102,7 @@
     loadingCatalog:'Loading and verifying {label}…', loadingSize:'{size} MB package, on demand.',
     ssnRawScope:'The source CSV contains {raw} records across all magnitudes; {missing} without a calculable magnitude are excluded from the map.',
     ssnCatalogue:'Open official SSN catalogue query ↗', ssnTerms:'SSN/UNAM data: attribution and free-use terms',
+    ssnProvider:'National Seismological Service (SSN) / Institute of Geophysics, UNAM', ssnRawPlace:'Original SSN locality reference',
     sourceStatus:'Literal source status', sourceRow:'Original data row (starting at 1)', recordManifest:'Catalogue manifest and hashes', sourceDoi:'Official catalogue DOI ↗', preservedCsv:'Preserved complete CSV ↗',
     sourceRawFields:'Retained raw CSV fields', rawUtcDate:'Raw UTC date', rawUtcTime:'Raw UTC time', rawLocalDate:'Raw local date', rawLocalTime:'Raw local time', rawMagnitude:'Raw magnitude', rawDepth:'Raw depth (km)', rawStatus:'Raw status',
     ssnStatusNote:'Status is the observed SSN literal; it is not equivalent to ComCat reviewed status and does not establish a review transition. UTC and local times are retained as separate CSV columns. This capture contains no change history and does not guarantee temporal or regional completeness.',
@@ -425,6 +427,17 @@
     }
     return pack.named.get(plain(text)) || [];
   }
+  // Translate the SSN's distance and direction for display only. Keep locality names, searches and exported records verbatim.
+  const bearings = {NORTE:'north', NORESTE:'northeast', ESTE:'east', SURESTE:'southeast',
+    SUR:'south', SUROESTE:'southwest', OESTE:'west', NOROESTE:'northwest'};
+  function placeLabel(place, lang = language) {
+    if (lang !== 'en' || typeof place !== 'string') return place;
+    const match = /^(menos de )?(\d+) km al ([A-Z]+) de (.+)$/.exec(place);
+    if (!match || !bearings[match[3]]) return place;
+    return (match[1] ? 'Less than ' : '') + match[2] + ' km ' + bearings[match[3]] + ' of ' + match[4];
+  }
+  const providerName = (catalogue, lang = language) => catalogue?.provider === 'ssn'
+    ? (messages[lang]?.ssnProvider || messages.en.ssnProvider) : catalogue?.provider_name;
   const literal = word => (language === 'es' ? spanishValues : packs[language]?.values)?.[word] || word;
   // Several things in one text, and a label with its value, with the marks of the language.
   const list = (items, mark = ', ') => items.join(packs[language]?.marks?.list ?? mark), labelled = (label, value) => label + (packs[language]?.marks?.colon ?? ': ') + value;
@@ -438,5 +451,5 @@
     const selector = document.getElementById('language'); if (selector) selector.value = language;
 
   }
-  window.SeismicI18n = {t, apply, add, say, words, nameOf, readPlaces, placesNamed, literal, list, labelled, packs, print(value) {asPrinted = value;}, get language() {return language;}, messages, spanishNames, spanishValues};
+  window.SeismicI18n = {t, apply, add, say, words, nameOf, readPlaces, placesNamed, placeLabel, providerName, literal, list, labelled, packs, print(value) {asPrinted = value;}, get language() {return language;}, messages, spanishNames, spanishValues};
 })();

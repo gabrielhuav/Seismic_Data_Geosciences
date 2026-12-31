@@ -167,9 +167,11 @@ English words. What a language does not have is shown in English, and
 data is missing. The names of countries and subdivisions come from Natural Earth
 (`scripts/build_place_names.py`) and are read only in that language.
 
-A language never changes the selected records. The descriptions of places are those of
-each provider, in its own language; when a country or a state is looked for by its
-French name, the query and its address keep the English one. The study of sequences
+Changing language leaves the selected records unchanged. In English, the map and
+tables translate the distance and direction in SSN locality references while
+preserving the place names. The record details retain the original Spanish text.
+Search, SQL and data exports use the original provider strings. When a country or a
+state is looked up by its French name, the query and its address keep the English one. The study of sequences
 has its texts in English and in Spanish. The French texts were translated with AI
 assistance and a native speaker has not reviewed them yet: corrections are welcome.
 
@@ -182,8 +184,9 @@ change the filter, reported coordinates, CSV, row counts or underlying evidence.
 
 ## Appearance
 
-- Three interface accents: green (the original appearance), blue and maroon.
-- System, light and dark modes. System mode reacts to changes in the operating
+- The observatory opens in light mode with blue accents on the first visit.
+  Readers can choose blue, green or maroon and light, dark or system mode.
+  System mode reacts to changes in the operating
   system preference. The local `preferences.js` runs in the document head before
   styles are loaded, so a saved dark appearance is applied before first paint.
 - The project-specific local-storage key is
@@ -194,8 +197,12 @@ change the filter, reported coordinates, CSV, row counts or underlying evidence.
   colours. Reported depth classes and magnitude semantics remain unchanged.
 - External map tiles keep their source colours. Changing
   appearance neither reloads those layers nor requests additional remote services.
-- Theme and mode are presentation preferences, excluded from scientific URLs and
-  query JSON. Saved scientific views take priority over local presentation state.
+- The two maps linked from the article open in English with blue accents and
+  light mode, including when a different appearance was saved. Links to the large
+  catalogues can specify `theme=blue&mode=light` alongside the scientific filters.
+  The two original map links also work. Opening a link leaves saved preferences
+  intact. The controls remain available and the catalogue filters are independent
+  of these presentation options.
 
 ## Filtering and linked records
 

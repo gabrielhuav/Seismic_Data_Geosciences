@@ -3,19 +3,19 @@ const assert=require('node:assert/strict'), fs=require('node:fs'), vm=require('n
 const code=fs.readFileSync('system/dist/preferences.js','utf8'), css=fs.readFileSync('system/dist/style.css','utf8');
 let checks=0;
 function test(name,run){run();checks++;console.log('PASS '+name);}
-function browser({dark=false,stored=null,blocked=false}={}) {
+function browser({dark=false,stored=null,blocked=false,href}={}) {
   const attributes={},events={},mediaEvents={},storage=new Map();
   if(stored!==null)storage.set('seismic-observatory:appearance:v1',stored);
   const media={matches:dark,addEventListener:(type,fn)=>{mediaEvents[type]=fn;}};
-  const window={document:{documentElement:{setAttribute:(key,value)=>{attributes[key]=value;}}},
+  const window={location:{href},document:{documentElement:{setAttribute:(key,value)=>{attributes[key]=value;}}},
     matchMedia:()=>media,addEventListener:(type,fn)=>{events[type]=fn;}};
   Object.defineProperty(window,'localStorage',{get(){if(blocked)throw Error('Storage blocked');return {getItem:key=>storage.get(key)||null,setItem:(key,value)=>storage.set(key,value)};}});
-  vm.runInNewContext(code,{window});
+  vm.runInNewContext(code,{window,URL});
   return {P:window.SeismicPreferences,attributes,storage,events,changeSystem(dark){media.matches=dark;mediaEvents.change?.();}};
 }
-test('initial head application follows the OS before any body controls exist',()=>{
+test('initial blue light appearance is independent of the OS and precedes the first paint',()=>{
   for(const dark of [false,true]) {
-    const b=browser({dark});assert.equal(b.attributes['data-theme'],'green');assert.equal(b.attributes['data-mode'],dark?'dark':'light');assert.equal(b.P.get().mode,'system');
+    const b=browser({dark});assert.equal(b.attributes['data-theme'],'blue');assert.equal(b.attributes['data-mode'],'light');assert.equal(b.P.get().mode,'light');
   }
   const html=fs.readFileSync('system/dist/index.html','utf8');
   const preferencesBeforeStyles = document => {
@@ -62,13 +62,33 @@ test('blocked or malformed browser storage cannot prevent changing appearance',(
   const b=browser({blocked:true});let notified;
   b.P.subscribe(value=>{notified=value;});b.P.set({theme:'blue',mode:'dark'});
   assert.equal(b.attributes['data-theme'],'blue');assert.equal(b.attributes['data-mode'],'dark');assert.equal(notified.effectiveMode,'dark');
-  const malformed=browser({stored:'{broken'});assert.equal(malformed.P.get().theme,'green');assert.equal(malformed.P.get().mode,'system');
+  const malformed=browser({stored:'{broken'});assert.equal(malformed.P.get().theme,'blue');assert.equal(malformed.P.get().mode,'light');
 });
 test('system changes affect automatic mode; explicit modes and unrelated projects are independent',()=>{
-  const b=browser();b.changeSystem(true);assert.equal(b.P.get().effectiveMode,'dark');
+  const b=browser();b.P.set({mode:'system'});b.changeSystem(true);assert.equal(b.P.get().effectiveMode,'dark');
   b.P.set({mode:'light'});b.changeSystem(false);b.changeSystem(true);assert.equal(b.P.get().effectiveMode,'light');
-  b.events.storage({key:'obraslago-tema',newValue:'azul'});assert.equal(b.P.get().theme,'green');
+  b.events.storage({key:'obraslago-tema',newValue:'azul'});assert.equal(b.P.get().theme,'blue');
   b.events.storage({key:b.P.key,newValue:JSON.stringify({theme:'maroon',mode:'system'})});assert.equal(b.P.get().theme,'maroon');assert.equal(b.P.get().effectiveMode,'dark');
+});
+test('the paper maps show their appearance even with a saved choice, without overwriting it',()=>{
+  const stored=JSON.stringify({theme:'maroon',mode:'dark'});
+  const site='https://example.org/project/index.html?', world='workspace=large&lang=en';
+  const ridge='catalogue=scsn-gc2025&from=2019-07-04&to=2019-12-31&mmin=1.5&unknown=0&area=35.3,-118.1,36.3,-117.1';
+  for (const addr of [world,world+'&'+ridge,'lang=en&'+ridge.replaceAll(',','%2C')+'&workspace=large',
+    world+'&theme=blue&mode=light',world+'&'+ridge+'&mode=light&theme=blue']) {
+    const b=browser({stored,href:site+addr,dark:true});
+    assert.deepEqual(b.attributes,{'data-mode':'light','data-theme':'blue'});
+    assert.equal(b.storage.get(b.P.key),stored);
+    b.P.set({theme:'green'});assert.equal(b.P.get().theme,'green');
+    assert.deepEqual(JSON.parse(b.storage.get(b.P.key)),{theme:'green',mode:'dark'});
+  }
+  for (const addr of [world+'&mmin=6',world+'&'+ridge.replace('1.5','1.6'),world+'&mode=bogus&theme=x',
+    'workspace=sequences&mode=light&theme=blue','workspace=large&lang=es']) {
+    const b=browser({stored,href:site+addr});
+    assert.deepEqual(b.attributes,{'data-mode':'dark','data-theme':'maroon'});
+  }
+  const other=browser({href:site+world+'&theme=green&mode=system',dark:true,blocked:true});
+  assert.equal(other.P.get().theme,'green');assert.equal(other.P.get().effectiveMode,'dark');
 });
 function palette(theme,mode) {
   const vars={};

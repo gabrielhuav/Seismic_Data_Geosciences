@@ -1,0 +1,65 @@
+{
+ "environment": {
+  "python": "3.10.11",
+  "numpy": "1.24.3",
+  "numba": "0.57.1",
+  "llvm": "14.0.6",
+  "system": "Windows-10-10.0.26300-SP0, build 26300",
+  "processor": "AMD Ryzen 5 5600G with Radeon Graphics",
+  "cores": 6,
+  "threads": 12,
+  "memory_gib": 31.9
+ },
+ "code": "963ff82c7831a2f25ebc78bae3075f720ff4f8b0999bd8214d114d780866a807",
+ "llvmlite": "0.40.1",
+ "USING_SVML": false,
+ "synthetic_events": 3000,
+ "seed": 1,
+ "kernels": {
+  "exact_parent.arithmetic.lower_table": [
+   {
+    "scalar_symbols": [
+     "asin",
+     "pow"
+    ],
+    "svml_symbols": []
+   }
+  ],
+  "exact_parent.tree.search": [
+   {
+    "scalar_symbols": [
+     "asin",
+     "pow"
+    ],
+    "svml_symbols": []
+   }
+  ],
+  "exact_parent.scan.scan_definition": [
+   {
+    "scalar_symbols": [
+     "asin",
+     "pow"
+    ],
+    "svml_symbols": []
+   }
+  ],
+  "exact_parent.scan.scan_vectorised": [
+   {
+    "scalar_symbols": [
+     "asin",
+     "pow"
+    ],
+    "svml_symbols": []
+   }
+  ],
+  "baselines.structures.strips_search": [
+   {
+    "scalar_symbols": [
+     "asin",
+     "pow"
+    ],
+    "svml_symbols": []
+   }
+  ]
+ }
+}

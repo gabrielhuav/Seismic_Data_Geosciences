@@ -112,7 +112,7 @@ async function main() {
     return {ok:true,arrayBuffer:async()=>buffer.buffer.slice(buffer.byteOffset,buffer.byteOffset+buffer.byteLength)};
   };
   const context={window:{SeismicViewState:V,SeismicCatalogComposition:C,SeismicAnalytics:A,SeismicResearchCharts:R,SeismicDiagnostics:require('../system/dist/diagnostics.js'),SeismicExportPackage:require('../system/dist/export-package.js'),addEventListener(){},innerWidth:1280,scrollTo(){}},document,location,history:{replaceState(_,__,url){location.href=url;},pushState(_,__,url){location.href=url;}},navigator:{},fetch,
-    crypto:crypto.webcrypto,TextDecoder,TextEncoder,URL,Intl,Blob,setTimeout,clearTimeout,requestAnimationFrame:callback=>callback(),createSeismicMap:options=>{map.onDisplayChange=options.onDisplayChange;map.sourceStyle=options.sourceStyle;return map;}};
+    crypto:crypto.webcrypto,TextDecoder,TextEncoder,URL,URLSearchParams,Intl,Blob,setTimeout,clearTimeout,requestAnimationFrame:callback=>callback(),createSeismicMap:options=>{map.onDisplayChange=options.onDisplayChange;map.sourceStyle=options.sourceStyle;return map;}};
   context.window.SeismicMapTools=require('../system/dist/map-tools.js');
   vm.createContext(context);vm.runInContext(fs.readFileSync('system/dist/i18n.js','utf8'),context);
   vm.runInContext(fs.readFileSync('system/dist/source-workbench.js','utf8'),context);
@@ -344,6 +344,16 @@ async function main() {
     assert.equal(elements.get('providerSelect').value,'ssn');assert.equal(vm.runInContext('state.filtered.length',context),nativeSsn.event_count);
     assert(elements.get('detailContent').innerHTML.includes(rawLabel));assert(elements.get('detailContent').innerHTML.includes(statusLabel));
     assert.equal(vm.runInContext('state.events[0].status',context),nativeRow.raw_status);
+    assert.equal(vm.runInContext('state.events[0].place',context),nativeRow.place);
+    assert.equal(elements.get('detailTitle').textContent,language==='en'?'71 km northwest of AUTLAN DE NAVARRO, JAL':nativeRow.place);
+    const provider=elements.get('providerSelect').children.find(option=>option.value==='ssn').textContent;
+    assert.equal(provider,language==='en'?'National Seismological Service (SSN) / Institute of Geophysics, UNAM':nativeSsn.provider_name);
+    if (language==='en') {
+      assert(elements.get('detailContent').innerHTML.includes(nativeRow.place));
+      assert(elements.get('detailContent').innerHTML.includes('Original SSN locality reference'));
+      assert.equal(context.window.SeismicI18n.placeLabel('menos de 1 km al SUR de MÉXICO, CDMX'),'Less than 1 km south of MÉXICO, CDMX');
+      assert.equal(context.window.SeismicI18n.placeLabel('TLALPAN, CDMX'),'TLALPAN, CDMX');
+    }
     for(const key of ['rawUtcDate','rawUtcTime','rawLocalDate','rawLocalTime','rawMagnitude','rawDepth','rawStatus','sourceRow','ssnStatusNote'])assert(Object.hasOwn(context.window.SeismicI18n.messages[language],key));
   }
   checks++;console.log('PASS native SSN labels switch ES/EN without changing source status, fields or catalog selection');
@@ -751,6 +761,18 @@ async function main() {
   largeOptions.onStateChange('workspace=large&catalogue=geonet-nz&area=-44,172,-40,175',{push:true});
   assert.equal(new URL(location.href).search,'?workspace=large&catalogue=geonet-nz&area=-44,172,-40,175&lang=en');
   await vm.runInContext('navigateApplication("?workspace=large&mmin=5&lang=en")',context);assert.deepEqual(largeCalls,['workspace=large&mmin=5']);
+  const ridge='workspace=large&catalogue=scsn-gc2025&from=2019-07-04&to=2019-12-31&mmin=1.5&unknown=0&area=35.3,-118.1,36.3,-117.1';
+  await vm.runInContext('navigateApplication('+JSON.stringify('?lang=en&'+ridge+'&theme=blue&mode=light')+')',context);
+  assert.equal(largeCalls.at(-1),ridge);
+  assert.equal(elements.get('theme').value,'blue');assert.equal(elements.get('appearance').value,'light');
+  largeOptions.onStateChange(ridge,{push:false});
+  assert.equal(new URL(location.href).search,'?'+ridge+'&lang=en&theme=blue&mode=light');
+  vm.runInContext("changeLanguage('es')",context);
+  assert.equal(new URL(location.href).search,'?'+ridge+'&lang=es&theme=blue&mode=light');
+  vm.runInContext("chooseAppearance({theme:'maroon'})",context);
+  assert.equal(new URL(location.href).search,'?'+ridge+'&lang=es');
+  assert.equal(elements.get('theme').value,'maroon');
+  checks++;console.log('PASS paper links keep the scientific selection separate from language and appearance');
   const lateStudy=vm.runInContext('navigateApplication("?workspace=sequences&view=cases&case=2022&lang=en")',context);
   for(let n=0;n<100&&!waitingStudy;n++)await new Promise(resolve=>setTimeout(resolve,1));
   assert.equal(waitingStudy,true,'The sequence restore must reach its asynchronous panel');

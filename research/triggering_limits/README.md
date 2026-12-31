@@ -20,7 +20,8 @@ known before the evaluation; it was frozen (`FREEZE.json`) before any model was 
 
 ## Use
 
-It needs Python 3.10 or later with NumPy, SciPy and Numba, an NVIDIA graphics card, and PyTorch with CUDA, of which only the compiler library is used.
+The fitting programs and `added/judge_limit.py` require Windows, Python 3.10 or later with NumPy, SciPy and Numba, an NVIDIA GPU and a CUDA build of PyTorch. There is no CPU fallback for fitting.
+`python/card.py` calls `os.add_dll_directory` and loads `nvcuda.dll` from the NVIDIA driver and `nvrtc64_*_0.dll` from PyTorch. Other operating systems would require changes to this loader. CPU checks of archived results do not refit the models.
 The versions of the study are in `../requirements-article.txt`. The catalogues are prepared by `../exact_parent_search/data/prepare_catalogs.py`;
 `../exact_parent_search/REPEAT.md` gives the two commands for a new copy of the repository.
 
@@ -53,7 +54,16 @@ python added/judge_limit.py catalogue.csv --km 100 --magnitude 2.5 --deepest 70
 
 The CSV header must identify time (ISO 8601, UTC), latitude, longitude, magnitude and, for `--deepest`, depth in km.
 The program also accepts the name of a prepared catalogue. Set `--magnitude` to a threshold of completeness.
-The default, the most frequent magnitude plus 0.2, is only a rough guide. At least 1000 input events must remain after
+Specify `--magnitude` to reproduce a fit. The optional default is only a guide. Both conventions use the lowest
+modal bin centre plus 0.2, rounding to the nearest integer with ties to even. The catalogue-wide indicator
+in `prepare_catalogs.py` and the period indicators in `catalogue_coverage.py` use `np.rint(m / 0.1)`.
+The optional default of `judge_limit.py` uses `np.rint(10 * m)`, which may differ at bin boundaries in binary64.
+The two HS2011 subgroup modes in `regional_events.py` also use multiplication. For the same finite catalogue
+magnitudes before depth cuts, the descriptive and default thresholds are 1.6 and 1.2 in GC2025, 0.2 and 0.0
+in QTM, and identical for the other three evaluation catalogues. Check the five pairs after catalogue preparation
+with `python -I -B research/triggering_limits/added/check_magnitude_bins.py`. The study fits used explicit thresholds.
+
+At least 1000 input events must remain after
 selection and removal of repeated epicentres. A time limit must be shorter than 70 % of the catalogue duration.
 The separate grid in `added/ends.py` and `added/later_ends.py` also examines lags up to, but excluding, 95 %.
 Lags at or above 70 % can affect evaluation without limiting any pair in the early fit.
@@ -89,8 +99,16 @@ From the repository root with the prepared catalogues, run
 ```
 python -B -X utf8 research/triggering_limits/added/count_geometry.py --check
 python -B -X utf8 research/triggering_limits/added/test_score_sensitivity.py
+python -B -X utf8 research/triggering_limits/added/regional_events.py --check-counterparts
+python -B -X utf8 research/triggering_limits/added/regional_events.py --out outputs/repeat/regional_events.json
 python -B -X utf8 research/triggering_limits/added/score_sensitivity.py
 ```
+
+The CPU check counts HS2011 events with at least one GC2025 counterpart within 2 s and 10 km. Both catalogues
+are restricted to M ≥ 2.5 before matching, with repeated epicentres retained at their original coordinates.
+The overall, local and regional counts come from the same matches. The full regional sensitivity run with
+`--out` requires an NVIDIA card. To recalculate just the match counts in a separate copy of the regional
+result, pass `--update-counterparts --out PATH_TO_COPY`. This preserves the archived fits.
 
 The score comparison writes to `outputs/triggering_limits/added/score_sensitivity/`. Compare the four files
 with `results/added/score_sensitivity/` in this package. The reference files supply the added comparisons of
@@ -98,6 +116,73 @@ Online Resource 5. The original protocol uses G, with the difference of expected
 S and F are retrospective diagnostics with the same total and different allocations to blocks.
 Only the main grid of the observed catalogues has enough archived information to reconstruct all three series.
 The control check compares totals. See the module docstring for the equations.
+
+### Catalogue coverage and the GeoNet sensitivity analysis
+
+For the added analyses of 29 December 2026, run from the repository root after preparing the catalogues.
+
+```powershell
+python -I -B -X utf8 research/triggering_limits/added/catalogue_coverage.py --check
+python -I -B -X utf8 research/triggering_limits/added/score_diagnostics.py --check
+python -B -X utf8 research/triggering_limits/added/test_geonet_sensitivity.py
+python -B -X utf8 research/triggering_limits/added/geonet_sensitivity.py --out outputs/repeat/geonet_sensitivity.json
+```
+
+`catalogue_coverage.py --check` checks counts and descriptive completeness estimates against the original and prepared catalogues.
+`score_diagnostics.py --check` recomputes descriptive comparisons from archived scores and fits.
+`test_geonet_sensitivity.py` tests the archived GeoNet results, including the block scores. These three checks run on the CPU.
+Only `geonet_sensitivity.py` requires the NVIDIA environment above for the fits. It first checks the main fit and its scores
+and then fits each exploratory selection separately. The raw observations come from
+the GeoNet windows in `research-data/catalogs/geonet-nz`. See the [provider's notes on event types and location quality](https://www.geonet.org.nz/data/faqs).
+The descriptive comparisons from the stored fits are in `results/added/score_diagnostics.json`. Run `added/score_diagnostics.py` without options to print them.
+The files for the catalogue checks in the text and Online Resource 5 are `results/added/catalogue_coverage.json` and `results/added/geonet_sensitivity.json`.
+Use a different output path for a new run. Times and environment metadata will vary.
+
+In the original `results/later/*.json` files, every `gain` under `other_backgrounds` is relative to the complete law
+with the selected smoothing. For a comparison at a fixed alternative smoothing, subtract the gain of the complete
+law at that same alternative smoothing. The scores in Table S76 use the smoothing chosen separately for each selection.
+
+### Geographical checks of 30 December 2026
+
+From the repository root first follow the restore and preparation steps in
+[the catalogue instructions](../exact_parent_search/REPEAT.md), including the Mexican development sample.
+An absent prepared array means that the catalogue steps must be completed first.
+
+```text
+python -I -B -X utf8 research/triggering_limits/added/catalogue_regimes.py --check
+python -B -X utf8 research/triggering_limits/added/test_zone_sensitivity.py
+python -B -X utf8 research/triggering_limits/added/zone_sensitivity.py --check
+```
+
+The first command recomputes annual counts, depths and catalogue overlap. The other two test and check the archived
+geographical scores on the CPU. The quick check uses stored event log ratios and background shares. It checks
+vector digests and fit consistency, repeats the selections and integrals and recomputes the scores for both partitions.
+The following commands include the stronger fixed-parameter check.
+
+```text
+python -B -X utf8 research/triggering_limits/added/test_rate_validation.py
+python -B -X utf8 research/triggering_limits/added/rate_validation.py --supplements
+python -B -X utf8 research/triggering_limits/added/zone_sensitivity.py --deep
+```
+
+The second command checks selections, diagnostics, background changes and band positions for Tables S73 and S76.
+It cross-checks S73 at 300 days against the zone archive and rebuilds S76 scores from stored log ratios and
+fresh integrals. It does not repeat the individual rates. To compare fresh GPU results with the archives,
+use rate_validation.py with --regional FILE and/or --geonet FILE. The last command reconstructs the training
+background probabilities and later rates at the archived parameters for the geographical analyses. It omits
+Gaussian tails beyond ten bandwidths but keeps all triggering pairs allowed by the law. The absolute tolerance
+for a block sum of log ratios is 0.1. None of these CPU checks repeats optimisation. To repeat the fits using the NVIDIA environment,
+use a separate destination and check the new archive.
+
+```text
+python -B -X utf8 research/triggering_limits/added/zone_sensitivity.py --out outputs/repeat/zone_sensitivity.json
+python -B -X utf8 research/triggering_limits/added/zone_sensitivity.py --check --out outputs/repeat/zone_sensitivity.json
+```
+
+The distributed extension reuses the first 237 fits. Running from scratch fits all selections again.
+Compare estimates, scores and positions, allowing for the documented rate reconstruction in the extension.
+Fresh times, provenance and stopping tolerances preclude a byte comparison. Use --deep with --out and the
+new file to evaluate its rates on the CPU.
 
 ### Reproduce the six-step example
 
@@ -110,7 +195,13 @@ python -B -X utf8 research/triggering_limits/added/judge_limit.py scedc-qtm --ma
 
 The post-freeze example in `results/added/judge_demo.json` uses QTM at M ≥ 3 and one draw per law to exercise both
 generators. A single draw cannot estimate a frequency. Compare the event counts, selected backgrounds, fits,
-sample hashes and positions. The archived report says reject, prefer and undecided for below, above and within the band
+sample hashes and positions. Sample hashes depend on the refitted source as well as the seed. Before starting
+Python, set `OPENBLAS_NUM_THREADS`, `MKL_NUM_THREADS`, `OMP_NUM_THREADS` and `NUMBA_NUM_THREADS` to `2` each
+to reproduce the configuration that matched both hashes in a check with the recorded software and GPU.
+Setting all four to `1` changed both hashes but preserved the event counts and band positions. Compare the
+source fits first if the hashes differ. The 200 calibration draws instead use saved sources.
+
+The archived report says reject, prefer and undecided for below, above and within the band
 (see `LATER_WORK.md`). Run times and timestamps vary. The ten older reports in `results/added/judge_limit/`
 cover steps 1 to 5 for 100 km and 300 days with the earlier program. The article's larger simulation experiments use
 the separate programs listed above.

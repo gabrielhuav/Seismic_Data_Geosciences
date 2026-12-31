@@ -84,6 +84,7 @@
     loadingSize: 'Paquet de {size} Mo, à la demande.',
     ssnRawScope: 'Le CSV source contient {raw} enregistrements, toutes magnitudes confondues ; {missing} sans magnitude calculable sont absents de la carte.',
     ssnCatalogue: 'Ouvrir la recherche officielle du catalogue SSN ↗', ssnTerms: 'Données SSN/UNAM : attribution et conditions de libre utilisation',
+    ssnProvider: 'Service sismologique national (SSN) / Institut de géophysique, UNAM', ssnRawPlace: 'Référence de localité d’origine du SSN',
     sourceStatus: 'Statut littéral de la source', sourceRow: 'Ligne de données d’origine (à partir de 1)',
     recordManifest: 'Manifeste et empreintes du catalogue', sourceDoi: 'DOI officiel du catalogue ↗', preservedCsv: 'CSV complet conservé ↗',
     sourceRawFields: 'Champs bruts conservés du CSV', rawUtcDate: 'Date UTC brute', rawUtcTime: 'Heure UTC brute', rawLocalDate: 'Date locale brute',

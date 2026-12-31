@@ -9,9 +9,9 @@ from PIL import Image
 
 SITE = "https://gabrielhuav.github.io/Seismic_Data_Geosciences/index.html?workspace=large"
 MAPS = (
-    (SITE + "&lang=en", "Open the world map of ComCat earthquakes, 1980–2025."),
+    (SITE + "&lang=en&theme=blue&mode=light", "Open the world map of ComCat earthquakes, 1980–2025."),
     (SITE + "&catalogue=scsn-gc2025&from=2019-07-04&to=2019-12-31&mmin=1.5&unknown=0"
-            "&area=35.3,-118.1,36.3,-117.1&lang=en",
+            "&area=35.3,-118.1,36.3,-117.1&lang=en&theme=blue&mode=light",
      "Open the Ridgecrest map, 4 July to 31 December 2019, magnitude 1.5 and above."),
 )
 

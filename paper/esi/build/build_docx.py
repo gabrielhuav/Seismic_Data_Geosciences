@@ -59,20 +59,20 @@ def broken(text, width, bold):
     return count
 
 
-def no_word_cut(rows, sizes, draft):
+def no_word_cut(rows, sizes, draft, margins=MARGINS):
     """The ``sizes`` in mm, changed as little as possible so that no word of a cell has to be cut: what a narrow column needs is taken from the others in
     proportion to the space that they can spare. If it makes the table shorter, the cells of all the columns, or of all but the first, are kept on one line.
     In a draft the names of the missing values may be cut."""
     plain = [[re.sub(r"\\[A-Za-z]+|[$*{}^_]", "", cell) for cell in cells] for cells in rows]
     choices = []
     for whole in (0, 1, 2):                                                                # one line in no column, in all but the first, in all
-        need = [max((millimetres(part, r == 0) for r, cells in enumerate(plain) for part in ([cells[c]] if r and whole + (c > 0) > 1 else cells[c].split(" "))), default=0) + MARGINS + 0.1
+        need = [max((millimetres(part, r == 0) for r, cells in enumerate(plain) for part in ([cells[c]] if r and whole + (c > 0) > 1 else cells[c].split(" "))), default=0) + margins + 0.1
                 for c in range(len(sizes))]
         missing = sum(max(0, n - s) for n, s in zip(need, sizes))
         spare = sum(max(0, s - n) for n, s in zip(need, sizes))
         if missing <= spare:
             new = [n if s < n else s - (s - n) * missing / spare if spare else s for n, s in zip(need, sizes)]
-            choices.append((sum(max(broken(cell, w - MARGINS, r == 0) for cell, w in zip(cells, new)) for r, cells in enumerate(plain)), whole, new))
+            choices.append((sum(max(broken(cell, w - margins, r == 0) for cell, w in zip(cells, new)) for r, cells in enumerate(plain)), whole, new))
     if not choices and not draft:
         raise SystemExit(f"a table is too wide: {rows[0]}")
     return min(choices)[2] if choices else sizes
@@ -385,11 +385,18 @@ class Builder:
         align = ["r" if re.fullmatch(r"-+:", c) else "c" if re.fullmatch(r":-+:", c) else "l" for c in rows[1]]
         table = self.document.add_table(rows=1 + len(body), cols=len(header))
         table.alignment, table.autofit = WD_TABLE_ALIGNMENT.CENTER, False
+        margins = MARGINS
+        if key == "tbl:zone-refits":
+            # Six scores per row. Keep each gain, dispersion and marker together.
+            margins = 2.6
+            padding = child(table._tbl.tblPr, "w:tblCellMar")
+            for side in ("left", "right"):
+                child(padding, "w:" + side, w_w=46, w_type="dxa")
         share = widths or [1] * len(header)
         total = TEXT_WIDTH if sum(share) <= len(header) * 40 else min(TEXT_WIDTH, sum(share))
         heads = [r for r, cells in enumerate(body, 1) if cells[0] and not any(cells[1:]) and len(cells) > 1]           # rows that name the rows below them
         divided = self.resource and len(body) >= 20                                         # a long table of a supplement may go on on the next page, with its head again
-        sizes = [Mm(size) for size in no_word_cut([header] + [cells for r, cells in enumerate(body, 1) if r not in heads], [total * s / sum(share) for s in share], self.draft)]
+        sizes = [Mm(size) for size in no_word_cut([header] + [cells for r, cells in enumerate(body, 1) if r not in heads], [total * s / sum(share) for s in share], self.draft, margins)]
         for r, cells in enumerate([header] + body):
             if len(cells) != len(header):
                 raise SystemExit(f"table {key}: row {r} has {len(cells)} cells instead of {len(header)}")
@@ -491,8 +498,6 @@ class Builder:
                     raise SystemExit(f"too many levels of headings: {line}")
                 section = line.lstrip("# ") if level == 1 else section
                 heading = self.document.add_heading(level=level)
-                if not self.resource and line == "# Supplementary Information":
-                    heading.paragraph_format.page_break_before = True  # Keep the five resource descriptions together.
                 self.inline(heading, line.lstrip("# "), {1: 12, 2: 11, 3: 10}[level], bold=True)
                 k += 1
                 if section == "Keywords":
@@ -554,6 +559,10 @@ class Builder:
                 text = " ".join(block)
                 following = next((n for n in self.lines[k:] if n.strip()), "")
                 p = self.paragraph(text, keep=following.startswith("$$"))                     # keep introductory text with its equation
+                if not self.resource and section == "Supplementary Information":
+                    # Keep the descriptions together without a forced page break.
+                    p.paragraph_format.keep_together = True
+                    p.paragraph_format.keep_with_next = following.startswith("**Online Resource ")
                 if section == "Use of language models":
                     p.paragraph_format.keep_together = True
                 self.words[section] = self.words.get(section, 0) + len(re.sub(r"\$[^$]+\$", "x", text).split())

@@ -2,7 +2,13 @@
 
 *How far away and how far back in time must we look for the parent of an earthquake? An exact index and a procedure to measure what limits in distance and time change*
 
-The manuscript and its supplements were revised on 28 December 2026. The approval that the three authors gave on 27 December covers the earlier version, and this one still needs theirs. It has not been submitted. Version 1 of the [Zenodo record](https://doi.org/10.5281/zenodo.25699670) archives the two studies' protocols, software and results. See its [one-page guide](https://zenodo.org/records/25699670/files/00_Archive_guide.pdf?download=1) for the contents and external inputs.
+The manuscript and its supplements were revised on 30 December 2026. Version 1 of the [Zenodo record](https://doi.org/10.5281/zenodo.25699670) archives the two studies' protocols, software and results. See its [one-page guide](https://zenodo.org/records/25699670/files/00_Archive_guide.pdf?download=1) for the contents and external inputs.
+
+Online Resource 6 (`ESM_6.zip`) accompanies this version. It includes the programs, tests and results of both analyses,
+the article sources and the additions of 28–30 December, including the geographical refits and block comparisons
+(Tables S77–S79). It includes the fixed-rate comparison in Table 5, its background rate vectors, the score checks for Table 6 and the updated Figure 8. Its guide identifies Git revision `209f63b` for the external inputs and remaining figure assets.
+A working copy containing the full set of files at the matching hashes needs no overlay. Zenodo v1 covers the earlier study materials only.
+See [the reproduction instructions](../../research/triggering_limits/README.md) and [the dated record](../../research/triggering_limits/LATER_WORK.md).
 
 ## Read the sources
 
@@ -14,6 +20,7 @@ The manuscript and its supplements were revised on 28 December 2026. The approva
 | Online Resource 3 | [Editorial note](online_resource_3_note.md) · [Frozen protocol](../../research/triggering_limits/PROTOCOL.md) | Design of the triggering limits study |
 | Online Resource 4 | [Further results](online_resource_4.md) · [Editable text](online_resource_4_text.md) | Exact search, observatory example and use of language models |
 | Online Resource 5 | [Complete results](online_resource_5.md) · [Editable text](online_resource_5_text.md) | ETAS fits, simulated controls and sensitivity analyses |
+| Online Resource 6 | ESM_6.zip with ESI_README.md and two checksum lists | Study software, results, document sources and replication instructions |
 
 The build replaces `{{name}}` in the manuscript with numbers collected in [values.json](values.json). It assembles Online Resources 4 and 5 from their editable text and the result files. Edit the sources and regenerate the derived files. The [reference library](../references/README.md) preserves its earlier numbering.
 
@@ -41,9 +48,10 @@ On Windows with Microsoft Word installed, export the six PDFs after the Word bui
 ```powershell
 python -B -X utf8 paper/esi/build/build_all.py --only pdf
 python -B -X utf8 paper/esi/build/check_citation_links.py
+python -B -X utf8 paper/esi/build/check_zone_table.py paper/esi/out/ESM_5.docx
 ```
 
-The [link checker](build/check_citation_links.py) checks Word bookmarks, reference addresses and PDF destinations. For a Word-only build, pass `--word-only` to the checker. It does not contact external sites.
+The [link checker](build/check_citation_links.py) checks Word bookmarks, reference addresses and PDF destinations. For a Word-only build, pass `--word-only` to the checker. It does not contact external sites. The [geographical table check](build/check_zone_table.py) reads the selections, event counts, neighbour counts, minimum widths, scores and band marks for both partitions back from the generated Word table and compares them with the model definitions and archived results. If the build uses a separate output folder, pass the corresponding path to each checker.
 
 The local output directory is `paper/esi/out/`. The manuscript uses the filename stem `manuscript` and the supplements use `ESM_1` through `ESM_5`. Check every page, equation, caption, link and figure before use. A new export can have different file hashes. Keep the approved files separately.
 

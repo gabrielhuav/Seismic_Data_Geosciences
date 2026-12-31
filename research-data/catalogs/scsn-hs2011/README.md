@@ -1,7 +1,8 @@
 # Relocated catalogue of southern California, 1981 to June 2011
 
 502,962 events of the waveform relocated catalogue of Hauksson, Yang and Shearer, distributed by the Southern California
-Earthquake Data Center. A magnitude of 0.0 means that none was assigned ([format note](https://service.scedc.caltech.edu/ftp/catalogs/hauksson/Socal_DD/hs_1981_2011_catalog_v01.format)).
+Earthquake Data Center. A magnitude of 0.0 means that none was assigned ([format note](https://service.scedc.caltech.edu/ftp/catalogs/hauksson/Socal_DD/hs_1981_2011_catalog_v01.format)). The code `re` marks regional events, outside
+the reporting area of the network: 4,666 of the 39,741 events of M ≥ 2.5 (see `research/triggering_limits/added/regional_events.py`).
 
 Each file is the provider's file, byte for byte, compressed without loss (xz). `manifest.json` gives the address and UTC time
 of every download and the size and SHA-256 of the original and of the compressed file. To check or restore the originals:

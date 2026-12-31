@@ -153,6 +153,7 @@ window.createSeismicMap = function ({element, basemap, onSelect, onHighlight = (
   const safe = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   // A text and the name of a place in the language of the page.
   const spanish = () => String(getLanguage()).startsWith('es'), say = (en, es) => window.SeismicI18n?.words?.({en, es}, getLanguage()) ?? (spanish() ? es : en);
+  const placeLabel = text => window.SeismicI18n?.placeLabel?.(text, getLanguage()) ?? text;
   const nameOf = (id, en, es) => window.SeismicI18n?.nameOf?.(id, en, es, getLanguage()) ?? (spanish() ? es : en);
   function countryIcon(properties) {
     const key = 'country.' + properties.ADMIN, translated = translate(key);
@@ -453,7 +454,7 @@ window.createSeismicMap = function ({element, basemap, onSelect, onHighlight = (
     element.style.cursor=nearest||overlayHover||worldPlace ? 'pointer' : '';
     if(hoverTip){map.closeTooltip(hoverTip);hoverTip=null;}
     if(nearest){const identity=sourceStyle(nearest);hoverTip=L.tooltip({direction:'top',offset:[0,-10],className:'seismic-hover'})
-      .setLatLng(found.latlng).setContent(`<strong>${magnitudeText(nearest)}</strong>${identity?'<br>'+safe(identity.code+' · '+identity.label):''}<br>${safe(nearest.place)}<br>${safe(nearest.time)}`).openOn(map);}
+      .setLatLng(found.latlng).setContent(`<strong>${magnitudeText(nearest)}</strong>${identity?'<br>'+safe(identity.code+' · '+identity.label):''}<br>${safe(placeLabel(nearest.place))}<br>${safe(nearest.time)}`).openOn(map);}
     else if(worldPlace&&ev.latlng)hoverTip=L.tooltip({direction:'top',offset:[0,-8],className:'seismic-hover'}).setLatLng(ev.latlng).setContent(safe(placeName(worldPlace))).openOn(map);
     else if(overlayHover&&ev.latlng)hoverTip=L.tooltip({direction:'top',offset:[0,-8],className:'seismic-hover'}).setLatLng(ev.latlng).setContent(safe(featureName(overlayHover.feature))).openOn(map);
   });
@@ -487,7 +488,7 @@ window.createSeismicMap = function ({element, basemap, onSelect, onHighlight = (
     const e = nearest;
     select(e.id);
     const identity=sourceStyle(e);
-    const content = `<strong>${safe(e.place)}</strong><p class="map-popup-meta">${worldOn?magnitudeText(e):`${safe(formatNumber(e.mag))} ${safe(e.magType || translate('unknownType'))}`} · ${safe(e.time)}${identity?'<br>'+safe(identity.code+' · '+identity.label):''}<br>${safe(e.id)}</p>${window.SeismicMapTools?.shakingLinks(e,getLanguage())||''}<button class="map-inspect" data-map-event="${safe(e.id)}">${safe(translate('inspectRecord'))}</button>${place?.country?` <button class="map-inspect" data-map-country="${safe(place.country.id)}">${safe(nameOf(place.country.id,place.country.en,place.country.es))}</button>`:''}`;
+    const content = `<strong>${safe(placeLabel(e.place))}</strong><p class="map-popup-meta">${worldOn?magnitudeText(e):`${safe(formatNumber(e.mag))} ${safe(e.magType || translate('unknownType'))}`} · ${safe(e.time)}${identity?'<br>'+safe(identity.code+' · '+identity.label):''}<br>${safe(e.id)}</p>${window.SeismicMapTools?.shakingLinks(e,getLanguage())||''}<button class="map-inspect" data-map-event="${safe(e.id)}">${safe(translate('inspectRecord'))}</button>${place?.country?` <button class="map-inspect" data-map-country="${safe(place.country.id)}">${safe(nameOf(place.country.id,place.country.en,place.country.es))}</button>`:''}`;
     L.popup({maxWidth: 290}).setLatLng(found.latlng).setContent(content).openOn(map);
   });
   element.addEventListener('click', event => {

@@ -202,12 +202,12 @@ def ends(folder, sets, out):
     table, control, patches = read(file)["catalogues"], read(known)["catalogues"] if known.exists() else None, read(finer)["catalogues"] if finer.exists() else None
     audit_path = folder / "added" / "score_sensitivity"
     grid = block_scores.load(audit_path.parent)[1] if audit_path.exists() else {}
-    more = 4.6 if control and patches else 0                                    # mm for one more row of the legend
+    more = 4.6 if control and patches else 0                                    # mm for one more row of the simulation key
     height = 141 + more if control else 78
     figure = plt.figure(figsize=(174 * MM, height * MM))
     place = lambda left, bottom, width, tall: figure.add_axes([left, bottom / height, width, tall / height])                                           # noqa: E731  bottom and height in mm
-    low = 86 + more if control else 23.4                                               # mm from the foot of the figure to the axes of the upper row
-    axes = [place(0.085 + number * 0.3105, low, 0.284, 49) for number in range(3)]
+    low = 89 + more if control else 23.4                                       # mm from the foot of the figure to the upper axes
+    axes = [place(0.085 + number * 0.3105, low, 0.284, 46 if control else 49) for number in range(3)]
     for axis in axes[1:]:
         axis.sharey(axes[0])
 
@@ -246,7 +246,9 @@ def ends(folder, sets, out):
         axis.set(xlabel=label, ylim=(-6000, 260))
     for axis in axes[1:]:
         axis.tick_params(labelleft=False)
-    axes[0].set_ylabel("Gain on later events")
+    for axis in axes[:2]:
+        axis.axvline(300, color="#979797", linewidth=0.8, linestyle=(0, (3, 2)), zorder=1.5)
+    axes[0].set_ylabel("Gain on later events (nats)", labelpad=2)
     letters(axes)
     rows = [[Line2D([], [], label=NAMES[name], **look) for name, look in dots(sets)],
             [Line2D([], [], color=GRAY, marker="o", markersize=4.5, linestyle="none", label="beyond two dispersions"),
@@ -254,10 +256,16 @@ def ends(folder, sets, out):
     if grid:
         rows[1].append(Line2D([], [], marker="o", markersize=7.7, markerfacecolor="none", markeredgecolor=INK,
                               markeredgewidth=0.7, linestyle="none", label="b: position changes from S to F"))
+    for number, handles in enumerate(rows):
+        figure.legend(handles=handles, loc="center", bbox_to_anchor=(0.5, (low - 12.2 - 4.6 * number) / height),
+                      ncols=len(handles), handlelength=2.0 if number == 0 else 1.8,
+                      columnspacing=1.6, handletextpad=0.8 if number == 0 else 0.5)
     if control:
+        divider = (low - 20.3) / height
+        figure.add_artist(Line2D([0.01, 0.99], [divider, divider], transform=figure.transFigure, color="#bdbdbd", linewidth=0.7))
         lags, kinds = (300, 1000, 3000, 10000), (("law that ends at 300 days", 0.83, "#8a8a8a"), ("law without end", 1.2, INK))
         for number, (name, look) in enumerate(dots(sets)):
-            axis = place(0.085 + number * 0.1832, 27 + more, 0.167, 42)
+            axis = place(0.085 + number * 0.1832, 19.8 + more, 0.167, 42)
             axis.set_yscale("symlog", linthresh=100, linscale=0.9)
             for world, shift, color in kinds:
                 for lag in lags:
@@ -275,16 +283,21 @@ def ends(folder, sets, out):
             if number == 0:
                 letters([axis])
                 axis.texts[-1].set_text("d")
-                axis.set_ylabel("Gain on later events")
+                axis.set_ylabel("Gain on later events (nats)", labelpad=2)
             if number == 2:
                 axis.set_xlabel("Time limit (thousands of days)")
-        rows.append([Line2D([], [], color=color, marker="_", markersize=7, markeredgewidth=1.2, linestyle="none", label=words)
-                     for (_, _, color), words in zip(kinds, ("synthetic catalogue whose law ends at 300 days", "synthetic catalogue whose law has no end"))])
+        simulations = [Line2D([], [], color=color, marker="_", markersize=10, markeredgewidth=1.6, linestyle="none",
+                              label=f"Smooth, constant background, {limit}")
+                       for (_, _, color), limit in zip(kinds, ("300-day limit", "no time limit"))]
         if patches:
-            rows.append([Line2D([], [], label=words, marker=FINER_KINDS[kind], **FINER) for kind, words in (("constant", "ends at 300 days, narrow sources, constant"), ("changing", "ends at 300 days, narrow sources that change in time"))])
-    for number, handles in enumerate(reversed(rows)):
-        figure.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.5, (0.2 + 4.6 * number) / height), ncols=len(handles), handlelength=2.0 if len(handles) == 5 else 1.8, columnspacing=1.6,
-                      handletextpad=0.8 if len(handles) == 5 else 0.5)
+            crosses = [Line2D([], [], marker=FINER_KINDS[kind], label=f"Narrow, {behaviour} sources, 300-day limit",
+                              **{**FINER, "markersize": 6, "markeredgewidth": 1.2})
+                       for kind, behaviour in (("constant", "constant"), ("changing", "time-varying"))]
+            # Matplotlib fills each column first. Keep both dashes on the first row and both crosses on the second.
+            simulations = [handle for column in zip(simulations, crosses) for handle in column]
+        figure.legend(handles=simulations, loc="lower center", bbox_to_anchor=(0.5, 0.8 / height), ncols=2,
+                      title="Generating laws for simulated catalogues (d)", title_fontproperties={"weight": "bold", "size": 9},
+                      fontsize=9, handlelength=1.3, columnspacing=2.0, handletextpad=0.5, borderaxespad=0, borderpad=0)
     save(figure, out, "ends")
 
 

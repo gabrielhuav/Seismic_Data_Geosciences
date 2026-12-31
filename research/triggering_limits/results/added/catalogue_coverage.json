@@ -1,0 +1,922 @@
+{
+ "added": "2026-12-29",
+ "criteria": {
+  "periods": "UTC calendar years, five at a time from the first year, through the last available date",
+  "period_sample": "Finite assigned magnitudes before reducing repeated epicentres, excluding depths > 70 km in ComCat and GeoNet",
+  "mc": "Mode in 0.1 bins plus 0.2 for n >= 200, lower mode on ties. Descriptive only.",
+  "b_at_3": "log10(e) / (mean M - 2.95) for at least 50 events with M >= 3.0, descriptive only",
+  "lowest_and_main_magnitudes": {
+   "scsn-hs2011": [
+    2.0,
+    2.5
+   ],
+   "scsn-gc2025": [
+    2.0,
+    2.5
+   ],
+   "scedc-qtm": [
+    1.0,
+    1.5
+   ],
+   "comcat-global": [
+    4.6,
+    5.0
+   ],
+   "geonet-nz": [
+    2.5,
+    3.0
+   ]
+  },
+  "north_east": "GeoNet latitude > -36.5 or longitude < 0 after subtracting 360 from longitudes > 180",
+  "south": "ComCat latitude < 0",
+  "raw_types": "All original GeoNet rows, blank denotes the empty type",
+  "since_2012": "Earthquake or blank type, before reducing epicentres, excluding depths > 70 km",
+  "geonet_selection": "M >= 3.0 excluding depths > 70 km. Main types: earthquake or blank. Additional types: outside of network interest and other.",
+  "reduction": "Keep largest per epicentre, earliest on ties, then lowest identifier. Added counts refer to surviving additional types."
+ },
+ "periods": {
+  "scsn-hs2011": {
+   "1981": {
+    "first_year": 1981,
+    "last_year": 1985,
+    "all": {
+     "n": 69250,
+     "at_lowest": 14527,
+     "at_main": 5474,
+     "mode": 1.5,
+     "mc": 1.7
+    }
+   },
+   "1986": {
+    "first_year": 1986,
+    "last_year": 1990,
+    "all": {
+     "n": 58181,
+     "at_lowest": 21862,
+     "at_main": 7659,
+     "mode": 2.0,
+     "mc": 2.2
+    }
+   },
+   "1991": {
+    "first_year": 1991,
+    "last_year": 1995,
+    "all": {
+     "n": 131677,
+     "at_lowest": 30858,
+     "at_main": 10285,
+     "mode": 1.4,
+     "mc": 1.6
+    }
+   },
+   "1996": {
+    "first_year": 1996,
+    "last_year": 2000,
+    "all": {
+     "n": 83881,
+     "at_lowest": 17427,
+     "at_main": 5428,
+     "mode": 1.4,
+     "mc": 1.6
+    }
+   },
+   "2001": {
+    "first_year": 2001,
+    "last_year": 2005,
+    "all": {
+     "n": 64002,
+     "at_lowest": 9511,
+     "at_main": 3304,
+     "mode": 1.6,
+     "mc": 1.8
+    }
+   },
+   "2006": {
+    "first_year": 2006,
+    "last_year": 2010,
+    "all": {
+     "n": 85472,
+     "at_lowest": 16589,
+     "at_main": 7086,
+     "mode": 1.1,
+     "mc": 1.3
+    }
+   },
+   "2011": {
+    "first_year": 2011,
+    "last_year": 2011,
+    "all": {
+     "n": 8216,
+     "at_lowest": 1207,
+     "at_main": 505,
+     "mode": 1.0,
+     "mc": 1.2
+    }
+   }
+  },
+  "scsn-gc2025": {
+   "1981": {
+    "first_year": 1981,
+    "last_year": 1985,
+    "all": {
+     "n": 66570,
+     "at_lowest": 11977,
+     "at_main": 3913,
+     "mode": 1.5,
+     "mc": 1.7
+    }
+   },
+   "1986": {
+    "first_year": 1986,
+    "last_year": 1990,
+    "all": {
+     "n": 56630,
+     "at_lowest": 20514,
+     "at_main": 7046,
+     "mode": 2.0,
+     "mc": 2.2
+    }
+   },
+   "1991": {
+    "first_year": 1991,
+    "last_year": 1995,
+    "all": {
+     "n": 130652,
+     "at_lowest": 29865,
+     "at_main": 9713,
+     "mode": 1.4,
+     "mc": 1.6
+    }
+   },
+   "1996": {
+    "first_year": 1996,
+    "last_year": 2000,
+    "all": {
+     "n": 84093,
+     "at_lowest": 16692,
+     "at_main": 4969,
+     "mode": 1.4,
+     "mc": 1.6
+    }
+   },
+   "2001": {
+    "first_year": 2001,
+    "last_year": 2005,
+    "all": {
+     "n": 63097,
+     "at_lowest": 8782,
+     "at_main": 2822,
+     "mode": 1.6,
+     "mc": 1.8
+    }
+   },
+   "2006": {
+    "first_year": 2006,
+    "last_year": 2010,
+    "all": {
+     "n": 91940,
+     "at_lowest": 16354,
+     "at_main": 6538,
+     "mode": 1.0,
+     "mc": 1.2
+    }
+   },
+   "2011": {
+    "first_year": 2011,
+    "last_year": 2015,
+    "all": {
+     "n": 77814,
+     "at_lowest": 6426,
+     "at_main": 2404,
+     "mode": 0.8,
+     "mc": 1.0
+    }
+   },
+   "2016": {
+    "first_year": 2016,
+    "last_year": 2020,
+    "all": {
+     "n": 149831,
+     "at_lowest": 13291,
+     "at_main": 5045,
+     "mode": 0.8,
+     "mc": 1.0
+    }
+   },
+   "2021": {
+    "first_year": 2021,
+    "last_year": 2025,
+    "all": {
+     "n": 85378,
+     "at_lowest": 6255,
+     "at_main": 2266,
+     "mode": 0.8,
+     "mc": 1.0
+    }
+   }
+  },
+  "scedc-qtm": {
+   "2008": {
+    "first_year": 2008,
+    "last_year": 2012,
+    "all": {
+     "n": 986284,
+     "at_lowest": 118631,
+     "at_main": 50470,
+     "mode": 0.0,
+     "mc": 0.2
+    }
+   },
+   "2013": {
+    "first_year": 2013,
+    "last_year": 2017,
+    "all": {
+     "n": 825078,
+     "at_lowest": 56708,
+     "at_main": 19529,
+     "mode": -0.3,
+     "mc": -0.1
+    }
+   }
+  },
+  "comcat-global": {
+   "1980": {
+    "first_year": 1980,
+    "last_year": 1984,
+    "all": {
+     "n": 17701,
+     "at_lowest": 11888,
+     "at_main": 5559,
+     "mode": 4.7,
+     "mc": 4.9
+    },
+    "south": {
+     "n": 6044,
+     "at_lowest": 4956,
+     "at_main": 2891,
+     "mode": 4.9,
+     "mc": 5.1
+    }
+   },
+   "1985": {
+    "first_year": 1985,
+    "last_year": 1989,
+    "all": {
+     "n": 21210,
+     "at_lowest": 13610,
+     "at_main": 6054,
+     "mode": 4.7,
+     "mc": 4.9
+    },
+    "south": {
+     "n": 7791,
+     "at_lowest": 5787,
+     "at_main": 3076,
+     "mode": 4.8,
+     "mc": 5.0
+    }
+   },
+   "1990": {
+    "first_year": 1990,
+    "last_year": 1994,
+    "all": {
+     "n": 23291,
+     "at_lowest": 13734,
+     "at_main": 6242,
+     "mode": 4.7,
+     "mc": 4.9
+    },
+    "south": {
+     "n": 7856,
+     "at_lowest": 5411,
+     "at_main": 3036,
+     "mode": 4.8,
+     "mc": 5.0
+    }
+   },
+   "1995": {
+    "first_year": 1995,
+    "last_year": 1999,
+    "all": {
+     "n": 33258,
+     "at_lowest": 13287,
+     "at_main": 5058,
+     "mode": 4.2,
+     "mc": 4.4
+    },
+    "south": {
+     "n": 13070,
+     "at_lowest": 5746,
+     "at_main": 2318,
+     "mode": 4.4,
+     "mc": 4.6
+    }
+   },
+   "2000": {
+    "first_year": 2000,
+    "last_year": 2004,
+    "all": {
+     "n": 37530,
+     "at_lowest": 16506,
+     "at_main": 5933,
+     "mode": 4.4,
+     "mc": 4.6
+    },
+    "south": {
+     "n": 16453,
+     "at_lowest": 8553,
+     "at_main": 3147,
+     "mode": 4.6,
+     "mc": 4.8
+    }
+   },
+   "2005": {
+    "first_year": 2005,
+    "last_year": 2009,
+    "all": {
+     "n": 50847,
+     "at_lowest": 22193,
+     "at_main": 8376,
+     "mode": 4.3,
+     "mc": 4.5
+    },
+    "south": {
+     "n": 19710,
+     "at_lowest": 10626,
+     "at_main": 4450,
+     "mode": 4.5,
+     "mc": 4.7
+    }
+   },
+   "2010": {
+    "first_year": 2010,
+    "last_year": 2014,
+    "all": {
+     "n": 56768,
+     "at_lowest": 25535,
+     "at_main": 8491,
+     "mode": 4.5,
+     "mc": 4.7
+    },
+    "south": {
+     "n": 24243,
+     "at_lowest": 12289,
+     "at_main": 4504,
+     "mode": 4.5,
+     "mc": 4.7
+    }
+   },
+   "2015": {
+    "first_year": 2015,
+    "last_year": 2019,
+    "all": {
+     "n": 49696,
+     "at_lowest": 21511,
+     "at_main": 6826,
+     "mode": 4.4,
+     "mc": 4.6
+    },
+    "south": {
+     "n": 24056,
+     "at_lowest": 11956,
+     "at_main": 4030,
+     "mode": 4.5,
+     "mc": 4.7
+    }
+   },
+   "2020": {
+    "first_year": 2020,
+    "last_year": 2024,
+    "all": {
+     "n": 54311,
+     "at_lowest": 22440,
+     "at_main": 7220,
+     "mode": 4.4,
+     "mc": 4.6
+    },
+    "south": {
+     "n": 24471,
+     "at_lowest": 12239,
+     "at_main": 4139,
+     "mode": 4.5,
+     "mc": 4.7
+    }
+   },
+   "2025": {
+    "first_year": 2025,
+    "last_year": 2025,
+    "all": {
+     "n": 13689,
+     "at_lowest": 5250,
+     "at_main": 1822,
+     "mode": 4.4,
+     "mc": 4.6
+    },
+    "south": {
+     "n": 4086,
+     "at_lowest": 1974,
+     "at_main": 693,
+     "mode": 4.4,
+     "mc": 4.6
+    }
+   }
+  },
+  "geonet-nz": {
+   "1987": {
+    "first_year": 1987,
+    "last_year": 1991,
+    "all": {
+     "n": 34195,
+     "at_lowest": 13283,
+     "at_main": 5664,
+     "mode": 2.0,
+     "mc": 2.2,
+     "b_at_3": 0.8442549253902494
+    },
+    "north_east": {
+     "n": 163,
+     "at_lowest": 163,
+     "at_main": 162,
+     "b_at_3": 0.34940779842929126
+    },
+    "remainder": {
+     "n": 34032,
+     "at_lowest": 13120,
+     "at_main": 5502,
+     "mode": 2.0,
+     "mc": 2.2,
+     "b_at_3": 0.8809920249207103
+    }
+   },
+   "1992": {
+    "first_year": 1992,
+    "last_year": 1996,
+    "all": {
+     "n": 74846,
+     "at_lowest": 33877,
+     "at_main": 15653,
+     "mode": 2.3,
+     "mc": 2.5,
+     "b_at_3": 0.7771923721900971
+    },
+    "north_east": {
+     "n": 334,
+     "at_lowest": 334,
+     "at_main": 324,
+     "mode": 3.5,
+     "mc": 3.7,
+     "b_at_3": 0.47860210587117125
+    },
+    "remainder": {
+     "n": 74512,
+     "at_lowest": 33543,
+     "at_main": 15329,
+     "mode": 2.3,
+     "mc": 2.5,
+     "b_at_3": 0.7875778315405849
+    }
+   },
+   "1997": {
+    "first_year": 1997,
+    "last_year": 2001,
+    "all": {
+     "n": 56332,
+     "at_lowest": 22123,
+     "at_main": 9561,
+     "mode": 2.4,
+     "mc": 2.6,
+     "b_at_3": 0.7627704236693992
+    },
+    "north_east": {
+     "n": 1654,
+     "at_lowest": 1651,
+     "at_main": 1638,
+     "mode": 3.9,
+     "mc": 4.1,
+     "b_at_3": 0.4149470076876612
+    },
+    "remainder": {
+     "n": 54678,
+     "at_lowest": 20472,
+     "at_main": 7923,
+     "mode": 2.4,
+     "mc": 2.6,
+     "b_at_3": 0.9226653270446462
+    }
+   },
+   "2002": {
+    "first_year": 2002,
+    "last_year": 2006,
+    "all": {
+     "n": 67464,
+     "at_lowest": 24171,
+     "at_main": 8841,
+     "mode": 2.2,
+     "mc": 2.4,
+     "b_at_3": 0.8722958016379191
+    },
+    "north_east": {
+     "n": 766,
+     "at_lowest": 744,
+     "at_main": 663,
+     "mode": 3.4,
+     "mc": 3.6,
+     "b_at_3": 0.5908368350135963
+    },
+    "remainder": {
+     "n": 66698,
+     "at_lowest": 23427,
+     "at_main": 8178,
+     "mode": 2.2,
+     "mc": 2.4,
+     "b_at_3": 0.9073373037407474
+    }
+   },
+   "2007": {
+    "first_year": 2007,
+    "last_year": 2011,
+    "all": {
+     "n": 92622,
+     "at_lowest": 35273,
+     "at_main": 12823,
+     "mode": 2.2,
+     "mc": 2.4,
+     "b_at_3": 0.8756063791046266
+    },
+    "north_east": {
+     "n": 892,
+     "at_lowest": 886,
+     "at_main": 768,
+     "mode": 3.4,
+     "mc": 3.6,
+     "b_at_3": 0.6809347073677435
+    },
+    "remainder": {
+     "n": 91730,
+     "at_lowest": 34387,
+     "at_main": 12055,
+     "mode": 2.2,
+     "mc": 2.4,
+     "b_at_3": 0.8918500100750878
+    }
+   },
+   "2012": {
+    "first_year": 2012,
+    "last_year": 2016,
+    "all": {
+     "n": 92427,
+     "at_lowest": 24768,
+     "at_main": 8893,
+     "mode": 2.1,
+     "mc": 2.3,
+     "b_at_3": 0.740546780130716
+    },
+    "north_east": {
+     "n": 1024,
+     "at_lowest": 1002,
+     "at_main": 754,
+     "mode": 3.2,
+     "mc": 3.4,
+     "b_at_3": 0.6125918443229229
+    },
+    "remainder": {
+     "n": 91403,
+     "at_lowest": 23766,
+     "at_main": 8139,
+     "mode": 2.1,
+     "mc": 2.3,
+     "b_at_3": 0.7551592859536402
+    }
+   },
+   "2017": {
+    "first_year": 2017,
+    "last_year": 2021,
+    "all": {
+     "n": 91472,
+     "at_lowest": 19394,
+     "at_main": 7983,
+     "mode": 1.9,
+     "mc": 2.1,
+     "b_at_3": 0.6855446061653164
+    },
+    "north_east": {
+     "n": 2395,
+     "at_lowest": 2282,
+     "at_main": 1767,
+     "mode": 3.0,
+     "mc": 3.2,
+     "b_at_3": 0.42292479910673275
+    },
+    "remainder": {
+     "n": 89077,
+     "at_lowest": 17112,
+     "at_main": 6216,
+     "mode": 1.9,
+     "mc": 2.1,
+     "b_at_3": 0.8324953079305393
+    }
+   },
+   "2022": {
+    "first_year": 2022,
+    "last_year": 2025,
+    "all": {
+     "n": 62594,
+     "at_lowest": 9510,
+     "at_main": 3633,
+     "mode": 1.8,
+     "mc": 2.0,
+     "b_at_3": 0.6435543674363389
+    },
+    "north_east": {
+     "n": 1107,
+     "at_lowest": 1066,
+     "at_main": 924,
+     "mode": 3.9,
+     "mc": 4.1,
+     "b_at_3": 0.3880091231344834
+    },
+    "remainder": {
+     "n": 61487,
+     "at_lowest": 8444,
+     "at_main": 2709,
+     "mode": 1.8,
+     "mc": 2.0,
+     "b_at_3": 0.8300081448726999
+    }
+   }
+  }
+ },
+ "gc2025": {
+  "codes": {
+   "e": 14,
+   "ex": 7,
+   "le": 808144,
+   "re": 351,
+   "ts": 1
+  },
+  "other_codes_n": 22,
+  "other_codes_min_m": 0.4,
+  "other_codes_max_m": 1.71,
+  "other_codes_at_lowest_threshold": 0
+ },
+ "geonet": {
+  "raw_types": {
+   "blank": {
+    "n": 106261,
+    "first_year": 2012,
+    "last_year": 2025,
+    "first_utc_date": "2012-01-06",
+    "last_utc_date": "2025-12-21"
+   },
+   "controlled explosion": {
+    "n": 3,
+    "first_year": 2021,
+    "last_year": 2021,
+    "first_utc_date": "2021-02-22",
+    "last_utc_date": "2021-02-25"
+   },
+   "debris avalanche": {
+    "n": 2,
+    "first_year": 2012,
+    "last_year": 2014,
+    "first_utc_date": "2012-04-02",
+    "last_utc_date": "2014-07-15"
+   },
+   "duplicate": {
+    "n": 1,
+    "first_year": 2012,
+    "last_year": 2012,
+    "first_utc_date": "2012-05-09",
+    "last_utc_date": "2012-05-09"
+   },
+   "earthquake": {
+    "n": 598669,
+    "first_year": 1987,
+    "last_year": 2025,
+    "first_utc_date": "1987-01-01",
+    "last_utc_date": "2025-12-31"
+   },
+   "experimental explosion": {
+    "n": 4,
+    "first_year": 2019,
+    "last_year": 2019,
+    "first_utc_date": "2019-02-26",
+    "last_utc_date": "2019-02-28"
+   },
+   "explosion": {
+    "n": 128,
+    "first_year": 2015,
+    "last_year": 2025,
+    "first_utc_date": "2015-01-27",
+    "last_utc_date": "2025-11-25"
+   },
+   "induced earthquake": {
+    "n": 1,
+    "first_year": 2012,
+    "last_year": 2012,
+    "first_utc_date": "2012-05-09",
+    "last_utc_date": "2012-05-09"
+   },
+   "landslide": {
+    "n": 35,
+    "first_year": 1995,
+    "last_year": 2025,
+    "first_utc_date": "1995-10-01",
+    "last_utc_date": "2025-12-26"
+   },
+   "not locatable": {
+    "n": 668,
+    "first_year": 2012,
+    "last_year": 2025,
+    "first_utc_date": "2012-06-22",
+    "last_utc_date": "2025-12-21"
+   },
+   "nuclear explosion": {
+    "n": 1,
+    "first_year": 2016,
+    "last_year": 2016,
+    "first_utc_date": "2016-04-18",
+    "last_utc_date": "2016-04-18"
+   },
+   "other": {
+    "n": 630,
+    "first_year": 1987,
+    "last_year": 2023,
+    "first_utc_date": "1987-08-16",
+    "last_utc_date": "2023-07-26"
+   },
+   "outside of network interest": {
+    "n": 2384,
+    "first_year": 2007,
+    "last_year": 2025,
+    "first_utc_date": "2007-10-01",
+    "last_utc_date": "2025-11-18"
+   },
+   "quarry blast": {
+    "n": 5003,
+    "first_year": 1987,
+    "last_year": 2025,
+    "first_utc_date": "1987-01-07",
+    "last_utc_date": "2025-12-16"
+   },
+   "snow avalanche": {
+    "n": 78,
+    "first_year": 1991,
+    "last_year": 2011,
+    "first_utc_date": "1991-12-13",
+    "last_utc_date": "2011-10-21"
+   },
+   "sonic boom": {
+    "n": 3,
+    "first_year": 1999,
+    "last_year": 2022,
+    "first_utc_date": "1999-07-07",
+    "last_utc_date": "2022-07-07"
+   },
+   "volcanic eruption": {
+    "n": 3,
+    "first_year": 2012,
+    "last_year": 2012,
+    "first_utc_date": "2012-01-03",
+    "last_utc_date": "2012-08-06"
+   },
+   "volcanic hybrid": {
+    "n": 4,
+    "first_year": 2025,
+    "last_year": 2025,
+    "first_utc_date": "2025-08-05",
+    "last_utc_date": "2025-11-13"
+   },
+   "volcanic long-period": {
+    "n": 1,
+    "first_year": 2025,
+    "last_year": 2025,
+    "first_utc_date": "2025-08-13",
+    "last_utc_date": "2025-08-13"
+   },
+   "volcanic tremor": {
+    "n": 9,
+    "first_year": 2025,
+    "last_year": 2025,
+    "first_utc_date": "2025-07-24",
+    "last_utc_date": "2025-12-24"
+   },
+   "volcano-tectonic": {
+    "n": 190,
+    "first_year": 2025,
+    "last_year": 2025,
+    "first_utc_date": "2025-06-16",
+    "last_utc_date": "2025-12-31"
+   }
+  },
+  "since_2012": {
+   "2.5": {
+    "n": 53672,
+    "blank": 9397,
+    "automatic_blank": 9204,
+    "blank_percent": 17.50819794306156,
+    "automatic_percent_of_blank": 97.94615302756199
+   },
+   "3.0": {
+    "n": 20509,
+    "blank": 63,
+    "automatic_blank": 49,
+    "blank_percent": 0.307182212687113,
+    "automatic_percent_of_blank": 77.77777777777777
+   }
+  },
+  "main_before_reduction": {
+   "n": 73051,
+   "north_east": 7000,
+   "north_east_percent": 9.582346579786725,
+   "m5": 977,
+   "m6": 62,
+   "max_m": 7.820379733,
+   "max_m_time": "2016-11-13T11:02:56.346Z",
+   "types": {
+    "blank": 63,
+    "earthquake": 72988
+   }
+  },
+  "added_before_reduction": {
+   "n": 1611,
+   "north_east": 1548,
+   "north_east_percent": 96.08938547486034,
+   "m5": 254,
+   "m6": 13,
+   "max_m": 6.6,
+   "max_m_time": "2005-05-16T03:54:16.149Z",
+   "types": {
+    "other": 474,
+    "outside of network interest": 1137
+   }
+  },
+  "added_by_type_before_reduction": {
+   "outside of network interest": {
+    "n": 1137,
+    "north_east": 1097,
+    "north_east_percent": 96.48197009674583,
+    "m5": 126,
+    "m6": 8,
+    "max_m": 6.513537241,
+    "max_m_time": "2014-10-14T04:12:30.481Z",
+    "types": {
+     "outside of network interest": 1137
+    }
+   },
+   "other": {
+    "n": 474,
+    "north_east": 451,
+    "north_east_percent": 95.14767932489451,
+    "m5": 128,
+    "m6": 5,
+    "max_m": 6.6,
+    "max_m_time": "2005-05-16T03:54:16.149Z",
+    "types": {
+     "other": 474
+    }
+   }
+  },
+  "main": {
+   "n": 72463,
+   "north_east": 6881,
+   "north_east_percent": 9.495880656334958,
+   "m5": 977,
+   "m6": 62,
+   "max_m": 7.820379733,
+   "max_m_time": "2016-11-13T11:02:56.346Z",
+   "types": {
+    "blank": 63,
+    "earthquake": 72400
+   }
+  },
+  "added": {
+   "n": 1610,
+   "north_east": 1547,
+   "north_east_percent": 96.08695652173913,
+   "m5": 254,
+   "m6": 13,
+   "max_m": 6.6,
+   "max_m_time": "2005-05-16T03:54:16.149Z",
+   "types": {
+    "other": 473,
+    "outside of network interest": 1137
+   }
+  },
+  "combined": {
+   "n": 74073,
+   "north_east": 8428,
+   "north_east_percent": 11.377964980492218,
+   "m5": 1231,
+   "m6": 75,
+   "max_m": 7.820379733,
+   "max_m_time": "2016-11-13T11:02:56.346Z",
+   "types": {
+    "blank": 63,
+    "earthquake": 72400,
+    "other": 473,
+    "outside of network interest": 1137
+   }
+  }
+ }
+}
